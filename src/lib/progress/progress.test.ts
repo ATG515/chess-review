@@ -86,6 +86,7 @@ const createDevice = async () => {
       ...options,
     });
   const device = {
+    local,
     progress: open(),
     requests,
     setOnline: (value: boolean) => void (online = value),
@@ -167,6 +168,19 @@ it("says so when a sign-in doesn't finish", async () => {
     status: "browser-only",
     signInFailed: true,
   });
+});
+
+it.each([
+  ["on", async () => true, true],
+  ["off", async () => false, false],
+  ["unreachable", () => Promise.reject(new Error("Offline")), false],
+])("offers signing in only when Google is on: %s", async (_, canSignIn, on) => {
+  const { local } = await createDevice();
+  const progress = new Progress({ openLocal: async () => local, canSignIn });
+  expect(progress.getState().accountsAvailable).toBe(false);
+  await progress.start();
+  await new Promise((resolve) => setTimeout(resolve));
+  expect(progress.getState().accountsAvailable).toBe(on);
 });
 
 it("works without an account", async () => {

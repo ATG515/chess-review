@@ -55,6 +55,16 @@ export const takeSignInError = () => {
   return true;
 };
 
+/** Whether the Supabase project accepts Google sign-ins. Anyone may ask. */
+export const isGoogleOn = async (url: string, key: string) => {
+  const response = await fetch(`${url}/auth/v1/settings`, {
+    headers: { apikey: key },
+  });
+  if (!response.ok) return false;
+  const settings: { external?: { google?: boolean } } = await response.json();
+  return settings.external?.google === true;
+};
+
 const toAccount = (user?: { id: string; email?: string } | null) =>
   user ? { id: user.id, email: user.email } : undefined;
 
