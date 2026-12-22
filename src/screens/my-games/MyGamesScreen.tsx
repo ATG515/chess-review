@@ -25,7 +25,7 @@ export interface MyGamesScreenProps {
   filters: Filters;
   onChange: (filters: Filters) => void;
   player: string;
-  /** "ATG_515 on Chess.com" */
+  /** "Ann on Chess.com" */
   playerLabel: string;
   playerItems: MenuEntry[];
   /** Games being checked on request. */
