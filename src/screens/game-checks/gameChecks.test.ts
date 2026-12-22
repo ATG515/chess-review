@@ -1,0 +1,272 @@
+import { describe, expect, it, vi } from "vitest";
+import type {
+  ChessAccount,
+  GameAnalysis,
+  GameId,
+  GameRecord,
+  TimeClass,
+} from "@/core";
+import type { GamesCursor } from "@/lib/games";
+import { type FoundPlayer, GameChecks } from "./gameChecks";
+import { pickGames } from "./pickGames";
+
+const ACCOUNT: ChessAccount = { site: "chesscom", username: "Ann" };
+const START = "2026/12" as GamesCursor;
+const FOUND: FoundPlayer = {
+  player: { ...ACCOUNT, ratings: {} },
+  start: START,
+};
+
+const game = (number: number, timeClass: TimeClass = "rapid") =>
+  ({
+    id: `chesscom:${number}`,
+    source: "chesscom",
+    account: ACCOUNT,
+    timeClass,
+    endedAt: new Date(Date.UTC(2026, 10, 1) + number * 3_600_000).toISOString(),
+  }) as GameRecord;
+const games = (count: number, timeClass?: TimeClass) =>
+  Array.from({ length: count }, (_, i) => game(i + 1, timeClass));
+
+/** Everything the job uses, kept in memory. */
+const setUp = (engines = 2) => {
+  const clock = { now: Date.UTC(2026, 11, 22) };
+  const saved = new Map<GameId, GameRecord>();
+  const analyses = new Map<GameId, GameAnalysis>();
+  const settings = new Map<string, unknown>();
+  const shutdown = vi.fn();
+
+  const parts = {
+    findPlayer: vi.fn(async () => ({ status: "found" as const, ...FOUND })),
+    loadGames: vi.fn(),
+    progress: {
+      listGames: async () =>
+        [...saved.values()].sort((a, b) => b.endedAt.localeCompare(a.endedAt)),
+      saveGames: async (list: GameRecord[]) =>
+        list.forEach((item) => saved.set(item.id, item)),
+      getAnalysis: async (id: GameId) => analyses.get(id),
+      saveAnalysis: async (analysis: GameAnalysis) =>
+        void analyses.set(analysis.gameId, analysis),
+      saveChessAccount: vi.fn(async () => {}),
+      getSetting: async (name: string) => settings.get(name),
+      saveSetting: async (name: string, value: unknown) =>
+        void settings.set(name, value),
+    },
+    createEngine: vi.fn(async () => ({ shutdown })),
+    analyseGame: vi.fn(
+      async (_: unknown, { id }: GameRecord) => ({ gameId: id }) as GameAnalysis
+    ),
+    measureGames: vi.fn(async () => new Map()),
+    countEngines: () => engines,
+    now: () => clock.now,
+  };
+  parts.loadGames.mockResolvedValue({
+    status: "loaded",
+    games: games(3),
+    next: null,
+  });
+  const checks = new GameChecks(
+    parts as unknown as ConstructorParameters<typeof GameChecks>[0]
+  );
+  const phases: string[] = [];
+  checks.watch(() => {
+    const { phase } = checks.getState();
+    if (phases.at(-1) !== phase) phases.push(phase);
+  });
+  const until = (phase: string) =>
+    vi.waitFor(() => expect(checks.getState().phase).toBe(phase));
+  return {
+    checks,
+    parts,
+    saved,
+    analyses,
+    settings,
+    shutdown,
+    clock,
+    phases,
+    until,
+  };
+};
+
+describe("the first load", () => {
+  it("collects, checks, measures and saves everything", async () => {
+    const { checks, parts, saved, analyses, shutdown, phases, until } = setUp();
+    checks.start(ACCOUNT, FOUND);
+    await until("done");
+
+    expect(phases).toEqual([
+      "idle",
+      "collecting",
+      "checking",
+      "finishing",
+      "done",
+    ]);
+    expect(checks.getState()).toMatchObject({
+      collected: 3,
+      toCheck: 3,
+      checked: 3,
+    });
+    expect(saved.size).toBe(3);
+    expect(analyses.size).toBe(3);
+    // The player was only just looked up.
+    expect(parts.findPlayer).not.toHaveBeenCalled();
+    expect(shutdown).toHaveBeenCalledTimes(2);
+  });
+
+  it("does nothing when it is already running", async () => {
+    const { checks, parts, until } = setUp();
+    checks.start(ACCOUNT, FOUND);
+    checks.start({ ...ACCOUNT, username: "ann" });
+    await until("done");
+    expect(parts.loadGames).toHaveBeenCalledTimes(1);
+  });
+
+  it("goes on when one game can't be read", async () => {
+    const { checks, parts, until } = setUp();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    parts.analyseGame.mockRejectedValueOnce(new Error("bad move"));
+    checks.start(ACCOUNT, FOUND);
+    await until("done");
+    expect(checks.getState().checked).toBe(3);
+  });
+
+  it("says so when the engine can't run", async () => {
+    const { checks, parts, until, saved } = setUp();
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    parts.createEngine.mockRejectedValue(new Error("no engine"));
+    checks.start(ACCOUNT, FOUND);
+    await until("failed");
+    expect(saved.size).toBe(3);
+  });
+});
+
+describe("when the site stops answering", () => {
+  it("keeps what came and carries on from there", async () => {
+    const { checks, parts, saved, until } = setUp();
+    const next = "2026/11" as GamesCursor;
+    parts.loadGames.mockResolvedValueOnce({
+      status: "not-answering",
+      retryAt: 5,
+      games: games(2),
+      next,
+    });
+    checks.start(ACCOUNT, FOUND);
+    await until("not-answering");
+    expect(checks.getState()).toMatchObject({ collected: 2, retryAt: 5 });
+    expect(saved.size).toBe(2);
+
+    checks.start(ACCOUNT);
+    await until("done");
+    expect(parts.loadGames.mock.calls[1][1]).toBe(next);
+  });
+
+  it("doesn't matter if the games are already here", async () => {
+    const { checks, parts, clock, phases, until } = setUp();
+    checks.start(ACCOUNT, FOUND);
+    await until("done");
+    clock.now += 60 * 60 * 1000;
+    parts.findPlayer.mockResolvedValueOnce({
+      status: "not-answering",
+      retryAt: 5,
+    } as never);
+    checks.start(ACCOUNT);
+    await vi.waitFor(() => expect(parts.measureGames).toHaveBeenCalledTimes(2));
+    expect(phases.at(-1)).toBe("done");
+    expect(phases).not.toContain("not-answering");
+  });
+});
+
+describe("coming back", () => {
+  it("downloads nothing within 15 minutes and checks only what is left", async () => {
+    const { checks, parts, saved, analyses, settings, clock, until } = setUp();
+    games(3).forEach((item) => saved.set(item.id, item));
+    analyses.set("chesscom:1", {
+      gameId: "chesscom:1",
+    } as unknown as GameAnalysis);
+    settings.set("collected:chesscom:ann", new Date(clock.now).toISOString());
+
+    checks.start(ACCOUNT);
+    await until("done");
+    expect(parts.findPlayer).not.toHaveBeenCalled();
+    expect(parts.loadGames).not.toHaveBeenCalled();
+    expect(parts.analyseGame).toHaveBeenCalledTimes(2);
+  });
+
+  it("asks only for newer games later on, without leaving done", async () => {
+    const { checks, parts, clock, phases, until } = setUp();
+    parts.loadGames.mockResolvedValueOnce({
+      status: "loaded",
+      games: games(35),
+      next: null,
+    });
+    checks.start(ACCOUNT, FOUND);
+    await until("done");
+    const before = phases.length;
+
+    clock.now += 60 * 60 * 1000;
+    parts.loadGames.mockResolvedValueOnce({
+      status: "loaded",
+      games: [],
+      next: null,
+    });
+    checks.start(ACCOUNT);
+    await vi.waitFor(() => expect(parts.measureGames).toHaveBeenCalledTimes(2));
+    expect(parts.loadGames.mock.calls[1][2].since).toBe(game(35).endedAt);
+    expect(phases).toHaveLength(before);
+  });
+});
+
+describe("stopping", () => {
+  it("shuts the engines down and forgets the job", async () => {
+    const { checks, parts, shutdown, until } = setUp();
+    parts.analyseGame.mockImplementation(() => new Promise(() => {}));
+    checks.start(ACCOUNT, FOUND);
+    await until("checking");
+    await vi.waitFor(() => expect(parts.analyseGame).toHaveBeenCalled());
+    checks.stop();
+    expect(shutdown).toHaveBeenCalledTimes(2);
+    expect(checks.getState()).toEqual({
+      phase: "idle",
+      collected: 0,
+      toCheck: 0,
+      checked: 0,
+    });
+  });
+
+  it("saves nothing that arrives afterwards", async () => {
+    const { checks, parts, saved, until } = setUp();
+    let finish: (result: unknown) => void = () => {};
+    parts.loadGames.mockReturnValueOnce(
+      new Promise((resolve) => {
+        finish = resolve;
+      })
+    );
+    checks.start(ACCOUNT, FOUND);
+    await until("collecting");
+    await vi.waitFor(() => expect(parts.loadGames).toHaveBeenCalled());
+    checks.stop();
+    finish({ status: "loaded", games: games(3), next: null });
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(saved.size).toBe(0);
+  });
+});
+
+describe("pickGames", () => {
+  it("starts with the kind played most and stops at 40", () => {
+    const blitz = games(100, "blitz").map((item) => ({
+      ...item,
+      id: `chesscom:b${item.id}` as GameId,
+    }));
+    const picked = pickGames([...games(120), ...blitz]);
+    expect(picked).toHaveLength(40);
+    expect(picked.slice(0, 20).every((g) => g.timeClass === "rapid")).toBe(
+      true
+    );
+    expect(picked[0].id).toBe("chesscom:120");
+    expect(new Set(picked).size).toBe(40);
+  });
+
+  it("leaves out games against the computer", () => {
+    expect(pickGames([{ ...game(1), source: "computer" }])).toEqual([]);
+  });
+});

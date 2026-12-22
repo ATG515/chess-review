@@ -1,0 +1,196 @@
+import { useRouter } from "next/router";
+import { useEffect, useState } from "react";
+import { progress } from "@/lib/progress";
+import { Button, IconButton, Logo } from "@/ui";
+import { cx } from "../cx";
+import { gameChecks, saveCurrentAccount } from "../game-checks";
+import { useGoogleSignIn, useProgress } from "../save-progress";
+import { isSite, type Site } from "../sites";
+import { Artwork } from "./Artwork";
+import { ConfirmStep } from "./ConfirmStep";
+import { StartStep } from "./StartStep";
+import { type PlayerFound, UsernameStep } from "./UsernameStep";
+
+const STEPS = ["start", "username", "confirm"] as const;
+type Step = (typeof STEPS)[number];
+
+/**
+ * The steps are in the address, so the browser's Back button works:
+ * /login, /login?site=lichess, /login?site=lichess&player=ann
+ * `from` says where the first Back leads, or that Google sent them.
+ */
+export function SignInScreen() {
+  const router = useRouter();
+  const site = isSite(router.query.site) ? router.query.site : undefined;
+  const player = String(router.query.player ?? "");
+  const from = router.query.from;
+  const [found, setFound] = useState<PlayerFound>();
+
+  const isFound =
+    found?.player.site === site &&
+    found?.player.username.toLowerCase() === player.toLowerCase();
+  const step: Step = !site
+    ? "start"
+    : found && player && isFound
+      ? "confirm"
+      : "username";
+
+  const [shown, setShown] = useState({ step, isBack: false });
+  if (shown.step !== step) {
+    const isBack = STEPS.indexOf(step) < STEPS.indexOf(shown.step);
+    setShown({ step, isBack });
+  }
+
+  const go = (query: { site?: Site; player?: string }) =>
+    router.push(
+      { pathname: "/login", query: { ...query, ...(from && { from }) } },
+      undefined,
+      { shallow: true }
+    );
+  const goBack = () => {
+    if (step === "confirm") return go({ site });
+    if (from === "settings") return router.push("/settings");
+    return router.push("/login", undefined, { shallow: true });
+  };
+
+  const { accountsAvailable } = useProgress();
+  const { signIn } = useGoogleSignIn("/login?from=google", "log-in");
+  const isLoggingIn = useWhoIsHere(router, step, from === "google");
+
+  const confirm = async () => {
+    if (found?.status !== "found") return;
+    const { player: profile, start } = found;
+    const { username } = profile;
+    await saveCurrentAccount({
+      site: profile.site,
+      username,
+      profile,
+    });
+    gameChecks.start(
+      { site: profile.site, username },
+      { player: profile, start }
+    );
+    await router.push("/loading");
+  };
+
+  return (
+    <div className="relative flex min-h-dvh app-surface flex-col">
+      <Artwork framed={step !== "start"} />
+      {router.isReady && (
+        <main className="relative flex flex-1 flex-col px-20 pt-20 pb-12 tablet:px-48 tablet:pt-40 tablet:pb-40 desktop:w-1/2">
+          <div className={cx(step !== "start" && "hidden tablet:block")}>
+            <Logo />
+          </div>
+          <div
+            key={step}
+            className={cx(
+              "flex flex-1 flex-col transition motion-panel starting:opacity-0 tablet:mx-auto tablet:w-full tablet:max-w-dialog tablet:pt-128",
+              shown.isBack
+                ? "starting:-translate-x-24"
+                : "starting:translate-x-24"
+            )}
+          >
+            {step === "start" ? (
+              <StartStep
+                onSite={(next) => go({ site: next })}
+                onGoogle={accountsAvailable ? signIn : undefined}
+                isLoggingIn={isLoggingIn}
+              />
+            ) : (
+              <div className="flex flex-col gap-24 tablet:gap-28">
+                <BackButton onClick={goBack} />
+                {step === "username" && site && (
+                  <UsernameStep
+                    key={site}
+                    site={site}
+                    initialUsername={player || (found?.player.username ?? "")}
+                    onFound={(result) => {
+                      setFound(result);
+                      void go({ site, player: result.player.username });
+                    }}
+                  />
+                )}
+                {step === "confirm" && found && (
+                  <ConfirmStep
+                    result={found}
+                    onResult={setFound}
+                    onConfirm={confirm}
+                    onOther={() => {
+                      setFound(undefined);
+                      void go({ site });
+                    }}
+                  />
+                )}
+              </div>
+            )}
+          </div>
+          {step === "start" && (
+            <p className="mt-auto hidden pt-32 type-caption text-on-signal tablet:mx-auto tablet:block tablet:w-full tablet:max-w-dialog">
+              We never ask for your Chess.com password.
+            </p>
+          )}
+        </main>
+      )}
+    </div>
+  );
+}
+
+function BackButton({ onClick }: { onClick: () => void }) {
+  return (
+    <>
+      <div className="mb-12 tablet:hidden">
+        <IconButton
+          icon="arrow-left"
+          label="Back"
+          variant="secondary"
+          onClick={onClick}
+        />
+      </div>
+      <div className="-ml-12 hidden tablet:block">
+        <Button
+          variant="ghost"
+          size="small"
+          label="Back"
+          leadingIcon="arrow-left"
+          onClick={onClick}
+        />
+      </div>
+    </>
+  );
+}
+
+/**
+ * Sends people who are already set up on to Home, and those Google just sent
+ * to the next step. True while that is being found out.
+ */
+function useWhoIsHere(
+  router: ReturnType<typeof useRouter>,
+  step: Step,
+  isFromGoogle: boolean
+): boolean {
+  const { ready, account, status } = useProgress();
+  // After logging in, wait for the account's own chess accounts to arrive.
+  const isWaiting =
+    isFromGoogle && (!ready || (!!account && status === "syncing"));
+
+  useEffect(() => {
+    if (!router.isReady || step !== "start" || !ready || isWaiting) return;
+    let isCurrent = true;
+    void progress.listChessAccounts().then((accounts) => {
+      if (!isCurrent) return;
+      if (accounts.length) void router.replace("/");
+      else if (isFromGoogle) {
+        void router.replace(
+          account ? "/login?site=chesscom" : "/login",
+          undefined,
+          { shallow: true }
+        );
+      }
+    }, console.error);
+    return () => {
+      isCurrent = false;
+    };
+  }, [router, step, ready, isWaiting, account, isFromGoogle]);
+
+  return isWaiting;
+}

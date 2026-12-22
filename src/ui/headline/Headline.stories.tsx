@@ -18,6 +18,15 @@ export const Page: Story = {
   },
 };
 
+/** One line on a computer, two on a phone. */
+export const Screen: Story = {
+  args: {
+    first: "You get winning positions.",
+    second: "Now keep them.",
+    size: "screen",
+  },
+};
+
 export const Popup: Story = {
   args: {
     first: "Keep your progress",

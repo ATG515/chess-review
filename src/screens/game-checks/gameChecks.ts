@@ -1,0 +1,323 @@
+import type {
+  ChessAccount,
+  GameAnalysis,
+  GameRecord,
+  PlayerProfile,
+} from "@/core";
+import type { analyseGame } from "@/lib/engine/analyseGame";
+import type { UciEngine } from "@/lib/engine/uciEngine";
+import type { findPlayer, GamesCursor, loadGames } from "@/lib/games";
+import type { Progress } from "@/lib/progress";
+import type { measureGames } from "@/lib/stats";
+import { pickGames } from "./pickGames";
+
+export type GameChecksPhase =
+  /** Nothing started, or only just: what is saved is being read. */
+  | "idle"
+  /** Downloading. How many there will be isn't known yet. */
+  | "collecting"
+  | "checking"
+  /** Every game is checked. Working out the patterns. */
+  | "finishing"
+  | "done"
+  /** The chess site stopped. What it gave is saved. `start` carries on. */
+  | "not-answering"
+  /** The engine couldn't run, or the browser couldn't save. */
+  | "failed";
+
+export interface GameChecksState {
+  phase: GameChecksPhase;
+  account?: ChessAccount;
+  /** Games this account has so far. */
+  collected: number;
+  /** At most 40 games are checked, so this can be less than `collected`. */
+  toCheck: number;
+  checked: number;
+  /** With "not-answering": when asking again can work, since 1970. */
+  retryAt?: number;
+}
+
+/** What `findPlayer` answers for a player with games. */
+export interface FoundPlayer {
+  player: PlayerProfile;
+  start: GamesCursor;
+}
+
+export interface GameChecksParts {
+  findPlayer: typeof findPlayer;
+  loadGames: typeof loadGames;
+  progress: Pick<
+    Progress,
+    | "listGames"
+    | "saveGames"
+    | "getAnalysis"
+    | "saveAnalysis"
+    | "saveChessAccount"
+    | "getSetting"
+    | "saveSetting"
+  >;
+  createEngine: () => Promise<Pick<UciEngine, "shutdown">>;
+  analyseGame: (
+    engine: UciEngine,
+    game: GameRecord,
+    options: Parameters<typeof analyseGame>[2]
+  ) => Promise<GameAnalysis>;
+  measureGames: typeof measureGames;
+  /** How many engines to run side by side. */
+  countEngines: () => number;
+  now?: () => number;
+}
+
+/** Opening Home again within this time doesn't download anything. */
+const FRESH_MS = 15 * 60 * 1000;
+/** With fewer games than this, look further back than the newest one. */
+const ENOUGH_GAMES = 30;
+
+const IDLE: GameChecksState = {
+  phase: "idle",
+  collected: 0,
+  toCheck: 0,
+  checked: 0,
+};
+
+/**
+ * Downloads a player's games, saves them and checks them with the engine. It
+ * belongs to the app, not to a screen, so it carries on while people look
+ * around. Everything is saved as it comes: closing the page loses one game's
+ * check at most.
+ */
+export class GameChecks {
+  private state = IDLE;
+  private readonly listeners = new Set<() => void>();
+  private running?: AbortController;
+  /** Where the site stopped answering. */
+  private unfinished?: FoundPlayer;
+
+  constructor(private readonly parts: GameChecksParts) {}
+
+  getState = () => this.state;
+
+  /** Calls back when `getState()` changes. Returns a function to stop. */
+  watch = (listener: () => void) => {
+    this.listeners.add(listener);
+    return () => {
+      this.listeners.delete(listener);
+    };
+  };
+
+  /**
+   * Gets new games and checks what isn't checked yet. Safe to call every time a
+   * screen opens. Pass `found` when the player was only just looked up, to save
+   * asking the site again.
+   */
+  start(account: ChessAccount, found?: FoundPlayer) {
+    const same = isSame(account, this.state.account);
+    if (this.running && same) return;
+    if (!same) {
+      this.stop();
+      this.unfinished = undefined;
+    }
+
+    const running = new AbortController();
+    this.running = running;
+    // "done" stays until there is something new, so that Home doesn't flicker.
+    const isDone = same && this.state.phase === "done";
+    this.setState({
+      ...(isDone ? {} : { phase: "idle" }),
+      account,
+      retryAt: undefined,
+    });
+    void this.run(account, found ?? this.unfinished, running.signal)
+      .catch((error: unknown) => {
+        if (running.signal.aborted) return;
+        console.error(error);
+        this.setState({ phase: "failed" });
+      })
+      .finally(() => {
+        if (this.running === running) this.running = undefined;
+      });
+  }
+
+  /** Before logging out, deleting or removing an account. */
+  stop() {
+    this.running?.abort();
+    this.running = undefined;
+    this.unfinished = undefined;
+    this.state = IDLE;
+    this.setState({});
+  }
+
+  private setState(change: Partial<GameChecksState>) {
+    this.state = { ...this.state, ...change };
+    this.listeners.forEach((listener) => listener());
+  }
+
+  private async run(
+    account: ChessAccount,
+    found: FoundPlayer | undefined,
+    signal: AbortSignal
+  ) {
+    const complete = await this.collect(account, found, signal);
+    signal.throwIfAborted();
+    if (!complete) return;
+
+    const games = pickGames(await this.parts.progress.listGames({ account }));
+    const analyses = await this.check(games, signal);
+    signal.throwIfAborted();
+
+    if (this.state.phase !== "done") this.setState({ phase: "finishing" });
+    await this.parts.measureGames(analyses);
+    signal.throwIfAborted();
+    this.setState({ phase: "done" });
+  }
+
+  /** False if the site stopped answering before there was enough to go on. */
+  private async collect(
+    account: ChessAccount,
+    found: FoundPlayer | undefined,
+    signal: AbortSignal
+  ): Promise<boolean> {
+    const { progress } = this.parts;
+    const now = this.parts.now ?? Date.now;
+    const setting = `collected:${account.site}:${account.username.toLowerCase()}`;
+
+    const saved = await progress.listGames({ account });
+    const collectedAt = await progress.getSetting<string>(setting);
+    signal.throwIfAborted();
+    this.setState({ collected: saved.length });
+    if (
+      collectedAt &&
+      saved.length > 0 &&
+      now() - Date.parse(collectedAt) < FRESH_MS
+    ) {
+      return true;
+    }
+
+    // An update of games that are already here happens quietly.
+    const isFirst = !collectedAt || saved.length === 0;
+    if (isFirst) this.setState({ phase: "collecting" });
+
+    const stopped = (retryAt: number) => {
+      // An earlier download was complete, so there is enough to carry on.
+      if (!isFirst) return true;
+      this.setState({ phase: "not-answering", retryAt });
+      return false;
+    };
+
+    if (!found) {
+      const result = await this.parts.findPlayer(
+        account.site,
+        account.username,
+        signal
+      );
+      signal.throwIfAborted();
+      if (result.status === "not-answering") return stopped(result.retryAt);
+      // The account was closed or has no games: go on with what is saved.
+      if (result.status !== "found") return true;
+      found = result;
+      const { site, username } = result.player;
+      await progress.saveChessAccount({
+        site,
+        username,
+        profile: result.player,
+      });
+    }
+
+    // Only the newer games, once the older ones are known to be here.
+    const isUpdate = collectedAt && saved.length >= ENOUGH_GAMES;
+    const startedAt = new Date(now()).toISOString();
+    const result = await this.parts.loadGames(found.player, found.start, {
+      since: isUpdate ? saved[0].endedAt : undefined,
+      onProgress: (count) => {
+        if (!signal.aborted && !isUpdate) {
+          this.setState({ collected: Math.max(saved.length, count) });
+        }
+      },
+      signal,
+    });
+    signal.throwIfAborted();
+    await progress.saveGames(result.games);
+    const all = await progress.listGames({ account });
+    signal.throwIfAborted();
+    this.setState({ collected: all.length });
+
+    if (result.status === "not-answering") {
+      this.unfinished = result.next
+        ? { player: found.player, start: result.next }
+        : undefined;
+      return stopped(result.retryAt);
+    }
+    this.unfinished = undefined;
+    await progress.saveSetting(setting, startedAt);
+    return true;
+  }
+
+  private async check(games: GameRecord[], signal: AbortSignal) {
+    const { progress } = this.parts;
+    const analyses: { game: GameRecord; analysis: GameAnalysis }[] = [];
+    const queue: GameRecord[] = [];
+    for (const game of games) {
+      const analysis = await progress.getAnalysis(game.id, "quick");
+      if (analysis) analyses.push({ game, analysis });
+      else queue.push(game);
+    }
+    signal.throwIfAborted();
+    this.setState({
+      ...(queue.length || this.state.phase !== "done"
+        ? { phase: "checking" }
+        : {}),
+      toCheck: games.length,
+      checked: analyses.length,
+    });
+    if (!queue.length) return analyses;
+
+    let failures = 0;
+    const work = async () => {
+      const engine = await this.parts.createEngine();
+      const stop = () => engine.shutdown();
+      signal.addEventListener("abort", stop);
+      try {
+        for (
+          let game = queue.shift();
+          game && !signal.aborted;
+          game = queue.shift()
+        ) {
+          try {
+            const analysis = await this.parts.analyseGame(
+              engine as UciEngine,
+              game,
+              { preset: "quick" }
+            );
+            if (signal.aborted) return;
+            analyses.push({ game, analysis });
+            await progress.saveAnalysis(analysis);
+          } catch (error) {
+            if (signal.aborted) return;
+            // One unreadable game shouldn't hold up the others.
+            console.error(error);
+            failures++;
+          }
+          if (signal.aborted) return;
+          this.setState({ checked: this.state.checked + 1 });
+        }
+      } finally {
+        signal.removeEventListener("abort", stop);
+        engine.shutdown();
+      }
+    };
+
+    const waiting = queue.length;
+    const engines = Math.min(this.parts.countEngines(), waiting);
+    const results = await Promise.allSettled(
+      Array.from({ length: engines }, work)
+    );
+    signal.throwIfAborted();
+    const broken = results.find((result) => result.status === "rejected");
+    if (broken && queue.length) throw broken.reason;
+    if (failures === waiting) throw new Error("No game could be checked");
+    return analyses;
+  }
+}
+
+const isSame = (a: ChessAccount, b: ChessAccount | undefined) =>
+  a.site === b?.site && a.username.toLowerCase() === b.username.toLowerCase();
