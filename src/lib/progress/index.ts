@@ -1,6 +1,7 @@
 import {
   connectAccounts,
   hasSignIn,
+  isGoogleOn,
   isReturningFromSignIn,
   takeSignInError,
 } from "./account";
@@ -14,7 +15,11 @@ const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
  * it. Only use it in the browser: there is nothing to read on the server.
  */
 export const progress = new Progress({
-  connect: url && key ? () => connectAccounts(url, key) : undefined,
+  ...(url &&
+    key && {
+      connect: () => connectAccounts(url, key),
+      canSignIn: () => isGoogleOn(url, key),
+    }),
   hasSignIn,
   isReturning: isReturningFromSignIn,
   takeSignInError,

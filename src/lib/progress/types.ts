@@ -83,7 +83,10 @@ export type SaveStatus =
 export interface ProgressState {
   /** False until the saved sign-in, if any, has been checked. */
   ready: boolean;
-  /** False when the app was built without a Supabase project. */
+  /**
+   * Whether to offer signing in. It starts false, and stays false if the app was
+   * built without a Supabase project or Google is switched off there.
+   */
   accountsAvailable: boolean;
   account?: Account;
   status: SaveStatus;

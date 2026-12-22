@@ -30,6 +30,8 @@ export interface ProgressOptions {
   openLocal?: () => Promise<LocalProgress>;
   /** Missing when the app was built without a Supabase project. */
   connect?: () => Promise<AccountService>;
+  /** Whether signing in works at the moment. */
+  canSignIn?: () => Promise<boolean>;
   /** Whether there is a sign-in to pick up when the app starts. */
   hasSignIn?: () => boolean;
   /** Whether Google just sent the player back with a sign-in to finish. */
@@ -56,7 +58,7 @@ export class Progress implements GameStore {
   constructor(private readonly options: ProgressOptions = {}) {
     this.state = {
       ready: false,
-      accountsAvailable: options.connect !== undefined,
+      accountsAvailable: false,
       status: "browser-only",
       signInFailed: false,
     };
@@ -78,6 +80,7 @@ export class Progress implements GameStore {
     let signInFailed = this.options.takeSignInError?.() ?? false;
     const isReturning = this.options.isReturning?.() ?? false;
     this.syncWhenBack();
+    void this.checkCanSignIn();
     try {
       if (this.options.connect && this.options.hasSignIn?.()) {
         const accounts = await this.connect();
@@ -98,6 +101,17 @@ export class Progress implements GameStore {
       setTimeout(() => void this.open(), RETRY_DELAY_MS);
     } finally {
       this.setState({ ready: true, signInFailed });
+    }
+  }
+
+  private async checkCanSignIn() {
+    if (this.state.accountsAvailable) return;
+    try {
+      if (await this.options.canSignIn?.()) {
+        this.setState({ accountsAvailable: true });
+      }
+    } catch {
+      // Offline. It asks again when the connection is back.
     }
   }
 
@@ -196,7 +210,12 @@ export class Progress implements GameStore {
     }
 
     await local.claim(account.id);
-    this.setState({ account, status: "syncing", signInFailed: false });
+    this.setState({
+      account,
+      accountsAvailable: true,
+      status: "syncing",
+      signInFailed: false,
+    });
     this.tellGames([]);
     this.syncSoon(0);
   }
@@ -284,7 +303,10 @@ export class Progress implements GameStore {
   /** Coming back to the app is when another device's changes matter. */
   private syncWhenBack() {
     if (typeof window === "undefined" || this.state.ready) return;
-    window.addEventListener("online", () => this.syncSoon(0));
+    window.addEventListener("online", () => {
+      void this.checkCanSignIn();
+      this.syncSoon(0);
+    });
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") this.syncSoon(0);
     });

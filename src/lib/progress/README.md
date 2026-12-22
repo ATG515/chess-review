@@ -32,8 +32,9 @@ progress.subscribe((ids) => reload(ids)); // An empty list means reload all.
 | An unfinished game, or a preference | `saveSetting(name, value)`, `getSetting(name)`, up to 2,700 characters                                                |
 
 In React, `useSyncExternalStore(progress.watchState, progress.getState,
-progress.getState)` gives the current state. Hide the Google button when
-`accountsAvailable` is false.
+progress.getState)` gives the current state. Hide the Google button while
+`accountsAvailable` is false. It turns true once Supabase confirms that Google
+sign-in is switched on.
 
 Games, analysis and practice load again after signing in, because the page left
 for Google. Save each game's analysis as soon as it is done, so only the one in
