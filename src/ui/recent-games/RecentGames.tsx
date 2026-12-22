@@ -1,14 +1,16 @@
 import Link from "next/link";
+import type { GameOutcome } from "@/core";
 import { Button } from "../button/Button";
 import { Icon } from "../icon/Icon";
 import { cx } from "../lib/cx";
+import { ResultChip } from "../result-chip/ResultChip";
 
 type Tone = "win" | "draw" | "loss" | "none";
 
 export interface RecentGame {
   id: string;
   href: string;
-  result: "win" | "draw" | "loss";
+  result: GameOutcome;
   opponent: string;
   rating?: number;
   /** "They resigned" */
@@ -100,24 +102,6 @@ export function RecentGames({ title, games, allGamesHref }: RecentGamesProps) {
   );
 }
 
-const RESULT = {
-  win: {
-    letter: "W",
-    name: "Won",
-    look: "bg-status-success-bg text-status-success",
-  },
-  draw: {
-    letter: "½",
-    name: "Drew",
-    look: "bg-status-neutral-bg text-status-neutral",
-  },
-  loss: {
-    letter: "L",
-    name: "Lost",
-    look: "bg-status-danger-bg text-status-danger",
-  },
-};
-
 function GameRow({
   href,
   result,
@@ -127,21 +111,13 @@ function GameRow({
   played,
   stages,
 }: RecentGame) {
-  const { letter, name, look } = RESULT[result];
   return (
     <Link
       href={href}
       className="group relative flex h-64 items-center gap-12 rounded-md focus-ring desktop:gap-16"
     >
-      <span
-        className={cx(
-          "grid size-28 shrink-0 place-items-center rounded-sm type-label-s",
-          look
-        )}
-      >
-        <span aria-hidden>{letter}</span>
-        <span className="sr-only">{name} against</span>
-      </span>
+      <ResultChip result={result} />
+      <span className="sr-only">against</span>
       <span className="flex min-w-0 flex-1 flex-col gap-2">
         <span className="flex items-center gap-8">
           <span className="truncate type-title-m">{opponent}</span>
