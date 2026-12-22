@@ -126,8 +126,7 @@ export function MyGamesScreen({
             </div>
           ) : (
             <GameList
-              // A different list starts from its top again.
-              key={`${filters.tab} ${view.month}`}
+              list={`${filters.tab} ${view.month}`}
               groups={groups}
               view={view}
               months={months}
@@ -223,21 +222,30 @@ function FilterBar({
   );
 }
 
-const ROWS_AT_ONCE = 30;
+const ROWS_AT_ONCE = 12;
 
 /** Adds rows while people scroll, so a big month opens as fast as a small one. */
 function GameList({
+  list,
   groups,
   view,
   months,
   checking,
   onCheck,
 }: {
+  /** Names the tab and month. Another list starts from its top again. */
+  list: string;
   groups: GroupView[];
   view: MyGamesView;
   months: MenuEntry[];
 } & Pick<MyGamesScreenProps, "checking" | "onCheck">) {
   const [limit, setLimit] = useState(ROWS_AT_ONCE);
+  const [shownList, setShownList] = useState(list);
+  // Not with a key, so that rows found in both lists stay as they are.
+  if (shownList !== list) {
+    setShownList(list);
+    setLimit(ROWS_AT_ONCE);
+  }
   const end = useRef<HTMLDivElement>(null);
   const total = groups.reduce((sum, { games }) => sum + games.length, 0);
   const hasMore = total > limit;

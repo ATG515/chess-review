@@ -4,7 +4,7 @@ import { Button, OpeningBoards, ScreenTitle } from "@/ui";
 /** Says that this screen is coming, until it is built. */
 export function OpeningsScreen() {
   return (
-    <div className="flex flex-col items-center gap-24 overflow-hidden pt-128 tablet:gap-20 tablet:pt-96">
+    <div className="-mx-page-margin flex flex-col items-center gap-24 overflow-hidden pt-128 tablet:gap-20 tablet:pt-96">
       <OpeningBoards />
       <div className="relative">
         <ScreenTitle
