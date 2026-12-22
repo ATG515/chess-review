@@ -110,7 +110,7 @@ export function MyGamesScreen({
             <div className="flex flex-col gap-8 transition-opacity motion-panel starting:opacity-0">
               <PhoneHeading note="0 games" month={view} months={months} />
               <EmptyState
-                icon="swords"
+                icon={filters.search ? "search" : "timer"}
                 title={empty.title}
                 accent={empty.accent}
                 body={empty.body}
