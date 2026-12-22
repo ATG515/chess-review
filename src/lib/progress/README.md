@@ -1,0 +1,63 @@
+# Saved progress
+
+Games, analysis, practice, linked chess accounts and settings. Everything is
+saved in the browser first, and a signed-in player's account is kept in step
+behind the scenes. Screens read and write the same way whether or not anyone is
+signed in, and never wait for the network.
+
+## Using it in a screen
+
+```ts
+import { progress } from "@/lib/progress";
+
+await progress.start(); // Once, in the browser, when the app opens.
+
+await progress.saveGames(games);
+await progress.listGames({ account });
+progress.subscribe((ids) => reload(ids)); // An empty list means reload all.
+```
+
+| Screen                              | What to call                                                                                                          |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| Is this you?                        | `saveChessAccount({ site, username, profile })`                                                                       |
+| Save your progress                  | `signInWithGoogle(returnTo)`. The page leaves for Google and comes back to `returnTo`, such as `/`                    |
+| Skipping that pop-up                | `saveSetting("savePromptSkipped", true)`                                                                              |
+| Progress saved                      | `getState().status` becomes `"saved"` after signing in                                                                |
+| Signing in was cancelled            | `getState().signInFailed`                                                                                             |
+| Settings, chess accounts            | `listChessAccounts()`, `removeChessAccount(account)`, which also removes its games                                    |
+| Settings, Google                    | `getState().account?.email`                                                                                           |
+| Log out                             | `signOut()`. If it returns `unsaved` above 0, nothing happened: ask first, then call `signOut({ loseUnsaved: true })` |
+| Delete my data                      | `deleteMyData()`. If it throws, nothing was deleted                                                                   |
+| Practice                            | `savePractice(result)`, `listPractice()`                                                                              |
+| An unfinished game, or a preference | `saveSetting(name, value)`, `getSetting(name)`, up to 2,700 characters                                                |
+
+In React, `useSyncExternalStore(progress.watchState, progress.getState,
+progress.getState)` gives the current state. Hide the Google button while
+`accountsAvailable` is false. It turns true once Supabase confirms that Google
+sign-in is switched on.
+
+Games, analysis and practice load again after signing in, because the page left
+for Google. Save each game's analysis as soon as it is done, so only the one in
+progress is repeated.
+
+## Good to know
+
+- Signing out clears the browser, so the next person using it sees nothing.
+- If a sign-in runs out, progress stays and `status` is `"signed-out"`. The same
+  player can sign in and carry on. A different player starts clean.
+- Deleting also deletes the account itself, email included. Another device that
+  was signed in clears itself when it next opens within about an hour. After
+  that it shows as signed out, and keeps its own copy until someone signs in or
+  out there.
+- An account keeps its newest 1,000 games.
+- Two devices changing the same practice result or setting: the latest wins.
+
+## Setting it up
+
+`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` are both
+meant to be public: the privacy rules in the database protect the data, not the
+key. Without them the app works, in one browser only.
+
+Database changes are the numbered files in `supabase/migrations`. Never edit one
+that has been applied. Add another, and test it in `supabase/tests`, which runs a
+real Postgres inside the tests.
