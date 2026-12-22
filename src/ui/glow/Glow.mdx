@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Glow.stories";
+
+<Meta of={Stories} />
+
+# Glow
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** The foot of a full black page.
+- **Use instead:** The Glow/Signal shadow around a single element.
+
+## Anatomy
+
+- One wide gradient, half below the edge.
+
+## States
+
+- None.
+
+## Behaviour
+
+- Never moves. Hidden on phones.
+
+## Content
+
+- None.
+
+## Accessibility
+
+- Hidden from screen readers. Text over it stays readable.
+
+## Tokens
+
+- **Colour & size:** `bg/signal`
+- **Text:** None
+
+## Do and don’t
+
+- **Do:** Hide what sticks out with overflow-hidden
+- **Don’t:** Use a blur filter: it is slow to draw
+
+## Code
+
+```tsx
+<div className="relative overflow-hidden bg-ink">
+  <Glow />
+</div>
+```
+
+<Controls />

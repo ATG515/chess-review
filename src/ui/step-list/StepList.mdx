@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./StepList.stories";
+
+<Meta of={Stories} />
+
+# Step list
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** A wait with several parts, so people see how far it is.
+- **Use instead:** Game dots alone when there is one part.
+
+## Anatomy
+
+- A mark, a label and a short fact on the right.
+
+## States
+
+- Done: tick · Active: lime dot · Waiting: small grey dot
+
+## Behaviour
+
+- The tick grows in as the dot leaves. Rows never move.
+
+## Content
+
+- Say what is happening now, and what happened once it is done: “Collecting your games” becomes “Collected your games”.
+
+## Accessibility
+
+- An ordered list. Each row starts with Done, Now or Next for screen readers, and the active one has aria-current.
+
+## Tokens
+
+- **Colour & size:** `text/on-ink`, `text/tertiary`, `text/accent`, `bg/signal`, in their dark values
+- **Text:** Label/L, Mono/Notation
+
+## Do and don’t
+
+- **Do:** Name real steps
+- **Don’t:** Use more than five
+
+## Code
+
+```tsx
+<StepList
+  steps={[{ label: "Found your account", state: "done", value: "ATG_515" }]}
+/>
+```
+
+<Controls />

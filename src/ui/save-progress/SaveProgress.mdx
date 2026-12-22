@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./SaveProgress.stories";
+
+<Meta of={Stories} />
+
+# Save progress
+
+<Canvas of={Stories.Card} />
+<Canvas of={Stories.SignInRanOut} />
+<Canvas of={Stories.Popup} />
+
+## Purpose
+
+- **Use when:** Asking someone without an account to keep their progress. The pop-up once, during the first load. The card afterwards.
+- **Use instead:** Dialog for a decision that blocks.
+
+## Anatomy
+
+- The pop-up has a headline, Continue with Google and Not now. The card has a title, a close button and one button.
+
+## States
+
+- Default · Loading, until the page leaves for Google · Sign-in ran out (card)
+
+## Behaviour
+
+- The pop-up sits low, so the dots behind it stay visible. Escape, a press outside and Not now all mean not now.
+
+## Content
+
+- Say what they gain, not what they lose.
+
+## Accessibility
+
+- The pop-up keeps the keyboard inside and is named by its headline.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `bg/overlay`, `radius/2xl`, `space/16`, `space/24`
+- **Text:** H2, Accent/S, Title/M
+
+## Do and don’t
+
+- **Do:** Remember when someone says no
+- **Don’t:** Show it to someone who is logged in
+
+## Code
+
+```tsx
+<SaveProgressDialog open={open} onContinue={signIn} onClose={skip} />
+```
+
+<Controls />
