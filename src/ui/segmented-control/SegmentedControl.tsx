@@ -9,6 +9,8 @@ export interface SegmentedControlProps<T extends string> {
   items: { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
+  /** Equal parts over the full width, for phones and panels. */
+  fullWidth?: boolean;
 }
 
 export function SegmentedControl<T extends string>({
@@ -16,6 +18,7 @@ export function SegmentedControl<T extends string>({
   items,
   value,
   onChange,
+  fullWidth = false,
 }: SegmentedControlProps<T>) {
   const { track, indicator } = useSlidingIndicator<HTMLDivElement>(value);
 
@@ -25,7 +28,8 @@ export function SegmentedControl<T extends string>({
       aria-label={label}
       value={value}
       onValueChange={(next) => onChange(next as T)}
-      className="relative inline-flex gap-4 rounded-md bg-inset p-4"
+      data-full={fullWidth || undefined}
+      className="group/segments relative inline-flex data-full:flex gap-4 rounded-md bg-inset p-4"
     >
       <span ref={indicator} aria-hidden className="slide-surface" />
       {items.map((item) => (
@@ -35,7 +39,7 @@ export function SegmentedControl<T extends string>({
           nativeButton
           render={<button type="button" />}
           data-selected={item.value === value ? "" : undefined}
-          className="relative hit-area flex h-control-sm cursor-pointer items-center rounded-sm px-12 type-label-s whitespace-nowrap text-secondary select-none focus-ring transition-colors motion-fast data-selected:text-primary not-data-selected:wash"
+          className="relative hit-area flex h-control-sm group-data-full/segments:h-36 group-data-full/segments:flex-1 justify-center cursor-pointer items-center rounded-sm px-12 type-label-s whitespace-nowrap text-secondary select-none focus-ring transition-colors motion-fast data-selected:text-primary not-data-selected:wash"
         >
           {item.label}
         </Radio.Root>

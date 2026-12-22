@@ -1,0 +1,50 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./QualityTable.stories";
+
+<Meta of={Stories} />
+
+# Quality table
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** How many moves of each kind both players made, in the Overview tab.
+
+## Anatomy
+
+- Label, your count, opponent count.
+
+## States
+
+- None.
+
+## Behaviour
+
+- Static.
+
+## Content
+
+- Keep zeros quiet.
+
+## Accessibility
+
+- Table row.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `border/subtle`, `move/best/solid`, `text/primary`
+- **Text:** Label/M, Mono/Clock M
+
+## Do and don’t
+
+- **Do:** Same order as the classification list
+- **Don’t:** Colour the counts
+
+## Code
+
+```tsx
+<QualityTable players={["You", "sinafatai"]} counts={[yours, theirs]} />
+```
+
+<Controls />

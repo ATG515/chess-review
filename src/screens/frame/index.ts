@@ -1,1 +1,1 @@
-export { type AppPage, Frame, type PageFrame } from "./Frame";
+export { type AppPage, Frame, type PageFrame, useFrame } from "./Frame";

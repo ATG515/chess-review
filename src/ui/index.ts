@@ -23,6 +23,7 @@ export { TextField } from "./text-field/TextField";
 export { showToast, ToastProvider } from "./toast/Toast";
 export { Tooltip, TooltipProvider } from "./tooltip/Tooltip";
 export { AppShell } from "./app-shell/AppShell";
+export { BoardLayout } from "./board-layout/BoardLayout";
 export {
   Board,
   type BoardMove,
@@ -36,3 +37,19 @@ export {
 export { MiniBoard } from "./mini-board/MiniBoard";
 export { Piece, type PieceRole } from "./piece/Piece";
 export { ResultChip } from "./result-chip/ResultChip";
+export { AnswerNote } from "./answer-note/AnswerNote";
+export {
+  BoardControlBar,
+  type BoardControlBarProps,
+} from "./board-control-bar/BoardControlBar";
+export { CapturedPieces } from "./captured-pieces/CapturedPieces";
+export { Clock, formatClock } from "./clock/Clock";
+export { EvalBar, formatScore } from "./eval-bar/EvalBar";
+export { GameGraph } from "./game-graph/GameGraph";
+export { LineExplorer } from "./line-explorer/LineExplorer";
+export { MoveStrip } from "./move-strip/MoveStrip";
+export { MovesGrid } from "./moves-grid/MovesGrid";
+export { PlayerRow, SideDot } from "./player-row/PlayerRow";
+export { ProgressBar } from "./progress-bar/ProgressBar";
+export { QualityTable } from "./quality-table/QualityTable";
+export { ScoreCard } from "./score-card/ScoreCard";

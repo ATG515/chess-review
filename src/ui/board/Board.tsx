@@ -50,6 +50,8 @@ export interface BoardProps {
   /** Where each piece may go. Leave it out for a board that is only for looking at. */
   legalMoves?: ReadonlyMap<Square, readonly Square[]>;
   onMove?: (move: BoardMove) => void;
+  /** While the player picks what a pawn becomes. */
+  onPromoting?: (open: boolean) => void;
 }
 
 interface Pieces {
@@ -83,6 +85,7 @@ export function Board({
   showCoordinates = true,
   legalMoves,
   onMove,
+  onPromoting,
 }: BoardProps) {
   const root = useRef<HTMLDivElement>(null);
   const [state, setState] = useState<Pieces>(() => ({
@@ -97,6 +100,17 @@ export function Board({
     setSelected(undefined);
     setPromoting(undefined);
   }
+
+  const isPromoting = Boolean(promoting);
+  const announcePromoting = useRef(onPromoting);
+  useEffect(() => {
+    announcePromoting.current = onPromoting;
+  });
+  useEffect(() => {
+    if (!isPromoting) return;
+    announcePromoting.current?.(true);
+    return () => announcePromoting.current?.(false);
+  }, [isPromoting]);
 
   const targets = selected ? (legalMoves?.get(selected) ?? []) : [];
   const interactive = Boolean(legalMoves);
