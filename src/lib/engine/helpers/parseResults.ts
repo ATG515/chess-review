@@ -19,6 +19,11 @@ export const parseEvaluationResults = (
     }
 
     if (result.startsWith("info")) {
+      // A bound is only a limit on the score, not the score itself.
+      if (result.includes(" lowerbound") || result.includes(" upperbound")) {
+        continue;
+      }
+
       const pv = getResultPv(result, fen);
       const multiPv = getResultProperty(result, "multipv");
       const depth = getResultProperty(result, "depth");
@@ -44,7 +49,9 @@ export const parseEvaluationResults = (
     }
   }
 
-  parsedResults.lines = Object.values(tempResults).sort(sortLines);
+  parsedResults.lines = Object.values(tempResults).sort(
+    (a, b) => a.multiPv - b.multiPv
+  );
 
   const whiteToPlay = fen.split(" ")[1] === "w";
   if (!whiteToPlay) {

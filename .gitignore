@@ -17,7 +17,5 @@ next-env.d.ts
 # ts build
 tsconfig.tsbuildinfo
 
-# CDK assets
-.cdk.staging
-cdk.out
-cdk.context.json
+# storybook
+storybook-static

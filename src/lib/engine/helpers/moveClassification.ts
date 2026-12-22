@@ -5,7 +5,11 @@ import {
 } from "./winPercentage";
 import { MoveClassification } from "@/types/enums";
 import { openings } from "@/data/openings";
-import { getIsPieceSacrifice, isSimplePieceRecapture } from "@/lib/chess";
+import {
+  getIsPieceSacrifice,
+  getLegalMovesNb,
+  isSimplePieceRecapture,
+} from "@/lib/chess";
 
 export const getMovesClassification = (
   rawPositions: PositionEval[],
@@ -31,7 +35,7 @@ export const getMovesClassification = (
 
     const prevPosition = rawPositions[index - 1];
 
-    if (prevPosition.lines.length === 1) {
+    if (getLegalMovesNb(fens[index - 1]) === 1) {
       return {
         ...rawPosition,
         opening: currentOpening,

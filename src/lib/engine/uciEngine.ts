@@ -17,6 +17,7 @@ import { computeEstimatedElo } from "./helpers/estimateElo";
 import { EngineWorker, WorkerJob } from "@/types/engine";
 import { getEngineWorker, sendCommandsToWorker } from "./worker";
 import { logMessageIfLocalhost } from "../helpers";
+import { ANALYSIS_PRESETS, ANALYSIS_VERSION } from "./presets";
 
 export class UciEngine {
   public readonly name: EngineName;
@@ -24,28 +25,26 @@ export class UciEngine {
   private workerQueue: WorkerJob[] = [];
   private isReady = false;
   private enginePath: string;
-  private customEngineInit?:
-    | ((worker: EngineWorker) => Promise<void>)
-    | undefined = undefined;
+  private createWorker: (enginePath: string) => EngineWorker;
   private multiPv = 3;
   private elo: number | undefined = undefined;
 
   private constructor(
     engineName: EngineName,
     enginePath: string,
-    customEngineInit: UciEngine["customEngineInit"]
+    createWorker: UciEngine["createWorker"]
   ) {
     this.name = engineName;
     this.enginePath = enginePath;
-    this.customEngineInit = customEngineInit;
+    this.createWorker = createWorker;
   }
 
   public static async create(
     engineName: EngineName,
     enginePath: string,
-    customEngineInit?: UciEngine["customEngineInit"]
+    createWorker: UciEngine["createWorker"] = getEngineWorker
   ): Promise<UciEngine> {
-    const engine = new UciEngine(engineName, enginePath, customEngineInit);
+    const engine = new UciEngine(engineName, enginePath, createWorker);
 
     await engine.addNewWorker();
     engine.isReady = true;
@@ -85,7 +84,7 @@ export class UciEngine {
   private async setMultiPv(multiPv: number) {
     if (multiPv === this.multiPv) return;
 
-    if (multiPv < 2 || multiPv > 6) {
+    if (multiPv < 1 || multiPv > 6) {
       throw new Error(`Invalid MultiPV value : ${multiPv}`);
     }
 
@@ -138,7 +137,6 @@ export class UciEngine {
   }
 
   private terminateWorker(worker: EngineWorker) {
-    console.log(`Terminating worker from ${this.enginePath}`);
     worker.isReady = false;
     worker.uci("quit");
     worker.terminate();
@@ -211,7 +209,7 @@ export class UciEngine {
   }
 
   private async addNewWorker() {
-    const worker = getEngineWorker(this.enginePath);
+    const worker = this.createWorker(this.enginePath);
 
     await sendCommandsToWorker(worker, ["uci"], "uciok");
     await sendCommandsToWorker(
@@ -219,7 +217,6 @@ export class UciEngine {
       [`setoption name MultiPV value ${this.multiPv}`, "isready"],
       "readyok"
     );
-    await this.customEngineInit?.(worker);
     await sendCommandsToWorker(worker, ["ucinewgame", "isready"], "readyok");
 
     this.workers.push(worker);
@@ -255,8 +252,7 @@ export class UciEngine {
   public async evaluateGame({
     fens,
     uciMoves,
-    depth = 16,
-    multiPv = this.multiPv,
+    preset = "standard",
     setEvaluationProgress,
     playersRatings,
     workersNb = 1,
@@ -265,9 +261,10 @@ export class UciEngine {
     this.isReady = false;
     setEvaluationProgress?.(1);
 
+    const { nodes, multiPv } = ANALYSIS_PRESETS[preset];
+
     await this.setMultiPv(multiPv);
-    await this.sendCommandsToEachWorker(["ucinewgame", "isready"], "readyok");
-    this.setWorkersNb(workersNb);
+    await this.setWorkersNb(workersNb);
 
     const positions: PositionEval[] = new Array(fens.length);
     let completed = 0;
@@ -311,7 +308,7 @@ export class UciEngine {
           return;
         }
 
-        const result = await this.evaluatePosition(fen, depth);
+        const result = await this.evaluatePosition(fen, nodes);
         updateEval(i, result);
       })
     );
@@ -338,18 +335,20 @@ export class UciEngine {
       settings: {
         engine: this.name,
         date: new Date().toISOString(),
-        depth,
-        multiPv,
+        version: ANALYSIS_VERSION,
+        preset,
       },
     };
   }
 
   private async evaluatePosition(
     fen: string,
-    depth = 16
+    nodes: number
   ): Promise<PositionEval> {
+    // "ucinewgame" clears the engine's memory. Without it, the result would
+    // depend on which positions this worker happened to look at before.
     const results = await this.sendCommands(
-      [`position fen ${fen}`, `go depth ${depth}`],
+      ["ucinewgame", `position fen ${fen}`, `go nodes ${nodes}`],
       "bestmove"
     );
 

@@ -1,5 +1,6 @@
 import { Move } from "chess.js";
 import { EngineName, MoveClassification } from "./enums";
+import { AnalysisPreset } from "@/lib/engine/presets";
 
 export interface PositionEval {
   bestMove?: string;
@@ -28,8 +29,8 @@ export interface EstimatedElo {
 
 export interface EngineSettings {
   engine: EngineName;
-  depth: number;
-  multiPv: number;
+  version: number;
+  preset: AnalysisPreset;
   date: string;
 }
 
@@ -58,8 +59,7 @@ export interface CurrentPosition {
 export interface EvaluateGameParams {
   fens: string[];
   uciMoves: string[];
-  depth?: number;
-  multiPv?: number;
+  preset?: AnalysisPreset;
   setEvaluationProgress?: (value: number) => void;
   playersRatings?: { white?: number; black?: number };
   workersNb?: number;

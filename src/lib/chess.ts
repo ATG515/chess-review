@@ -1,3 +1,4 @@
+import { APP } from "@/config/app";
 import { EvaluateGameParams, LineEval, PositionEval } from "@/types/eval";
 import { Game, Player } from "@/types/game";
 import { Chess, PieceSymbol, Square } from "chess.js";
@@ -53,12 +54,15 @@ export const getGameToSave = (game: Chess, board: Chess): Chess => {
   return setGameHeaders(board);
 };
 
+export const getLegalMovesNb = (fen: string): number =>
+  new Chess(fen).moves().length;
+
 export const setGameHeaders = (
   game: Chess,
   params: { white?: Player; black?: Player; resigned?: Color } = {}
 ): Chess => {
-  game.setHeader("Event", "Chesskit Game");
-  game.setHeader("Site", "Chesskit.org");
+  game.setHeader("Event", `${APP.name} game`);
+  game.setHeader("Site", APP.name);
   game.setHeader(
     "Date",
     new Date().toISOString().split("T")[0].replace(/-/g, ".")

@@ -1,8 +1,5 @@
 import { Icon } from "@iconify/react";
 import {
-  engineDepthAtom,
-  engineMultiPvAtom,
-  engineNameAtom,
   engineWorkersNbAtom,
   evaluationProgressAtom,
   gameAtom,
@@ -12,25 +9,20 @@ import {
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import { getEvaluateGameParams } from "@/lib/chess";
 import { useGameDatabase } from "@/hooks/useGameDatabase";
-import { LoadingButton } from "@mui/lab";
 import { useEngine } from "@/hooks/useEngine";
-import { logAnalyticsEvent } from "@/lib/firebase";
 import { SavedEvals } from "@/types/eval";
 import { useEffect, useCallback } from "react";
 import { usePlayersData } from "@/hooks/usePlayersData";
-import { Typography } from "@mui/material";
+import { Button, Typography } from "@mui/material";
 import { useCurrentPosition } from "../hooks/useCurrentPosition";
 
 export default function AnalyzeButton() {
-  const engineName = useAtomValue(engineNameAtom);
-  const engine = useEngine(engineName);
+  const engine = useEngine();
   useCurrentPosition(engine);
   const engineWorkersNb = useAtomValue(engineWorkersNbAtom);
   const [evaluationProgress, setEvaluationProgress] = useAtom(
     evaluationProgressAtom
   );
-  const engineDepth = useAtomValue(engineDepthAtom);
-  const engineMultiPv = useAtomValue(engineMultiPvAtom);
   const { setGameEval, gameFromUrl } = useGameDatabase();
   const [gameEval, setEval] = useAtom(gameEvalAtom);
   const game = useAtomValue(gameAtom);
@@ -52,8 +44,6 @@ export default function AnalyzeButton() {
 
     const newGameEval = await engine.evaluateGame({
       ...params,
-      depth: engineDepth,
-      multiPv: engineMultiPv,
       setEvaluationProgress,
       playersRatings: {
         white: white?.rating,
@@ -70,27 +60,17 @@ export default function AnalyzeButton() {
     }
 
     const gameSavedEvals: SavedEvals = params.fens.reduce((acc, fen, idx) => {
-      acc[fen] = { ...newGameEval.positions[idx], engine: engineName };
+      acc[fen] = { ...newGameEval.positions[idx], engine: engine.name };
       return acc;
     }, {} as SavedEvals);
     setSavedEvals((prev) => ({
       ...prev,
       ...gameSavedEvals,
     }));
-
-    logAnalyticsEvent("analyze_game", {
-      engine: engineName,
-      depth: engineDepth,
-      multiPv: engineMultiPv,
-      nbPositions: params.fens.length,
-    });
   }, [
     engine,
-    engineName,
     engineWorkersNb,
     game,
-    engineDepth,
-    engineMultiPv,
     evaluationProgress,
     setEvaluationProgress,
     setEval,
@@ -115,7 +95,7 @@ export default function AnalyzeButton() {
   if (evaluationProgress) return null;
 
   return (
-    <LoadingButton
+    <Button
       variant="contained"
       size="small"
       startIcon={<Icon icon="streamline:magnifying-glass-solid" height={12} />}
@@ -125,6 +105,6 @@ export default function AnalyzeButton() {
       <Typography fontSize="0.9em" fontWeight="500" lineHeight="1.4em">
         {gameEval ? "Analyze again" : "Analyze"}
       </Typography>
-    </LoadingButton>
+    </Button>
   );
 }

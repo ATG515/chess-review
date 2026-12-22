@@ -1,5 +1,4 @@
 import Slider from "@/components/slider";
-import { EngineName } from "@/types/enums";
 import {
   MenuItem,
   Select,
@@ -11,31 +10,21 @@ import {
   InputLabel,
   OutlinedInput,
   DialogActions,
-  Typography,
   Grid2 as Grid,
   Box,
   useTheme,
 } from "@mui/material";
 import {
-  engineNameAtom,
   engineDepthAtom,
   engineMultiPvAtom,
   engineWorkersNbAtom,
 } from "../analysis/states";
 import ArrowOptions from "./arrowOptions";
 import { useAtomLocalStorage } from "@/hooks/useAtomLocalStorage";
-import { useEffect } from "react";
-import { isEngineSupported } from "@/lib/engine/shared";
-import { Stockfish16_1 } from "@/lib/engine/stockfish16_1";
 import { useAtom } from "jotai";
 import { boardHueAtom, pieceSetAtom } from "@/components/board/states";
 import Image from "next/image";
-import {
-  DEFAULT_ENGINE,
-  ENGINE_LABELS,
-  PIECE_SETS,
-  STRONGEST_ENGINE,
-} from "@/constants";
+import { PIECE_SETS } from "@/constants";
 import { getRecommendedWorkersNb } from "@/lib/engine/worker";
 
 interface Props {
@@ -52,26 +41,12 @@ export default function EngineSettingsDialog({ open, onClose }: Props) {
     "engine-multi-pv",
     engineMultiPvAtom
   );
-  const [engineName, setEngineName] = useAtomLocalStorage(
-    "engine-name",
-    engineNameAtom
-  );
   const [boardHue, setBoardHue] = useAtom(boardHueAtom);
   const [pieceSet, setPieceSet] = useAtom(pieceSetAtom);
   const [engineWorkersNb, setEngineWorkersNb] = useAtom(engineWorkersNbAtom);
 
   const theme = useTheme();
   const isDarkMode = theme.palette.mode === "dark";
-
-  useEffect(() => {
-    if (!isEngineSupported(engineName)) {
-      if (Stockfish16_1.isSupported()) {
-        setEngineName(EngineName.Stockfish16_1Lite);
-      } else {
-        setEngineName(EngineName.Stockfish11);
-      }
-    }
-  }, [setEngineName, engineName]);
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
@@ -87,53 +62,8 @@ export default function EngineSettingsDialog({ open, onClose }: Props) {
           spacing={3}
           size={12}
         >
-          <Grid
-            container
-            justifyContent="center"
-            size={{ xs: 12, sm: 7, md: 8 }}
-          >
-            <Typography variant="body2">
-              {ENGINE_LABELS[DEFAULT_ENGINE].small} is the default engine if
-              your device support its requirements. It offers the best balance
-              between speed and strength.{" "}
-              {ENGINE_LABELS[STRONGEST_ENGINE].small} is the strongest engine
-              available, note that it requires a one time download of{" "}
-              {ENGINE_LABELS[STRONGEST_ENGINE].sizeMb}MB and is much more
-              compute intensive.
-            </Typography>
-          </Grid>
-
-          <Grid
-            container
-            justifyContent="center"
-            size={{ xs: 12, sm: 5, md: 4 }}
-          >
-            <FormControl variant="outlined">
-              <InputLabel id="dialog-select-label">Engine</InputLabel>
-              <Select
-                labelId="dialog-select-label"
-                id="dialog-select"
-                displayEmpty
-                input={<OutlinedInput label="Engine" />}
-                value={engineName}
-                onChange={(e) => setEngineName(e.target.value as EngineName)}
-                sx={{ width: 280, maxWidth: "100%" }}
-              >
-                {Object.values(EngineName).map((engine) => (
-                  <MenuItem
-                    key={engine}
-                    value={engine}
-                    disabled={!isEngineSupported(engine)}
-                  >
-                    {ENGINE_LABELS[engine].full}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </Grid>
-
           <Slider
-            label="Maximum depth"
+            label="Depth while exploring moves"
             value={depth}
             setValue={setDepth}
             min={10}

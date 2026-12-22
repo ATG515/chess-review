@@ -1,15 +1,11 @@
 import Slider from "@/components/slider";
-import { Color, EngineName } from "@/types/enums";
+import { Color } from "@/types/enums";
 import {
-  MenuItem,
-  Select,
   Button,
   Dialog,
   DialogTitle,
   DialogContent,
   FormControl,
-  InputLabel,
-  OutlinedInput,
   DialogActions,
   Typography,
   Grid2 as Grid,
@@ -25,14 +21,10 @@ import {
   playerColorAtom,
   isGameInProgressAtom,
   gameAtom,
-  enginePlayNameAtom,
 } from "../states";
 import { useChessActions } from "@/hooks/useChessActions";
-import { logAnalyticsEvent } from "@/lib/firebase";
-import { useEffect, useState } from "react";
-import { isEngineSupported } from "@/lib/engine/shared";
-import { Stockfish16_1 } from "@/lib/engine/stockfish16_1";
-import { DEFAULT_ENGINE, ENGINE_LABELS, STRONGEST_ENGINE } from "@/constants";
+import { useState } from "react";
+import { ENGINE_LABEL } from "@/constants";
 import { getGameFromPgn } from "@/lib/chess";
 
 interface Props {
@@ -44,10 +36,6 @@ export default function GameSettingsDialog({ open, onClose }: Props) {
   const [engineElo, setEngineElo] = useAtomLocalStorage(
     "engine-elo",
     engineEloAtom
-  );
-  const [engineName, setEngineName] = useAtomLocalStorage(
-    "engine-play-name",
-    enginePlayNameAtom
   );
   const [playerColor, setPlayerColor] = useAtom(playerColorAtom);
   const setIsGameInProgress = useSetAtom(isGameInProgressAtom);
@@ -66,17 +54,11 @@ export default function GameSettingsDialog({ open, onClose }: Props) {
 
       resetGame({
         white: {
-          name:
-            playerColor === Color.White
-              ? "You"
-              : ENGINE_LABELS[engineName].small,
+          name: playerColor === Color.White ? "You" : ENGINE_LABEL,
           rating: playerColor === Color.White ? undefined : engineElo,
         },
         black: {
-          name:
-            playerColor === Color.Black
-              ? "You"
-              : ENGINE_LABELS[engineName].small,
+          name: playerColor === Color.Black ? "You" : ENGINE_LABEL,
           rating: playerColor === Color.Black ? undefined : engineElo,
         },
         fen: startingFen,
@@ -93,23 +75,7 @@ export default function GameSettingsDialog({ open, onClose }: Props) {
 
     setIsGameInProgress(true);
     handleClose();
-
-    logAnalyticsEvent("play_game", {
-      engine: engineName,
-      engineElo,
-      playerColor,
-    });
   };
-
-  useEffect(() => {
-    if (!isEngineSupported(engineName)) {
-      if (Stockfish16_1.isSupported()) {
-        setEngineName(EngineName.Stockfish16_1Lite);
-      } else {
-        setEngineName(EngineName.Stockfish11);
-      }
-    }
-  }, [setEngineName, engineName]);
 
   const handleClose = () => {
     onClose();
@@ -123,13 +89,6 @@ export default function GameSettingsDialog({ open, onClose }: Props) {
         Set game parameters
       </DialogTitle>
       <DialogContent sx={{ paddingBottom: 0 }}>
-        <Typography>
-          {ENGINE_LABELS[DEFAULT_ENGINE].small} is the default engine if your
-          device support its requirements. It offers the best balance between
-          speed and strength. {ENGINE_LABELS[STRONGEST_ENGINE].small} is the
-          strongest engine available, note that it requires a one time download
-          of 75MB.
-        </Typography>
         <Grid
           marginTop={4}
           container
@@ -138,31 +97,6 @@ export default function GameSettingsDialog({ open, onClose }: Props) {
           rowGap={3}
           size={12}
         >
-          <Grid container justifyContent="center" size={12}>
-            <FormControl variant="outlined">
-              <InputLabel id="dialog-select-label">Bot's engine</InputLabel>
-              <Select
-                labelId="dialog-select-label"
-                id="dialog-select"
-                displayEmpty
-                input={<OutlinedInput label="Engine" />}
-                value={engineName}
-                onChange={(e) => setEngineName(e.target.value as EngineName)}
-                sx={{ width: 280, maxWidth: "100%" }}
-              >
-                {Object.values(EngineName).map((engine) => (
-                  <MenuItem
-                    key={engine}
-                    value={engine}
-                    disabled={!isEngineSupported(engine)}
-                  >
-                    {ENGINE_LABELS[engine].full}
-                  </MenuItem>
-                ))}
-              </Select>
-            </FormControl>
-          </Grid>
-
           <Slider
             label="Bot Elo rating"
             value={engineElo}

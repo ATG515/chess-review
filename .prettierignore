@@ -1,0 +1,6 @@
+public
+LICENCE
+package-lock.json
+.next
+storybook-static
+src/data/openings.ts

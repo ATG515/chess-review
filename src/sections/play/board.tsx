@@ -5,7 +5,6 @@ import {
   playerColorAtom,
   isGameInProgressAtom,
   gameDataAtom,
-  enginePlayNameAtom,
 } from "./states";
 import { useChessActions } from "@/hooks/useChessActions";
 import { useEffect, useMemo } from "react";
@@ -19,8 +18,7 @@ import { sleep } from "@/lib/helpers";
 
 export default function BoardContainer() {
   const screenSize = useScreenSize();
-  const engineName = useAtomValue(enginePlayNameAtom);
-  const engine = useEngine(engineName);
+  const engine = useEngine();
   const game = useAtomValue(gameAtom);
   const { white, black } = usePlayersData(gameAtom);
   const playerColor = useAtomValue(playerColorAtom);
