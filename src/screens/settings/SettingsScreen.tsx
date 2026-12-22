@@ -6,6 +6,7 @@ import { progress } from "@/lib/progress";
 import {
   Button,
   Dialog,
+  IconButton,
   Menu,
   SettingsRow,
   SettingsSection,
@@ -67,8 +68,22 @@ export function SettingsScreen() {
   const words = describe(question, accounts);
   const ranOut = status === "signed-out";
   return (
-    <div className="flex w-full max-w-settings flex-col gap-32">
-      <h1 className="hidden type-h1 text-primary tablet:block">Settings</h1>
+    <div className="flex w-full max-w-settings flex-col gap-24 tablet:gap-32">
+      <header className="flex items-center gap-12">
+        <div className="tablet:hidden">
+          <IconButton
+            icon="arrow-left"
+            label="Back"
+            variant="secondary"
+            onClick={() =>
+              window.history.length > 1
+                ? router.back()
+                : void router.push(routes.home)
+            }
+          />
+        </div>
+        <h1 className="type-label-l text-primary tablet:type-h1">Settings</h1>
+      </header>
 
       <SettingsSection title="Chess accounts">
         {accounts.map((item) => (

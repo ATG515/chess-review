@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { routes } from "@/config/routes";
 import { Button, IconButton, Logo } from "@/ui";
 import { cx } from "../cx";
@@ -25,6 +25,8 @@ type Step = (typeof STEPS)[number];
  */
 export function SignInScreen() {
   const router = useRouter();
+  // The address is only known in the browser, so the first draw leaves it out.
+  const isReady = useIsInBrowser() && router.isReady;
   const site = isSite(router.query.site) ? router.query.site : undefined;
   const player = String(router.query.player ?? "");
   const from = router.query.from;
@@ -80,7 +82,7 @@ export function SignInScreen() {
   return (
     <div className="relative flex min-h-dvh app-surface flex-col">
       <Artwork framed={step !== "start"} />
-      {router.isReady && (
+      {isReady && (
         <main className="relative flex flex-1 flex-col px-20 pt-20 pb-12 tablet:px-48 tablet:pt-40 tablet:pb-40 desktop:w-1/2">
           <div className={cx(step !== "start" && "hidden tablet:block")}>
             <Logo on={step === "start" ? "lime" : "light"} />
@@ -88,12 +90,14 @@ export function SignInScreen() {
           <div
             key={step}
             className={cx(
-              "flex flex-1 flex-col transition motion-panel starting:opacity-0 tablet:mx-auto tablet:w-full tablet:max-w-dialog tablet:pt-128",
+              "flex flex-1 flex-col transition motion-panel starting:opacity-0 tablet:mx-auto tablet:w-full tablet:max-w-dialog",
               shown.isBack
                 ? "starting:-translate-x-24"
                 : "starting:translate-x-24"
             )}
           >
+            {/* Shrinks on a short window, so the buttons stay in view. */}
+            <div className="hidden max-h-128 min-h-32 flex-1 tablet:block" />
             {step === "start" ? (
               <StartStep
                 onSite={(next) => go({ site: next })}
@@ -138,6 +142,14 @@ export function SignInScreen() {
     </div>
   );
 }
+
+const neverChanges = () => () => undefined;
+const useIsInBrowser = () =>
+  useSyncExternalStore(
+    neverChanges,
+    () => true,
+    () => false
+  );
 
 function BackButton({ onClick }: { onClick: () => void }) {
   return (

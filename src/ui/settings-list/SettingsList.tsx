@@ -45,7 +45,9 @@ export function SettingsRow({ lead, title, detail, action }: SettingsRowProps) {
       <span className="flex min-w-0 flex-1 flex-col gap-2">
         <span className="truncate type-title-m text-primary">{title}</span>
         {detail && (
-          <span className="truncate type-body-s text-secondary">{detail}</span>
+          <span className="wrap-anywhere type-body-s text-secondary">
+            {detail}
+          </span>
         )}
       </span>
       {action}
