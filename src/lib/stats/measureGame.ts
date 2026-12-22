@@ -1,0 +1,175 @@
+import type { GameAnalysis, GameId, GameRecord } from "@/core";
+import { Chess } from "chess.js";
+import { BlunderCause, getBlunderCause } from "./blunderCause";
+
+export type Stage = "opening" | "middlegame" | "endgame";
+export type Standing = "better" | "level" | "worse";
+
+/** What one checked game says about its player. Win chances are the player's. */
+export interface GameMeasures {
+  gameId: GameId;
+  preset: GameAnalysis["preset"];
+  version: number;
+  accuracy: number;
+  opponentAccuracy: number;
+  highestWinChance: number;
+  lowestWinChance: number;
+  afterMove10: Standing | "over-early";
+  intoEndgame: Standing | "no-endgame";
+  /** How many moves the player made in each stage. */
+  movesByStage: Record<Stage, number>;
+  blunders: Blunder[];
+  /** The player's move that cost the most, if a better one existed. */
+  biggestDrop?: PlayedMove;
+}
+
+export interface PlayedMove {
+  /** Counted from 1, as in GameAnalysis. */
+  ply: number;
+  moveNumber: number;
+  stage: Stage;
+  /** The position before the move. */
+  fen: string;
+  /** In standard notation. */
+  move: string;
+  /** In engine notation. */
+  bestMove?: string;
+  winChanceBefore: number;
+  winChanceAfter: number;
+}
+
+export interface Blunder extends PlayedMove {
+  cause: BlunderCause;
+}
+
+const OPENING_PLIES = 20;
+const ENDGAME_PIECES = 6;
+const BETTER_FROM = 60;
+const WORSE_FROM = 40;
+
+export const CLEARLY_AHEAD = 80;
+export const CLEARLY_BEHIND = 20;
+
+/**
+ * Undefined for a game between other people, or when the analysis doesn't
+ * belong to the game. Replays the game, so don't call it on the page: use
+ * `measureGames`.
+ */
+export const measureGame = (
+  game: GameRecord,
+  analysis: GameAnalysis
+): GameMeasures | undefined => {
+  const { userSide, moves } = game;
+  const { positions } = analysis;
+  if (!userSide || !moves.length || positions.length !== moves.length + 1) {
+    return undefined;
+  }
+
+  // fens[ply] is the board after that ply, like positions[ply].
+  const fens = replay(game);
+  if (!fens) return undefined;
+
+  const winChances = positions.map(({ lines }) =>
+    userSide === "white"
+      ? lines[0].whiteWinChance
+      : 100 - lines[0].whiteWinChance
+  );
+  const stages = moves.map((_, i) => getStage(fens[i], i));
+  const endgameStart = stages.indexOf("endgame");
+
+  const userMoves = analysis.moves
+    .filter(({ side }) => side === userSide)
+    .map((analysed) => ({
+      quality: analysed.quality,
+      played: {
+        ply: analysed.ply,
+        moveNumber: Number(fens[analysed.ply - 1].split(" ")[5]),
+        stage: stages[analysed.ply - 1],
+        fen: fens[analysed.ply - 1],
+        move: moves[analysed.ply - 1],
+        bestMove: analysed.bestMove,
+        winChanceBefore: analysed.winChanceBefore,
+        winChanceAfter: analysed.winChanceAfter,
+      } satisfies PlayedMove,
+    }));
+
+  const countMoves = (stage: Stage) =>
+    userMoves.filter(({ played }) => played.stage === stage).length;
+
+  return {
+    gameId: game.id,
+    preset: analysis.preset,
+    version: analysis.version,
+    accuracy: analysis.accuracy[userSide],
+    opponentAccuracy:
+      analysis.accuracy[userSide === "white" ? "black" : "white"],
+    highestWinChance: Math.max(...winChances),
+    lowestWinChance: Math.min(...winChances),
+    afterMove10:
+      moves.length > OPENING_PLIES
+        ? getStanding(winChances[OPENING_PLIES])
+        : "over-early",
+    intoEndgame:
+      endgameStart === -1
+        ? "no-endgame"
+        : getStanding(winChances[endgameStart]),
+    movesByStage: {
+      opening: countMoves("opening"),
+      middlegame: countMoves("middlegame"),
+      endgame: countMoves("endgame"),
+    },
+    blunders: userMoves
+      .filter(({ quality }) => quality === "blunder")
+      .map(({ played }) => ({
+        ...played,
+        cause: getBlunderCause(
+          fens[played.ply - 1],
+          fens[played.ply],
+          positions[played.ply - 1].lines[0],
+          positions[played.ply].lines[0]
+        ),
+      })),
+    biggestDrop: userMoves
+      .filter(({ quality }) => !NOTHING_BETTER.includes(quality))
+      .map(({ played }) => played)
+      .reduce<PlayedMove | undefined>(
+        (biggest, played) =>
+          getDrop(played) > (biggest ? getDrop(biggest) : 0) ? played : biggest,
+        undefined
+      ),
+  };
+};
+
+/** Practising these would have no answer. */
+const NOTHING_BETTER = ["brilliant", "great", "best", "forced", "book"];
+
+export const getDrop = (move: PlayedMove): number =>
+  move.winChanceBefore - move.winChanceAfter;
+
+const replay = ({ moves, startFen }: GameRecord): string[] | undefined => {
+  try {
+    const board = new Chess(startFen);
+    return [
+      board.fen(),
+      ...moves.map((move) => {
+        board.move(move);
+        return board.fen();
+      }),
+    ];
+  } catch {
+    return undefined;
+  }
+};
+
+/** The opening is moves 1 to 10. The endgame is what follows with few pieces. */
+const getStage = (fen: string, pliesPlayed: number): Stage => {
+  if (pliesPlayed < OPENING_PLIES) return "opening";
+  const pieces = fen.split(" ")[0].match(/[nbrq]/gi)?.length ?? 0;
+  return pieces <= ENDGAME_PIECES ? "endgame" : "middlegame";
+};
+
+const getStanding = (winChance: number): Standing => {
+  if (winChance >= BETTER_FROM) return "better";
+  if (winChance <= WORSE_FROM) return "worse";
+  return "level";
+};

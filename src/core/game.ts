@@ -22,7 +22,10 @@ export interface ChessAccount {
 
 export interface GamePlayer {
   name: string;
+  /** As the PGN has it: after the game on Chess.com, before it on Lichess. */
   rating?: number;
+  /** After the game, on either site. Missing if it isn't known. */
+  ratingAfter?: number;
   title?: string;
 }
 
