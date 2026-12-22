@@ -12,7 +12,8 @@ export function Artwork({ framed }: { framed: boolean }) {
   );
   return (
     <div aria-hidden>
-      <picture>
+      {/* A little lower on phones, so short ones keep the pawn off the logo. */}
+      <picture className="fixed inset-x-0 top-0 -bottom-24 tablet:bottom-0">
         <source
           media="(max-width: 47.99875rem)"
           srcSet="/sign-in/pawn-phone.webp"
@@ -22,7 +23,7 @@ export function Artwork({ framed }: { framed: boolean }) {
           src="/sign-in/pawn.webp"
           alt=""
           fetchPriority="high"
-          className="fixed inset-0 size-full object-cover object-bottom desktop:object-center"
+          className="size-full object-cover object-bottom desktop:object-center"
         />
       </picture>
       <div className={cx(fade, "inset-0 bg-inset-strong desktop:hidden")} />
