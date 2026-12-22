@@ -1,0 +1,473 @@
+import "fake-indexeddb/auto";
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  expect,
+  it,
+  vi,
+} from "vitest";
+import { ANALYSIS_VERSION } from "@/lib/engine/presets";
+import { createTestClient } from "../../../supabase/tests/client";
+import { createDatabase, Database } from "../../../supabase/tests/database";
+import type { AccountService } from "./account";
+import { LocalProgress } from "./local";
+import { Progress, ProgressOptions } from "./progress";
+import { SupabaseProgress } from "./remote";
+import { makeAnalysis, makeGame } from "./testData";
+import { Account } from "./types";
+
+let db: Database;
+let playerId: string;
+let devices: { close: () => Promise<void> }[] = [];
+
+beforeAll(async () => void (db = await createDatabase()));
+afterAll(() => db.close());
+
+beforeEach(async () => void (playerId = await db.addPlayer()));
+afterEach(async () => {
+  for (const device of devices) await device.close();
+  devices = [];
+});
+
+/** One browser, with sign-in replaced and everything else real. */
+const createDevice = async () => {
+  const local = await LocalProgress.open(crypto.randomUUID());
+  let account: Account | undefined;
+  let online = true;
+  let changed: (account?: Account) => void = () => {};
+  const requests: string[] = [];
+
+  const connect = async (): Promise<AccountService> => {
+    const signedIn = () => {
+      if (!online) throw new Error("Offline");
+      return db.player(account?.id ?? "");
+    };
+    const remote = new SupabaseProgress(
+      createTestClient((sql, params) => signedIn()(sql, params))
+    );
+    return {
+      current: async () => account,
+      signInWithGoogle: async () => {},
+      signOut: async () => {
+        account = undefined;
+        changed(undefined);
+      },
+      deleteAccount: async () => {
+        await signedIn()("select delete_my_data()");
+      },
+      exists: async () => {
+        if (!online || !account) return true;
+        const users = await db.admin(
+          "select id from auth.users where id = $1",
+          [account.id]
+        );
+        return users.length > 0;
+      },
+      onChange: (listener) => {
+        changed = listener;
+        return () => {};
+      },
+      progress: new Proxy(remote, {
+        get: (target, name: keyof SupabaseProgress) => {
+          requests.push(name);
+          return target[name].bind(target);
+        },
+      }),
+    };
+  };
+
+  const open = (options: ProgressOptions = {}) =>
+    new Progress({
+      openLocal: async () => local,
+      connect,
+      hasSignIn: () => account !== undefined,
+      ...options,
+    });
+  const device = {
+    progress: open(),
+    requests,
+    setOnline: (value: boolean) => void (online = value),
+    /** Google sends the player back, which opens the app again. */
+    signIn: async (id = playerId) => {
+      account = { id };
+      device.progress = open();
+      await device.progress.start();
+      await device.progress.syncNow();
+    },
+    /** Google sends them back, but Supabase doesn't accept the answer. */
+    failSignIn: async () => {
+      device.progress = open({
+        hasSignIn: () => true,
+        isReturning: () => true,
+      });
+      await device.progress.start();
+    },
+    /** The sign-in runs out without the player asking. */
+    expire: async () => {
+      account = undefined;
+      changed(undefined);
+      await vi.waitFor(() =>
+        expect(device.progress.getState().account).toBeUndefined()
+      );
+    },
+    close: async () => {
+      account = undefined;
+      await device.progress.signOut({ loseUnsaved: true });
+      local.close();
+    },
+  };
+  devices.push(device);
+  return device;
+};
+
+type Device = Awaited<ReturnType<typeof createDevice>>;
+
+const everything = async ({ progress }: Device) => ({
+  games: await progress.listGames(),
+  quick: await progress.getAnalysis("chesscom:1", "quick"),
+  standard: await progress.getAnalysis("chesscom:1", "standard"),
+  accounts: await progress.listChessAccounts(),
+  practice: await progress.listPractice(),
+  sound: await progress.getSetting("sound"),
+});
+
+const fill = async ({ progress }: Device) => {
+  await progress.saveChessAccount({ site: "chesscom", username: "Anna" });
+  await progress.saveGames([
+    makeGame("chesscom:1"),
+    makeGame("chesscom:2", { endedAt: "2026-12-03T10:00:00Z" }),
+  ]);
+  await progress.saveAnalysis(makeAnalysis("chesscom:1", "quick"));
+  await progress.saveAnalysis(makeAnalysis("chesscom:1", "standard"));
+  await progress.savePractice({
+    gameId: "chesscom:1",
+    ply: 1,
+    wrongTries: 2,
+    lastTriedAt: "2026-12-22T12:00:00Z",
+  });
+  await progress.saveSetting("sound", false);
+};
+
+const empty = {
+  games: [],
+  quick: undefined,
+  standard: undefined,
+  accounts: [],
+  practice: [],
+  sound: undefined,
+};
+
+it("says so when a sign-in doesn't finish", async () => {
+  const phone = await createDevice();
+  await phone.failSignIn();
+  expect(phone.progress.getState()).toMatchObject({
+    ready: true,
+    status: "browser-only",
+    signInFailed: true,
+  });
+});
+
+it("works without an account", async () => {
+  const phone = await createDevice();
+  await phone.progress.start();
+  await fill(phone);
+
+  const saved = await everything(phone);
+  expect(saved.games.map((game) => game.id)).toEqual([
+    "chesscom:2",
+    "chesscom:1",
+  ]);
+  expect(saved.quick).toEqual(makeAnalysis("chesscom:1", "quick"));
+  expect(saved.standard).toEqual(makeAnalysis("chesscom:1", "standard"));
+  expect(saved.sound).toBe(false);
+  expect(phone.progress.getState()).toMatchObject({
+    ready: true,
+    status: "browser-only",
+  });
+  expect(phone.requests).toEqual([]);
+});
+
+it("moves progress into the account, and shows it on another device", async () => {
+  const phone = await createDevice();
+  await fill(phone);
+  const before = await everything(phone);
+
+  await phone.signIn();
+  expect(phone.progress.getState()).toMatchObject({
+    status: "saved",
+    account: { id: playerId },
+  });
+
+  const laptop = await createDevice();
+  await laptop.signIn();
+  expect(await everything(laptop)).toEqual(before);
+  expect(await everything(phone)).toEqual(before);
+});
+
+it("joins progress made on two devices before signing in", async () => {
+  const phone = await createDevice();
+  const laptop = await createDevice();
+  await phone.progress.saveGames([makeGame("chesscom:1")]);
+  await laptop.progress.saveGames([
+    makeGame("chesscom:1"),
+    makeGame("chesscom:2"),
+  ]);
+  await laptop.progress.saveAnalysis(makeAnalysis("chesscom:1"));
+
+  await phone.signIn();
+  await laptop.signIn();
+  await phone.progress.syncNow();
+
+  for (const device of [phone, laptop]) {
+    expect(await device.progress.listGames()).toHaveLength(2);
+    expect(await device.progress.getAnalysis("chesscom:1", "quick")).toEqual(
+      makeAnalysis("chesscom:1")
+    );
+  }
+});
+
+it("doesn't download again what a device already has", async () => {
+  const phone = await createDevice();
+  await fill(phone);
+  await phone.signIn();
+  await phone.progress.syncNow();
+
+  expect(phone.requests).toContain("changedGames");
+  expect(phone.requests).not.toContain("games");
+  expect(phone.requests).not.toContain("analyses");
+});
+
+it("tells screens which games arrived", async () => {
+  const phone = await createDevice();
+  const laptop = await createDevice();
+  await phone.signIn();
+  await laptop.signIn();
+  const seen: string[] = [];
+  laptop.progress.subscribe((ids) => seen.push(...ids));
+
+  await phone.progress.saveGames([makeGame("chesscom:7")]);
+  await phone.progress.syncNow();
+  await laptop.progress.syncNow();
+
+  expect(seen).toEqual(["chesscom:7"]);
+});
+
+it("carries on offline and catches up later", async () => {
+  const phone = await createDevice();
+  await phone.signIn();
+  phone.setOnline(false);
+  await phone.progress.saveGames([makeGame("chesscom:1")]);
+  await phone.progress.syncNow();
+
+  expect(phone.progress.getState().status).toBe("waiting");
+  expect(await phone.progress.listGames()).toHaveLength(1);
+  expect(await phone.progress.signOut()).toEqual({ unsaved: 1 });
+  expect(await phone.progress.listGames()).toHaveLength(1);
+
+  phone.setOnline(true);
+  await phone.progress.syncNow();
+  expect(phone.progress.getState().status).toBe("saved");
+  expect(await phone.progress.signOut()).toEqual({ unsaved: 0 });
+});
+
+it("keeps a change made while an older version was being sent", async () => {
+  const phone = await createDevice();
+  await phone.signIn();
+  await phone.progress.saveSetting("sound", "first");
+  const sending = phone.progress.syncNow();
+  await phone.progress.saveSetting("sound", "second");
+  await sending;
+  await phone.progress.syncNow();
+
+  const laptop = await createDevice();
+  await laptop.signIn();
+  expect(await laptop.progress.getSetting("sound")).toBe("second");
+  expect(await phone.progress.getSetting("sound")).toBe("second");
+});
+
+it("keeps the latest change when two devices disagree", async () => {
+  const phone = await createDevice();
+  const laptop = await createDevice();
+  await phone.signIn();
+  await laptop.signIn();
+
+  await phone.progress.saveSetting("sound", "older");
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  await laptop.progress.saveSetting("sound", "newer");
+  await laptop.progress.syncNow();
+  await phone.progress.syncNow();
+  await laptop.progress.syncNow();
+
+  expect(await phone.progress.getSetting("sound")).toBe("newer");
+  expect(await laptop.progress.getSetting("sound")).toBe("newer");
+});
+
+it("never replaces an analysis with an older version", async () => {
+  const phone = await createDevice();
+  const laptop = await createDevice();
+  for (const device of [phone, laptop]) {
+    await device.progress.saveGames([makeGame("chesscom:1")]);
+  }
+  await phone.progress.saveAnalysis(makeAnalysis("chesscom:1", "quick"));
+  await laptop.progress.saveAnalysis(
+    makeAnalysis("chesscom:1", "quick", ANALYSIS_VERSION - 1)
+  );
+  // An out-of-date analysis isn't given to screens, so the app redoes it.
+  expect(
+    await laptop.progress.getAnalysis("chesscom:1", "quick")
+  ).toBeUndefined();
+
+  await phone.signIn();
+  await laptop.signIn();
+  await phone.progress.syncNow();
+  for (const device of [phone, laptop]) {
+    expect(await device.progress.getAnalysis("chesscom:1", "quick")).toEqual(
+      makeAnalysis("chesscom:1", "quick")
+    );
+  }
+});
+
+it("removes a chess account and its games everywhere, and can bring them back", async () => {
+  const phone = await createDevice();
+  await fill(phone);
+  await phone.progress.saveGames([
+    makeGame("computer:1", { source: "computer", account: undefined }),
+  ]);
+  await phone.signIn();
+  const laptop = await createDevice();
+  await laptop.signIn();
+
+  await laptop.progress.removeChessAccount({
+    site: "chesscom",
+    username: "ANNA",
+  });
+  await laptop.progress.syncNow();
+  await phone.progress.syncNow();
+  for (const device of [phone, laptop]) {
+    const { games, quick, accounts } = await everything(device);
+    expect(games.map((game) => game.id)).toEqual(["computer:1"]);
+    expect(quick).toBeUndefined();
+    expect(accounts).toEqual([]);
+  }
+
+  await new Promise((resolve) => setTimeout(resolve, 5));
+  await phone.progress.saveGames([makeGame("chesscom:1")]);
+  await phone.progress.syncNow();
+  await laptop.progress.syncNow();
+  expect(await laptop.progress.listGames()).toHaveLength(2);
+});
+
+it("clears the browser on signing out, but not the account", async () => {
+  const phone = await createDevice();
+  await fill(phone);
+  await phone.signIn();
+  const before = await everything(phone);
+
+  await phone.progress.signOut();
+  expect(await everything(phone)).toEqual(empty);
+  expect(phone.progress.getState().status).toBe("browser-only");
+
+  await phone.signIn();
+  expect(await everything(phone)).toEqual(before);
+});
+
+it("keeps progress when a sign-in runs out", async () => {
+  const phone = await createDevice();
+  await fill(phone);
+  await phone.signIn();
+  await phone.expire();
+
+  expect(phone.progress.getState().status).toBe("signed-out");
+  expect(await phone.progress.listGames()).toHaveLength(2);
+  await expect(phone.progress.deleteMyData()).rejects.toThrow("Sign in again");
+  await phone.progress.saveGames([makeGame("chesscom:3")]);
+  await phone.signIn();
+
+  const laptop = await createDevice();
+  await laptop.signIn();
+  expect(await laptop.progress.listGames()).toHaveLength(3);
+});
+
+it("never mixes two people's progress in one browser", async () => {
+  const phone = await createDevice();
+  await fill(phone);
+  await phone.signIn();
+  await phone.expire();
+
+  const other = await db.addPlayer();
+  await phone.signIn(other);
+
+  expect(await everything(phone)).toEqual(empty);
+  const rows = await db.admin("select id from games where user_id = $1", [
+    other,
+  ]);
+  expect(rows).toEqual([]);
+});
+
+it("deletes everything, here and on other devices", async () => {
+  const phone = await createDevice();
+  await fill(phone);
+  await phone.signIn();
+  const laptop = await createDevice();
+  await laptop.signIn();
+
+  await phone.progress.deleteMyData();
+
+  expect(await everything(phone)).toEqual(empty);
+  for (const table of ["games", "analyses", "progress_items"]) {
+    expect(
+      await db.admin(`select * from ${table} where user_id = $1`, [playerId])
+    ).toEqual([]);
+  }
+
+  // The laptop finds out when it next opens.
+  await laptop.signIn();
+  expect(await everything(laptop)).toEqual(empty);
+  expect(laptop.progress.getState().status).toBe("browser-only");
+});
+
+it("deletes nothing if the account can't be reached", async () => {
+  const phone = await createDevice();
+  await fill(phone);
+  await phone.signIn();
+  const before = await everything(phone);
+  phone.setOnline(false);
+
+  await expect(phone.progress.deleteMyData()).rejects.toThrow("Offline");
+  expect(await everything(phone)).toEqual(before);
+});
+
+it("refuses a setting too big for the account, and treats null as removing", async () => {
+  const phone = await createDevice();
+  await phone.signIn();
+  await expect(
+    phone.progress.saveSetting("notes", "x".repeat(3_000))
+  ).rejects.toThrow("Too big");
+
+  await phone.progress.saveSetting("sound", true);
+  await phone.progress.saveSetting("sound", null);
+  await phone.progress.syncNow();
+  expect(phone.progress.getState().status).toBe("saved");
+  expect(await phone.progress.getSetting("sound")).toBeUndefined();
+});
+
+it("filters games by account and date", async () => {
+  const { progress } = await createDevice();
+  await progress.saveGames([
+    makeGame("chesscom:1", { endedAt: "2026-11-30T23:59:59Z" }),
+    makeGame("chesscom:2", { endedAt: "2026-12-01T00:00:00Z" }),
+    makeGame("lichess:3", {
+      endedAt: "2026-12-05T00:00:00Z",
+      account: { site: "lichess", username: "anna" },
+    }),
+    makeGame("chesscom:4", { endedAt: "2027-01-01T00:00:00Z" }),
+  ]);
+  const games = await progress.listGames({
+    account: { site: "chesscom", username: "anna" },
+    from: "2026-12-01",
+    to: "2027-01-01",
+  });
+  expect(games.map((game) => game.id)).toEqual(["chesscom:2"]);
+});
