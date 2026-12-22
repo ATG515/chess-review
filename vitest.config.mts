@@ -12,7 +12,11 @@ export default defineConfig({
         resolve: { alias },
         test: {
           name: "unit",
-          include: ["tests/**/*.test.ts", "src/**/*.test.ts"],
+          include: [
+            "tests/**/*.test.ts",
+            "src/**/*.test.ts",
+            "supabase/**/*.test.ts",
+          ],
         },
       },
       {
