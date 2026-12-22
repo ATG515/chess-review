@@ -1,0 +1,59 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./BoardLayout.stories";
+
+<Meta of={Stories} />
+
+# Board layout
+
+<Canvas of={Stories.Play} />
+<Canvas of={Stories.WithEvalBar} />
+
+## Purpose
+
+- **Use when:** Any screen with a board to play or step through.
+- **Use instead:** Mini board when the board is only a picture.
+
+## Anatomy
+
+- Header, opponent, eval bar and board, you, controls. The panel is beside it from 1280 px, and under it before that.
+
+## States
+
+- Single state.
+
+## Behaviour
+
+- The board is as large as the window allows in both directions, so both players stay in view without scrolling.
+
+## Content
+
+- Your row is always at the bottom.
+
+## Accessibility
+
+- Read in the order it is drawn.
+
+## Tokens
+
+- **Colour & size:** `size/board/min`
+
+## Do and don’t
+
+- **Do:** Set `collapsed` on the page’s frame
+- **Don’t:** Set the board’s size yourself
+
+## Code
+
+```tsx
+<BoardLayout
+  header={header}
+  above={<PlayerRow … />}
+  side={<EvalBar … />}
+  board={<Board … />}
+  below={<PlayerRow … />}
+  controls={<BoardControlBar … />}
+  panel={panel}
+/>
+```
+
+<Controls />

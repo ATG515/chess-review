@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./AnswerNote.stories";
+
+<Meta of={Stories} />
+
+# Answer note
+
+<Canvas of={Stories.Hint} />
+<Canvas of={Stories.Right} />
+<Canvas of={Stories.TryAgain} />
+
+## Purpose
+
+- **Use when:** Feedback while the learner guesses a move in Try it.
+- **Use instead:** Coach note once the answer is shown.
+
+## Anatomy
+
+- Icon, title, body.
+
+## States
+
+- Hint · Right · Try again
+
+## Behaviour
+
+- Changes in place after each try; `motion/mark`.
+
+## Content
+
+- Ask first, then respond. A wrong try gets a reason and another go, never a score.
+
+## Accessibility
+
+- role="status" so the feedback is announced.
+
+## Tokens
+
+- **Colour & size:** `bg/signal-subtle`, `bg/surface`, `radius/lg`, `radius/xs`, `status/danger`, `status/danger-bg`, `status/success`, `status/success-bg`, `text/primary`, `text/secondary`
+- **Text:** Body/M, Title/L
+
+## Do and don’t
+
+- **Do:** Name what the tried move allowed
+- **Don’t:** Say "Wrong!"
+
+## Code
+
+```tsx
+<AnswerNote state="hint" title="Hint" body={hint.text} />
+```
+
+<Controls />

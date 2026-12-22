@@ -1,0 +1,54 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Clock.stories";
+
+<Meta of={Stories} />
+
+# Clock
+
+<Canvas of={Stories.Idle} />
+<Canvas of={Stories.Active} />
+<Canvas of={Stories.Low} />
+<Canvas of={Stories.Large} />
+
+## Purpose
+
+- **Use when:** Time left for one side.
+- **Use instead:** Plain time text in game lists.
+
+## Anatomy
+
+- Mono/Clock digits on `clock/*` colours, optional icon.
+
+## States
+
+- Active · Idle · Low
+
+## Behaviour
+
+- Side to move uses `clock/active-*`. Under 10 s uses `clock/low-*` and pulses once a second (off with reduced motion).
+
+## Content
+
+- m:ss; h:mm:ss above an hour; tenths under 10 s.
+
+## Accessibility
+
+- aria-live off; announce on demand only.
+
+## Tokens
+
+- **Colour & size:** `clock/active-bg`, `clock/active-text`, `clock/idle-bg`, `clock/idle-text`, `clock/low-bg`, `clock/low-text`, `radius/lg`, `radius/md`, `radius/xs`, `space/0`, `space/12`, `space/16`, `space/8`
+- **Text:** Mono/Clock L, Mono/Clock M
+
+## Do and don’t
+
+- **Do:** Tabular numerals
+- **Don’t:** Colour the idle clock
+
+## Code
+
+```tsx
+<Clock seconds={394} state="active" label="Your clock" />
+```
+
+<Controls />

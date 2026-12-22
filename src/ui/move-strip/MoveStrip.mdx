@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./MoveStrip.stories";
+
+<Meta of={Stories} />
+
+# Move strip
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** The moves under the board on a phone.
+- **Use instead:** Moves grid when there is room beside the board.
+
+## Anatomy
+
+- Previous, a row of moves, next.
+
+## States
+
+- None.
+
+## Behaviour
+
+- The current move slides to the middle. Swipe to look around without moving the board.
+
+## Content
+
+- SAN only.
+
+## Accessibility
+
+- Toolbar plus list.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `radius/md`, `radius/sm`, `size/control/md`, `space/0`, `space/6`, `space/8`, `text/tertiary`
+- **Text:** Mono/Notation S
+- **Effects:** Elevation/1
+
+## Do and don’t
+
+- **Do:** Keep all board controls here
+- **Don’t:** Duplicate controls elsewhere
+
+## Code
+
+```tsx
+<MoveStrip moves={moves} ply={ply} onSelect={goTo} />
+```
+
+<Controls />

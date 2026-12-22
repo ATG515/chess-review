@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./ProgressBar.stories";
+
+<Meta of={Stories} />
+
+# Progress bar
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Done} />
+
+## Purpose
+
+- **Use when:** Progress toward an amount: analysing a game, loading.
+- **Use instead:** Segmented progress for countable steps.
+
+## Anatomy
+
+- Track (`radius/xs`), fill, optional label.
+
+## States
+
+- None.
+
+## Behaviour
+
+- Fill animates with `motion/panel`.
+
+## Content
+
+- Label says what is happening and how far: "Checking moves · 24 of 41".
+
+## Accessibility
+
+- role="progressbar" with aria-valuenow.
+
+## Tokens
+
+- **Colour & size:** `bg/ink`, `bg/inset`, `bg/signal`, `radius/xs`, `space/8`, `status/danger`, `status/success`, `status/warning`, `text/primary`, `text/secondary`
+- **Text:** Label/S, Mono/Meta
+
+## Do and don’t
+
+- **Do:** Show a number with the bar
+- **Don’t:** Fake progress
+
+## Code
+
+```tsx
+<ProgressBar value={55} label="Checking your game" />
+```
+
+<Controls />
