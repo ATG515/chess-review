@@ -7,21 +7,23 @@ import { type SavedGames, watchSavedGames } from "./savedGames";
 /**
  * The account's games and what the engine's quick check says about them, kept
  * up to date. Undefined until they are read, or while there is no account.
- * Pass the same account object each time, such as one kept in state.
  */
 export function useSavedGames(account?: ChessAccount): SavedGames | undefined {
-  const [found, setFound] = useState<{
-    account: ChessAccount;
-    saved: SavedGames;
-  }>();
+  // Not the object: it is a new one whenever the player's ratings change.
+  const { site, username } = account ?? {};
+  const key = `${site}:${username}`;
+  const [found, setFound] = useState<{ key: string; saved: SavedGames }>();
 
   useEffect(() => {
-    if (!account) return;
-    return watchSavedGames(progress, measureGames, account, (saved) =>
-      setFound({ account, saved })
+    if (!site || !username) return;
+    return watchSavedGames(
+      progress,
+      measureGames,
+      { site, username },
+      (saved) => setFound({ key: `${site}:${username}`, saved })
     );
-  }, [account]);
+  }, [site, username]);
 
   // Never another account's games while the new ones are being read.
-  return found?.account === account ? found?.saved : undefined;
+  return found?.key === key ? found.saved : undefined;
 }

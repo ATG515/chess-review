@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 import { routes } from "@/config/routes";
 import {
-  Button,
   GameFlowCard,
   GamesSoFarCard,
+  Headline,
   LastGamesCard,
   RatingsCard,
   RatingsSummary,
@@ -14,6 +14,7 @@ import {
   StageList,
 } from "@/ui";
 import type { HomeView } from "./describeHome";
+import { StoppedCard } from "./StoppedCard";
 
 export interface HomeScreenProps {
   view: HomeView;
@@ -27,12 +28,7 @@ export function HomeScreen({ view, onRetry, notice }: HomeScreenProps) {
   const { headline, ratings, mainRating, recent } = view;
   return (
     <div className="flex flex-col gap-16 desktop:gap-32">
-      <h1 className="flex flex-col gap-x-8 px-4 pb-8 desktop:flex-row desktop:flex-wrap desktop:items-baseline desktop:p-0">
-        <span className="type-h2 text-primary tablet:type-h1">
-          {headline.title}{" "}
-        </span>
-        <span className="type-accent-m text-accent">{headline.accent}</span>
-      </h1>
+      <Headline size="screen" first={headline.title} second={headline.accent} />
 
       <div className="grid gap-16 desktop:grid-cols-3">
         <div
@@ -87,23 +83,7 @@ function FirstCard({
     case "patterns":
       return <LastGamesCard {...view.last} />;
     case "stopped":
-      return (
-        <section
-          role="status"
-          className="flex h-full flex-col items-start justify-between gap-20 rounded-2xl bg-ink p-20 text-on-ink desktop:p-32"
-        >
-          <div className="flex flex-col gap-12">
-            <h2 className="type-h2">{view.title}</h2>
-            <p className="type-body-m text-on-ink-muted">{view.body}</p>
-          </div>
-          <Button
-            label="Try again"
-            variant="primary"
-            leadingIcon="refresh"
-            onClick={onRetry}
-          />
-        </section>
-      );
+      return <StoppedCard {...view} onRetry={onRetry} />;
   }
 }
 

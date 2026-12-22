@@ -1,67 +1,50 @@
 import { useRouter } from "next/router";
-import {
-  type ReactNode,
-  useEffect,
-  useState,
-  useSyncExternalStore,
-} from "react";
-import type { ChessAccount, PlayerProfile } from "@/core";
+import { useEffect } from "react";
+import type { ChessAccount } from "@/core";
 import { routes } from "@/config/routes";
+import { gameChecks, useCurrentAccount, useGameChecks } from "../game-checks";
+import { SaveProgressPrompt } from "../save-progress";
 import { useSavedGames } from "../saved-games";
-import type { Checks } from "./checks";
 import { describeHome } from "./describeHome";
 import { HomePlaceholder } from "./HomePlaceholder";
 import { HomeScreen } from "./HomeScreen";
 
-type Player = ChessAccount & { profile?: PlayerProfile };
-
-export interface HomePageProps {
-  checks: Checks;
-  /** The chess account Home is about, or undefined when none is linked. */
-  getAccount: () => Promise<Player | undefined>;
-  notice?: ReactNode;
-}
-
 /** Home with the player's own games. Sends new players to sign in. */
-export function HomePage({ checks, getAccount, notice }: HomePageProps) {
+export function HomePage() {
   const { replace } = useRouter();
-  const [player, setPlayer] = useState<Player>();
-  const saved = useSavedGames(player);
-  const state = useSyncExternalStore(
-    checks.watch,
-    checks.getState,
-    checks.getState
-  );
+  const { ready, account } = useCurrentAccount();
+  const { site, username } = account ?? {};
+  const saved = useSavedGames(account);
+  const checks = useGameChecks();
 
   useEffect(() => {
-    let isGone = false;
-    void getAccount().then((found) => {
-      if (isGone) return;
-      if (found) setPlayer(found);
-      else void replace(routes.login);
-    });
-    return () => {
-      isGone = true;
-    };
-  }, [getAccount, replace]);
+    if (ready && !username) void replace(routes.login);
+  }, [ready, username, replace]);
 
   useEffect(() => {
-    if (player) void checks.start(player);
-  }, [checks, player]);
+    if (site && username) void gameChecks.start({ site, username });
+  }, [site, username]);
 
-  if (!player || !saved) return <HomePlaceholder />;
+  if (!account || !saved) return <HomePlaceholder />;
   const view = describeHome({
-    ...player,
-    profileRatings: player.profile?.ratings,
+    username: account.username,
+    site: account.site,
+    profileRatings: account.profile?.ratings,
     ...saved,
-    checks: state,
+    // Just after switching, the job may still be about the other account.
+    checks: isSame(checks.account, account)
+      ? checks
+      : { phase: "idle", collected: 0, toCheck: 0, checked: 0 },
     now: new Date(),
   });
   return (
     <HomeScreen
       view={view}
-      notice={notice}
-      onRetry={() => void checks.start(player)}
+      notice={<SaveProgressPrompt />}
+      onRetry={() => void gameChecks.start(account)}
     />
   );
 }
+
+const isSame = (a: ChessAccount | undefined, b: ChessAccount) =>
+  a?.site === b.site && a.username.toLowerCase() === b.username.toLowerCase();

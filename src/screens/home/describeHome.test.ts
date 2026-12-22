@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { GameId, GameRecord } from "@/core";
 import type { GameMeasures } from "@/lib/stats";
-import type { ChecksState } from "./checks";
+import type { GameChecksState } from "../game-checks";
 import { describeHome } from "./describeHome";
 
 const NOW = new Date("2026-12-22T12:00:00");
-const DONE: ChecksState = {
+const DONE: GameChecksState = {
   phase: "done",
   collected: 0,
   toCheck: 0,
@@ -60,7 +60,7 @@ const describeWith = (
     measured = {},
   }: {
     checked?: number;
-    checks?: ChecksState;
+    checks?: GameChecksState;
     change?: Partial<GameRecord>;
     measured?: Partial<GameMeasures>;
   } = {}
@@ -78,7 +78,7 @@ const describeWith = (
   });
 };
 
-const checking = (checked: number, toCheck: number): ChecksState => ({
+const checking = (checked: number, toCheck: number): GameChecksState => ({
   phase: "checking",
   collected: toCheck,
   toCheck,
@@ -107,7 +107,7 @@ describe("describeHome", () => {
   });
 
   it("keeps the patterns on screen while a few new games are checked", () => {
-    const view = describeWith(22, { checked: 20, checks: checking(0, 2) });
+    const view = describeWith(22, { checked: 20, checks: checking(20, 22) });
     expect(view.kind).toBe("patterns");
   });
 
@@ -127,11 +127,15 @@ describe("describeHome", () => {
 
   it("explains itself when nothing answers", () => {
     const retryAt = new Date("2026-12-22T12:05:00").getTime();
-    const checks: ChecksState = { ...DONE, phase: "not-answering", retryAt };
+    const checks: GameChecksState = {
+      ...DONE,
+      phase: "not-answering",
+      retryAt,
+    };
     expect(describeWith(0, { checks })).toMatchObject({
       kind: "stopped",
       title: "Chess.com isn’t answering.",
-      body: "You can try again after 12:05 pm.",
+      retryAt,
     });
     // What is already known stays on screen.
     expect(describeWith(20, { checks }).kind).toBe("patterns");
