@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./LevelPicker.stories";
+
+<Meta of={Stories} />
+
+# Level picker
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** Choosing the computer’s strength before a game.
+- **Use instead:** Segmented control when the choices need no rating.
+
+## Anatomy
+
+- The word “Level”, then one card for each level: its name and its approximate rating.
+
+## States
+
+- Default · Hover · Selected
+
+## Behaviour
+
+- One card is always chosen. The chosen look fades in with `motion/fast` and nothing moves.
+- Three cards in a row, two on phones.
+
+## Content
+
+- Names and ratings come from the levels in `src/lib/play`, easiest first. Never type them into a screen.
+
+## Accessibility
+
+- A radio group. Arrow keys move the choice. Each card reads “Even match, about 1040”.
+- The chosen card has a border as well as a colour.
+
+## Tokens
+
+- **Colour & size:** `bg/inset`, `bg/signal-subtle`, `border/strong`, `radius/md`, `space/12`, `text/primary`
+- **Text:** Label/M, Numeral/S, Title/M
+
+## Do and don’t
+
+- **Do:** Start on the level nearest the player’s own rating
+- **Don’t:** Hide a level because it is too hard
+
+## Code
+
+```tsx
+<LevelPicker levels={LEVELS} value={levelId} onChange={setLevelId} />
+```
+
+<Controls />

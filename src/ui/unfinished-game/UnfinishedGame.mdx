@@ -1,0 +1,51 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./UnfinishedGame.stories";
+
+<Meta of={Stories} />
+
+# Unfinished game
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** A game against the computer was left before it ended.
+- **Use instead:** Nothing. Don’t show it once the game is over.
+
+## Anatomy
+
+- Black card: title, who and where in one line, Resume.
+
+## States
+
+- One.
+
+## Behaviour
+
+- Resume goes straight back to the board. Starting a new game replaces the unfinished one.
+
+## Content
+
+- “Computer 1040, move 12”. The move number is the one about to be played.
+
+## Accessibility
+
+- A named region with a heading.
+
+## Tokens
+
+- **Colour & size:** `bg/ink`, `bg/signal`, `radius/lg`, `space/12`, `space/16`, `space/2`, `text/on-ink`, `text/on-ink-muted`
+- **Text:** Caption, Title/M
+
+## Do and don’t
+
+- **Do:** Make the button that starts a new game Secondary while this is showing
+- **Don’t:** Ask before a new game starts
+
+## Code
+
+```tsx
+<UnfinishedGame detail="Computer 1040, move 12" onResume={resume} />
+```
+
+<Controls />
