@@ -1,5 +1,4 @@
 import {
-  countsInStatistics,
   type GameId,
   type GameOutcome,
   type GameRecord,
@@ -69,6 +68,8 @@ export interface MyGamesInput {
   accuracies: ReadonlyMap<GameId, number>;
   ratings?: PlayerProfile["ratings"];
   filters: Filters;
+  /** While the engine is going through the newest games. */
+  checking?: { checked: number; toCheck: number };
   now: Date;
 }
 
@@ -103,6 +104,7 @@ export const describeMyGames = ({
   accuracies,
   ratings,
   filters,
+  checking,
   now,
 }: MyGamesInput): MyGamesView => {
   const { tab, outcome, search } = filters;
@@ -144,10 +146,8 @@ export const describeMyGames = ({
           ),
         }));
 
-  const toCheck = shown.filter(countsInStatistics);
-  const checked = toCheck.filter(({ id }) => accuracies.has(id)).length;
-  if (groups[0] && !search && !outcome && checked < toCheck.length) {
-    groups[0].note = `${checked} of ${toCheck.length} checked`;
+  if (groups[0] && checking && !search && !outcome) {
+    groups[0].note = `${checking.checked} of ${checking.toCheck} checked`;
   }
 
   return {
