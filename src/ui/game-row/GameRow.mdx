@@ -1,0 +1,68 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./GameRow.stories";
+
+<Meta of={Stories} />
+
+# Game row
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.NotChecked} />
+<Canvas of={Stories.UnderHeadings} />
+
+## Purpose
+
+- **Use when:** A game in the list on My games.
+- **Use instead:** Home’s short list of recent games, which has less in it.
+
+## Anatomy
+
+- Final position, result, accuracy, opponent with their colour, opening, time control, moves and time.
+- `GameRowHeadings` names the columns above a list.
+
+## States
+
+- **Checked:** The accuracy. On hover the time makes way for Review.
+- **Not checked:** Says so, with a Check button.
+- **Checking:** The button shows a spinner.
+- **Phone:** Two lines, without colour, time control, moves and time.
+
+## Behaviour
+
+- Pressing anywhere on the row opens the game. Check stays on the page.
+
+## Content
+
+- The opponent as the site writes the name.
+- The time under a day. The date under any other heading.
+
+## Accessibility
+
+- The row is one link that says everything in it. What is drawn on top is hidden from screen readers.
+
+## Tokens
+
+- **Colour & size:** `bg/ink`, `text/primary`, `text/secondary`, `text/tertiary`, `piece/white-side`, `piece/black-side`
+
+## Do and don’t
+
+- **Do:** Put a thin line between rows
+- **Don’t:** Put other buttons in the row
+
+## Code
+
+```tsx
+<GameRow
+  href={routes.game(game.id)}
+  fen={game.finalFen}
+  side="white"
+  result="win"
+  accuracy={82}
+  opponent="PaulsFriend"
+  opening="Queen’s Gambit Accepted"
+  timeControl="Blitz"
+  moves={23}
+  when="9:39 pm"
+/>
+```
+
+<Controls />

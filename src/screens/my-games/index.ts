@@ -1,0 +1,1 @@
+export { MyGamesPage } from "./MyGamesPage";
