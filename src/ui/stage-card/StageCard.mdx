@@ -1,0 +1,63 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./StageCard.stories";
+
+<Meta of={Stories} />
+
+# Stage card
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.WorkHere} />
+<Canvas of={Stories.NothingToShow} />
+<Canvas of={Stories.List} />
+
+## Purpose
+
+- **Use when:** Comparing the opening, the middlegame and the endgame, and pointing at the one to work on.
+- **Use instead:** Game flow card for how games move between them.
+
+## Anatomy
+
+- Card with the stage, a tag, the number of blunders, and a panel with up to four rows.
+- Stage list, in the same folder, is the short form for phones: one line per stage, which opens.
+
+## States
+
+- Holding up · Work here · Nothing to show · List closed and open
+
+## Behaviour
+
+- The number counts up once, the first time it is seen, with `motion/count`.
+- In the list, what is below glides down when a line opens. Heights are never animated.
+
+## Content
+
+- Rows are facts from the player’s games: “2 of 3”. No advice.
+
+## Accessibility
+
+- Lines in the list are buttons that say whether they are open.
+- Screen readers get the final number at once. The small bars are hidden from them.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `bg/ink`, `bg/inset`, `border/default`, `border/on-ink`, `result/loss`, `text/accent`, `radius/2xl`, `radius/lg`, `elevation/1`
+- **Text:** Heading/H4, Title/L, Title/M, Numeral/M, Numeral/XS, Label/S, Body/S
+
+## Do and don’t
+
+- **Do:** Give one stage “Work here”
+- **Don’t:** Use two black cards in one row
+
+## Code
+
+```tsx
+<StageCard
+  id="opening"
+  title="Opening"
+  blunders={7}
+  isWeakest={false}
+  stats={stats}
+/>
+```
+
+<Controls />
