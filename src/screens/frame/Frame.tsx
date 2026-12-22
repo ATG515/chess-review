@@ -8,6 +8,8 @@ import {
   useState,
 } from "react";
 import { AppShell, type Destination } from "@/ui";
+import { useAccountMenu, useLogOut } from "../account";
+import { SaveProgressPrompt } from "../save-progress";
 
 export interface PageFrame {
   /** The screen's name, for the browser's tab. */
@@ -69,9 +71,25 @@ export function Frame({
   if (!frame) return children;
   return (
     <ChangeFrame value={setChange}>
-      <AppShell {...frame} {...change}>
-        {children}
-      </AppShell>
+      <WithAccount frame={{ ...frame, ...change }}>{children}</WithAccount>
     </ChangeFrame>
+  );
+}
+
+/** Fills in who is using the app. */
+function WithAccount({
+  frame,
+  children,
+}: {
+  frame: PageFrame;
+  children: ReactNode;
+}) {
+  const { logOut, dialog } = useLogOut();
+  const menu = useAccountMenu(logOut);
+  return (
+    <AppShell {...frame} {...menu} notice={<SaveProgressPrompt />}>
+      {children}
+      {dialog}
+    </AppShell>
   );
 }
