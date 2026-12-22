@@ -1,0 +1,61 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./LastGamesCard.stories";
+
+<Meta of={Stories} />
+
+# Last games card
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.WithDraws} />
+<Canvas of={Stories.NothingToPractise} />
+
+## Purpose
+
+- **Use when:** Showing at a glance how often the player kept a winning position, over the last games of one kind.
+- **Use instead:** Game flow card for where every game went. Player form for results alone.
+
+## Anatomy
+
+- Black card, title, one sentence, one mark per game in rows of ten, a count for each kind of mark, and one action.
+
+## States
+
+- Default · With draws · Nothing to practise
+
+## Behaviour
+
+- Does not move. The button opens practice.
+
+## Content
+
+- The sentence says what happened, with the number in it. No advice in it.
+- The oldest game is first.
+
+## Accessibility
+
+- The marks are hidden from screen readers, because the counts under them say the same in words.
+- Colour is never alone: every mark is named in the list.
+
+## Tokens
+
+- **Colour & size:** `bg/ink`, `border/on-ink`, `result/win`, `result/draw`, `result/loss`, `text/on-ink`, `text/on-ink-muted`, `radius/2xl`
+- **Text:** Overline, Heading/H2, Body/S, Numeral/S
+
+## Do and don’t
+
+- **Do:** Leave out the button when there is nothing to practise
+- **Don’t:** Mix kinds of games
+- **Don’t:** Put two black cards side by side
+
+## Code
+
+```tsx
+<LastGamesCard
+  title="Your last 20 rapid games"
+  headline="You lost 5 games you were winning."
+  games={games}
+  action={{ label: "Practise 3 moves", href: routes.practice }}
+/>
+```
+
+<Controls />

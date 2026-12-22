@@ -1,0 +1,54 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./PlayerForm.stories";
+
+<Meta of={Stories} />
+
+# Player form
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.WithDraws} />
+<Canvas of={Stories.WithRating} />
+
+## Purpose
+
+- **Use when:** Showing the record and the last ten results beside tabs or filters.
+- **Use instead:** Ratings card for how a rating moved.
+
+## Anatomy
+
+- Optional rating with its name, the record, and up to ten small marks.
+
+## States
+
+- Default · With draws · With rating
+
+## Behaviour
+
+- Does not move. It follows the filters beside it.
+
+## Content
+
+- “20 won · 17 lost”. Draws are named only when there are some.
+- The oldest result is first.
+
+## Accessibility
+
+- The marks are hidden from screen readers. The record is text.
+
+## Tokens
+
+- **Colour & size:** `result/win`, `result/draw`, `result/loss`, `text/primary`, `text/secondary`, `space/20`, `space/8`, `space/4`
+- **Text:** Numeral/S, Caption
+
+## Do and don’t
+
+- **Do:** Count the same games as the list below it
+- **Don’t:** Use as the only place for a result
+
+## Code
+
+```tsx
+<PlayerForm won={20} drawn={0} lost={17} recent={lastTen} />
+```
+
+<Controls />

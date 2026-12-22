@@ -1,0 +1,60 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./GameFlowCard.stories";
+
+<Meta of={Stories} />
+
+# Game flow card
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.WithDraws} />
+
+## Purpose
+
+- **Use when:** Showing in which part of the game the player gains or loses, over all games of one kind.
+- **Use instead:** Last games card for the last 20 games. The evaluation graph for a single game.
+
+## Anatomy
+
+- White card, one or two sentences, three columns of bars and the bands between them. The height of a bar is its number of games.
+
+## States
+
+- Default · With draws · Narrow, for phones
+
+## Behaviour
+
+- Does not move. Bars without games are left out.
+- A band has the colour of how the endgame started, on both sides of it.
+
+## Content
+
+- The sentence says what to see in the chart. Phones get a shorter one.
+- Names of one or two words.
+
+## Accessibility
+
+- The bands are hidden from screen readers. The columns are headings, with every bar and its count in a list.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `result/win`, `result/draw`, `result/loss`, `border/default`, `radius/xs`, `radius/2xl`, `elevation/1`
+- **Text:** Heading/H3, Heading/H4, Label/M, Label/XS, Caption, Numeral/XS
+
+## Do and don’t
+
+- **Do:** Use the same order in every column: better, level, worse
+- **Don’t:** Mix kinds of games
+- **Don’t:** Add a fourth column
+
+## Code
+
+```tsx
+<GameFlowCard
+  headline={headline}
+  shortHeadline={shortHeadline}
+  steps={steps}
+  links={links}
+/>
+```
+
+<Controls />
