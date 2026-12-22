@@ -1,0 +1,54 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./EvalBar.stories";
+
+<Meta of={Stories} />
+
+# Eval bar
+
+<Canvas of={Stories.WhiteBetter} />
+<Canvas of={Stories.BlackBetter} />
+<Canvas of={Stories.Equal} />
+<Canvas of={Stories.Mate} />
+<Canvas of={Stories.BlackAtTheBottom} />
+
+## Purpose
+
+- **Use when:** The engine evaluation beside the board.
+- **Use instead:** Win chance in guided reviews.
+
+## Anatomy
+
+- White share and black share, a line at the middle, and the score at the end of the side that is ahead.
+
+## States
+
+- White better, Black better, equal, mate. It turns with the board.
+
+## Behaviour
+
+- Share animates with `motion/panel`. Mate shows "M3".
+
+## Content
+
+- Signed from White: +0.8, -2.1.
+
+## Accessibility
+
+- Text value is always present; announced as "White plus 0.8".
+
+## Tokens
+
+- **Colour & size:** `border/default`, `eval/black`, `eval/text-on-black`, `eval/text-on-white`, `eval/white`, `graph/midline`, `radius/xs`
+
+## Do and don’t
+
+- **Do:** Same height as the board
+- **Don’t:** Green and red
+
+## Code
+
+```tsx
+<EvalBar score={{ cp: 80 }} whiteWinChance={57} orientation="white" />
+```
+
+<Controls />

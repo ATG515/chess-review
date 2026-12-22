@@ -1,0 +1,58 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./BoardControlBar.stories";
+
+<Meta of={Stories} />
+
+# Board control bar
+
+<Canvas of={Stories.Try} />
+<Canvas of={Stories.Note} />
+<Canvas of={Stories.Start} />
+
+## Purpose
+
+- **Use when:** Under the review board: step, copy image, flip, and Try again.
+- **Use instead:** Step control in guided reviews.
+
+## Anatomy
+
+- Previous, move and note, next, flip, copy, action.
+
+## States
+
+- Action=Try shows the lime Try again; Note shows text.
+
+## Behaviour
+
+- The screen listens for the keys: arrows step, Home and End jump, F turns the board, C copies it.
+
+## Content
+
+- Note is one short line.
+
+## Accessibility
+
+- role="toolbar".
+
+## Tokens
+
+- **Colour & size:** `bg/signal`, `bg/surface`, `border/default`, `move/best/solid`, `radius/md`, `radius/xs`, `size/control/md`, `space/16`, `space/8`, `text/primary`, `text/secondary`
+- **Text:** Label/M, Mono/Notation
+- **Effects:** Elevation/1
+
+## Do and don’t
+
+- **Do:** Lime only when your move was not the best
+- **Don’t:** Show Try again on best moves
+
+## Code
+
+```tsx
+<BoardControlBar
+  position="19. Qg3"
+  action={{ label: "Try the best move", onSelect: tryIt }}
+  {...stepping}
+/>
+```
+
+<Controls />

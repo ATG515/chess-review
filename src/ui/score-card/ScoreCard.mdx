@@ -1,0 +1,57 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./ScoreCard.stories";
+
+<Meta of={Stories} />
+
+# Score card
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.NoRatings} />
+
+## Purpose
+
+- **Use when:** One player’s accuracy in a game. Always two side by side.
+
+## Anatomy
+
+- Side dot and name, accuracy, its label, rating, and the rating this game looked like.
+
+## States
+
+- Single state.
+
+## Behaviour
+
+- Static.
+
+## Content
+
+- One decimal.
+
+## Accessibility
+
+- Plain text, read in order.
+
+## Tokens
+
+- **Colour & size:** `bg/inset`, `radius/md`, `text/primary`, `text/secondary`
+- **Text:** Label/M, Numeral/S, Caption, Body/S
+
+## Do and don’t
+
+- **Do:** Your card first
+- **Don’t:** Colour the number
+
+## Code
+
+```tsx
+<ScoreCard
+  name="You"
+  side="white"
+  accuracy={75.8}
+  rating={1027}
+  playedLike={1211}
+/>
+```
+
+<Controls />

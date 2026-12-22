@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./GameGraph.stories";
+
+<Meta of={Stories} />
+
+# Game graph
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** The game graph at the top of both review tabs.
+- **Use instead:** Eval graph card on dashboards.
+
+## Anatomy
+
+- Win-chance area, key-moment markers, cursor.
+
+## States
+
+- None.
+
+## Behaviour
+
+- Press or drag anywhere to go to that move.
+- The marker slides to the current move. The drawing itself never redraws while stepping.
+
+## Content
+
+- Marks only for the moves that changed the game.
+
+## Accessibility
+
+- Slider with valuetext.
+
+## Tokens
+
+- **Colour & size:** `border/default`, `eval/black`, `eval/text-on-black`, `eval/text-on-white`, `eval/white`, `graph/midline`, `move/blunder/solid`, `move/great/solid`, `move/inaccuracy/solid`, `move/mistake/solid`, `radius/md`, `text/tertiary`
+- **Text:** Caption, Label/XS
+
+## Do and don’t
+
+- **Do:** White’s chance fills from the bottom, whichever side you played
+- **Don’t:** Add a legend
+
+## Code
+
+```tsx
+<GameGraph chances={chances} ply={ply} moments={moments} onSelect={goTo} />
+```
+
+<Controls />

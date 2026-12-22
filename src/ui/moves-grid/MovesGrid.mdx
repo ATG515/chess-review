@@ -1,0 +1,60 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./MovesGrid.stories";
+
+<Meta of={Stories} />
+
+# Moves grid
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Short} />
+
+## Purpose
+
+- **Use when:** Every move of a game beside the board, from 1280 px.
+- **Use instead:** Move strip on phones.
+
+## Anatomy
+
+- Rows of Grid move.
+- SAN, mark.
+
+## States
+
+- Default · Current
+
+## Behaviour
+
+- Press a move to put the board there. The list scrolls by itself to keep the current move in view, and never scrolls the page.
+
+## Content
+
+- Moves only. Mark what is worth a look, and leave ordinary moves plain.
+
+## Accessibility
+
+- A numbered list of buttons. The current one has `aria-current`. A marked move says its quality.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `border/subtle`, `text/tertiary`
+- **Text:** Mono/Notation S
+- **Colour & size:** `bg/ink`, `bg/surface`, `move/blunder/solid`, `radius/xs`, `text/on-ink`, `text/primary`
+
+## Do and don’t
+
+- **Do:** Give it a height, so it scrolls inside
+- **Don’t:** Mark every move
+
+## Code
+
+```tsx
+<MovesGrid
+  white="You"
+  black="sinafatai"
+  moves={moves}
+  ply={ply}
+  onSelect={goTo}
+/>
+```
+
+<Controls />

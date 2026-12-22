@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./CapturedPieces.stories";
+
+<Meta of={Stories} />
+
+# Captured pieces
+
+<Canvas of={Stories.Ahead} />
+<Canvas of={Stories.Behind} />
+
+## Purpose
+
+- **Use when:** Pieces each side has taken and the material balance.
+- **Use instead:** Nothing on mobile when space is tight.
+
+## Anatomy
+
+- Small Pieces grouped by type, "+n" balance.
+
+## States
+
+- None.
+
+## Behaviour
+
+- Updates with each capture.
+
+## Content
+
+- Balance only for the side ahead.
+
+## Accessibility
+
+- Summarised: "Captured: two pawns, a knight. Up 1".
+
+## Tokens
+
+- **Colour & size:** `radius/xs`, `space/6`, `text/secondary`
+- **Text:** Mono/Meta
+
+## Do and don’t
+
+- **Do:** Group by type
+- **Don’t:** Show both balances
+
+## Code
+
+```tsx
+<CapturedPieces fen={fen} side="white" />
+```
+
+<Controls />
