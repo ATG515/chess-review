@@ -47,3 +47,4 @@ export default function Play() {
     </Grid>
   );
 }
+Play.frame = "classic";

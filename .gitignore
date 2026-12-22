@@ -21,3 +21,4 @@ tsconfig.tsbuildinfo
 storybook-static
 public/catalogue
 .catalogue
+.storybook/storybook.lock

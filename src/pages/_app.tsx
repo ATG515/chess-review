@@ -1,19 +1,18 @@
-import "@fontsource/roboto/300.css";
-import "@fontsource/roboto/400.css";
-import "@fontsource/roboto/500.css";
-import "@fontsource/roboto/700.css";
-import { AppProps } from "next/app";
-import Layout from "@/sections/layout";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import "@/ui/styles.css";
+import type { AppProps } from "next/app";
+import { type AppPage, Frame } from "@/screens/frame";
+import { ToastProvider, TooltipProvider } from "@/ui";
 
-const queryClient = new QueryClient();
+type Props = AppProps & { Component: Partial<Pick<AppPage, "frame">> };
 
-export default function MyApp({ Component, pageProps }: AppProps) {
+export default function MyApp({ Component, pageProps }: Props) {
   return (
-    <QueryClientProvider client={queryClient}>
-      <Layout>
-        <Component {...pageProps} />
-      </Layout>
-    </QueryClientProvider>
+    <TooltipProvider>
+      <ToastProvider>
+        <Frame frame={Component.frame}>
+          <Component {...pageProps} />
+        </Frame>
+      </ToastProvider>
+    </TooltipProvider>
   );
 }

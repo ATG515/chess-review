@@ -180,3 +180,4 @@ export default function GameAnalysis() {
     </Grid>
   );
 }
+GameAnalysis.frame = "classic";

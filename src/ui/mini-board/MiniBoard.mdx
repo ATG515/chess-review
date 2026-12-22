@@ -1,0 +1,51 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./MiniBoard.stories";
+
+<Meta of={Stories} />
+
+# Mini board
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.FromBlacksSide} />
+
+## Purpose
+
+- **Use when:** Small static positions: game rows, openings, puzzle cards.
+- **Use instead:** Board for anything interactive.
+
+## Anatomy
+
+- Squares and pieces only, no coordinates.
+
+## States
+
+- None.
+
+## Behaviour
+
+- Static. Oriented to the side the player played.
+
+## Content
+
+- None.
+
+## Accessibility
+
+- Hidden from screen readers unless you give it a label. Give one when nothing beside it says what it shows.
+
+## Tokens
+
+- **Colour & size:** `radius/xs`, `square/dark`, `square/light`
+
+## Do and don’t
+
+- **Do:** Show the final or key position
+- **Don’t:** Add arrows
+
+## Code
+
+```tsx
+<MiniBoard fen={game.finalFen} orientation="black" />
+```
+
+<Controls />

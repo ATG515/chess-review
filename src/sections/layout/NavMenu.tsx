@@ -12,12 +12,16 @@ import {
 } from "@mui/material";
 
 const MenuOptions = [
-  { text: "Play", icon: "streamline:chess-pawn", href: "/play" },
-  { text: "Analysis", icon: "streamline:magnifying-glass-solid", href: "/" },
+  { text: "Play", icon: "streamline:chess-pawn", href: "/classic/play" },
+  {
+    text: "Analysis",
+    icon: "streamline:magnifying-glass-solid",
+    href: "/classic",
+  },
   {
     text: "Database",
     icon: "streamline:database",
-    href: "/database",
+    href: "/classic/database",
   },
 ];
 

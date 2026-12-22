@@ -189,6 +189,101 @@
   }
 }
 
+/* The board. Positions are in eighths, so everything scales with it. */
+@utility board-squares {
+  background-image: repeating-conic-gradient(
+    var(--c-board-square-dark) 0 25%,
+    var(--c-board-square-light) 0 50%
+  );
+  background-size: 25% 25%;
+  background-position: 0 0;
+  /* Keeps the browser from checking the rest of the page on each move. */
+  contain: layout style;
+}
+@utility board-piece {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12.5%;
+  height: 12.5%;
+  will-change: transform;
+  pointer-events: none;
+  transition: transform var(--motion-piece) var(--ease-standard);
+  &[data-dragging] {
+    z-index: 1;
+    transition: none;
+  }
+}
+@utility board-piece-taken {
+  animation: leave var(--motion-piece) var(--ease-exit) both;
+}
+/* Arrives after the piece has landed. */
+@utility land {
+  animation: land var(--motion-mark) var(--ease-standard) var(--motion-piece)
+    both;
+}
+@utility appear {
+  animation: appear var(--motion-mark) var(--ease-standard) both;
+}
+@utility hint-move {
+  background-image: radial-gradient(
+    circle,
+    var(--c-board-hint-move) 0 18%,
+    transparent 19%
+  );
+}
+@utility hint-capture {
+  background-image: radial-gradient(
+    circle,
+    transparent 0 58%,
+    var(--c-board-hint-capture) 59%
+  );
+}
+@utility ring-danger {
+  background-color: var(--c-status-danger-bg);
+  box-shadow:
+    inset 0 0 0 2px transparent,
+    inset 0 0 0 5px var(--c-status-danger);
+  border-radius: var(--radius-sm);
+}
+@utility ring-hint {
+  box-shadow: inset 0 0 0 4px var(--c-bg-signal);
+  border-radius: var(--radius-sm);
+}
+@utility badge-symbol {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 700;
+}
+@utility fit-icon {
+  & > svg {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* Clear of the bar at the foot of an iPhone's screen. */
+@utility above-home-bar {
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
 @utility toast-viewport {
   position: fixed;
   z-index: 30;

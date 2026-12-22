@@ -39,7 +39,7 @@ export function Dialog({
     >
       <Base.Portal>
         <Base.Backdrop className="fixed inset-0 z-10 bg-overlay fade" />
-        <Base.Viewport className="fixed inset-0 z-10 grid place-items-center overflow-y-auto p-16">
+        <Base.Viewport className="fixed inset-0 z-10 grid items-end justify-items-center overflow-y-auto p-12 tablet:items-center tablet:p-16">
           <Base.Popup className="flex w-full max-w-dialog flex-col gap-16 rounded-2xl bg-surface p-24 shadow-elevation-3 outline-none rise">
             <div className="flex items-center gap-12">
               <Base.Title className="flex-1 type-h3 text-primary">

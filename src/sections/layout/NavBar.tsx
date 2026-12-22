@@ -67,7 +67,7 @@ export default function NavBar({ darkMode, switchDarkMode }: Props) {
             height={32}
           />
 
-          <NavLink href="/">
+          <NavLink href="/classic">
             <Typography
               variant="h6"
               component="div"

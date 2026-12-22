@@ -231,6 +231,7 @@
   --font-numeral: "Doto", "Geist Mono Variable", monospace;
   --background-color-canvas: var(--c-bg-canvas);
   --background-color-surface: var(--c-bg-surface);
+  --border-color-surface: var(--c-bg-surface);
   --background-color-raised: var(--c-bg-raised);
   --background-color-inset: var(--c-bg-inset);
   --background-color-inset-strong: var(--c-bg-inset-strong);
@@ -240,6 +241,7 @@
   --background-color-pressed: var(--c-bg-pressed);
   --background-color-overlay: var(--c-bg-overlay);
   --background-color-signal: var(--c-bg-signal);
+  --text-color-signal: var(--c-bg-signal);
   --background-color-signal-hover: var(--c-bg-signal-hover);
   --background-color-signal-subtle: var(--c-bg-signal-subtle);
   --background-color-disabled: var(--c-bg-disabled);
@@ -358,6 +360,9 @@
   --container-empty: 25rem;
   --container-field: 20rem;
   --container-phone: 22.375rem;
+  --container-board: 37rem;
+  --container-popup: 35rem;
+  --container-settings: 45rem;
   --spacing-0: 0px;
   --spacing-2: 0.125rem;
   --spacing-4: 0.25rem;
