@@ -66,6 +66,11 @@ export const Default: Story = {
     await expect(canvas.getByText("6 games")).toBeInTheDocument();
     await expect(canvasElement.offsetHeight).toBe(height);
 
+    // Without a graph the room is the same.
+    await userEvent.click(canvas.getByRole("button", { name: /^Bullet/ }));
+    await expect(canvasElement.offsetHeight).toBe(height);
+    await userEvent.click(blitz);
+
     // One is always open.
     await userEvent.click(blitz);
     await expect(blitz).toHaveAttribute("aria-expanded", "true");

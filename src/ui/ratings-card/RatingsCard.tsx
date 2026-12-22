@@ -85,7 +85,7 @@ export function RatingsCard({ ratings, initialOpen }: RatingsCardProps) {
                 className="pb-28 transition-opacity motion-panel starting:opacity-0"
               >
                 {item.empty || !item.points.length ? (
-                  <div className="flex h-128 flex-col items-center justify-center gap-4 rounded-lg bg-inset p-16 text-center">
+                  <div className="mt-8 mb-1 flex h-128 flex-col items-center justify-center gap-4 rounded-lg bg-inset p-16 text-center">
                     <p className="type-title-m">{item.empty?.title}</p>
                     <p className="type-caption text-secondary">
                       {item.empty?.body}

@@ -56,11 +56,13 @@ const describeWith = (
   {
     checked = count,
     checks = DONE,
+    wasReading = false,
     change = {},
     measured = {},
   }: {
     checked?: number;
     checks?: GameChecksState;
+    wasReading?: boolean;
     change?: Partial<GameRecord>;
     measured?: Partial<GameMeasures>;
   } = {}
@@ -74,6 +76,7 @@ const describeWith = (
       games.slice(0, checked).map(({ id }) => [id, measure(id, measured)])
     ),
     checks,
+    wasReading,
     now: NOW,
   });
 };
@@ -109,6 +112,14 @@ describe("describeHome", () => {
   it("keeps the patterns on screen while a few new games are checked", () => {
     const view = describeWith(22, { checked: 20, checks: checking(20, 22) });
     expect(view.kind).toBe("patterns");
+  });
+
+  it("doesn't show the patterns before a big check is finished", () => {
+    const almost = { checked: 35, wasReading: true };
+    expect(describeWith(37, { ...almost, checks: checking(35, 37) }).kind).toBe(
+      "reading"
+    );
+    expect(describeWith(37, almost).kind).toBe("patterns");
   });
 
   it("asks for more games when there are fewer than ten", () => {
@@ -179,6 +190,7 @@ describe("describeHome", () => {
       games: [createGame(1), createGame(2)],
       measures: new Map(),
       checks: DONE,
+      wasReading: false,
       now: NOW,
     });
     expect(view.ratings.map(({ label }) => label)).toEqual([

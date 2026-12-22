@@ -44,6 +44,8 @@ export interface HomeData {
   games: GameRecord[];
   measures: ReadonlyMap<GameId, GameMeasures>;
   checks: GameChecksState;
+  /** Whether the last view was of games being read. */
+  wasReading: boolean;
   now: Date;
 }
 
@@ -68,7 +70,8 @@ export type HomeView = {
 const RECENT_GAMES = 4;
 
 export const describeHome = (data: HomeData): HomeView => {
-  const { username, profileRatings, games, measures, checks, now } = data;
+  const { username, profileRatings, games, measures, checks, wasReading, now } =
+    data;
   const stats = getHomeStats(games, measures);
   const played = games
     .filter((game) => countsInStatistics(game) && outcomeForUser(game))
@@ -93,7 +96,7 @@ export const describeHome = (data: HomeData): HomeView => {
     },
   };
 
-  if (isReading(stats, checks, played.length)) {
+  if (isReading(stats, checks, played.length, wasReading)) {
     return { ...base, kind: "reading", card: describeReading(checks) };
   }
   if (stats.status === "checking" || (!played.length && hasStopped(checks))) {
@@ -167,18 +170,19 @@ const hasStopped = ({ phase }: GameChecksState) =>
   phase === "not-answering" || phase === "failed";
 
 /**
- * The patterns wait while many games are still to be checked, so they don't
- * change under the player's eyes. The last few are added quietly instead. The
- * job checks the newest games first, so "Your last 20 games" is ready by then.
+ * The patterns wait for a big check to finish, so they don't change under the
+ * player's eyes. When only a few games are new, they are added quietly.
  */
 const isReading = (
   stats: HomeStats,
   checks: GameChecksState,
-  gamesPlayed: number
+  gamesPlayed: number,
+  wasReading: boolean
 ): boolean =>
   isRunning(checks) &&
   (gamesPlayed === 0 ||
     stats.status === "checking" ||
+    wasReading ||
     checks.toCheck - checks.checked >= GAMES_NEEDED);
 
 const describeReading = ({ collected, toCheck, checked }: GameChecksState) =>

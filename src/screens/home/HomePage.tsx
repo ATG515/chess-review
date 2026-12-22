@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import type { ChessAccount } from "@/core";
 import { routes } from "@/config/routes";
 import { gameChecks, useCurrentAccount, useGameChecks } from "../game-checks";
@@ -16,6 +16,7 @@ export function HomePage() {
   const { site, username } = account ?? {};
   const saved = useSavedGames(account);
   const checks = useGameChecks();
+  const [wasReading, setWasReading] = useState(false);
 
   useEffect(() => {
     if (ready && !username) void replace(routes.login);
@@ -35,8 +36,12 @@ export function HomePage() {
     checks: isSame(checks.account, account)
       ? checks
       : { phase: "idle", collected: 0, toCheck: 0, checked: 0 },
+    wasReading,
     now: new Date(),
   });
+  const isReading = view.kind === "reading";
+  if (isReading !== wasReading) setWasReading(isReading);
+
   return (
     <HomeScreen
       view={view}
