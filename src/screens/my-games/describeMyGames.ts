@@ -1,0 +1,295 @@
+import {
+  countsInStatistics,
+  type GameId,
+  type GameOutcome,
+  type GameRecord,
+  outcomeForUser,
+  type PlayerProfile,
+  type Side,
+  type TimeClass,
+} from "@/core";
+import { routes } from "@/config/routes";
+import { getMyGames, type TimeClassTab } from "@/lib/stats";
+import { describeDate, describeDay, describeTime } from "../game-words";
+import type { Filters } from "./filters";
+
+/** One row, in the words the screen shows. */
+export interface GameView {
+  id: GameId;
+  href: string;
+  fen: string;
+  side: Side;
+  result: GameOutcome;
+  accuracy?: number;
+  opponent: string;
+  opponentRating?: number;
+  isComputer: boolean;
+  opening?: string;
+  timeControl: string;
+  moves: number;
+  when: string;
+}
+
+export interface GroupView {
+  title: string;
+  note: string;
+  games: GameView[];
+}
+
+export type EmptyView = {
+  title: string;
+  accent: string;
+  body: string;
+  action: { label: string } & ({ filters: Filters } | { href: string });
+};
+
+export interface MyGamesView {
+  tabs: { value: TimeClassTab; label: string; count: number }[];
+  /** The month shown, or "all". */
+  month: string;
+  monthLabel: string;
+  shortMonthLabel: string;
+  months: { value: string; label: string }[];
+  form: {
+    won: number;
+    drawn: number;
+    lost: number;
+    /** Oldest first. */
+    recent: GameOutcome[];
+  };
+  /** Shown instead of the form when this tab has no games. */
+  rating?: { value: number; label: string; lastPlayed?: string };
+  groups: GroupView[];
+  empty?: EmptyView;
+}
+
+export interface MyGamesInput {
+  games: GameRecord[];
+  /** Missing for games that aren't checked. */
+  accuracies: ReadonlyMap<GameId, number>;
+  ratings?: PlayerProfile["ratings"];
+  filters: Filters;
+  now: Date;
+}
+
+const TAB_NAMES: Record<TimeClassTab, string> = {
+  all: "All",
+  blitz: "Blitz",
+  bullet: "Bullet",
+  rapid: "Rapid",
+};
+
+const TIME_CLASSES: Record<TimeClass, string> = {
+  bullet: "Bullet",
+  blitz: "Blitz",
+  rapid: "Rapid",
+  classical: "Long",
+  daily: "Daily",
+  untimed: "No clock",
+};
+
+const OUTCOMES: Record<GameOutcome, string> = {
+  win: "won",
+  draw: "drawn",
+  loss: "lost",
+};
+
+/** The menu has room for these. Older games are under "All months". */
+const MONTHS_IN_MENU = 7;
+const DOTS = 10;
+
+export const describeMyGames = ({
+  games,
+  accuracies,
+  ratings,
+  filters,
+  now,
+}: MyGamesInput): MyGamesView => {
+  const { tab, outcome, search } = filters;
+  const { months } = getMyGames(games, { tab: "all" });
+  const month = filters.month ?? months[0] ?? "all";
+  const found = getMyGames(games, {
+    ...filters,
+    month: month === "all" ? undefined : month,
+  });
+  // The same tab and month with nothing narrowed, for the dots and the count.
+  const shown = getMyGames(games, {
+    tab,
+    month: month === "all" ? undefined : month,
+  }).days.flatMap((day) => day.games);
+
+  const toView = (game: GameRecord, when: string) =>
+    describeGame(game, when, accuracies.get(game.id));
+  const { opening, totals } = found.matches;
+  const count = totals.win + totals.draw + totals.loss;
+
+  const groups: GroupView[] =
+    opening && count
+      ? [
+          {
+            title: opening,
+            note: `${countGames(count)}${outcome ? ` ${OUTCOMES[outcome]}` : ""}`,
+            games: found.days.flatMap((day) =>
+              day.games.map((game) =>
+                toView(game, capital(describeDay(game.endedAt, now)))
+              )
+            ),
+          },
+        ]
+      : found.days.map((day) => ({
+          title: capital(describeDay(day.games[0].endedAt, now)),
+          note: countGames(day.games.length),
+          games: day.games.map((game) =>
+            toView(game, describeTime(game.endedAt))
+          ),
+        }));
+
+  const toCheck = shown.filter(countsInStatistics);
+  const checked = toCheck.filter(({ id }) => accuracies.has(id)).length;
+  if (groups[0] && !search && !outcome && checked < toCheck.length) {
+    groups[0].note = `${checked} of ${toCheck.length} checked`;
+  }
+
+  return {
+    tabs: (["all", "blitz", "bullet", "rapid"] as const).map((value) => ({
+      value,
+      label: TAB_NAMES[value],
+      count: found.tabs[value],
+    })),
+    month,
+    monthLabel: nameMonth(month, "long"),
+    shortMonthLabel: nameMonth(month, "short"),
+    months: [...months.slice(0, MONTHS_IN_MENU), "all"].map((value) => ({
+      value,
+      label: nameMonth(value, "long"),
+    })),
+    form: {
+      won: found.totals.win,
+      drawn: found.totals.draw,
+      lost: found.totals.loss,
+      recent: shown
+        .slice(0, DOTS)
+        .flatMap((game) => outcomeForUser(game) ?? [])
+        .reverse(),
+    },
+    rating: shown.length ? undefined : describeRating(tab, ratings, now),
+    groups,
+    empty: count
+      ? undefined
+      : describeEmpty(filters, month, found.tabs, shown.length > 0),
+  };
+};
+
+const describeGame = (
+  game: GameRecord,
+  when: string,
+  accuracy?: number
+): GameView => {
+  const side = game.userSide ?? "white";
+  const opponent = side === "white" ? game.black : game.white;
+  return {
+    id: game.id,
+    href: routes.game(game.id),
+    fen: game.finalFen,
+    side,
+    result: outcomeForUser(game) ?? "draw",
+    accuracy,
+    opponent: game.computer ? "Computer" : opponent.name,
+    opponentRating: game.computer?.approximateRating ?? opponent.rating,
+    isComputer: game.source === "computer",
+    opening: game.opening?.family,
+    timeControl: TIME_CLASSES[game.timeClass],
+    moves: Math.ceil(game.moves.length / 2),
+    when,
+  };
+};
+
+const describeRating = (
+  tab: TimeClassTab,
+  ratings: PlayerProfile["ratings"] | undefined,
+  now: Date
+): MyGamesView["rating"] => {
+  const found = tab === "all" ? undefined : ratings?.[tab];
+  if (!found) return undefined;
+  const { rating, lastPlayedAt } = found;
+  const year = lastPlayedAt && new Date(lastPlayedAt).getFullYear();
+  return {
+    value: rating,
+    label: `${tab} rating`,
+    lastPlayed: lastPlayedAt
+      ? year === now.getFullYear()
+        ? `Last played on ${describeDate(lastPlayedAt, now)}`
+        : `Last played in ${year}`
+      : undefined,
+  };
+};
+
+const describeEmpty = (
+  filters: Filters,
+  month: string,
+  tabs: Record<TimeClassTab, number>,
+  hasGames: boolean
+): EmptyView => {
+  const { tab, outcome, search } = filters;
+  const when = month === "all" ? "yet." : "this month.";
+
+  if (hasGames && search) {
+    return {
+      title: outcome ? `No games ${OUTCOMES[outcome]} with` : "No games with",
+      accent: `${search}.`,
+      body: "Check the spelling, or pick another month.",
+      action: outcome
+        ? {
+            label: "Clear filters",
+            filters: { ...filters, search: undefined, outcome: undefined },
+          }
+        : { label: "Clear search", filters: { ...filters, search: undefined } },
+    };
+  }
+  if (hasGames && outcome) {
+    return {
+      title: `No games ${OUTCOMES[outcome]}`,
+      accent: when,
+      body: "The other results are still here.",
+      action: {
+        label: "Show all games",
+        filters: { ...filters, outcome: undefined },
+      },
+    };
+  }
+  const other = (["blitz", "rapid", "bullet"] as const).find(
+    (option) => tabs[option]
+  );
+  if (tab !== "all" && tabs.all) {
+    return {
+      title: `No ${tab} games`,
+      accent: when,
+      body: "Pick another month, or look at your other games.",
+      action: {
+        label: other ? `See ${other} games` : "See all games",
+        filters: { tab: other ?? "all", month: filters.month },
+      },
+    };
+  }
+  return {
+    title: "No games",
+    accent: when,
+    body: "Play one here, or on your chess site, and it will show up.",
+    action: { label: "Play the computer", href: routes.play },
+  };
+};
+
+const countGames = (count: number) =>
+  `${count} ${count === 1 ? "game" : "games"}`;
+
+const capital = (text: string) => text[0].toUpperCase() + text.slice(1);
+
+const nameMonth = (month: string, length: "long" | "short"): string => {
+  if (month === "all") return "All months";
+  const [year, number] = month.split("-").map(Number);
+  const name = new Date(year, number - 1).toLocaleDateString("en-GB", {
+    month: length,
+  });
+  // Some browsers write "Sept".
+  return `${length === "short" ? name.slice(0, 3) : name} ${year}`;
+};

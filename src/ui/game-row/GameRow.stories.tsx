@@ -57,6 +57,15 @@ export const Checking: Story = {
   },
 };
 
+export const AgainstTheComputer: Story = {
+  args: {
+    opponent: "Computer",
+    opponentRating: 1040,
+    isComputer: true,
+    timeControl: "No clock",
+  },
+};
+
 export const UnderHeadings: Story = {
   render: (args) => (
     <>

@@ -18,8 +18,10 @@ export interface GameRowProps {
   accuracy?: number;
   opponent: string;
   opponentRating?: number;
+  /** Adds a small chip drawing after the name. */
+  isComputer?: boolean;
   opening?: string;
-  /** "Blitz" */
+  /** "Blitz", or "No clock". */
   timeControl: string;
   moves: number;
   /** "9:39 pm" under a day, or "17 Dec" under any other heading. */
@@ -43,6 +45,7 @@ export const GameRow = memo(function GameRow({
   accuracy,
   opponent,
   opponentRating,
+  isComputer = false,
   opening,
   timeControl,
   moves,
@@ -120,6 +123,11 @@ export const GameRow = memo(function GameRow({
           {opponentRating !== undefined && (
             <span className="type-mono-meta text-tertiary">
               {opponentRating}
+            </span>
+          )}
+          {isComputer && (
+            <span className="self-center text-primary">
+              <Icon name="engine" size={16} />
             </span>
           )}
         </span>
