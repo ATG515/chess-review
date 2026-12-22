@@ -1,0 +1,196 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { Chess } from "chess.js";
+import { useState } from "react";
+import { expect, fn, userEvent, waitFor } from "storybook/test";
+import { IconButton } from "../icon-button/IconButton";
+import { Board, type BoardMove, type Square } from "./Board";
+
+const meta = {
+  title: "Chess/Board",
+  component: Board,
+  args: {
+    fen: "r5k1/ppp2pp1/3p1q1p/P2P4/6b1/3B1NQ1/P1P3PP/R5K1 b - - 1 19",
+    label: "Board after 19. Qg3, White at the bottom",
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-board">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof Board>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+/** A blunder, with what it allows. */
+export const Review: Story = {
+  args: {
+    lastMove: { from: "e1", to: "g3" },
+    quality: "blunder",
+    arrows: [{ from: "f6", to: "a1", kind: "threat" }],
+    rings: [{ square: "a1", kind: "danger" }],
+  },
+};
+
+export const BlackAtTheBottom: Story = {
+  args: {
+    orientation: "black",
+    label: "Board after 19. Qg3, Black at the bottom",
+    arrows: [{ from: "f6", to: "a1", kind: "best" }],
+  },
+};
+
+const OPERA =
+  "e4 e5 Nf3 d6 d4 Bg4 dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6 Qb3 Qe7 Nc3 c6 Bg5 b5 Nxb5 cxb5 Bxb5+ Nbd7 O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7 Qb8+ Nxb8 Rd8#".split(
+    " "
+  );
+const game = new Chess();
+const POSITIONS = [
+  { fen: game.fen(), lastMove: undefined },
+  ...OPERA.map((san) => {
+    const { from, to } = game.move(san);
+    return { fen: game.fen(), lastMove: { from, to } };
+  }),
+];
+
+/** Hold the arrow keys down: the pieces should never jump or lag behind. */
+export const StepThroughAGame: Story = {
+  render: function Example(args) {
+    const [ply, setPly] = useState(0);
+    const go = (step: number) =>
+      setPly((now) => Math.min(Math.max(now + step, 0), POSITIONS.length - 1));
+    return (
+      <div
+        className="flex flex-col items-center gap-16"
+        onKeyDown={(event) => {
+          if (event.key === "ArrowRight") go(1);
+          if (event.key === "ArrowLeft") go(-1);
+        }}
+      >
+        <Board {...args} {...POSITIONS[ply]} label={`Board after ply ${ply}`} />
+        <div className="flex gap-8">
+          <IconButton
+            icon="chevron-left"
+            label="Previous move"
+            shortcut="←"
+            disabled={ply === 0}
+            onClick={() => go(-1)}
+          />
+          <IconButton
+            icon="chevron-right"
+            label="Next move"
+            shortcut="→"
+            disabled={ply === POSITIONS.length - 1}
+            onClick={() => go(1)}
+          />
+        </div>
+      </div>
+    );
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const next = canvas.getByRole("button", { name: "Next move" });
+    for (let i = 0; i < 33; i++) await userEvent.click(next);
+    await waitFor(() =>
+      expect(
+        canvasElement.querySelector<HTMLElement>('[data-piece="d8"] img')
+      ).toHaveAttribute("src", "/piece/cburnett/wR.svg")
+    );
+  },
+};
+
+const legalMovesOf = (chess: Chess) => {
+  const moves = new Map<Square, Square[]>();
+  for (const { from, to } of chess.moves({ verbose: true })) {
+    moves.set(from, [...(moves.get(from) ?? []), to]);
+  }
+  return moves;
+};
+
+/** Drag a piece, press two squares, or use the arrow keys and Enter. */
+export const Playable: Story = {
+  args: { onMove: fn(), label: "Your board" },
+  render: function Example({ onMove, ...args }) {
+    const [chess] = useState(() => new Chess());
+    const [fen, setFen] = useState(chess.fen());
+    const [lastMove, setLastMove] = useState<BoardMove>();
+    return (
+      <Board
+        {...args}
+        fen={fen}
+        lastMove={lastMove}
+        legalMoves={legalMovesOf(chess)}
+        onMove={(move) => {
+          onMove?.(move);
+          chess.move({ ...move, promotion: move.promotion?.[0] });
+          setFen(chess.fen());
+          setLastMove(move);
+        }}
+      />
+    );
+  },
+  play: async ({ args, canvas }) => {
+    // By pressing two squares.
+    await userEvent.click(
+      canvas.getByRole("gridcell", { name: "e2, white pawn" })
+    );
+    await userEvent.click(
+      canvas.getByRole("gridcell", { name: "e4, can move here" })
+    );
+    await expect(args.onMove).toHaveBeenLastCalledWith({
+      from: "e2",
+      to: "e4",
+    });
+
+    // With the keyboard.
+    canvas.getByRole("gridcell", { name: "e7, black pawn" }).focus();
+    await userEvent.keyboard("{Enter}{ArrowDown}{ArrowDown}{Enter}");
+    await expect(args.onMove).toHaveBeenLastCalledWith({
+      from: "e7",
+      to: "e5",
+    });
+
+    // By dragging.
+    const from = canvas.getByRole("gridcell", { name: "g1, white knight" });
+    const to = canvas.getByRole("gridcell", { name: "f3" });
+    const middle = (element: HTMLElement) => {
+      const box = element.getBoundingClientRect();
+      return {
+        clientX: box.left + box.width / 2,
+        clientY: box.top + box.height / 2,
+      };
+    };
+    await userEvent.pointer([
+      { keys: "[MouseLeft>]", target: from, coords: middle(from) },
+      { target: to, coords: middle(to) },
+      { keys: "[/MouseLeft]", target: to, coords: middle(to) },
+    ]);
+    await expect(args.onMove).toHaveBeenLastCalledWith({
+      from: "g1",
+      to: "f3",
+    });
+  },
+};
+
+export const Promotion: Story = {
+  args: {
+    fen: "8/P3k3/8/8/8/8/8/4K3 w - - 0 1",
+    label: "Your board",
+    legalMoves: new Map<Square, Square[]>([["a7", ["a8"]]]),
+    onMove: fn(),
+  },
+  play: async ({ args, canvas }) => {
+    await userEvent.click(
+      canvas.getByRole("gridcell", { name: "a7, white pawn" })
+    );
+    await userEvent.click(
+      canvas.getByRole("gridcell", { name: "a8, can move here" })
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Knight" }));
+    await expect(args.onMove).toHaveBeenCalledWith({
+      from: "a7",
+      to: "a8",
+      promotion: "knight",
+    });
+  },
+};

@@ -6,3 +6,4 @@ storybook-static
 src/data/openings.ts
 public/catalogue
 .catalogue
+.storybook/storybook.lock

@@ -1,0 +1,69 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Board.stories";
+
+<Meta of={Stories} />
+
+# Board
+
+<Canvas of={Stories.Review} />
+<Canvas of={Stories.StepThroughAGame} />
+<Canvas of={Stories.Playable} />
+<Canvas of={Stories.BlackAtTheBottom} />
+<Canvas of={Stories.Promotion} />
+
+## Purpose
+
+- **Use when:** The main board on review, analysis, play and puzzles.
+- **Use instead:** Mini board for thumbnails.
+
+## Anatomy
+
+- Squares, coordinates, pieces, arrows, Classification badge on the destination square.
+
+## States
+
+- For looking at: leave `legalMoves` out.
+- For playing: pass `legalMoves` and `onMove`. A picked-up piece shows where it can go.
+
+## Behaviour
+
+- Largest square that fits; never scrolls. Arrows: best in `arrow/best`, alternatives in `arrow/alt`. Flip with F.
+- Pieces slide with `motion/piece`. A new move starts from wherever the piece is, so stepping fast never waits.
+- A dropped piece settles into its square. A move that isn’t allowed slides back.
+- The mark on the last move arrives after the piece lands.
+- When a pawn reaches the end, a picker opens over it with the queen first.
+
+## Content
+
+- None.
+
+## Accessibility
+
+- When playing: a grid with one stop for the Tab key. Arrow keys walk the squares, Enter picks up and puts down. Each square says its name, its piece and whether the piece can move there.
+- When only looking: an image with the label you give it. Say the last move in the label.
+
+## Tokens
+
+- **Colour & size:** `arrow/alt`, `arrow/best`, `coord/on-dark`, `coord/on-light`, `radius/sm`, `square/dark`, `square/light`
+- **Text:** Mono/Notation S
+
+## Do and don’t
+
+- **Do:** Keep it at least 560 px on desktop
+- **Don’t:** Put panels over the board
+- **Do:** Read the squares’ colours from the board setting, never a fixed colour
+- **Don’t:** Animate the pieces from a script
+
+## Code
+
+```tsx
+<Board
+  fen={fen}
+  label="Board after 19. Qg3, White at the bottom"
+  lastMove={{ from: "e1", to: "g3" }}
+  quality="blunder"
+  arrows={[{ from: "f6", to: "a1", kind: "threat" }]}
+/>
+```
+
+<Controls />

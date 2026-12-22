@@ -30,7 +30,9 @@ export function SidebarItem({
         active ? "bg-ink text-on-ink" : "text-primary wash"
       )}
     >
-      <Icon name={icon} />
+      <span className={active ? "text-signal" : undefined}>
+        <Icon name={icon} />
+      </span>
       {!collapsed && label}
     </Link>
   );

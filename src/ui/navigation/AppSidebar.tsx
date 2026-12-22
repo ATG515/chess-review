@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { APP } from "@/config/app";
 import { cx } from "../lib/cx";
@@ -14,6 +15,8 @@ export interface AppSidebarProps {
   account?: Account;
   /** Switch account, settings, sign out. */
   accountItems?: MenuEntry[];
+  /** A card above the account, such as "Save your progress". Hidden when collapsed. */
+  notice?: ReactNode;
 }
 
 export function AppSidebar({
@@ -21,6 +24,7 @@ export function AppSidebar({
   collapsed = false,
   account,
   accountItems = [],
+  notice,
 }: AppSidebarProps) {
   return (
     <nav
@@ -53,6 +57,7 @@ export function AppSidebar({
           </li>
         ))}
       </ul>
+      {!collapsed && notice}
       {account && (
         <div className={collapsed ? "grid place-items-center" : undefined}>
           <AccountMenu

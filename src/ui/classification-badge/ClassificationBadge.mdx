@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./ClassificationBadge.stories";
+
+<Meta of={Stories} />
+
+# Classification badge
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.All} />
+
+## Purpose
+
+- **Use when:** Judging one move: on the destination square, in the move list, in recaps.
+- **Use instead:** Status pill for games; Tag for categories.
+
+## Anatomy
+
+- Round mark (`radius/round`) with glyph, Classification solid colour.
+
+## States
+
+- Ten kinds of move, four sizes.
+
+## Behaviour
+
+- Appears with `motion/mark` after the piece lands.
+
+## Content
+
+- !! Brilliant, ! Great, ★ Best, thumbs up Excellent, ✓ Good, ?! Inaccuracy, ? Mistake, ?? Blunder, → Forced, book Book.
+
+## Accessibility
+
+- Symbol and colour together, never colour alone.
+- Set `announced` when its name isn’t written beside it.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `move/best/solid`, `move/best/tint`, `move/blunder/on`, `move/blunder/solid`, `move/blunder/tint`, `move/book/solid`, `move/book/tint`, `move/brilliant/on`, `move/brilliant/solid`, `move/brilliant/tint`, `move/excellent/solid`, `move/excellent/tint`, `move/forced/solid`, `move/forced/tint`, `move/good/solid`, `move/good/tint`, `move/great/on`, `move/great/solid`, `move/great/tint`, `move/inaccuracy/on`, `move/inaccuracy/solid`, `move/inaccuracy/tint`, `move/mistake/on`, `move/mistake/solid`, `move/mistake/tint`, `radius/round`, `radius/xs`, `space/0`, `space/4`, `space/6`, `text/primary`
+- **Text:** Label/XS
+
+## Do and don’t
+
+- **Do:** Badge only moves worth stopping at in lists
+- **Don’t:** Recolour classes
+
+## Code
+
+```tsx
+<ClassificationBadge quality="blunder" size="chip" />
+```
+
+<Controls />

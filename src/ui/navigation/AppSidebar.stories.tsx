@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, fn, screen, userEvent } from "storybook/test";
+import { expect, fn, screen, userEvent, waitFor } from "storybook/test";
 import { AppSidebar } from "./AppSidebar";
 
 const meta = {
@@ -40,6 +40,9 @@ export const Default: Story = {
       await screen.findByRole("menuitem", { name: "Sign out" })
     ).toBeInTheDocument();
     await userEvent.keyboard("{Escape}");
+    await waitFor(() =>
+      expect(screen.queryByRole("menu")).not.toBeInTheDocument()
+    );
   },
 };
 
