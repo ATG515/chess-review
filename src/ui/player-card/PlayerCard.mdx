@@ -1,0 +1,57 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./PlayerCard.stories";
+
+<Meta of={Stories} />
+
+# Player card
+
+<Canvas of={Stories.WithRatings} />
+<Canvas of={Stories.WithNote} />
+<Canvas of={Stories.NameOnly} />
+
+## Purpose
+
+- **Use when:** Asking “Is this you?” after finding an account.
+- **Use instead:** Settings row for an account that is already linked.
+
+## Anatomy
+
+- Avatar, name, site, a line, then ratings or a note.
+
+## States
+
+- With ratings · With a note · Name only
+
+## Behaviour
+
+- A long name is cut with an ellipsis.
+
+## Content
+
+- The name exactly as the site writes it. The note says what to do next.
+
+## Accessibility
+
+- A named region. Ratings are a description list.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `border/subtle`, `text/primary`, `text/secondary`, `radius/2xl`, `space/24`
+- **Text:** H3, Body/S, Body/M, Numeral/XS
+
+## Do and don’t
+
+- **Do:** Show at most three ratings
+- **Don’t:** Show a rating the player never earned
+
+## Code
+
+```tsx
+<PlayerCard
+  username="ATG_515"
+  site="Chess.com"
+  ratings={[{ label: "Rapid", rating: 1036 }]}
+/>
+```
+
+<Controls />

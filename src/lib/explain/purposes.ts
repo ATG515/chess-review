@@ -164,7 +164,7 @@ const findDefence = (move: Move): Reason | undefined => {
     isSafe &&
     (gainFromTaking(move.before, move.from, enemy) ?? 0) >= 1
   ) {
-    return { kind: "escapes", piece: pieceAt(move.before, move.from)! };
+    return { kind: "escapes", piece: pieceAt(move.after, move.to)! };
   }
 
   const saved = piecesOf(move.after, move.color)

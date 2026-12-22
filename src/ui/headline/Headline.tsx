@@ -1,0 +1,62 @@
+import { cx } from "../lib/cx";
+
+export interface HeadlineProps {
+  /** The plain line: "What’s your". */
+  first: string;
+  /** The line that carries the feeling, in the italic accent: "username?" */
+  second: string;
+  /**
+   * "page" fills an empty page. "screen" heads a screen full of cards, in one
+   * line on a computer. "popup" is for a card that asks something.
+   */
+  size?: "page" | "screen" | "popup";
+  align?: "left" | "center";
+  /** The surface behind it. */
+  on?: "light" | "signal" | "ink";
+}
+
+const SIZE = {
+  page: { first: "type-display-l", second: "type-accent-l" },
+  screen: { first: "type-h2 tablet:type-h1", second: "type-accent-m" },
+  // The same size on phones, where the usual H2 is smaller.
+  popup: { first: "type-h2 max-tablet:type-h1", second: "type-accent-s" },
+};
+
+export function Headline({
+  first,
+  second,
+  size = "page",
+  align = "left",
+  on = "light",
+}: HeadlineProps) {
+  const Tag = size === "popup" ? "h2" : "h1";
+  return (
+    // The accent is lime in the dark values, which is what black needs.
+    <Tag
+      data-theme={on === "ink" ? "dark" : undefined}
+      className={cx(
+        "flex flex-col",
+        size === "screen" &&
+          "desktop:flex-row desktop:flex-wrap desktop:items-baseline desktop:gap-x-8",
+        align === "center" && "text-center"
+      )}
+    >
+      <span
+        className={cx(
+          SIZE[size].first,
+          on === "signal" ? "text-on-signal" : "text-primary"
+        )}
+      >
+        {first}{" "}
+      </span>
+      <span
+        className={cx(
+          SIZE[size].second,
+          on === "signal" ? "text-on-signal" : "text-accent"
+        )}
+      >
+        {second}
+      </span>
+    </Tag>
+  );
+}

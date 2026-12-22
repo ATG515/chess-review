@@ -1,0 +1,60 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./SettingsList.stories";
+
+<Meta of={Stories} />
+
+# Settings list
+
+<Canvas of={Stories.Accounts} />
+<Canvas of={Stories.LogIn} />
+<Canvas of={Stories.Danger} />
+
+## Purpose
+
+- **Use when:** Settings: a titled card of rows, each with one action.
+- **Use instead:** Menu for actions on one thing.
+
+## Anatomy
+
+- SettingsSection holds SettingsRow. A row has a lead, a title, an optional detail and one small button.
+
+## States
+
+- The lead is a player, an icon or a letter.
+
+## Behaviour
+
+- Long names and addresses are cut with an ellipsis. The button never shrinks.
+
+## Content
+
+- The title is the thing, the button is the action: “Google”, “Log out”.
+
+## Accessibility
+
+- A heading and a list. The lead is decoration.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `bg/inset`, `border/subtle`, `text/primary`, `text/secondary`, `radius/2xl`, `radius/lg`
+- **Text:** Title/L, Title/M, Body/S, Label/M
+
+## Do and don’t
+
+- **Do:** Ask first when the action deletes something
+- **Don’t:** Put two buttons in a row
+
+## Code
+
+```tsx
+<SettingsSection title="Log in">
+  <SettingsRow
+    lead={{ letter: "G" }}
+    title="Google"
+    detail="you@example.com"
+    action={<Button size="small" label="Log out" />}
+  />
+</SettingsSection>
+```
+
+<Controls />

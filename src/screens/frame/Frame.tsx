@@ -2,6 +2,8 @@ import type { NextPage } from "next";
 import dynamic from "next/dynamic";
 import type { ReactNode } from "react";
 import { AppShell, type Destination } from "@/ui";
+import { useAccountMenu, useLogOut } from "../account";
+import { SaveProgressPrompt } from "../save-progress";
 
 export interface PageFrame {
   /** The screen's name, for the browser's tab. */
@@ -32,5 +34,23 @@ export function Frame({
 }) {
   if (frame === "classic") return <Classic>{children}</Classic>;
   if (!frame) return children;
-  return <AppShell {...frame}>{children}</AppShell>;
+  return <WithAccount frame={frame}>{children}</WithAccount>;
+}
+
+/** Fills in who is using the app. */
+function WithAccount({
+  frame,
+  children,
+}: {
+  frame: PageFrame;
+  children: ReactNode;
+}) {
+  const { logOut, dialog } = useLogOut();
+  const menu = useAccountMenu(logOut);
+  return (
+    <AppShell {...frame} {...menu} notice={<SaveProgressPrompt />}>
+      {children}
+      {dialog}
+    </AppShell>
+  );
 }
