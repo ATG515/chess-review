@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import {
+  type ChessAccount,
   countsInStatistics,
   type GameId,
   type GameRecord,
@@ -23,8 +24,9 @@ import type {
   Stage,
 } from "@/ui";
 import { routes } from "@/config/routes";
+import type { GameChecksState } from "../game-checks";
 import { describeDay, describeEnding, describeTime } from "../game-words";
-import type { ChecksState } from "./checks";
+import { SITES } from "../sites";
 import {
   describeFlow,
   describeLastGames,
@@ -36,12 +38,14 @@ import { HEADLINES, type HeadlineWords } from "./headlines";
 
 export interface HomeData {
   username: string;
-  site: "chesscom" | "lichess";
+  site: ChessAccount["site"];
   profileRatings?: PlayerProfile["ratings"];
   /** In any order. */
   games: GameRecord[];
   measures: ReadonlyMap<GameId, GameMeasures>;
-  checks: ChecksState;
+  checks: GameChecksState;
+  /** Whether the last view was of games being read. */
+  wasReading: boolean;
   now: Date;
 }
 
@@ -53,7 +57,7 @@ export type HomeView = {
   recent: { title: string; games: RecentGame[] };
 } & (
   | { kind: "reading"; card: ComponentProps<typeof ReadingCard> }
-  | { kind: "stopped"; title: string; body: string }
+  | { kind: "stopped"; title: string; body: string; retryAt?: number }
   | { kind: "too-few"; card: ComponentProps<typeof GamesSoFarCard> }
   | {
       kind: "patterns";
@@ -66,7 +70,8 @@ export type HomeView = {
 const RECENT_GAMES = 4;
 
 export const describeHome = (data: HomeData): HomeView => {
-  const { username, profileRatings, games, measures, checks, now } = data;
+  const { username, profileRatings, games, measures, checks, wasReading, now } =
+    data;
   const stats = getHomeStats(games, measures);
   const played = games
     .filter((game) => countsInStatistics(game) && outcomeForUser(game))
@@ -91,7 +96,7 @@ export const describeHome = (data: HomeData): HomeView => {
     },
   };
 
-  if (isReading(stats, checks, played.length)) {
+  if (isReading(stats, checks, played.length, wasReading)) {
     return { ...base, kind: "reading", card: describeReading(checks) };
   }
   if (stats.status === "checking" || (!played.length && hasStopped(checks))) {
@@ -155,30 +160,32 @@ const COUNTS = [
   "Nine",
 ];
 
-const isRunning = ({ phase }: ChecksState) =>
+const isRunning = ({ phase }: GameChecksState) =>
   phase === "idle" ||
   phase === "collecting" ||
   phase === "checking" ||
   phase === "finishing";
 
-const hasStopped = ({ phase }: ChecksState) =>
+const hasStopped = ({ phase }: GameChecksState) =>
   phase === "not-answering" || phase === "failed";
 
 /**
- * The patterns wait for a big first check, so they don't change under the
- * player's eyes. A few new games are added to them quietly instead.
+ * The patterns wait for a big check to finish, so they don't change under the
+ * player's eyes. When only a few games are new, they are added quietly.
  */
 const isReading = (
   stats: HomeStats,
-  checks: ChecksState,
-  gamesPlayed: number
+  checks: GameChecksState,
+  gamesPlayed: number,
+  wasReading: boolean
 ): boolean =>
   isRunning(checks) &&
   (gamesPlayed === 0 ||
     stats.status === "checking" ||
-    (checks.phase !== "collecting" && checks.toCheck >= GAMES_NEEDED));
+    wasReading ||
+    checks.toCheck - checks.checked >= GAMES_NEEDED);
 
-const describeReading = ({ collected, toCheck, checked }: ChecksState) =>
+const describeReading = ({ collected, toCheck, checked }: GameChecksState) =>
   toCheck
     ? {
         title: "Reading your games",
@@ -192,21 +199,17 @@ const describeReading = ({ collected, toCheck, checked }: ChecksState) =>
         caption: collected === 1 ? "game found" : "games found",
       };
 
-const describeStop = ({ site, checks, now }: HomeData) => {
+const describeStop = ({ site, checks }: HomeData) => {
   if (checks.phase !== "not-answering") {
     return {
       title: "Your games aren’t checked yet.",
       body: "Something stopped the check. The games already checked are kept.",
     };
   }
-  const name = site === "chesscom" ? "Chess.com" : "Lichess";
-  const retryAt = checks.retryAt ?? 0;
   return {
-    title: `${name} isn’t answering.`,
-    body:
-      retryAt > now.getTime()
-        ? `You can try again after ${describeTime(new Date(retryAt).toISOString())}.`
-        : "Try again in a moment.",
+    title: `${SITES[site].name} isn’t answering.`,
+    body: "Try again when you like.",
+    retryAt: checks.retryAt,
   };
 };
 

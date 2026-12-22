@@ -8,8 +8,6 @@ const nextConfig: NextConfig = {
   },
   // The design system's catalogue, built by "npm run vercel-build".
   redirects: async () => [
-    // Until the new Home is ready.
-    { source: "/", destination: "/classic", permanent: false },
     {
       source: "/catalogue",
       destination: "/catalogue/index.html",
