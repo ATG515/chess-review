@@ -237,6 +237,13 @@ describe("the top lines", () => {
     );
   });
 
+  it("marks where a piece in danger went, not where it was", () => {
+    // 19. Nd2, away from the bishop on g4.
+    const { text, squares } = explainLineStep(game, QG3, 1, 0);
+    expect(text).toBe("Your knight gets out of danger.");
+    expect(squares).toEqual(["d2"]);
+  });
+
   it("ends a line by saying how the game stands", () => {
     const { moves } = game.analysis.positions[QG3 - 1].lines[0];
     expect(explainLineStep(game, QG3, 0, moves.length - 1).text).toBe(
