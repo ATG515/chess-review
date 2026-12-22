@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./GameDots.stories";
+
+<Meta of={Stories} />
+
+# Game dots
+
+<Canvas of={Stories.Checking} />
+<Canvas of={Stories.Collecting} />
+<Canvas of={Stories.ManyGames} />
+
+## Purpose
+
+- **Use when:** The wait while games are collected and checked for the first time.
+- **Use instead:** Spinner in a button for short waits.
+
+## Anatomy
+
+- Up to four rows of ten dots.
+
+## States
+
+- Outline: not here yet · Grey: collected · Lime: checked
+
+## Behaviour
+
+- Dots that arrive together ripple in, one after another. With more than 40 games each dot stands for several. Without a total it shows 40 outlines. With reduced motion, dots change at once.
+
+## Content
+
+- The label says what is counted: “Games checked”.
+
+## Accessibility
+
+- A progress bar with the count in words. The dots themselves are not read out.
+
+## Tokens
+
+- **Colour & size:** `border/default`, `bg/signal`, `radius/round`, `space/12`, `space/16`, in their dark values
+- **Text:** None
+
+## Do and don’t
+
+- **Do:** Use it on black
+- **Don’t:** Guess a total: leave it out until it is known
+
+## Code
+
+```tsx
+<GameDots label="Games checked" total={37} collected={37} checked={24} />
+```
+
+<Controls />

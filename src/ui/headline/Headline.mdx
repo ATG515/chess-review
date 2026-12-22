@@ -1,0 +1,54 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Headline.stories";
+
+<Meta of={Stories} />
+
+# Headline
+
+<Canvas of={Stories.Page} />
+<Canvas of={Stories.Popup} />
+<Canvas of={Stories.OnLime} />
+<Canvas of={Stories.OnBlack} />
+
+## Purpose
+
+- **Use when:** The one headline of a screen, or of a pop-up that asks for something. A plain line, then a line in the italic accent.
+- **Use instead:** A plain H1 or H2 for ordinary pages, such as Settings.
+
+## Anatomy
+
+- First line in Display/L, second in Accent/L. In a pop-up, H2 and Accent/S.
+
+## States
+
+- On light, on lime and on black.
+
+## Behaviour
+
+- Smaller on phones. Each line stays on one line, so keep both short.
+
+## Content
+
+- Two or three words a line. The second line carries the feeling: “really play.”
+
+## Accessibility
+
+- One heading, read as one sentence. Page is an H1, popup an H2.
+
+## Tokens
+
+- **Colour & size:** `text/primary`, `text/accent`, `text/on-signal`
+- **Text:** Display/L, Accent/L, H2, Accent/S
+
+## Do and don’t
+
+- **Do:** Break the lines where you would pause
+- **Don’t:** Use more than one on a screen
+
+## Code
+
+```tsx
+<Headline first="What’s your" second="username?" />
+```
+
+<Controls />
