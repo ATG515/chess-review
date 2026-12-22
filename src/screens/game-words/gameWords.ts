@@ -60,10 +60,12 @@ export const describeDay = (isoDate: string, now: Date): string => {
     new Date(now.getFullYear(), now.getMonth(), now.getDate() - days);
   if (date >= daysAgo(0) && date < daysAgo(-1)) return "today";
   if (date >= daysAgo(1) && date < daysAgo(0)) return "yesterday";
-  return describeDate(date, now);
+  return describeDate(isoDate, now);
 };
 
-const describeDate = (date: Date, now: Date): string => {
+/** "19 Dec", or "19 Dec 2025" in another year. */
+export const describeDate = (isoDate: string, now: Date): string => {
+  const date = new Date(isoDate);
   const month = date.toLocaleDateString("en-GB", { month: "short" });
   // Some browsers write "Sept".
   const day = `${date.getDate()} ${month.slice(0, 3)}`;

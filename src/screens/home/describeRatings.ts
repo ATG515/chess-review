@@ -1,7 +1,7 @@
 import type { TimeClass } from "@/core";
 import type { RatingHistory } from "@/lib/stats";
 import type { RatingEntry } from "@/ui";
-import { describeDay } from "../game-words";
+import { describeDate } from "../game-words";
 
 /** What the card has room for. */
 const MOST_RATINGS = 3;
@@ -25,9 +25,9 @@ export const describeRatings = (
       points: points.map(({ rating }) => rating),
       ...(points.length
         ? {
-            from: capitalise(describeDay(points[0].endedAt, now)),
+            from: describeDate(points[0].endedAt, now),
             games: `${points.length} ${points.length === 1 ? "game" : "games"}`,
-            to: capitalise(describeDay(points[points.length - 1].endedAt, now)),
+            to: describeDate(points[points.length - 1].endedAt, now),
           }
         : {
             empty: {

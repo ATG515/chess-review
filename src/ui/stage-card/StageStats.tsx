@@ -65,7 +65,7 @@ export function StageStats({
               <dd
                 className={cx(
                   "type-title-m whitespace-nowrap",
-                  share !== undefined && "min-w-20"
+                  share !== undefined && "min-w-20 text-right"
                 )}
               >
                 {value}
