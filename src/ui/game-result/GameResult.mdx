@@ -1,0 +1,63 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./GameResult.stories";
+
+<Meta of={Stories} />
+
+# Game result
+
+<Canvas of={Stories.Won} />
+<Canvas of={Stories.Lost} />
+<Canvas of={Stories.Drawn} />
+<Canvas of={Stories.NotSaved} />
+<Canvas of={Stories.NothingToReview} />
+<Canvas of={Stories.Phone} />
+
+## Purpose
+
+- **Use when:** A game against the computer has just ended.
+- **Use instead:** Result chip in lists.
+
+## Anatomy
+
+- Black card: the result, how it ended in the italic accent, Review this game, Play again. On phones also Change level.
+
+## States
+
+- Won · Lost · Draw, each in a panel or on a phone.
+- Not saved: one line and Try again in place of the review.
+- Nothing to review: the player left before their first move.
+
+## Behaviour
+
+- Review this game opens the game’s own page. Play again starts at once with the same level and side.
+
+## Content
+
+- “You won by checkmate.” “You lost by resignation.” “Draw by repetition.” No praise and no blame.
+
+## Accessibility
+
+- A named region. The result is one heading, read as one sentence.
+
+## Tokens
+
+- **Colour & size:** `bg/ink`, `bg/signal`, `radius/lg`, `radius/xl`, `space/16`, `space/20`, `space/24`, `space/8`, `text/on-ink`
+- **Text:** Accent/S, Heading/H2
+
+## Do and don’t
+
+- **Do:** Leave the final position visible beside it
+- **Don’t:** Cover the board
+
+## Code
+
+```tsx
+<GameResult
+  outcome="win"
+  ending="checkmate"
+  reviewHref={routes.game(game.id)}
+  onPlayAgain={playAgain}
+/>
+```
+
+<Controls />

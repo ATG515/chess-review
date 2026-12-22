@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./SidePicker.stories";
+
+<Meta of={Stories} />
+
+# Side picker
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** Choosing White, Black or Random before a game against the computer.
+- **Use instead:** Level picker for strength.
+
+## Anatomy
+
+- The words “You play”, then three cards: a white king, a black king, and both for Random.
+
+## States
+
+- Default · Hover · Selected
+
+## Behaviour
+
+- One card is always chosen. The chosen look fades in with `motion/fast` and nothing moves.
+- Random is decided when the game starts.
+
+## Content
+
+- White, Black, Random. Always in this order.
+
+## Accessibility
+
+- A radio group. Arrow keys move the choice. The kings are decoration, the words are read.
+
+## Tokens
+
+- **Colour & size:** `bg/inset`, `bg/signal-subtle`, `border/strong`, `radius/md`, `space/12`, `space/8`, `text/primary`
+- **Text:** Label/M, Label/S
+
+## Do and don’t
+
+- **Do:** Remember the last choice
+- **Don’t:** Show which side Random will give
+
+## Code
+
+```tsx
+<SidePicker value={side} onChange={setSide} />
+```
+
+<Controls />

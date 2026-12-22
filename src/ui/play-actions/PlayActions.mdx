@@ -1,0 +1,61 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./PlayActions.stories";
+
+<Meta of={Stories} />
+
+# Play actions
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Resigning} />
+<Canvas of={Stories.ComputerThinking} />
+<Canvas of={Stories.Phone} />
+
+## Purpose
+
+- **Use when:** A game against the computer is going on.
+- **Use instead:** Board control bar for stepping through a finished game.
+
+## Anatomy
+
+- Undo, Resign, Flip board. After Resign: the question, Keep playing, Resign in red.
+
+## States
+
+- Default · Resigning · Computer thinking, where Undo is off.
+
+## Behaviour
+
+- Resign asks first, in the same place, because it can’t be taken back. The board stays visible.
+- Undo takes back your move and the computer’s answer. It doesn’t ask.
+
+## Content
+
+- “Resign this game?” The answers are “Keep playing” and “Resign”, never Yes and No.
+
+## Accessibility
+
+- After Resign the keyboard is on Keep playing. Escape goes back to Resign.
+- F flips the board. The screen listens for the key, not this component.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `border/default`, `radius/md`, `size/control/md`, `space/8`, `status/danger`, `status/danger-bg`, `text/primary`
+- **Text:** Label/M, Title/M
+
+## Do and don’t
+
+- **Do:** Use `fullWidth` on phones
+- **Don’t:** Open a dialog over the board to ask
+
+## Code
+
+```tsx
+<PlayActions
+  canUndo={game.canUndo}
+  onUndo={game.undo}
+  onResign={game.resign}
+  onFlip={flip}
+/>
+```
+
+<Controls />

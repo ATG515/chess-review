@@ -87,3 +87,8 @@ export { PlayerRow, SideDot } from "./player-row/PlayerRow";
 export { ProgressBar } from "./progress-bar/ProgressBar";
 export { QualityTable } from "./quality-table/QualityTable";
 export { ScoreCard } from "./score-card/ScoreCard";
+export { GameResult } from "./game-result/GameResult";
+export { LevelPicker } from "./level-picker/LevelPicker";
+export { PlayActions } from "./play-actions/PlayActions";
+export { SidePicker, type SideChoice } from "./side-picker/SidePicker";
+export { UnfinishedGame } from "./unfinished-game/UnfinishedGame";

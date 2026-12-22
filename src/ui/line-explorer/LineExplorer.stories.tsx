@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
-import { expect, fn, userEvent } from "storybook/test";
+import { expect, fn, userEvent, waitFor } from "storybook/test";
 import { LineExplorer } from "./LineExplorer";
 
 const meta = {
@@ -60,6 +60,7 @@ export const OpenAndStep: Story = {
     await userEvent.click(
       canvas.getByRole("button", { name: "Next move in this line" })
     );
-    await expect(canvas.getByText("Move 2 of 8")).toBeVisible();
+    // The card fades in, so it can still be see-through at this point.
+    await waitFor(() => expect(canvas.getByText("Move 2 of 8")).toBeVisible());
   },
 };
