@@ -1,0 +1,54 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./RecentGames.stories";
+
+<Meta of={Stories} />
+
+# Recent games
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.NotChecked} />
+
+## Purpose
+
+- **Use when:** Showing the newest few games on Home, each one a link to its review.
+- **Use instead:** Game row in the full list on My games.
+
+## Anatomy
+
+- Title, a button to all games, and a card with one row per game: result, opponent, how it stood, how it ended.
+
+## States
+
+- Default · Hover · Not checked
+
+## Behaviour
+
+- The whole row is a link. On hover the arrow moves a little, with `motion/fast`.
+- A phone shows the first three games, without the columns.
+
+## Content
+
+- The ending is a sentence from the player’s side: “They resigned”.
+- Days are words when they are close: “Blitz, yesterday”.
+
+## Accessibility
+
+- A list of links. Each says the result in words, and what each value is about.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `border/subtle`, `border/default`, `result/win`, `result/draw`, `result/loss`, `radius/2xl`, `elevation/1`
+- **Text:** Heading/H3, Heading/H4, Title/M, Body/S, Caption, Mono/Meta
+
+## Do and don’t
+
+- **Do:** Put the newest game first
+- **Don’t:** Show more than five
+
+## Code
+
+```tsx
+<RecentGames title="Recent games" games={games} allGamesHref={routes.games} />
+```
+
+<Controls />

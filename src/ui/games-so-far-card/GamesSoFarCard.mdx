@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./GamesSoFarCard.stories";
+
+<Meta of={Stories} />
+
+# Games so far card
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.NoGames} />
+
+## Purpose
+
+- **Use when:** There are too few games for patterns, to say how many are missing.
+- **Use instead:** Empty state when a place has nothing in it at all.
+
+## Anatomy
+
+- Black card, one sentence, one circle per game needed, one action.
+
+## States
+
+- Default · No games
+
+## Behaviour
+
+- Does not move.
+
+## Content
+
+- Say how many games are missing and what the player gets for them.
+
+## Accessibility
+
+- The circles are hidden from screen readers, because the sentence has the number.
+
+## Tokens
+
+- **Colour & size:** `bg/ink`, `result/win`, `text/on-ink`, `text/on-ink-muted`, `radius/2xl`
+- **Text:** Heading/H2
+
+## Do and don’t
+
+- **Do:** Offer something to do now
+- **Don’t:** Show patterns from fewer than ten games
+
+## Code
+
+```tsx
+<GamesSoFarCard headline={headline} games={3} needed={10} />
+```
+
+<Controls />

@@ -1,0 +1,58 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./ReadingCard.stories";
+
+<Meta of={Stories} />
+
+# Reading card
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Collecting} />
+
+## Purpose
+
+- **Use when:** Long work goes on game by game and the player can look around meanwhile.
+- **Use instead:** Skeleton for short waits. A spinner inside a button for one action.
+
+## Anatomy
+
+- Black card, title, big number, what it counts, and one bar per game.
+
+## States
+
+- Default · Collecting
+
+## Behaviour
+
+- A bar lights up when its game is done, with `motion/panel`. The number changes at once.
+- Never more than 40 bars. With more games, a bar stands for several.
+
+## Content
+
+- The title says what is happening: “Reading your games”. No percentages.
+
+## Accessibility
+
+- A progress bar with the count in words.
+
+## Tokens
+
+- **Colour & size:** `bg/ink`, `bg/signal`, `border/on-ink`, `text/accent`, `text/on-ink`, `text/on-ink-muted`, `radius/xs`, `radius/2xl`
+- **Text:** Overline, Numeral/L, Heading/H3
+
+## Do and don’t
+
+- **Do:** Show real progress
+- **Don’t:** Move the bars when nothing happened
+
+## Code
+
+```tsx
+<ReadingCard
+  title="Reading your games"
+  done={24}
+  total={37}
+  caption="of 37 games"
+/>
+```
+
+<Controls />

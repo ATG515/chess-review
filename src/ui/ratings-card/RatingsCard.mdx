@@ -1,0 +1,59 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./RatingsCard.stories";
+
+<Meta of={Stories} />
+
+# Ratings card
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.AtTheirBest} />
+<Canvas of={Stories.NoRecentGames} />
+<Canvas of={Stories.Summary} />
+
+## Purpose
+
+- **Use when:** Showing the player’s own ratings on Home, and how each one moved.
+- **Use instead:** Player form for one rating in a toolbar. Ratings summary, in the same folder, before there are ten games.
+
+## Anatomy
+
+- Up to three rows, each with a name, a rating and an arrow. The open row has a graph with the first day, the number of games and the last day.
+
+## States
+
+- Rapid open · Blitz open · Bullet open · No recent games · Summary
+
+## Behaviour
+
+- One row is always open. Opening another closes it, so the card never changes height.
+- Rows glide to their new place and the graph fades in, with `motion/panel`. Only position, size and opacity move.
+- The highest point is named, unless it is the latest one.
+
+## Content
+
+- Name the kind of game in one word. Dates are short: “2 Dec”.
+- With no games, say since when, and what happens next.
+
+## Accessibility
+
+- Each row is a button inside a heading and says whether it is open. The open one can’t be closed.
+- The graph is hidden from screen readers. The rating, the dates and the number of games are text.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `bg/inset`, `bg/signal`, `border/default`, `border/subtle`, `border/strong`, `radius/2xl`, `elevation/1`
+- **Text:** Title/M, Numeral/S, Numeral/M, Numeral/XS, Label/XS, Caption
+
+## Do and don’t
+
+- **Do:** Open the kind the player plays most
+- **Don’t:** Show more than three rows
+- **Don’t:** Mix kinds of games in one graph
+
+## Code
+
+```tsx
+<RatingsCard ratings={ratings} initialOpen="rapid" />
+```
+
+<Controls />
