@@ -1,7 +1,8 @@
 import { useRouter } from "next/router";
-import { useCallback, useEffect, useState } from "react";
+import { useState } from "react";
+import { routes } from "@/config/routes";
 import type { ChessAccount } from "@/core";
-import { type LinkedAccount, progress } from "@/lib/progress";
+import { progress } from "@/lib/progress";
 import {
   Button,
   Dialog,
@@ -10,20 +11,19 @@ import {
   SettingsSection,
   showToast,
 } from "@/ui";
-import { gameChecks } from "../game-checks";
+import { useLogOut } from "../account";
+import { gameChecks, removeAccount, useCurrentAccount } from "../game-checks";
 import { useGoogleSignIn, useProgress } from "../save-progress";
 import { SITES } from "../sites";
 
-type Question =
-  | { ask: "remove"; account: ChessAccount }
-  | { ask: "log-out"; unsaved: number }
-  | { ask: "delete" };
+type Question = { ask: "remove"; account: ChessAccount } | { ask: "delete" };
 
 export function SettingsScreen() {
   const router = useRouter();
   const { account, accountsAvailable, status } = useProgress();
-  const [accounts, reload] = useChessAccounts();
-  const { signIn, loading } = useGoogleSignIn("/settings");
+  const { accounts } = useCurrentAccount();
+  const { logOut, isBusy: isLoggingOut, dialog } = useLogOut();
+  const { signIn, loading } = useGoogleSignIn(routes.settings);
   const [question, setQuestion] = useState<Question>();
   const [isOpen, setIsOpen] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
@@ -50,36 +50,28 @@ export function SettingsScreen() {
   const remove = (chessAccount: ChessAccount) =>
     run(async () => {
       gameChecks.stop();
-      await progress.removeChessAccount(chessAccount);
-      await reload();
+      await removeAccount(chessAccount);
       setIsOpen(false);
       showToast({ message: `${chessAccount.username} removed` });
     }, "Couldn’t remove it. Try again.");
-
-  const logOut = (loseUnsaved: boolean) =>
-    run(async () => {
-      gameChecks.stop();
-      const { unsaved } = await progress.signOut({ loseUnsaved });
-      if (unsaved > 0) return ask({ ask: "log-out", unsaved });
-      await router.push("/login");
-    }, "Couldn’t log out. Try again.");
 
   const deleteAll = () =>
     run(async () => {
       gameChecks.stop();
       await progress.deleteMyData();
-      await router.push("/login");
+      setIsOpen(false);
+      await router.push(routes.login);
       showToast({ message: "Your data is deleted" });
     }, "Nothing was deleted. Check your connection and try again.");
 
-  const words = describe(question, accounts ?? []);
+  const words = describe(question, accounts);
   const ranOut = status === "signed-out";
   return (
     <div className="flex w-full max-w-settings flex-col gap-32">
       <h1 className="hidden type-h1 text-primary tablet:block">Settings</h1>
 
       <SettingsSection title="Chess accounts">
-        {accounts?.map((item) => (
+        {accounts.map((item) => (
           <SettingsRow
             key={`${item.site}:${item.username}`}
             lead={{ player: item.username }}
@@ -105,7 +97,9 @@ export function SettingsScreen() {
               items={(["chesscom", "lichess"] as const).map((site) => ({
                 label: SITES[site].name,
                 onSelect: () =>
-                  void router.push(`/login?site=${site}&from=settings`),
+                  void router.push(
+                    `${routes.login}?site=${site}&from=settings`
+                  ),
               }))}
             />
           }
@@ -129,8 +123,8 @@ export function SettingsScreen() {
                 <Button
                   size="small"
                   label="Log out"
-                  loading={isBusy && !isOpen}
-                  onClick={() => void logOut(false)}
+                  loading={isLoggingOut}
+                  onClick={logOut}
                 />
               ) : (
                 <Button
@@ -160,6 +154,7 @@ export function SettingsScreen() {
         />
       </SettingsSection>
 
+      {dialog}
       {question && (
         <Dialog
           open={isOpen}
@@ -172,7 +167,6 @@ export function SettingsScreen() {
             loading: isBusy,
             onSelect: () => {
               if (question.ask === "remove") void remove(question.account);
-              else if (question.ask === "log-out") void logOut(true);
               else void deleteAll();
             },
           }}
@@ -195,12 +189,6 @@ function describe(
         action: "Remove",
       };
     }
-    case "log-out":
-      return {
-        title: "Log out without saving?",
-        body: `${question.unsaved === 1 ? "1 change isn’t" : `${question.unsaved} changes aren’t`} saved yet and would be lost. Try again when you’re online to keep them.`,
-        action: "Log out",
-      };
     default: {
       const sites = [...new Set(accounts.map(({ site }) => SITES[site].name))];
       const stays = sites.length
@@ -213,18 +201,4 @@ function describe(
       };
     }
   }
-}
-
-function useChessAccounts() {
-  const [accounts, setAccounts] = useState<LinkedAccount[]>();
-  const reload = useCallback(
-    () => progress.listChessAccounts().then(setAccounts, console.error),
-    []
-  );
-  useEffect(() => {
-    void reload();
-    // An empty list means the account was switched or fetched.
-    return progress.subscribe(() => void reload());
-  }, [reload]);
-  return [accounts, reload] as const;
 }

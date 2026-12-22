@@ -1,6 +1,6 @@
 import { useRouter } from "next/router";
 import { type ReactNode, useEffect, useState } from "react";
-import { progress } from "@/lib/progress";
+import { routes } from "@/config/routes";
 import {
   Avatar,
   Button,
@@ -13,7 +13,8 @@ import {
 } from "@/ui";
 import {
   gameChecks,
-  getCurrentAccount,
+  removeAccount,
+  useCurrentAccount,
   type GameChecksState,
   useGameChecks,
 } from "../game-checks";
@@ -40,7 +41,10 @@ export function LoadingScreen() {
 
   useEffect(() => {
     if (phase !== "done" || isPopupOpen) return;
-    const timer = setTimeout(() => void router.replace("/"), LAST_LOOK_MS);
+    const timer = setTimeout(
+      () => void router.replace(routes.home),
+      LAST_LOOK_MS
+    );
     return () => clearTimeout(timer);
   }, [phase, isPopupOpen, router]);
 
@@ -72,7 +76,7 @@ export function LoadingScreen() {
           popup.skip();
           setIsAsking(false);
         }}
-        returnTo="/loading"
+        returnTo={routes.loading}
       />
     </div>
   );
@@ -81,18 +85,12 @@ export function LoadingScreen() {
 /** Someone may open this address directly, or come back from Google to it. */
 function useStart(router: ReturnType<typeof useRouter>) {
   const { ready } = useProgress();
+  const current = useCurrentAccount();
   useEffect(() => {
-    if (!ready || gameChecks.getState().account) return;
-    let isCurrent = true;
-    void getCurrentAccount().then((account) => {
-      if (!isCurrent) return;
-      if (account) gameChecks.start(account);
-      else void router.replace("/login");
-    }, console.error);
-    return () => {
-      isCurrent = false;
-    };
-  }, [ready, router]);
+    if (!ready || !current.ready || gameChecks.getState().account) return;
+    if (current.account) gameChecks.start(current.account);
+    else void router.replace(routes.login);
+  }, [ready, current, router]);
 }
 
 const isCollected = ({ phase }: GameChecksState) =>
@@ -154,12 +152,12 @@ function Working({ state }: { state: GameChecksState }) {
             <Button
               size="large"
               label="Look around while we finish"
-              href="/"
+              href={routes.home}
               fullWidth
             />
           </div>
           <div className="hidden tablet:block">
-            <Button label="Look around while we finish" href="/" />
+            <Button label="Look around while we finish" href={routes.home} />
           </div>
         </div>
       )}
@@ -194,8 +192,8 @@ function NotAnswering({
 
   const changePlayer = async () => {
     gameChecks.stop();
-    if (account) await progress.removeChessAccount(account);
-    await router.push(`/login?site=${account?.site ?? "chesscom"}`);
+    if (account) await removeAccount(account);
+    await router.push(`${routes.login}?site=${account?.site ?? "chesscom"}`);
   };
 
   return (
@@ -253,7 +251,14 @@ function Failed({ state: { account, collected } }: { state: GameChecksState }) {
             onClick={() => account && gameChecks.start(account)}
           />
         }
-        second={<Button size="large" label="Look around" href="/" fullWidth />}
+        second={
+          <Button
+            size="large"
+            label="Look around"
+            href={routes.home}
+            fullWidth
+          />
+        }
       />
     </>
   );

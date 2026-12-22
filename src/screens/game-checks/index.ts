@@ -32,7 +32,12 @@ export const useGameChecks = () =>
     gameChecks.getState
   );
 
-export { getCurrentAccount, saveCurrentAccount } from "./currentAccount";
+export {
+  removeAccount,
+  saveCurrentAccount,
+  switchAccount,
+  useCurrentAccount,
+} from "./currentAccount";
 export type {
   FoundPlayer,
   GameChecksPhase,

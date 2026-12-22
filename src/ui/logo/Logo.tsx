@@ -3,8 +3,8 @@ import { APP } from "@/config/app";
 export interface LogoProps {
   /** "menu" is the icon with the name, for the sidebar. "icon" is the icon alone. "full" is for the sign-in page. */
   layout?: "menu" | "icon" | "full";
-  /** The surface behind it. */
-  on?: "light" | "dark";
+  /** The surface behind it. Lime has the "menu" layout only. */
+  on?: "light" | "dark" | "lime";
 }
 
 const FILES = {

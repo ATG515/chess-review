@@ -1,9 +1,13 @@
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { progress } from "@/lib/progress";
+import { routes } from "@/config/routes";
 import { Button, IconButton, Logo } from "@/ui";
 import { cx } from "../cx";
-import { gameChecks, saveCurrentAccount } from "../game-checks";
+import {
+  gameChecks,
+  saveCurrentAccount,
+  useCurrentAccount,
+} from "../game-checks";
 import { useGoogleSignIn, useProgress } from "../save-progress";
 import { isSite, type Site } from "../sites";
 import { Artwork } from "./Artwork";
@@ -43,18 +47,18 @@ export function SignInScreen() {
 
   const go = (query: { site?: Site; player?: string }) =>
     router.push(
-      { pathname: "/login", query: { ...query, ...(from && { from }) } },
+      { pathname: routes.login, query: { ...query, ...(from && { from }) } },
       undefined,
       { shallow: true }
     );
   const goBack = () => {
     if (step === "confirm") return go({ site });
-    if (from === "settings") return router.push("/settings");
-    return router.push("/login", undefined, { shallow: true });
+    if (from === "settings") return router.push(routes.settings);
+    return router.push(routes.login, undefined, { shallow: true });
   };
 
   const { accountsAvailable } = useProgress();
-  const { signIn } = useGoogleSignIn("/login?from=google", "log-in");
+  const { signIn } = useGoogleSignIn(`${routes.login}?from=google`, "log-in");
   const isLoggingIn = useWhoIsHere(router, step, from === "google");
 
   const confirm = async () => {
@@ -68,9 +72,9 @@ export function SignInScreen() {
     });
     gameChecks.start(
       { site: profile.site, username },
-      { player: profile, start }
+      { found: { player: profile, start } }
     );
-    await router.push("/loading");
+    await router.push(routes.loading);
   };
 
   return (
@@ -79,7 +83,7 @@ export function SignInScreen() {
       {router.isReady && (
         <main className="relative flex flex-1 flex-col px-20 pt-20 pb-12 tablet:px-48 tablet:pt-40 tablet:pb-40 desktop:w-1/2">
           <div className={cx(step !== "start" && "hidden tablet:block")}>
-            <Logo />
+            <Logo on={step === "start" ? "lime" : "light"} />
           </div>
           <div
             key={step}
@@ -173,24 +177,30 @@ function useWhoIsHere(
   const isWaiting =
     isFromGoogle && (!ready || (!!account && status === "syncing"));
 
+  const { ready: isKnown, account: chessAccount } = useCurrentAccount();
+  const hasChessAccount = chessAccount !== undefined;
+
   useEffect(() => {
-    if (!router.isReady || step !== "start" || !ready || isWaiting) return;
-    let isCurrent = true;
-    void progress.listChessAccounts().then((accounts) => {
-      if (!isCurrent) return;
-      if (accounts.length) void router.replace("/");
-      else if (isFromGoogle) {
-        void router.replace(
-          account ? "/login?site=chesscom" : "/login",
-          undefined,
-          { shallow: true }
-        );
-      }
-    }, console.error);
-    return () => {
-      isCurrent = false;
-    };
-  }, [router, step, ready, isWaiting, account, isFromGoogle]);
+    if (!router.isReady || step !== "start") return;
+    if (!ready || !isKnown || isWaiting) return;
+    if (hasChessAccount) void router.replace(routes.home);
+    else if (isFromGoogle) {
+      void router.replace(
+        account ? `${routes.login}?site=chesscom` : routes.login,
+        undefined,
+        { shallow: true }
+      );
+    }
+  }, [
+    router,
+    step,
+    ready,
+    isKnown,
+    isWaiting,
+    hasChessAccount,
+    account,
+    isFromGoogle,
+  ]);
 
   return isWaiting;
 }

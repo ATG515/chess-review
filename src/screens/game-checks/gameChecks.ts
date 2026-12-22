@@ -35,6 +35,8 @@ export interface GameChecksState {
   checked: number;
   /** With "not-answering": when asking again can work, since 1970. */
   retryAt?: number;
+  /** How the last question to the site went. A new object each time. */
+  lastUpdate?: { newGames: number; answered: boolean };
 }
 
 /** What `findPlayer` answers for a player with games. */
@@ -108,9 +110,12 @@ export class GameChecks {
   /**
    * Gets new games and checks what isn't checked yet. Safe to call every time a
    * screen opens. Pass `found` when the player was only just looked up, to save
-   * asking the site again.
+   * asking the site again. `refresh` asks however short ago the last time was.
    */
-  start(account: ChessAccount, found?: FoundPlayer) {
+  start(
+    account: ChessAccount,
+    { found, refresh = false }: { found?: FoundPlayer; refresh?: boolean } = {}
+  ) {
     const same = isSame(account, this.state.account);
     if (this.running && same) return;
     if (!same) {
@@ -127,7 +132,7 @@ export class GameChecks {
       account,
       retryAt: undefined,
     });
-    void this.run(account, found ?? this.unfinished, running.signal)
+    void this.run(account, found ?? this.unfinished, refresh, running.signal)
       .catch((error: unknown) => {
         if (running.signal.aborted) return;
         console.error(error);
@@ -155,9 +160,10 @@ export class GameChecks {
   private async run(
     account: ChessAccount,
     found: FoundPlayer | undefined,
+    refresh: boolean,
     signal: AbortSignal
   ) {
-    const complete = await this.collect(account, found, signal);
+    const complete = await this.collect(account, found, refresh, signal);
     signal.throwIfAborted();
     if (!complete) return;
 
@@ -175,6 +181,7 @@ export class GameChecks {
   private async collect(
     account: ChessAccount,
     found: FoundPlayer | undefined,
+    refresh: boolean,
     signal: AbortSignal
   ): Promise<boolean> {
     const { progress } = this.parts;
@@ -186,6 +193,7 @@ export class GameChecks {
     signal.throwIfAborted();
     this.setState({ collected: saved.length });
     if (
+      !refresh &&
       collectedAt &&
       saved.length > 0 &&
       now() - Date.parse(collectedAt) < FRESH_MS
@@ -198,6 +206,7 @@ export class GameChecks {
     if (isFirst) this.setState({ phase: "collecting" });
 
     const stopped = (retryAt: number) => {
+      this.setState({ lastUpdate: { newGames: 0, answered: false } });
       // An earlier download was complete, so there is enough to carry on.
       if (!isFirst) return true;
       this.setState({ phase: "not-answering", retryAt });
@@ -213,7 +222,10 @@ export class GameChecks {
       signal.throwIfAborted();
       if (result.status === "not-answering") return stopped(result.retryAt);
       // The account was closed or has no games: go on with what is saved.
-      if (result.status !== "found") return true;
+      if (result.status !== "found") {
+        this.setState({ lastUpdate: { newGames: 0, answered: true } });
+        return true;
+      }
       found = result;
       const { site, username } = result.player;
       await progress.saveChessAccount({
@@ -248,6 +260,9 @@ export class GameChecks {
       return stopped(result.retryAt);
     }
     this.unfinished = undefined;
+    this.setState({
+      lastUpdate: { newGames: all.length - saved.length, answered: true },
+    });
     await progress.saveSetting(setting, startedAt);
     return true;
   }

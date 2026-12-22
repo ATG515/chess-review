@@ -91,7 +91,7 @@ const setUp = (engines = 2) => {
 describe("the first load", () => {
   it("collects, checks, measures and saves everything", async () => {
     const { checks, parts, saved, analyses, shutdown, phases, until } = setUp();
-    checks.start(ACCOUNT, FOUND);
+    checks.start(ACCOUNT, { found: FOUND });
     await until("done");
 
     expect(phases).toEqual([
@@ -115,7 +115,7 @@ describe("the first load", () => {
 
   it("does nothing when it is already running", async () => {
     const { checks, parts, until } = setUp();
-    checks.start(ACCOUNT, FOUND);
+    checks.start(ACCOUNT, { found: FOUND });
     checks.start({ ...ACCOUNT, username: "ann" });
     await until("done");
     expect(parts.loadGames).toHaveBeenCalledTimes(1);
@@ -125,7 +125,7 @@ describe("the first load", () => {
     const { checks, parts, until } = setUp();
     vi.spyOn(console, "error").mockImplementation(() => {});
     parts.analyseGame.mockRejectedValueOnce(new Error("bad move"));
-    checks.start(ACCOUNT, FOUND);
+    checks.start(ACCOUNT, { found: FOUND });
     await until("done");
     expect(checks.getState().checked).toBe(3);
   });
@@ -134,7 +134,7 @@ describe("the first load", () => {
     const { checks, parts, until, saved } = setUp();
     vi.spyOn(console, "error").mockImplementation(() => {});
     parts.createEngine.mockRejectedValue(new Error("no engine"));
-    checks.start(ACCOUNT, FOUND);
+    checks.start(ACCOUNT, { found: FOUND });
     await until("failed");
     expect(saved.size).toBe(3);
   });
@@ -150,7 +150,7 @@ describe("when the site stops answering", () => {
       games: games(2),
       next,
     });
-    checks.start(ACCOUNT, FOUND);
+    checks.start(ACCOUNT, { found: FOUND });
     await until("not-answering");
     expect(checks.getState()).toMatchObject({ collected: 2, retryAt: 5 });
     expect(saved.size).toBe(2);
@@ -162,7 +162,7 @@ describe("when the site stops answering", () => {
 
   it("doesn't matter if the games are already here", async () => {
     const { checks, parts, clock, phases, until } = setUp();
-    checks.start(ACCOUNT, FOUND);
+    checks.start(ACCOUNT, { found: FOUND });
     await until("done");
     clock.now += 60 * 60 * 1000;
     parts.findPlayer.mockResolvedValueOnce({
@@ -199,7 +199,7 @@ describe("coming back", () => {
       games: games(35),
       next: null,
     });
-    checks.start(ACCOUNT, FOUND);
+    checks.start(ACCOUNT, { found: FOUND });
     await until("done");
     const before = phases.length;
 
@@ -216,11 +216,29 @@ describe("coming back", () => {
   });
 });
 
+it("asks again straight away for Get new games", async () => {
+  const { checks, parts, until } = setUp();
+  checks.start(ACCOUNT, { found: FOUND });
+  await until("done");
+  parts.loadGames.mockResolvedValueOnce({
+    status: "loaded",
+    games: games(5),
+    next: null,
+  });
+  checks.start(ACCOUNT, { refresh: true });
+  await vi.waitFor(() =>
+    expect(checks.getState().lastUpdate).toEqual({
+      newGames: 2,
+      answered: true,
+    })
+  );
+});
+
 describe("stopping", () => {
   it("shuts the engines down and forgets the job", async () => {
     const { checks, parts, shutdown, until } = setUp();
     parts.analyseGame.mockImplementation(() => new Promise(() => {}));
-    checks.start(ACCOUNT, FOUND);
+    checks.start(ACCOUNT, { found: FOUND });
     await until("checking");
     await vi.waitFor(() => expect(parts.analyseGame).toHaveBeenCalled());
     checks.stop();
@@ -241,7 +259,7 @@ describe("stopping", () => {
         finish = resolve;
       })
     );
-    checks.start(ACCOUNT, FOUND);
+    checks.start(ACCOUNT, { found: FOUND });
     await until("collecting");
     await vi.waitFor(() => expect(parts.loadGames).toHaveBeenCalled());
     checks.stop();
