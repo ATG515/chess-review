@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { Side } from "@/core";
+import { cx } from "../lib/cx";
 import { Piece } from "../piece/Piece";
 import type { PromotionPiece } from "./Board";
 import { type Square, toXY } from "./position";
@@ -53,7 +54,10 @@ export function PromotionPicker({
             type="button"
             aria-label={piece[0].toUpperCase() + piece.slice(1)}
             onClick={() => onChoose(piece)}
-            className="grid min-h-0 flex-1 cursor-pointer place-items-center bg-surface focus-ring-inset wash"
+            className={cx(
+              "grid min-h-0 flex-1 cursor-pointer place-items-center focus-ring-inset wash",
+              piece === "queen" ? "bg-signal" : "bg-surface"
+            )}
           >
             <Piece color={color} type={piece} />
           </button>

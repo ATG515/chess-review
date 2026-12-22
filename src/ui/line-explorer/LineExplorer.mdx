@@ -1,0 +1,73 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./LineExplorer.stories";
+
+<Meta of={Stories} />
+
+# Line explorer
+
+<Canvas of={Stories.Closed} />
+<Canvas of={Stories.Open} />
+<Canvas of={Stories.LowChance} />
+
+## Purpose
+
+- **Use when:** One of the top three lines, opening into idea, steps and playback.
+- **Use instead:** Top line when no explanation is needed.
+- Line step: use when: One move inside a line being explored.
+- Line step: use instead: Move cell in the main move list.
+
+## Anatomy
+
+- Rank, eval, win chance, line; Open adds idea, step notes and progress.
+- SAN.
+
+## States
+
+- Closed · Open
+- Default · Current
+
+## Behaviour
+
+- Press to open; the board plays the line one move at a time.
+- Click puts the board there; Current is where the board is.
+
+## Content
+
+- Idea in plain words. Win chance green at 50% or more, red below, with the number shown.
+- SAN only.
+
+## Accessibility
+
+- Disclosure with aria-expanded; playback controls named.
+- Button with aria-current.
+
+## Tokens
+
+- **Colour & size:** `bg/ink`, `bg/inset`, `bg/inset-strong`, `bg/surface`, `radius/md`, `radius/xs`, `size/control/sm`, `status/success`, `text/accent`, `text/primary`, `text/secondary`, `text/tertiary`
+- **Text:** Body/M, Body/S, Caption, Label/S, Mono/Notation, Mono/Notation S, Title/M
+- **Effects:** Elevation/2
+- **Colour & size:** `bg/ink`, `bg/inset`, `radius/md`, `radius/xs`, `text/on-ink`, `text/secondary`
+- **Text:** Mono/Notation S
+
+## Do and don’t
+
+- **Do:** One open at a time
+- **Don’t:** Use colour without the number
+- **Do:** Keep steps in one row
+- **Don’t:** Mix with main-line moves
+
+## Code
+
+```tsx
+<LineExplorer
+  rank="Best line"
+  score={line}
+  winChance={83}
+  moves={moves}
+  startsAt={{ number: 19, black: false }}
+  open={open}
+  onToggle={toggle}
+/>
+```
+
+<Controls />

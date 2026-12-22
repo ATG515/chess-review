@@ -17,6 +17,11 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* Behind a board, a shade darker so the white panels stand out. */
+@utility app-surface-board {
+  background-color: var(--c-bg-inset-strong);
+}
+
 /* Keyboard focus. The transparent outline shows in high-contrast mode. */
 @utility focus-ring {
   &:focus-visible {
@@ -259,6 +264,78 @@
   & > svg {
     width: 100%;
     height: 100%;
+  }
+}
+
+/* Bars and marks that follow the game. They only move, never resize. */
+@utility eval-fill {
+  transition: transform var(--motion-panel) var(--ease-standard);
+}
+@utility slide-mark {
+  transition: transform var(--motion-mark) var(--ease-standard);
+}
+@utility bar-number {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+@utility pulse {
+  animation: pulse 1s var(--ease-standard) infinite;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+/* Makes a button inside a card answer for the whole card. */
+@utility cover-parent {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+}
+@utility scroll-quiet {
+  scrollbar-width: thin;
+  scrollbar-color: var(--c-border-default) transparent;
+}
+@utility fade-edges {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 16px calc(100% - 16px),
+    transparent
+  );
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Board and panel. See BoardLayout, which sets --board-room. */
+@utility board-layout {
+  display: grid;
+  gap: 16px;
+  --board-size: min(
+    100%,
+    max(var(--spacing-board-min), 100dvh - var(--board-room))
+  );
+  @variant tablet {
+    justify-items: center;
+    & > * {
+      width: var(--board-size);
+    }
+  }
+  @variant desktop {
+    --board-size: max(var(--spacing-board-min), 100dvh - var(--board-room));
+    grid-template-columns: min(var(--board-size) + 28px, 55%) minmax(0, 1fr);
+    justify-items: stretch;
+    gap: 32px;
+    & > * {
+      width: auto;
+    }
   }
 }
 

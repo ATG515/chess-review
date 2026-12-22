@@ -1,0 +1,57 @@
+import type { ReactNode } from "react";
+
+export interface BoardLayoutProps {
+  /** Back button and title. */
+  header?: ReactNode;
+  /** The opponent's row, above the board. */
+  above?: ReactNode;
+  /** The Eval bar. From tablet up. */
+  side?: ReactNode;
+  board: ReactNode;
+  /** Your row, below the board. */
+  below?: ReactNode;
+  /** Under the board: a control bar, or a move strip on phones. */
+  controls?: ReactNode;
+  /** Beside the board from desktop, under it before that. */
+  panel: ReactNode;
+}
+
+/** The height that everything but the board takes, so the board gets the rest. */
+const ROOM = { base: 160, header: 72, controls: 76 };
+
+/**
+ * The board is as large as the window allows, in both directions, so both
+ * players and the controls are always in view.
+ */
+export function BoardLayout({
+  header,
+  above,
+  side,
+  board,
+  below,
+  controls,
+  panel,
+}: BoardLayoutProps) {
+  const room =
+    ROOM.base + (header ? ROOM.header : 0) + (controls ? ROOM.controls : 0);
+  return (
+    <div
+      className="board-layout"
+      style={{ "--board-room": `${room}px` } as React.CSSProperties}
+    >
+      <div className="flex min-w-0 flex-col">
+        {header && <div className="pb-12 tablet:pb-28">{header}</div>}
+        <div className="flex gap-8">
+          {side && <div className="hidden py-40 tablet:block">{side}</div>}
+          <div className="flex min-w-0 flex-1 flex-col gap-8">
+            {above}
+            {board}
+            {below}
+          </div>
+        </div>
+        {controls && <div className="pt-12 tablet:pt-24">{controls}</div>}
+      </div>
+      <div className="min-w-0">{panel}</div>
+    </div>
+  );
+}

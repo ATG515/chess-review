@@ -1,0 +1,59 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./PlayerRow.stories";
+
+<Meta of={Stories} />
+
+# Player row
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Playing} />
+<Canvas of={Stories.NameOnly} />
+
+## Purpose
+
+- **Use when:** Who is playing, above and below every board.
+
+## Anatomy
+
+- Side dot, name, rating, captured pieces, clock. Only the dot and name are always there.
+
+## States
+
+- None.
+
+## Behaviour
+
+- In a review the clock shows the time left at that move, and stays idle.
+- While playing, the side to move has the active clock.
+
+## Content
+
+- "You" for the player whose game it is. A long name is cut, never the clock.
+
+## Accessibility
+
+- Plain text grouped with the board.
+
+## Tokens
+
+- **Colour & size:** `border/strong`, `clock/idle-bg`, `piece/white-side`, `radius/md`, `space/0`, `space/12`, `space/6`, `space/8`, `text/primary`, `text/tertiary`
+- **Text:** Mono/Notation S, Title/M
+
+## Do and don’t
+
+- **Do:** Keep the side at the bottom of the board below it, also when the board is turned
+- **Don’t:** Show a running clock in a review
+
+## Code
+
+```tsx
+<PlayerRow
+  name="You"
+  side="white"
+  rating={1027}
+  fen={fen}
+  clock={{ seconds: 394 }}
+/>
+```
+
+<Controls />
