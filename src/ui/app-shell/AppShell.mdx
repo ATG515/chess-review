@@ -1,0 +1,58 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./AppShell.stories";
+
+<Meta of={Stories} />
+
+# App shell
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Collapsed} />
+
+## Purpose
+
+- **Use when:** Every screen that someone sees after choosing a username.
+- **Use instead:** Nothing. Sign-in screens fill the page by themselves.
+
+## Anatomy
+
+- App sidebar on the left, or Phone tab bar at the bottom under 768 px. The screen’s content beside it, with the page margin around it.
+
+## States
+
+- Open, or collapsed for screens with a board.
+
+## Behaviour
+
+- The sidebar stays in place while the page scrolls. The page has room at the end, so the tab bar never covers anything.
+
+## Content
+
+- The title is the screen’s name. It goes in the browser’s tab.
+
+## Accessibility
+
+- The first Tab stop is "Skip to content".
+
+## Tokens
+
+- **Colour & size:** `bg/canvas`, `text/primary`, `layout/page-margin`
+
+## Do and don’t
+
+- **Do:** Set `collapsed` on every screen with a board
+- **Don’t:** Add a second sidebar or header
+
+## Code
+
+```tsx
+<AppShell
+  title="My games"
+  active="games"
+  account={account}
+  accountItems={items}
+>
+  …
+</AppShell>
+```
+
+<Controls />

@@ -28,7 +28,6 @@
     "@fontsource/instrument-serif": "^5.3.1",
     "@fontsource/roboto": "^5.1.0",
     "@iconify/react": "^5.1.0",
-    "@lichess-org/chessground": "^10.5.0",
     "@mui/material": "^6.3.0",
     "@mui/x-data-grid": "^7.23.5",
     "@tanstack/react-query": "^5.75.5",

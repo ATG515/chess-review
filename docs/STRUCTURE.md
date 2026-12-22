@@ -61,6 +61,14 @@ They are in `src/core`, with a comment on every field that needs one.
 Need a field that isn't there? Add it to `src/core` as an optional field in
 your own branch and say so in the commit message. Don't rename or remove one.
 
+## Pages and frames
+
+- Addresses come from `src/config/routes.ts`.
+- A page is typed `AppPage` (from `@/screens/frame`) and says which frame it
+  wants: `Page.frame = { title: "My games", active: "games" }`. Add
+  `collapsed: true` when it has a board. `Page.frame = false` fills the window.
+- The old Chesskit pages live at `/classic` until the new ones replace them.
+
 ## Keeping it smooth
 
 Smooth movement is a requirement of this app, not a finish.

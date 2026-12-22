@@ -74,6 +74,12 @@ export function buildCss(): string {
       light.push(`${variable}: ${primitive(value.light)};`);
       dark.push(`${variable}: ${primitive(value.dark)};`);
       theme.push(`${themeKey(name)}: var(${variable});`);
+      if (name === "bg/signal") {
+        theme.push(`--text-color-signal: var(${variable});`);
+      }
+      if (name === "bg/surface") {
+        theme.push(`--border-color-surface: var(${variable});`);
+      }
       // Dividers and thin bars are drawn as backgrounds: bg-border-subtle.
       if (name.startsWith("border/")) {
         theme.push(`--background-color-${kebab(name)}: var(${variable});`);
