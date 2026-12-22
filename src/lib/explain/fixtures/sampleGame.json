@@ -1,0 +1,3081 @@
+{
+  "fens": [
+    "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+    "rnbqkbnr/pppp1ppp/8/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R b KQkq - 1 2",
+    "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+    "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "r1bqk1nr/pppp1ppp/2n5/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R b KQkq - 0 4",
+    "r1bqk1nr/pppp1pp1/2n4p/2b1p3/2B1P3/3P1N2/PPP2PPP/RNBQK2R w KQkq - 0 5",
+    "r1bqk1nr/pppp1pp1/2n4p/2b1p3/2B1P3/3PBN2/PPP2PPP/RN1QK2R b KQkq - 1 5",
+    "r1bqk1nr/pppp1pp1/2n4p/4p3/2B1P3/3PbN2/PPP2PPP/RN1QK2R w KQkq - 0 6",
+    "r1bqk1nr/pppp1pp1/2n4p/4p3/2B1P3/3PPN2/PPP3PP/RN1QK2R b KQkq - 0 6",
+    "r1bqk2r/pppp1pp1/2n2n1p/4p3/2B1P3/3PPN2/PPP3PP/RN1QK2R w KQkq - 1 7",
+    "r1bqk2r/pppp1pp1/2n2n1p/4p3/2B1P3/2NPPN2/PPP3PP/R2QK2R b KQkq - 2 7",
+    "r1bqk2r/ppp2pp1/2np1n1p/4p3/2B1P3/2NPPN2/PPP3PP/R2QK2R w KQkq - 0 8",
+    "r1bqk2r/ppp2pp1/2np1n1p/4p3/2B1P3/2NPPN2/PPP3PP/R2Q1RK1 b kq - 1 8",
+    "r2qk2r/ppp2pp1/2np1n1p/4p3/2B1P1b1/2NPPN2/PPP3PP/R2Q1RK1 w kq - 2 9",
+    "r2qk2r/ppp2pp1/2np1n1p/4p3/2BPP1b1/2N1PN2/PPP3PP/R2Q1RK1 b kq - 0 9",
+    "r2qk2r/ppp2pp1/2np1n1p/8/2BpP1b1/2N1PN2/PPP3PP/R2Q1RK1 w kq - 0 10",
+    "r2qk2r/ppp2pp1/2np1n1p/8/2BPP1b1/2N2N2/PPP3PP/R2Q1RK1 b kq - 0 10",
+    "r2q1rk1/ppp2pp1/2np1n1p/8/2BPP1b1/2N2N2/PPP3PP/R2Q1RK1 w - - 1 11",
+    "r2q1rk1/ppp2pp1/2np1n1p/3P4/2B1P1b1/2N2N2/PPP3PP/R2Q1RK1 b - - 0 11",
+    "r2q1rk1/ppp2pp1/3p1n1p/n2P4/2B1P1b1/2N2N2/PPP3PP/R2Q1RK1 w - - 1 12",
+    "r2q1rk1/ppp2pp1/3p1n1p/n2P4/4P1b1/2N2N2/PPP1B1PP/R2Q1RK1 b - - 2 12",
+    "r2qr1k1/ppp2pp1/3p1n1p/n2P4/4P1b1/2N2N2/PPP1B1PP/R2Q1RK1 w - - 3 13",
+    "r2qr1k1/ppp2pp1/3p1n1p/n2P4/1P2P1b1/2N2N2/P1P1B1PP/R2Q1RK1 b - - 0 13",
+    "r2qr1k1/ppp2pp1/3p3p/n2P4/1P2n1b1/2N2N2/P1P1B1PP/R2Q1RK1 w - - 0 14",
+    "r2qr1k1/ppp2pp1/3p3p/n2P4/1P2N1b1/5N2/P1P1B1PP/R2Q1RK1 b - - 0 14",
+    "r2q2k1/ppp2pp1/3p3p/n2P4/1P2r1b1/5N2/P1P1B1PP/R2Q1RK1 w - - 0 15",
+    "r2q2k1/ppp2pp1/3p3p/P2P4/4r1b1/5N2/P1P1B1PP/R2Q1RK1 b - - 0 15",
+    "r3q1k1/ppp2pp1/3p3p/P2P4/4r1b1/5N2/P1P1B1PP/R2Q1RK1 w - - 1 16",
+    "r3q1k1/ppp2pp1/3p3p/P2P4/4r1b1/5N2/P1P1B1PP/R2QR1K1 b - - 2 16",
+    "r5k1/ppp1qpp1/3p3p/P2P4/4r1b1/5N2/P1P1B1PP/R2QR1K1 w - - 3 17",
+    "r5k1/ppp1qpp1/3p3p/P2P4/4r1b1/3B1N2/P1P3PP/R2QR1K1 b - - 4 17",
+    "r5k1/ppp1qpp1/3p3p/P2P4/6b1/3B1N2/P1P3PP/R2Qr1K1 w - - 0 18",
+    "r5k1/ppp1qpp1/3p3p/P2P4/6b1/3B1N2/P1P3PP/R3Q1K1 b - - 0 18",
+    "r5k1/ppp2pp1/3p1q1p/P2P4/6b1/3B1N2/P1P3PP/R3Q1K1 w - - 1 19",
+    "r5k1/ppp2pp1/3p1q1p/P2P4/6b1/3B1NQ1/P1P3PP/R5K1 b - - 2 19",
+    "r5k1/ppp2pp1/3p3p/P2P4/6b1/3B1NQ1/P1P3PP/q5K1 w - - 0 20",
+    "r5k1/ppp2pp1/3p3p/P2P4/6b1/5NQ1/P1P3PP/q4BK1 b - - 1 20",
+    "r5k1/ppp2pp1/3p3p/P2P4/8/5bQ1/P1P3PP/q4BK1 w - - 0 21",
+    "r5k1/ppp2pp1/3p3p/P2P4/8/5Q2/P1P3PP/q4BK1 b - - 0 21",
+    "4r1k1/ppp2pp1/3p3p/P2P4/8/5Q2/P1P3PP/q4BK1 w - - 1 22",
+    "4r1k1/ppp2pp1/3p3p/P2P4/8/1Q6/P1P3PP/q4BK1 b - - 2 22",
+    "6k1/ppp2pp1/3p3p/P2P4/8/1Q6/P1P3PP/q3rBK1 w - - 3 23",
+    "6k1/ppp2pp1/3p3p/P2P4/8/3Q4/P1P3PP/q3rBK1 b - - 4 23",
+    "6k1/ppp2pp1/3p3p/P2P4/8/3Q4/P1P3PP/q2r1BK1 w - - 5 24",
+    "6k1/ppp2pp1/3p3p/P2P4/2Q5/8/P1P3PP/q2r1BK1 b - - 6 24",
+    "6k1/ppp2pp1/3p3p/P2Pq3/2Q5/8/P1P3PP/3r1BK1 w - - 7 25",
+    "6k1/ppQ2pp1/3p3p/P2Pq3/8/8/P1P3PP/3r1BK1 b - - 0 25",
+    "6k1/ppQ2pp1/3p3p/P2P4/8/4q3/P1P3PP/3r1BK1 w - - 1 26",
+    "6k1/ppQ2pp1/3p3p/P2P4/8/4q3/P1P3PP/3r1B1K b - - 2 26",
+    "6k1/ppQ2pp1/3p3p/P2P4/8/4q3/P1P3PP/5r1K w - - 0 27"
+  ],
+  "uciMoves": [
+    "e2e4",
+    "e7e5",
+    "g1f3",
+    "b8c6",
+    "f1c4",
+    "f8c5",
+    "d2d3",
+    "h7h6",
+    "c1e3",
+    "c5e3",
+    "f2e3",
+    "g8f6",
+    "b1c3",
+    "d7d6",
+    "e1g1",
+    "c8g4",
+    "d3d4",
+    "e5d4",
+    "e3d4",
+    "e8g8",
+    "d4d5",
+    "c6a5",
+    "c4e2",
+    "f8e8",
+    "b2b4",
+    "f6e4",
+    "c3e4",
+    "e8e4",
+    "b4a5",
+    "d8e8",
+    "f1e1",
+    "e8e7",
+    "e2d3",
+    "e4e1",
+    "d1e1",
+    "e7f6",
+    "e1g3",
+    "f6a1",
+    "d3f1",
+    "g4f3",
+    "g3f3",
+    "a8e8",
+    "f3b3",
+    "e8e1",
+    "b3d3",
+    "e1d1",
+    "d3c4",
+    "a1e5",
+    "c4c7",
+    "e5e3",
+    "g1h1",
+    "d1f1"
+  ],
+  "userSide": "white",
+  "analysis": {
+    "gameId": "pgn:sample",
+    "preset": "standard",
+    "version": 1,
+    "analysedAt": "2026-12-22T00:00:00.000Z",
+    "positions": [
+      {
+        "lines": [
+          {
+            "moves": [
+              "e2e4",
+              "c7c6",
+              "d2d4",
+              "d7d5",
+              "e4e5",
+              "e7e6",
+              "b1c3",
+              "c6c5",
+              "g1f3",
+              "c8d7"
+            ],
+            "depth": 15,
+            "whiteWinChance": 53.58,
+            "cp": 39
+          },
+          {
+            "moves": [
+              "g1f3",
+              "d7d5",
+              "d2d4",
+              "c8f5",
+              "c2c4",
+              "e7e6",
+              "b1c3",
+              "b8c6",
+              "c1f4",
+              "f8b4"
+            ],
+            "depth": 15,
+            "whiteWinChance": 52.02,
+            "cp": 22
+          },
+          {
+            "moves": [
+              "d2d4",
+              "g8f6",
+              "c2c4",
+              "e7e6",
+              "g1f3",
+              "b7b6",
+              "b1c3",
+              "c8b7",
+              "d1d3",
+              "f8b4"
+            ],
+            "depth": 15,
+            "whiteWinChance": 52.02,
+            "cp": 22
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "e7e5",
+              "g1f3",
+              "b8c6",
+              "b1c3",
+              "g8f6",
+              "d2d4",
+              "e5d4",
+              "f3d4",
+              "f8b4",
+              "d4c6"
+            ],
+            "depth": 13,
+            "whiteWinChance": 52.58,
+            "cp": 28
+          },
+          {
+            "moves": [
+              "e7e6",
+              "g1f3",
+              "d7d5",
+              "e4e5",
+              "c7c5",
+              "c2c3",
+              "a7a6",
+              "d2d4",
+              "b8c6",
+              "f1d3"
+            ],
+            "depth": 13,
+            "whiteWinChance": 52.76,
+            "cp": 30
+          },
+          {
+            "moves": [
+              "e7e5",
+              "g1f3",
+              "b8c6",
+              "f1c4",
+              "g8f6",
+              "d2d4",
+              "e5d4",
+              "e1g1",
+              "f6e4",
+              "f3d4"
+            ],
+            "depth": 12,
+            "whiteWinChance": 53.22,
+            "cp": 35
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "g1f3",
+              "b8c6",
+              "d2d4",
+              "e5d4",
+              "f3d4",
+              "g8f6",
+              "d4c6",
+              "b7c6",
+              "b1c3",
+              "f8b4"
+            ],
+            "depth": 12,
+            "whiteWinChance": 53.49,
+            "cp": 38
+          },
+          {
+            "moves": [
+              "b1c3",
+              "g8f6",
+              "g1f3",
+              "b8c6",
+              "d2d4",
+              "e5d4",
+              "f3d4",
+              "f8b4",
+              "d4c6",
+              "b7c6"
+            ],
+            "depth": 12,
+            "whiteWinChance": 52.02,
+            "cp": 22
+          },
+          {
+            "moves": [
+              "f1c4",
+              "g8f6",
+              "b1c3",
+              "b8c6",
+              "d2d3",
+              "f8e7",
+              "g1f3",
+              "h7h6"
+            ],
+            "depth": 12,
+            "whiteWinChance": 50.55,
+            "cp": 6
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "b8c6",
+              "b1c3",
+              "g8f6",
+              "d2d4",
+              "e5d4",
+              "f3d4",
+              "f8b4",
+              "d4c6",
+              "b7c6",
+              "d1d4"
+            ],
+            "depth": 12,
+            "whiteWinChance": 52.58,
+            "cp": 28
+          },
+          {
+            "moves": [
+              "g8f6",
+              "d2d4",
+              "e5d4",
+              "e4e5",
+              "f6e4",
+              "d1d4",
+              "d7d5",
+              "e5d6",
+              "e4d6",
+              "b1c3"
+            ],
+            "depth": 12,
+            "whiteWinChance": 53.86,
+            "cp": 42
+          },
+          {
+            "moves": [
+              "d7d6",
+              "d2d4",
+              "b8d7",
+              "b1c3",
+              "g8f6",
+              "f1d3",
+              "f8e7",
+              "h2h3",
+              "e8g8"
+            ],
+            "depth": 11,
+            "whiteWinChance": 55.32,
+            "cp": 58
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "f1b5",
+              "a7a6",
+              "b5a4",
+              "g8f6",
+              "e1g1",
+              "d7d6",
+              "d2d4",
+              "b7b5",
+              "a4b3",
+              "c6d4"
+            ],
+            "depth": 13,
+            "whiteWinChance": 52.21,
+            "cp": 24
+          },
+          {
+            "moves": [
+              "d2d4",
+              "e5d4",
+              "f3d4",
+              "g8f6",
+              "d4c6",
+              "b7c6",
+              "f1d3",
+              "d7d5",
+              "e4d5",
+              "c6d5"
+            ],
+            "depth": 13,
+            "whiteWinChance": 52.12,
+            "cp": 23
+          },
+          {
+            "moves": [
+              "b1c3",
+              "g8f6",
+              "f1b5",
+              "f8b4",
+              "e1g1",
+              "e8g8",
+              "d2d3",
+              "d7d6"
+            ],
+            "depth": 12,
+            "whiteWinChance": 51.66,
+            "cp": 18
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "g8f6",
+              "d2d3",
+              "f8b4",
+              "b1c3",
+              "d7d6",
+              "e1g1",
+              "e8g8",
+              "c3d5",
+              "f6d5",
+              "e4d5"
+            ],
+            "depth": 12,
+            "whiteWinChance": 52.02,
+            "cp": 22
+          },
+          {
+            "moves": [
+              "d7d6",
+              "c2c3",
+              "f8e7",
+              "d1b3",
+              "c6a5",
+              "c4f7",
+              "e8f8",
+              "b3a4"
+            ],
+            "depth": 11,
+            "whiteWinChance": 53.68,
+            "cp": 40
+          },
+          {
+            "moves": [
+              "f8e7",
+              "d2d4",
+              "e5d4",
+              "c2c3",
+              "c6a5",
+              "c4d3",
+              "d4c3",
+              "b1c3",
+              "d7d6",
+              "h2h3"
+            ],
+            "depth": 11,
+            "whiteWinChance": 53.95,
+            "cp": 43
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "c2c3",
+              "g8f6",
+              "d2d4",
+              "e5d4",
+              "c3d4",
+              "c5b4",
+              "b1d2",
+              "d7d5",
+              "e4d5",
+              "f6d5"
+            ],
+            "depth": 12,
+            "whiteWinChance": 52.02,
+            "cp": 22
+          },
+          {
+            "moves": [
+              "d2d3",
+              "g8f6",
+              "b1c3",
+              "e8g8",
+              "e1g1",
+              "h7h6",
+              "c3d5",
+              "d7d6",
+              "c2c3",
+              "f6d5"
+            ],
+            "depth": 11,
+            "whiteWinChance": 51.66,
+            "cp": 18
+          },
+          {
+            "moves": [
+              "e1g1",
+              "g8f6",
+              "f1e1",
+              "f6g4",
+              "d2d4",
+              "c6d4",
+              "f3d4",
+              "d8h4",
+              "d4f3",
+              "c5f2"
+            ],
+            "depth": 11,
+            "whiteWinChance": 51.1,
+            "cp": 12
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "d7d6",
+              "f3g5",
+              "g8h6",
+              "c2c3",
+              "e8g8",
+              "a2a4",
+              "h6g4",
+              "e1g1",
+              "h7h6",
+              "g5f3"
+            ],
+            "depth": 12,
+            "whiteWinChance": 52.02,
+            "cp": 22
+          },
+          {
+            "moves": ["g8f6", "b1c3", "h7h6", "c3d5", "d7d6"],
+            "depth": 12,
+            "whiteWinChance": 52.39,
+            "cp": 26
+          },
+          {
+            "moves": ["a7a5", "f3g5", "g8h6", "e1g1", "e8g8", "h2h3", "a5a4"],
+            "depth": 11,
+            "whiteWinChance": 54.22,
+            "cp": 46
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "c2c3",
+              "g8f6",
+              "e1g1",
+              "c5b6",
+              "f1e1",
+              "e8g8",
+              "h2h3",
+              "f8e8"
+            ],
+            "depth": 13,
+            "whiteWinChance": 52.76,
+            "cp": 30
+          },
+          {
+            "moves": [
+              "e1g1",
+              "d7d6",
+              "c2c3",
+              "g8f6",
+              "d3d4",
+              "c5b6",
+              "d4e5",
+              "d6e5",
+              "d1d8",
+              "c6d8"
+            ],
+            "depth": 13,
+            "whiteWinChance": 52.3,
+            "cp": 25
+          },
+          {
+            "moves": ["a2a4", "a7a6", "e1g1", "d7d6", "c2c3", "c5a7"],
+            "depth": 12,
+            "whiteWinChance": 51.38,
+            "cp": 15
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "c5e3",
+              "f2e3",
+              "d7d6",
+              "e1g1",
+              "g8f6",
+              "a2a4",
+              "e8g8",
+              "b1c3",
+              "c6e7",
+              "c4b3"
+            ],
+            "depth": 14,
+            "whiteWinChance": 51.1,
+            "cp": 12
+          },
+          {
+            "moves": [
+              "c5b6",
+              "e3b6",
+              "a7b6",
+              "d3d4",
+              "e5d4",
+              "f3d4",
+              "g8f6",
+              "b1c3",
+              "e8g8",
+              "e1g1"
+            ],
+            "depth": 14,
+            "whiteWinChance": 52.58,
+            "cp": 28
+          },
+          {
+            "moves": [
+              "d8e7",
+              "b1c3",
+              "c5b4",
+              "f3d2",
+              "b4c3",
+              "b2c3",
+              "d7d6",
+              "a2a4",
+              "c6a5",
+              "c4a2"
+            ],
+            "depth": 13,
+            "whiteWinChance": 53.22,
+            "cp": 35
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "f2e3",
+              "d7d6",
+              "e1g1",
+              "g8f6",
+              "d1e1",
+              "e8g8",
+              "c4b3",
+              "a7a5",
+              "b1c3",
+              "g8h8"
+            ],
+            "depth": 15,
+            "whiteWinChance": 51.1,
+            "cp": 12
+          },
+          {
+            "moves": [
+              "c4f7",
+              "e8f7",
+              "f2e3",
+              "g8f6",
+              "d3d4",
+              "h8e8",
+              "d4d5",
+              "c6b8",
+              "d5d6",
+              "f7g8"
+            ],
+            "depth": 16,
+            "whiteWinChance": 16.52,
+            "cp": -440
+          },
+          {
+            "moves": [
+              "b2b4",
+              "e3b6",
+              "b4b5",
+              "d7d5",
+              "b5c6",
+              "d5c4",
+              "f3e5",
+              "g8f6",
+              "e1g1"
+            ],
+            "depth": 16,
+            "whiteWinChance": 10.81,
+            "cp": -573
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "d7d6",
+              "e1g1",
+              "g8f6",
+              "d3d4",
+              "e8g8",
+              "b1c3",
+              "a7a6",
+              "d1d2",
+              "c8g4",
+              "h2h3"
+            ],
+            "depth": 13,
+            "whiteWinChance": 50.92,
+            "cp": 10
+          },
+          {
+            "moves": [
+              "g8f6",
+              "e1g1",
+              "d7d6",
+              "d3d4",
+              "e8g8",
+              "b1c3",
+              "a7a6",
+              "d1d2",
+              "g8h8"
+            ],
+            "depth": 13,
+            "whiteWinChance": 51.01,
+            "cp": 11
+          },
+          {
+            "moves": [
+              "a8b8",
+              "b1c3",
+              "g8f6",
+              "d3d4",
+              "d7d6",
+              "d4e5",
+              "c6e5",
+              "f3e5",
+              "d6e5",
+              "d1d8"
+            ],
+            "depth": 12,
+            "whiteWinChance": 53.31,
+            "cp": 36
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "d1d2",
+              "d7d6",
+              "c4b3",
+              "a7a5",
+              "c2c4",
+              "c6e7",
+              "b1c3",
+              "c7c6",
+              "b3c2",
+              "e8g8"
+            ],
+            "depth": 14,
+            "whiteWinChance": 51.1,
+            "cp": 12
+          },
+          {
+            "moves": [
+              "e1g1",
+              "d7d6",
+              "d1e1",
+              "c8e6",
+              "c4b5",
+              "a7a6",
+              "b5a4",
+              "e8g8"
+            ],
+            "depth": 15,
+            "whiteWinChance": 51.1,
+            "cp": 12
+          },
+          {
+            "moves": [
+              "b1c3",
+              "d7d6",
+              "d3d4",
+              "e8g8",
+              "e1g1",
+              "f6e4",
+              "c3e4",
+              "d6d5",
+              "c4d3",
+              "d5e4"
+            ],
+            "depth": 15,
+            "whiteWinChance": 51.1,
+            "cp": 12
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "d7d6",
+              "d3d4",
+              "e8g8",
+              "e1g1",
+              "a7a6",
+              "h2h3",
+              "f6e4",
+              "c3e4",
+              "d6d5",
+              "f3e5"
+            ],
+            "depth": 13,
+            "whiteWinChance": 51.75,
+            "cp": 19
+          },
+          {
+            "moves": [
+              "e8g8",
+              "e1g1",
+              "d7d6",
+              "d3d4",
+              "a7a6",
+              "d1d2",
+              "c8g4",
+              "h2h3",
+              "g4f3",
+              "f1f3"
+            ],
+            "depth": 12,
+            "whiteWinChance": 51.29,
+            "cp": 14
+          },
+          {
+            "moves": [
+              "a7a6",
+              "e1g1",
+              "d7d6",
+              "d3d4",
+              "e8g8",
+              "d1d2",
+              "c8g4",
+              "a2a4",
+              "g8h8",
+              "c4b3"
+            ],
+            "depth": 12,
+            "whiteWinChance": 51.29,
+            "cp": 14
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "d3d4",
+              "e8g8",
+              "e1g1",
+              "f6e4",
+              "c3e4",
+              "d6d5",
+              "c4d3",
+              "d5e4",
+              "d3e4",
+              "e5d4"
+            ],
+            "depth": 13,
+            "whiteWinChance": 51.84,
+            "cp": 20
+          },
+          {
+            "moves": [
+              "a2a3",
+              "e8g8",
+              "d1e2",
+              "a7a6",
+              "c4a2",
+              "c6e7",
+              "d3d4",
+              "e7g6",
+              "e1c1",
+              "f8e8"
+            ],
+            "depth": 13,
+            "whiteWinChance": 51.1,
+            "cp": 12
+          },
+          {
+            "moves": ["a2a3", "c8e6", "c4e6", "f7e6", "d1e2", "e8g8", "h1g1"],
+            "depth": 12,
+            "whiteWinChance": 50.92,
+            "cp": 10
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "c6a5",
+              "c4b3",
+              "e8g8",
+              "h2h3",
+              "a5b3",
+              "a2b3",
+              "a7a5",
+              "f3h4",
+              "g8h7",
+              "d1f3"
+            ],
+            "depth": 12,
+            "whiteWinChance": 48.99,
+            "cp": -11
+          },
+          {
+            "moves": [
+              "c8e6",
+              "c3d5",
+              "e8g8",
+              "a2a4",
+              "c6b8",
+              "d5f6",
+              "d8f6",
+              "c4e6",
+              "f6e6",
+              "f3h4"
+            ],
+            "depth": 12,
+            "whiteWinChance": 51.38,
+            "cp": 15
+          },
+          {
+            "moves": [
+              "e8g8",
+              "d3d4",
+              "f8e8",
+              "d1e1",
+              "c8g4",
+              "e1f2",
+              "g4f3",
+              "g2f3",
+              "c6e7",
+              "g1h1"
+            ],
+            "depth": 12,
+            "whiteWinChance": 51.47,
+            "cp": 16
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "d3d4",
+              "e8g8",
+              "h2h3",
+              "g4h5",
+              "a2a3",
+              "a7a6",
+              "d1d3",
+              "h5g6",
+              "c4a2",
+              "g8h8"
+            ],
+            "depth": 13,
+            "whiteWinChance": 52.12,
+            "cp": 23
+          },
+          {
+            "moves": ["a2a4", "e8g8", "a4a5", "g4e6", "f3d2", "c6e7"],
+            "depth": 13,
+            "whiteWinChance": 51.84,
+            "cp": 20
+          },
+          {
+            "moves": [
+              "h2h3",
+              "g4e6",
+              "c4b3",
+              "c6e7",
+              "b3e6",
+              "f7e6",
+              "d3d4",
+              "e5d4",
+              "e3d4"
+            ],
+            "depth": 12,
+            "whiteWinChance": 52.21,
+            "cp": 24
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "e8g8",
+              "h2h3",
+              "g4h5",
+              "d1d3",
+              "h5g6",
+              "c4b3",
+              "e5d4",
+              "e3d4",
+              "c6a5",
+              "f3h4"
+            ],
+            "depth": 12,
+            "whiteWinChance": 52.39,
+            "cp": 26
+          },
+          {
+            "moves": [
+              "g4h5",
+              "d1d3",
+              "e8g8",
+              "a2a3",
+              "h5g6",
+              "f3h4",
+              "c6e7",
+              "a1d1",
+              "c7c6",
+              "d4e5"
+            ],
+            "depth": 11,
+            "whiteWinChance": 53.03,
+            "cp": 33
+          },
+          {
+            "moves": [
+              "a7a6",
+              "a2a3",
+              "e8g8",
+              "c4a2",
+              "g4h5",
+              "d1d3",
+              "g8h8",
+              "h2h3",
+              "h5g6"
+            ],
+            "depth": 11,
+            "whiteWinChance": 53.49,
+            "cp": 38
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "e3d4",
+              "e8g8",
+              "a2a3",
+              "c6e7",
+              "d1d3",
+              "g4e6",
+              "a1e1",
+              "e6c4",
+              "d3c4"
+            ],
+            "depth": 12,
+            "whiteWinChance": 55.59,
+            "cp": 61
+          },
+          {
+            "moves": [
+              "c3d5",
+              "d4e3",
+              "d1e1",
+              "e8g8",
+              "e1e3",
+              "f6d5",
+              "c4d5",
+              "g4e6",
+              "d5c6",
+              "b7c6"
+            ],
+            "depth": 12,
+            "whiteWinChance": 38.34,
+            "cp": -129
+          },
+          {
+            "moves": [
+              "c3e2",
+              "d4e3",
+              "c4d5",
+              "e8g8",
+              "h2h3",
+              "g4f3",
+              "f1f3",
+              "c6e5",
+              "f3e3"
+            ],
+            "depth": 12,
+            "whiteWinChance": 27.08,
+            "cp": -269
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "e8g8",
+              "h2h3",
+              "g4h5",
+              "d1d2",
+              "a7a6",
+              "a2a3",
+              "b7b5",
+              "c4a2",
+              "h5g6",
+              "a1e1"
+            ],
+            "depth": 12,
+            "whiteWinChance": 58.03,
+            "cp": 88
+          },
+          {
+            "moves": [
+              "g4h5",
+              "a2a3",
+              "e8g8",
+              "d1d3",
+              "c6a5",
+              "c4a2",
+              "c7c5",
+              "e4e5",
+              "d6e5",
+              "d4e5"
+            ],
+            "depth": 12,
+            "whiteWinChance": 58.12,
+            "cp": 89
+          },
+          {
+            "moves": [
+              "a7a6",
+              "h2h3",
+              "g4h5",
+              "a2a3",
+              "e8g8",
+              "d1d3",
+              "h5g6",
+              "f3h4",
+              "g6h7",
+              "h4f5"
+            ],
+            "depth": 12,
+            "whiteWinChance": 58.3,
+            "cp": 91
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "d1d2",
+              "c6e7",
+              "f3h4",
+              "g4e6",
+              "f1f6",
+              "e6c4",
+              "f6f3",
+              "c4e6",
+              "a1f1",
+              "f7f6"
+            ],
+            "depth": 12,
+            "whiteWinChance": 57.22,
+            "cp": 79
+          },
+          {
+            "moves": ["h2h3", "g4h5", "d1d2", "c6a5", "c4b5", "a7a6"],
+            "depth": 12,
+            "whiteWinChance": 56.59,
+            "cp": 72
+          },
+          {
+            "moves": ["d1d3", "c6b4", "d3d2", "c7c5", "a2a3", "g4f3", "f1f3"],
+            "depth": 12,
+            "whiteWinChance": 52.76,
+            "cp": 30
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": ["g4f3", "d1f3", "c6e5", "f3e2", "f8e8", "h2h3", "a7a6"],
+            "depth": 13,
+            "whiteWinChance": 42.87,
+            "cp": -78
+          },
+          {
+            "moves": [
+              "c6e5",
+              "c4e2",
+              "g4f3",
+              "e2f3",
+              "c7c6",
+              "d1d4",
+              "c6c5",
+              "d4e3",
+              "d8b6"
+            ],
+            "depth": 12,
+            "whiteWinChance": 41.88,
+            "cp": -89
+          },
+          {
+            "moves": [
+              "c6e7",
+              "d1d2",
+              "g4f3",
+              "g2f3",
+              "e7g6",
+              "f3f4",
+              "f8e8",
+              "c4d3",
+              "c7c6",
+              "d5c6"
+            ],
+            "depth": 12,
+            "whiteWinChance": 46.6,
+            "cp": -37
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "c4e2",
+              "c7c6",
+              "d1d4",
+              "f8e8",
+              "b2b4",
+              "c6c5",
+              "b4c5",
+              "d6c5",
+              "d4e3",
+              "f6e4"
+            ],
+            "depth": 12,
+            "whiteWinChance": 56.59,
+            "cp": 72
+          },
+          {
+            "moves": [
+              "c4d3",
+              "c7c5",
+              "d1d2",
+              "c5c4",
+              "d3e2",
+              "b7b5",
+              "b2b4",
+              "c4b3",
+              "a2b3",
+              "b5b4"
+            ],
+            "depth": 12,
+            "whiteWinChance": 56.05,
+            "cp": 66
+          },
+          { "moves": ["d1d4"], "depth": 12, "whiteWinChance": 47.88, "cp": -23 }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "c7c6",
+              "d1d4",
+              "c6d5",
+              "e4d5",
+              "d8b6",
+              "d4b6",
+              "a7b6",
+              "h2h3",
+              "g4f3",
+              "f1f3"
+            ],
+            "depth": 11,
+            "whiteWinChance": 55.59,
+            "cp": 61
+          },
+          {
+            "moves": [
+              "c7c5",
+              "f3d2",
+              "g4e2",
+              "d1e2",
+              "d8b6",
+              "a1b1",
+              "f6d7",
+              "f1f3",
+              "c5c4",
+              "g1h1"
+            ],
+            "depth": 11,
+            "whiteWinChance": 57.13,
+            "cp": 78
+          },
+          {
+            "moves": [
+              "g4f3",
+              "f1f3",
+              "c7c6",
+              "d1d4",
+              "f6d7",
+              "f3g3",
+              "d7e5",
+              "b2b4",
+              "d8f6",
+              "a1d1"
+            ],
+            "depth": 10,
+            "whiteWinChance": 59.01,
+            "cp": 99
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "b2b4",
+              "c7c6",
+              "b4a5",
+              "d8a5",
+              "d1d4",
+              "c6d5",
+              "c3d5",
+              "f6d5",
+              "e4d5",
+              "e8e2"
+            ],
+            "depth": 14,
+            "whiteWinChance": 77.44,
+            "cp": 335
+          },
+          {
+            "moves": [
+              "f1f2",
+              "c7c6",
+              "b2b4",
+              "c6d5",
+              "b4a5",
+              "d5e4",
+              "f3d4",
+              "d8a5",
+              "d1d2",
+              "g4e2"
+            ],
+            "depth": 13,
+            "whiteWinChance": 57.22,
+            "cp": 79
+          },
+          {
+            "moves": ["a2a3", "c7c5", "f3d2", "g4e2", "d1e2", "a7a6"],
+            "depth": 13,
+            "whiteWinChance": 56.14,
+            "cp": 67
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "c7c6",
+              "b4a5",
+              "d8a5",
+              "d1d4",
+              "a8c8",
+              "a1d1",
+              "g4d7",
+              "h2h3",
+              "c6d5",
+              "c3d5"
+            ],
+            "depth": 13,
+            "whiteWinChance": 78.77,
+            "cp": 356
+          },
+          {
+            "moves": [
+              "a8c8",
+              "b4a5",
+              "c7c6",
+              "g1h1",
+              "d8a5",
+              "d1d4",
+              "b7b5",
+              "d5c6",
+              "c8c6"
+            ],
+            "depth": 13,
+            "whiteWinChance": 78.77,
+            "cp": 356
+          },
+          {
+            "moves": [
+              "b7b5",
+              "b4a5",
+              "b5b4",
+              "c3b5",
+              "f6e4",
+              "b5d4",
+              "c7c5",
+              "d5c6",
+              "d8a5",
+              "d4b3"
+            ],
+            "depth": 13,
+            "whiteWinChance": 82.39,
+            "cp": 419
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "c3e4",
+              "e8e4",
+              "b4a5",
+              "d8e7",
+              "e2d3",
+              "e4e3",
+              "a1b1",
+              "a8e8",
+              "f1f2",
+              "c7c5"
+            ],
+            "depth": 15,
+            "whiteWinChance": 84.37,
+            "cp": 458
+          },
+          {
+            "moves": [
+              "c3a4",
+              "g4d7",
+              "b4a5",
+              "d7a4",
+              "d1d4",
+              "a4d7",
+              "e2d3",
+              "e4f6",
+              "a1b1",
+              "c7c5"
+            ],
+            "depth": 14,
+            "whiteWinChance": 32.7,
+            "cp": -196
+          },
+          {
+            "moves": [
+              "c3b5",
+              "c7c6",
+              "b5d4",
+              "c6c5",
+              "e2b5",
+              "e4c3",
+              "d1d3",
+              "c3b5",
+              "d4b5",
+              "c5b4"
+            ],
+            "depth": 14,
+            "whiteWinChance": 31.9,
+            "cp": -206
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "e8e4",
+              "b4a5",
+              "d8f6",
+              "e2d3",
+              "e4f4",
+              "a1b1",
+              "g4h5",
+              "d3e2",
+              "a8e8",
+              "d1d2"
+            ],
+            "depth": 15,
+            "whiteWinChance": 85.87,
+            "cp": 490
+          },
+          {
+            "moves": [
+              "a5c4",
+              "e2c4",
+              "e8e4",
+              "c4d3",
+              "e4f4",
+              "h2h3",
+              "f4f3",
+              "h3g4",
+              "f3g3",
+              "d1e2"
+            ],
+            "depth": 15,
+            "whiteWinChance": 87.28,
+            "cp": 523
+          },
+          {
+            "moves": [
+              "c7c5",
+              "e4g3",
+              "c5b4",
+              "d1d4",
+              "d8b6",
+              "d4b6",
+              "a7b6",
+              "e2d3",
+              "a8c8",
+              "h2h3"
+            ],
+            "depth": 15,
+            "whiteWinChance": 89.01,
+            "cp": 568
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "b4a5",
+              "d8f6",
+              "a1b1",
+              "a8e8",
+              "e2b5",
+              "e4f4",
+              "b5e8",
+              "f4f3",
+              "d1f3",
+              "g4f3"
+            ],
+            "depth": 15,
+            "whiteWinChance": 86.0,
+            "cp": 493
+          },
+          {
+            "moves": [
+              "h2h3",
+              "g4f3",
+              "e2f3",
+              "e4b4",
+              "f3h5",
+              "g7g6",
+              "h5g6",
+              "f7g6",
+              "d1d3",
+              "d8g5"
+            ],
+            "depth": 15,
+            "whiteWinChance": 47.61,
+            "cp": -26
+          },
+          {
+            "moves": ["e2d3", "e4b4", "h2h3", "g4d7", "d1e1", "c7c5"],
+            "depth": 14,
+            "whiteWinChance": 41.52,
+            "cp": -93
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": ["d8f6", "e2d3", "e4f4", "a1b1", "b7b6", "b1b3", "a8e8"],
+            "depth": 15,
+            "whiteWinChance": 84.95,
+            "cp": 470
+          },
+          {
+            "moves": [
+              "d8e7",
+              "e2d3",
+              "e4f4",
+              "d1d2",
+              "e7f6",
+              "d3e2",
+              "a8e8",
+              "a1b1",
+              "c7c5",
+              "c2c3"
+            ],
+            "depth": 15,
+            "whiteWinChance": 85.32,
+            "cp": 478
+          },
+          {
+            "moves": [
+              "e4e3",
+              "a1b1",
+              "d8e7",
+              "f1f2",
+              "a8e8",
+              "e2f1",
+              "g7g6",
+              "d1d2",
+              "g4f3",
+              "f2f3"
+            ],
+            "depth": 15,
+            "whiteWinChance": 86.39,
+            "cp": 502
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "e2d3",
+              "e4e3",
+              "d1d2",
+              "g4f3",
+              "g2f3",
+              "e8e5",
+              "a1e1",
+              "e5g5",
+              "g1h1",
+              "e3e1"
+            ],
+            "depth": 16,
+            "whiteWinChance": 87.76,
+            "cp": 535
+          },
+          {
+            "moves": [
+              "f1f2",
+              "g4f3",
+              "e2f3",
+              "e4a4",
+              "c2c3",
+              "e8b5",
+              "d1c2",
+              "b5a5",
+              "a1f1",
+              "a8f8"
+            ],
+            "depth": 16,
+            "whiteWinChance": 85.04,
+            "cp": 472
+          },
+          {
+            "moves": [
+              "f1e1",
+              "e8e7",
+              "e2d3",
+              "g4f3",
+              "g2f3",
+              "e4e3",
+              "g1h1",
+              "a8e8",
+              "e1g1",
+              "e7f6"
+            ],
+            "depth": 16,
+            "whiteWinChance": 81.4,
+            "cp": 401
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "e8a4",
+              "a5a6",
+              "b7a6",
+              "e1f1",
+              "a8e8",
+              "e2d3",
+              "e4e3",
+              "g1h1",
+              "g7g6",
+              "h2h3"
+            ],
+            "depth": 15,
+            "whiteWinChance": 80.84,
+            "cp": 391
+          },
+          {
+            "moves": [
+              "e8e7",
+              "e2d3",
+              "g4f3",
+              "g2f3",
+              "e4e5",
+              "f3f4",
+              "e5e1",
+              "d1e1",
+              "e7f6",
+              "a1b1"
+            ],
+            "depth": 15,
+            "whiteWinChance": 82.86,
+            "cp": 428
+          },
+          {
+            "moves": ["b7b6", "e2d3", "g4f3", "g2f3", "e4e5", "a1b1", "e8a4"],
+            "depth": 15,
+            "whiteWinChance": 85.04,
+            "cp": 472
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "a5a6",
+              "b7a6",
+              "e2a6",
+              "a8e8",
+              "e1e4",
+              "e7e4",
+              "g1h1",
+              "e8e5",
+              "d1f1",
+              "e4c2"
+            ],
+            "depth": 15,
+            "whiteWinChance": 81.96,
+            "cp": 411
+          },
+          {
+            "moves": [
+              "h2h3",
+              "g4h5",
+              "d1d2",
+              "a8e8",
+              "e2b5",
+              "h5f3",
+              "b5e8",
+              "f3g2",
+              "e8f7",
+              "e7f7"
+            ],
+            "depth": 15,
+            "whiteWinChance": 80.67,
+            "cp": 388
+          },
+          {
+            "moves": [
+              "e2d3",
+              "g4f3",
+              "g2f3",
+              "e4e3",
+              "e1e3",
+              "e7e3",
+              "g1h1",
+              "a8e8",
+              "d1g1",
+              "e3f3"
+            ],
+            "depth": 15,
+            "whiteWinChance": 80.32,
+            "cp": 382
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "e4e1",
+              "d1e1",
+              "e7f6",
+              "a5a6",
+              "b7b6",
+              "e1f1",
+              "g4f3",
+              "g2f3",
+              "a8e8",
+              "a1d1"
+            ],
+            "depth": 14,
+            "whiteWinChance": 82.86,
+            "cp": 428
+          },
+          {
+            "moves": [
+              "g4f3",
+              "g2f3",
+              "e4e1",
+              "d1e1",
+              "e7f6",
+              "a5a6",
+              "b7a6",
+              "a1b1",
+              "f6f3",
+              "e1e4"
+            ],
+            "depth": 14,
+            "whiteWinChance": 82.86,
+            "cp": 428
+          },
+          {
+            "moves": [
+              "e4e5",
+              "a1b1",
+              "b7b6",
+              "d1d2",
+              "g4f3",
+              "g2f3",
+              "e7f6",
+              "f3f4",
+              "e5d5"
+            ],
+            "depth": 14,
+            "whiteWinChance": 84.33,
+            "cp": 457
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "d1e1",
+              "e7f6",
+              "a5a6",
+              "b7b6",
+              "f3d2",
+              "f6d4",
+              "g1h1",
+              "a8f8",
+              "h2h3",
+              "g4h5"
+            ],
+            "depth": 17,
+            "whiteWinChance": 84.37,
+            "cp": 458
+          },
+          {
+            "moves": [
+              "f3e1",
+              "g4d1",
+              "a1d1",
+              "e7e3",
+              "g1f1",
+              "e3f4",
+              "e1f3",
+              "f4b4",
+              "a5a6",
+              "b7a6"
+            ],
+            "depth": 17,
+            "whiteWinChance": 7.77,
+            "cp": -672
+          },
+          {
+            "moves": [
+              "g1f2",
+              "e7e3",
+              "f2g3",
+              "e1d1",
+              "a1d1",
+              "g4f3",
+              "g2f3",
+              "a8e8",
+              "d1b1",
+              "e3g5"
+            ],
+            "depth": 17,
+            "whiteWinChance": 5.94,
+            "cp": -750
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "e7f6",
+              "a5a6",
+              "b7a6",
+              "a1b1",
+              "g4f3",
+              "g2f3",
+              "f6f3",
+              "e1e4",
+              "f3e4",
+              "d3e4"
+            ],
+            "depth": 15,
+            "whiteWinChance": 83.07,
+            "cp": 432
+          },
+          {
+            "moves": [
+              "a8e8",
+              "e1e7",
+              "e8e7",
+              "f3d4",
+              "e7e5",
+              "a5a6",
+              "b7a6",
+              "a1b1",
+              "g8f8",
+              "b1b8"
+            ],
+            "depth": 15,
+            "whiteWinChance": 87.64,
+            "cp": 532
+          },
+          {
+            "moves": [
+              "e7e1",
+              "a1e1",
+              "g4f3",
+              "g2f3",
+              "g8f8",
+              "a5a6",
+              "c7c5",
+              "a6b7",
+              "a8b8",
+              "d3a6"
+            ],
+            "depth": 14,
+            "whiteWinChance": 87.36,
+            "cp": 525
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "a5a6",
+              "b7a6",
+              "a1b1",
+              "g4f3",
+              "g2f3",
+              "f6f3",
+              "e1e4",
+              "f3e4",
+              "d3e4",
+              "a8e8"
+            ],
+            "depth": 15,
+            "whiteWinChance": 83.33,
+            "cp": 437
+          },
+          {
+            "moves": [
+              "f3d2",
+              "f6d4",
+              "g1h1",
+              "a8f8",
+              "h2h3",
+              "g4d7",
+              "d2f3",
+              "d4d5",
+              "d3e4",
+              "d5b5"
+            ],
+            "depth": 14,
+            "whiteWinChance": 82.6,
+            "cp": 423
+          },
+          {
+            "moves": [
+              "a1b1",
+              "g4f3",
+              "g2f3",
+              "f6f3",
+              "e1e4",
+              "f3e4",
+              "d3e4",
+              "a8e8",
+              "e4f3",
+              "b7b6"
+            ],
+            "depth": 14,
+            "whiteWinChance": 79.49,
+            "cp": 368
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "f6a1",
+              "g3e1",
+              "a1e1",
+              "f3e1",
+              "a8e8",
+              "g1f1",
+              "g8f8",
+              "f1f2",
+              "a7a6",
+              "a2a3"
+            ],
+            "depth": 16,
+            "whiteWinChance": 10.96,
+            "cp": -569
+          },
+          {
+            "moves": [
+              "g4f3",
+              "a1e1",
+              "f3d5",
+              "a5a6",
+              "b7b6",
+              "g3e3",
+              "g8f8",
+              "d3e4",
+              "a8e8",
+              "e4d5"
+            ],
+            "depth": 16,
+            "whiteWinChance": 17.99,
+            "cp": -412
+          },
+          {
+            "moves": [
+              "g4e6",
+              "a1e1",
+              "e6d5",
+              "g3g4",
+              "a7a6",
+              "h2h3",
+              "f6c3",
+              "g4f5",
+              "c3c5",
+              "g1h1"
+            ],
+            "depth": 16,
+            "whiteWinChance": 80.5,
+            "cp": 385
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "g3e1",
+              "a1e1",
+              "f3e1",
+              "a7a6",
+              "g1f2",
+              "a8e8",
+              "h2h3",
+              "g4d7",
+              "e1f3",
+              "g7g6"
+            ],
+            "depth": 15,
+            "whiteWinChance": 11.21,
+            "cp": -562
+          },
+          {
+            "moves": [
+              "g1f2",
+              "g4f3",
+              "g3f3",
+              "a8e8",
+              "g2g3",
+              "a1e1",
+              "f2g2",
+              "e1e5",
+              "a5a6",
+              "b7a6"
+            ],
+            "depth": 15,
+            "whiteWinChance": 9.99,
+            "cp": -597
+          },
+          {
+            "moves": [
+              "d3f1",
+              "g4f3",
+              "g3f3",
+              "a7a6",
+              "f3e4",
+              "g7g6",
+              "h2h3",
+              "a1f6"
+            ],
+            "depth": 15,
+            "whiteWinChance": 9.76,
+            "cp": -604
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "h6h5",
+              "h2h3",
+              "g4f3",
+              "g3f3",
+              "g7g6",
+              "c2c3",
+              "a1e1",
+              "f3f6"
+            ],
+            "depth": 15,
+            "whiteWinChance": 9.86,
+            "cp": -601
+          },
+          {
+            "moves": ["g4h5", "g3f4", "a8f8", "h2h3", "h5g6"],
+            "depth": 15,
+            "whiteWinChance": 10.64,
+            "cp": -578
+          },
+          {
+            "moves": [
+              "g4f3",
+              "g3f3",
+              "a1e5",
+              "f3e2",
+              "e5b2",
+              "e2f2",
+              "g7g6",
+              "f1d3"
+            ],
+            "depth": 15,
+            "whiteWinChance": 11.14,
+            "cp": -564
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "g2f3",
+              "g7g6",
+              "g3g4",
+              "a1f6",
+              "f1d3",
+              "h6h5",
+              "g4d7",
+              "a8f8"
+            ],
+            "depth": 15,
+            "whiteWinChance": 9.22,
+            "cp": -621
+          },
+          {
+            "moves": [
+              "g3f3",
+              "a8e8",
+              "f3g4",
+              "a1c3",
+              "g4d7",
+              "e8f8",
+              "h2h3",
+              "g7g6"
+            ],
+            "depth": 15,
+            "whiteWinChance": 8.98,
+            "cp": -629
+          },
+          {
+            "moves": [
+              "c2c3",
+              "f3e2",
+              "g3f4",
+              "a8e8",
+              "h2h3",
+              "e2f1",
+              "f4f1",
+              "a1c3",
+              "a5a6",
+              "b7a6"
+            ],
+            "depth": 15,
+            "whiteWinChance": 5.76,
+            "cp": -759
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "a8e8",
+              "a5a6",
+              "b7a6",
+              "f3f2",
+              "e8e1",
+              "g2g3",
+              "a1e5",
+              "f2a7",
+              "g7g5",
+              "a7c7"
+            ],
+            "depth": 15,
+            "whiteWinChance": 9.76,
+            "cp": -604
+          },
+          {
+            "moves": [
+              "a1a2",
+              "f3c3",
+              "a8f8",
+              "c3c7",
+              "a2d5",
+              "f1d3",
+              "d5d4",
+              "g1f1",
+              "d6d5",
+              "c7b7"
+            ],
+            "depth": 15,
+            "whiteWinChance": 11.1,
+            "cp": -565
+          },
+          {
+            "moves": [
+              "a1d4",
+              "f3f2",
+              "d4a1",
+              "f2e3",
+              "a1a2",
+              "e3c3",
+              "a8f8",
+              "c3c7",
+              "a2a4",
+              "c7d6"
+            ],
+            "depth": 15,
+            "whiteWinChance": 11.66,
+            "cp": -550
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "h2h4",
+              "e8e1",
+              "h4h5",
+              "a7a6",
+              "f3f5",
+              "a1d4",
+              "f5f2",
+              "d4f2",
+              "g1f2"
+            ],
+            "depth": 14,
+            "whiteWinChance": 10.26,
+            "cp": -589
+          },
+          {
+            "moves": [
+              "f3f2",
+              "a7a6",
+              "g2g3",
+              "g7g6",
+              "g1g2",
+              "a1e5",
+              "f1d3",
+              "e8e7",
+              "f2a7",
+              "g6g5"
+            ],
+            "depth": 14,
+            "whiteWinChance": 10.23,
+            "cp": -590
+          },
+          {
+            "moves": ["c2c3", "a1b1", "g2g3", "b1c1", "f3f5", "g7g6"],
+            "depth": 14,
+            "whiteWinChance": 9.6,
+            "cp": -609
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "a1d4",
+              "g1h1",
+              "e8e1",
+              "b3f3",
+              "g7g6",
+              "c2c3",
+              "d4e5",
+              "f3f2",
+              "a7a6",
+              "g2g3"
+            ],
+            "depth": 15,
+            "whiteWinChance": 7.11,
+            "cp": -698
+          },
+          {
+            "moves": [
+              "c7c5",
+              "b3f3",
+              "a1d4",
+              "f3f2",
+              "d4c3",
+              "h2h3",
+              "g7g5",
+              "f1d3",
+              "e8e1",
+              "f2e1"
+            ],
+            "depth": 15,
+            "whiteWinChance": 8.57,
+            "cp": -643
+          },
+          {
+            "moves": ["e8e1", "b3f3", "a7a6", "f3f2", "a1e5", "g2g3", "g7g6"],
+            "depth": 15,
+            "whiteWinChance": 8.74,
+            "cp": -637
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "b3f3",
+              "a1e5",
+              "g2g3",
+              "e1c1",
+              "f3f2",
+              "h6h5",
+              "f2a7",
+              "g7g5",
+              "a7f2",
+              "c1d1"
+            ],
+            "depth": 14,
+            "whiteWinChance": 9.99,
+            "cp": -597
+          },
+          {
+            "moves": [
+              "b3d3",
+              "a1e5",
+              "g2g3",
+              "e1c1",
+              "g1g2",
+              "g7g5",
+              "d3c4",
+              "c1d1",
+              "f1d3",
+              "d1d2"
+            ],
+            "depth": 14,
+            "whiteWinChance": 9.51,
+            "cp": -612
+          },
+          {
+            "moves": [
+              "b3c4",
+              "a1f6",
+              "c4d3",
+              "e1e8",
+              "g2g3",
+              "g7g5",
+              "g1g2",
+              "a7a6"
+            ],
+            "depth": 13,
+            "whiteWinChance": 8.2,
+            "cp": -656
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "a1f6",
+              "d3f3",
+              "f6f3",
+              "g2f3",
+              "e1c1",
+              "a2a4",
+              "g8f8",
+              "f3f4",
+              "g7g6",
+              "g1g2"
+            ],
+            "depth": 14,
+            "whiteWinChance": 8.51,
+            "cp": -645
+          },
+          {
+            "moves": [
+              "a1e5",
+              "g2g3",
+              "g7g6",
+              "a5a6",
+              "b7a6",
+              "g1f2",
+              "e1b1",
+              "d3a6",
+              "e5f5",
+              "f2g2"
+            ],
+            "depth": 14,
+            "whiteWinChance": 8.6,
+            "cp": -642
+          },
+          {
+            "moves": [
+              "a1c1",
+              "g2g3",
+              "g7g6",
+              "a5a6",
+              "b7b5",
+              "g1g2",
+              "e1e5",
+              "f1e2",
+              "h6h5"
+            ],
+            "depth": 14,
+            "whiteWinChance": 10.06,
+            "cp": -595
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "d3f3",
+              "g7g6",
+              "c2c3",
+              "a1c1",
+              "a5a6",
+              "b7a6",
+              "g2g3",
+              "d1e1",
+              "g1g2",
+              "c1d2"
+            ],
+            "depth": 14,
+            "whiteWinChance": 9.25,
+            "cp": -620
+          },
+          {
+            "moves": [
+              "d3e2",
+              "g7g6",
+              "c2c3",
+              "a1c1",
+              "g2g3",
+              "d1e1",
+              "e2f3",
+              "e1e5",
+              "a5a6",
+              "b7a6"
+            ],
+            "depth": 14,
+            "whiteWinChance": 9.07,
+            "cp": -626
+          },
+          {
+            "moves": ["d3d1", "a1d1", "h2h3", "d1a1", "a5a6", "b7a6"],
+            "depth": 13,
+            "whiteWinChance": 9.29,
+            "cp": -619
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "a1e5",
+              "g1f2",
+              "e5f6",
+              "f2g1",
+              "g7g6",
+              "h2h3",
+              "d1b1",
+              "g1h2",
+              "f6e5",
+              "g2g3"
+            ],
+            "depth": 15,
+            "whiteWinChance": 6.85,
+            "cp": -709
+          },
+          {
+            "moves": [
+              "g7g6",
+              "c2c3",
+              "d1e1",
+              "g2g3",
+              "a1c1",
+              "a5a6",
+              "b7a6",
+              "c4f4",
+              "c1f4",
+              "g3f4"
+            ],
+            "depth": 15,
+            "whiteWinChance": 7.98,
+            "cp": -664
+          },
+          {
+            "moves": [
+              "g7g5",
+              "c2c3",
+              "d1e1",
+              "a5a6",
+              "b7a6",
+              "h2h3",
+              "a1d1",
+              "g1f2",
+              "d1d2",
+              "c4e2"
+            ],
+            "depth": 15,
+            "whiteWinChance": 8.37,
+            "cp": -650
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": [
+              "c4h4",
+              "g7g5",
+              "h4f2",
+              "a7a6",
+              "f2a7",
+              "h6h5",
+              "a7f2",
+              "h5h4",
+              "h2h3"
+            ],
+            "depth": 14,
+            "whiteWinChance": 7.98,
+            "cp": -664
+          },
+          {
+            "moves": [
+              "h2h4",
+              "g7g6",
+              "h4h5",
+              "g6g5",
+              "a2a3",
+              "g8g7",
+              "a5a6",
+              "b7a6",
+              "c4g4",
+              "d1a1"
+            ],
+            "depth": 14,
+            "whiteWinChance": 7.51,
+            "cp": -682
+          },
+          {
+            "moves": ["h2h3", "g7g6", "c2c3", "d1b1", "a5a6", "b7a6", "c4c7"],
+            "depth": 13,
+            "whiteWinChance": 7.21,
+            "cp": -694
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": ["e5e3", "g1h1", "d1f1"],
+            "depth": 34,
+            "whiteWinChance": 0,
+            "mate": -2
+          },
+          {
+            "moves": ["e5d4", "g1h1", "d1f1"],
+            "depth": 34,
+            "whiteWinChance": 0,
+            "mate": -2
+          },
+          {
+            "moves": [
+              "e5f4",
+              "c7c8",
+              "g8h7",
+              "c8f5",
+              "f4f5",
+              "h2h4",
+              "f5f4",
+              "g2g4",
+              "f4g3",
+              "g1h1"
+            ],
+            "depth": 34,
+            "whiteWinChance": 0,
+            "mate": -6
+          }
+        ]
+      },
+      {
+        "lines": [
+          {
+            "moves": ["g1h1", "d1f1"],
+            "depth": 245,
+            "whiteWinChance": 0,
+            "mate": -1
+          }
+        ]
+      },
+      {
+        "lines": [
+          { "moves": ["d1f1"], "depth": 31, "whiteWinChance": 0, "mate": -1 },
+          {
+            "moves": [
+              "e3f4",
+              "c7c8",
+              "g8h7",
+              "c8f5",
+              "f4f5",
+              "h2h4",
+              "f5f4",
+              "g2g3",
+              "f4f1",
+              "h1h2"
+            ],
+            "depth": 31,
+            "whiteWinChance": 0,
+            "mate": -6
+          },
+          {
+            "moves": [
+              "e3e4",
+              "c7c8",
+              "g8h7",
+              "h2h4",
+              "d1f1",
+              "h1h2",
+              "e4e5",
+              "h2h3",
+              "f1h1",
+              "h3g4"
+            ],
+            "depth": 30,
+            "whiteWinChance": 0,
+            "mate": -7
+          }
+        ]
+      },
+      {
+        "lines": [{ "moves": [], "depth": 0, "whiteWinChance": 0, "mate": -1 }]
+      }
+    ],
+    "moves": [
+      {
+        "ply": 1,
+        "side": "white",
+        "quality": "book",
+        "bestMove": "e2e4",
+        "winChanceBefore": 53.58,
+        "winChanceAfter": 52.58
+      },
+      {
+        "ply": 2,
+        "side": "black",
+        "quality": "book",
+        "bestMove": "e7e5",
+        "winChanceBefore": 47.42,
+        "winChanceAfter": 46.51
+      },
+      {
+        "ply": 3,
+        "side": "white",
+        "quality": "book",
+        "bestMove": "g1f3",
+        "winChanceBefore": 53.49,
+        "winChanceAfter": 52.58
+      },
+      {
+        "ply": 4,
+        "side": "black",
+        "quality": "book",
+        "bestMove": "b8c6",
+        "winChanceBefore": 47.42,
+        "winChanceAfter": 47.79
+      },
+      {
+        "ply": 5,
+        "side": "white",
+        "quality": "book",
+        "bestMove": "f1b5",
+        "winChanceBefore": 52.21,
+        "winChanceAfter": 52.02
+      },
+      {
+        "ply": 6,
+        "side": "black",
+        "quality": "book",
+        "bestMove": "g8f6",
+        "winChanceBefore": 47.98,
+        "winChanceAfter": 47.98
+      },
+      {
+        "ply": 7,
+        "side": "white",
+        "quality": "book",
+        "bestMove": "c2c3",
+        "winChanceBefore": 52.02,
+        "winChanceAfter": 52.02
+      },
+      {
+        "ply": 8,
+        "side": "black",
+        "quality": "excellent",
+        "bestMove": "d7d6",
+        "winChanceBefore": 47.98,
+        "winChanceAfter": 47.24
+      },
+      {
+        "ply": 9,
+        "side": "white",
+        "quality": "excellent",
+        "bestMove": "c2c3",
+        "winChanceBefore": 52.76,
+        "winChanceAfter": 51.1
+      },
+      {
+        "ply": 10,
+        "side": "black",
+        "quality": "best",
+        "bestMove": "c5e3",
+        "winChanceBefore": 48.9,
+        "winChanceAfter": 48.9
+      },
+      {
+        "ply": 11,
+        "side": "white",
+        "quality": "best",
+        "bestMove": "f2e3",
+        "winChanceBefore": 51.1,
+        "winChanceAfter": 50.92
+      },
+      {
+        "ply": 12,
+        "side": "black",
+        "quality": "excellent",
+        "bestMove": "d7d6",
+        "winChanceBefore": 49.08,
+        "winChanceAfter": 48.9
+      },
+      {
+        "ply": 13,
+        "side": "white",
+        "quality": "excellent",
+        "bestMove": "d1d2",
+        "winChanceBefore": 51.1,
+        "winChanceAfter": 51.75
+      },
+      {
+        "ply": 14,
+        "side": "black",
+        "quality": "best",
+        "bestMove": "d7d6",
+        "winChanceBefore": 48.25,
+        "winChanceAfter": 48.16
+      },
+      {
+        "ply": 15,
+        "side": "white",
+        "quality": "good",
+        "bestMove": "d3d4",
+        "winChanceBefore": 51.84,
+        "winChanceAfter": 48.99
+      },
+      {
+        "ply": 16,
+        "side": "black",
+        "quality": "good",
+        "bestMove": "c6a5",
+        "winChanceBefore": 51.01,
+        "winChanceAfter": 47.88
+      },
+      {
+        "ply": 17,
+        "side": "white",
+        "quality": "best",
+        "bestMove": "d3d4",
+        "winChanceBefore": 52.12,
+        "winChanceAfter": 52.39
+      },
+      {
+        "ply": 18,
+        "side": "black",
+        "quality": "good",
+        "bestMove": "e8g8",
+        "winChanceBefore": 47.61,
+        "winChanceAfter": 44.41
+      },
+      {
+        "ply": 19,
+        "side": "white",
+        "quality": "best",
+        "bestMove": "e3d4",
+        "winChanceBefore": 55.59,
+        "winChanceAfter": 58.03
+      },
+      {
+        "ply": 20,
+        "side": "black",
+        "quality": "best",
+        "bestMove": "e8g8",
+        "winChanceBefore": 41.97,
+        "winChanceAfter": 42.78
+      },
+      {
+        "ply": 21,
+        "side": "white",
+        "quality": "mistake",
+        "bestMove": "d1d2",
+        "winChanceBefore": 57.22,
+        "winChanceAfter": 42.87
+      },
+      {
+        "ply": 22,
+        "side": "black",
+        "quality": "mistake",
+        "bestMove": "g4f3",
+        "winChanceBefore": 57.13,
+        "winChanceAfter": 43.41
+      },
+      {
+        "ply": 23,
+        "side": "white",
+        "quality": "best",
+        "bestMove": "c4e2",
+        "winChanceBefore": 56.59,
+        "winChanceAfter": 55.59
+      },
+      {
+        "ply": 24,
+        "side": "black",
+        "quality": "blunder",
+        "bestMove": "c7c6",
+        "winChanceBefore": 44.41,
+        "winChanceAfter": 22.56
+      },
+      {
+        "ply": 25,
+        "side": "white",
+        "quality": "great",
+        "bestMove": "b2b4",
+        "winChanceBefore": 77.44,
+        "winChanceAfter": 78.77
+      },
+      {
+        "ply": 26,
+        "side": "black",
+        "quality": "inaccuracy",
+        "bestMove": "c7c6",
+        "winChanceBefore": 21.23,
+        "winChanceAfter": 15.63
+      },
+      {
+        "ply": 27,
+        "side": "white",
+        "quality": "best",
+        "bestMove": "c3e4",
+        "winChanceBefore": 84.37,
+        "winChanceAfter": 85.87
+      },
+      {
+        "ply": 28,
+        "side": "black",
+        "quality": "best",
+        "bestMove": "e8e4",
+        "winChanceBefore": 14.13,
+        "winChanceAfter": 14.0
+      },
+      {
+        "ply": 29,
+        "side": "white",
+        "quality": "great",
+        "bestMove": "b4a5",
+        "winChanceBefore": 86.0,
+        "winChanceAfter": 84.95
+      },
+      {
+        "ply": 30,
+        "side": "black",
+        "quality": "good",
+        "bestMove": "d8f6",
+        "winChanceBefore": 15.05,
+        "winChanceAfter": 12.24
+      },
+      {
+        "ply": 31,
+        "side": "white",
+        "quality": "inaccuracy",
+        "bestMove": "e2d3",
+        "winChanceBefore": 87.76,
+        "winChanceAfter": 80.84
+      },
+      {
+        "ply": 32,
+        "side": "black",
+        "quality": "excellent",
+        "bestMove": "e8a4",
+        "winChanceBefore": 19.16,
+        "winChanceAfter": 18.04
+      },
+      {
+        "ply": 33,
+        "side": "white",
+        "quality": "excellent",
+        "bestMove": "a5a6",
+        "winChanceBefore": 81.96,
+        "winChanceAfter": 82.86
+      },
+      {
+        "ply": 34,
+        "side": "black",
+        "quality": "best",
+        "bestMove": "e4e1",
+        "winChanceBefore": 17.14,
+        "winChanceAfter": 15.63
+      },
+      {
+        "ply": 35,
+        "side": "white",
+        "quality": "best",
+        "bestMove": "d1e1",
+        "winChanceBefore": 84.37,
+        "winChanceAfter": 83.07
+      },
+      {
+        "ply": 36,
+        "side": "black",
+        "quality": "best",
+        "bestMove": "e7f6",
+        "winChanceBefore": 16.93,
+        "winChanceAfter": 16.67
+      },
+      {
+        "ply": 37,
+        "side": "white",
+        "quality": "blunder",
+        "bestMove": "a5a6",
+        "winChanceBefore": 83.33,
+        "winChanceAfter": 10.96
+      },
+      {
+        "ply": 38,
+        "side": "black",
+        "quality": "best",
+        "bestMove": "f6a1",
+        "winChanceBefore": 89.04,
+        "winChanceAfter": 88.79
+      },
+      {
+        "ply": 39,
+        "side": "white",
+        "quality": "excellent",
+        "bestMove": "g3e1",
+        "winChanceBefore": 11.21,
+        "winChanceAfter": 9.86
+      },
+      {
+        "ply": 40,
+        "side": "black",
+        "quality": "excellent",
+        "bestMove": "h6h5",
+        "winChanceBefore": 90.14,
+        "winChanceAfter": 90.78
+      },
+      {
+        "ply": 41,
+        "side": "white",
+        "quality": "excellent",
+        "bestMove": "g2f3",
+        "winChanceBefore": 9.22,
+        "winChanceAfter": 9.76
+      },
+      {
+        "ply": 42,
+        "side": "black",
+        "quality": "best",
+        "bestMove": "a8e8",
+        "winChanceBefore": 90.24,
+        "winChanceAfter": 89.74
+      },
+      {
+        "ply": 43,
+        "side": "white",
+        "quality": "good",
+        "bestMove": "h2h4",
+        "winChanceBefore": 10.26,
+        "winChanceAfter": 7.11
+      },
+      {
+        "ply": 44,
+        "side": "black",
+        "quality": "good",
+        "bestMove": "a1d4",
+        "winChanceBefore": 92.89,
+        "winChanceAfter": 90.01
+      },
+      {
+        "ply": 45,
+        "side": "white",
+        "quality": "excellent",
+        "bestMove": "b3f3",
+        "winChanceBefore": 9.99,
+        "winChanceAfter": 8.51
+      },
+      {
+        "ply": 46,
+        "side": "black",
+        "quality": "excellent",
+        "bestMove": "a1f6",
+        "winChanceBefore": 91.49,
+        "winChanceAfter": 90.75
+      },
+      {
+        "ply": 47,
+        "side": "white",
+        "quality": "good",
+        "bestMove": "d3f3",
+        "winChanceBefore": 9.25,
+        "winChanceAfter": 6.85
+      },
+      {
+        "ply": 48,
+        "side": "black",
+        "quality": "best",
+        "bestMove": "a1e5",
+        "winChanceBefore": 93.15,
+        "winChanceAfter": 92.02
+      },
+      {
+        "ply": 49,
+        "side": "white",
+        "quality": "inaccuracy",
+        "bestMove": "c4h4",
+        "winChanceBefore": 7.98,
+        "winChanceAfter": 0
+      },
+      {
+        "ply": 50,
+        "side": "black",
+        "quality": "best",
+        "bestMove": "e5e3",
+        "winChanceBefore": 100,
+        "winChanceAfter": 100
+      },
+      {
+        "ply": 51,
+        "side": "white",
+        "quality": "forced",
+        "bestMove": "g1h1",
+        "winChanceBefore": 0,
+        "winChanceAfter": 0
+      },
+      {
+        "ply": 52,
+        "side": "black",
+        "quality": "best",
+        "bestMove": "d1f1",
+        "winChanceBefore": 100,
+        "winChanceAfter": 100
+      }
+    ],
+    "accuracy": { "white": 0, "black": 0 }
+  }
+}
