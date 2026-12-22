@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Tag.stories";
+
+<Meta of={Stories} />
+
+# Tag
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.All} />
+
+## Purpose
+
+- **Use when:** Labelling what something is: opening family, time control, puzzle theme (Fork, Pin).
+- **Use instead:** Status pill for state; Filter chip when it can be clicked to filter.
+
+## Anatomy
+
+- Container (`radius/sm`), optional icon, label.
+
+## States
+
+- None.
+
+## Behaviour
+
+- Static. Not clickable.
+
+## Content
+
+- One or two words, a category, never a verb.
+
+## Accessibility
+
+- Plain text; icon is decorative.
+
+## Tokens
+
+- **Colour & size:** `bg/ink`, `bg/inset`, `bg/signal-subtle`, `radius/md`, `radius/sm`, `radius/xs`, `space/0`, `space/12`, `space/4`, `space/8`, `status/danger`, `status/danger-bg`, `status/info`, `status/info-bg`, `status/success`, `status/success-bg`, `status/warning`, `status/warning-bg`, `text/accent`, `text/on-ink`, `text/secondary`
+- **Text:** Label/S, Label/XS
+
+## Do and don’t
+
+- **Do:** Use the neutral tone unless the colour means something
+- **Don’t:** Make tags clickable
+
+## Code
+
+```tsx
+<Tag label="Sicilian" tone="blue" />
+```
+
+<Controls />

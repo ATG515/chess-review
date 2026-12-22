@@ -17,15 +17,15 @@
   --c-bg-disabled: #eaeae4;
   --c-text-primary: #0e0f0c;
   --c-text-secondary: #5c5c56;
-  --c-text-tertiary: #7a7a73;
+  --c-text-tertiary: #696963;
   --c-text-disabled: #9f9f97;
   --c-text-on-inverse: #ffffff;
   --c-text-on-ink: #ffffff;
   --c-text-on-ink-muted: #9f9f97;
   --c-text-on-signal: #0e0f0c;
-  --c-text-accent: #66820f;
+  --c-text-accent: #5d770e;
   --c-icon-primary: #0e0f0c;
-  --c-icon-secondary: #7a7a73;
+  --c-icon-secondary: #696963;
   --c-icon-on-ink: #ffffff;
   --c-icon-on-signal: #0e0f0c;
   --c-icon-accent: #8ab012;
@@ -34,11 +34,11 @@
   --c-border-strong: #0e0f0c;
   --c-border-focus: #8ab012;
   --c-border-on-ink: #ffffff1f;
-  --c-status-success: #23893c;
+  --c-status-success: #1f7835;
   --c-status-success-bg: #d6f1da;
-  --c-status-warning: #c27c10;
+  --c-status-warning: #955f0c;
   --c-status-warning-bg: #fdebc6;
-  --c-status-danger: #d63f2e;
+  --c-status-danger: #ba3424;
   --c-status-danger-bg: #ffdcd5;
   --c-status-info: #2350cf;
   --c-status-info-bg: #d9e4fe;
@@ -55,7 +55,7 @@
   --c-clock-active-bg: #0e0f0c;
   --c-clock-active-text: #ffffff;
   --c-clock-idle-bg: #eaeae4;
-  --c-clock-idle-text: #7a7a73;
+  --c-clock-idle-text: #696963;
   --c-clock-low-bg: #ff6b5b;
   --c-clock-low-text: #0e0f0c;
   --c-result-win: #c6f432;
@@ -63,6 +63,8 @@
   --c-result-loss: #ff6b5b;
   --c-piece-white-side: #ffffff;
   --c-piece-black-side: #0e0f0c;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --l-page-margin: 2rem;
   --l-gutter: 1.5rem;
   --l-section-gap: 3rem;
@@ -256,10 +258,15 @@
   --color-icon-on-signal: var(--c-icon-on-signal);
   --color-icon-accent: var(--c-icon-accent);
   --border-color-subtle: var(--c-border-subtle);
+  --background-color-border-subtle: var(--c-border-subtle);
   --border-color-default: var(--c-border-default);
+  --background-color-border-default: var(--c-border-default);
   --border-color-strong: var(--c-border-strong);
+  --background-color-border-strong: var(--c-border-strong);
   --border-color-focus: var(--c-border-focus);
+  --background-color-border-focus: var(--c-border-focus);
   --border-color-on-ink: var(--c-border-on-ink);
+  --background-color-border-on-ink: var(--c-border-on-ink);
   --color-status-success: var(--c-status-success);
   --color-status-success-bg: var(--c-status-success-bg);
   --color-status-warning: var(--c-status-warning);
@@ -340,6 +347,17 @@
   --color-board-arrow-alt: var(--c-board-arrow-alt);
   --color-board-arrow-threat: var(--c-board-arrow-threat);
   --color-board-frame: var(--c-board-frame);
+  --spacing-1: 0.0625rem;
+  --spacing-28: 1.75rem;
+  --spacing-36: 2.25rem;
+  --spacing-44: 2.75rem;
+  --spacing-52: 3.25rem;
+  --spacing-76: 4.75rem;
+  --container-menu: 15.875rem;
+  --container-dialog: 27.5rem;
+  --container-empty: 25rem;
+  --container-field: 20rem;
+  --container-phone: 22.375rem;
   --spacing-0: 0px;
   --spacing-2: 0.125rem;
   --spacing-4: 0.25rem;
@@ -727,25 +745,25 @@
 
 @utility motion-fast {
   transition-duration: var(--motion-fast);
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-timing-function: var(--ease-standard);
 }
 
 @utility motion-piece {
   transition-duration: var(--motion-piece);
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-timing-function: var(--ease-standard);
 }
 
 @utility motion-mark {
   transition-duration: var(--motion-mark);
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-timing-function: var(--ease-standard);
 }
 
 @utility motion-panel {
   transition-duration: var(--motion-panel);
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-timing-function: var(--ease-standard);
 }
 
 @utility motion-count {
   transition-duration: var(--motion-count);
-  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  transition-timing-function: var(--ease-standard);
 }

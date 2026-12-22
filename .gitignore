@@ -19,3 +19,5 @@ tsconfig.tsbuildinfo
 
 # storybook
 storybook-static
+public/catalogue
+.catalogue

@@ -74,6 +74,10 @@ export function buildCss(): string {
       light.push(`${variable}: ${primitive(value.light)};`);
       dark.push(`${variable}: ${primitive(value.dark)};`);
       theme.push(`${themeKey(name)}: var(${variable});`);
+      // Dividers and thin bars are drawn as backgrounds: bg-border-subtle.
+      if (name.startsWith("border/")) {
+        theme.push(`--background-color-${kebab(name)}: var(${variable});`);
+      }
     }
   }
   for (const group of [tokens.classification, tokens.avatar]) {
@@ -94,6 +98,15 @@ export function buildCss(): string {
     theme.push(`--color-board-${kebab(name)}: var(--c-board-${kebab(name)});`);
   }
 
+  for (const value of tokens.boxes) {
+    theme.push(`--spacing-${value}: ${px(value)};`);
+  }
+  for (const [name, value] of Object.entries(tokens.containers)) {
+    theme.push(`--container-${name}: ${px(value)};`);
+  }
+  for (const [name, value] of Object.entries(tokens.easing)) {
+    light.push(`--ease-${name}: ${value};`);
+  }
   for (const value of tokens.space)
     theme.push(`--spacing-${value}: ${px(value)};`);
   for (const [name, value] of Object.entries(tokens.size)) {
@@ -134,7 +147,7 @@ export function buildCss(): string {
     });
   const motion = Object.keys(tokens.motion).map(
     (name) =>
-      `@utility motion-${name} {\n  transition-duration: var(--motion-${name});\n  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);\n}`
+      `@utility motion-${name} {\n  transition-duration: var(--motion-${name});\n  transition-timing-function: var(--ease-standard);\n}`
   );
 
   const block = (selector: string, lines: string[]) =>

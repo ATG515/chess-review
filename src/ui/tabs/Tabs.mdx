@@ -1,0 +1,66 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Tabs.stories";
+
+<Meta of={Stories} />
+
+# Tabs
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.FullWidth} />
+
+## Purpose
+
+- **Use when:** Switching between sections of the same page: time controls on My games, Overview and Analysis on a review.
+- **Use instead:** Filter chips to narrow the list inside a section; Sidebar for app destinations.
+- Tab: use when: One section inside Tabs.
+- Tab: use instead: Segment inside a Segmented control.
+
+## Anatomy
+
+- Contained track: `bg/inset`, `radius/md`, 4 px inset, 4 px gap. 2–6 Tabs.
+- Label and optional count.
+
+## States
+
+- Default · Hover · Active
+
+## Behaviour
+
+- Left and right arrows move between tabs, Home and End jump to the ends. Panel swaps without animation; the raised tab slides with `motion/panel`.
+- Hover uses `bg/hover`. Active is raised with Elevation/1.
+- On phones the row scrolls sideways when it doesn’t fit.
+
+## Content
+
+- Short nouns. Never repeat the tab name in the panel heading.
+- Section name, one or two words. Count is a plain number.
+
+## Accessibility
+
+- role="tablist" with an aria-label. Roving tabindex.
+- role="tab", aria-selected, aria-controls the panel.
+
+## Tokens
+
+- **Colour & size:** `bg/inset`, `bg/surface`, `radius/md`, `radius/sm`, `space/0`, `space/12`, `space/4`, `space/8`
+- **Effects:** Elevation/1
+- **Colour & size:** `bg/hover`, `bg/ink`, `bg/inset-strong`, `bg/surface`, `radius/sm`, `radius/xs`, `space/0`, `space/12`, `space/6`, `space/8`, `text/on-ink`, `text/primary`, `text/secondary`
+- **Text:** Label/M, Mono/Meta
+
+## Do and don’t
+
+- **Do:** Keep tabs in a fixed order
+- **Don’t:** Underline-only tabs
+- **Don’t:** Two rows of tabs
+- **Do:** Keep counts accurate or hide them
+- **Don’t:** Colour the count red
+
+## Code
+
+```tsx
+<Tabs label="Time control" tabs={tabs} value={speed} onChange={setSpeed}>
+  <GameList />
+</Tabs>
+```
+
+<Controls />

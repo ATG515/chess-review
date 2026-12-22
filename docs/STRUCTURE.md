@@ -88,6 +88,19 @@ Smooth movement is a requirement of this app, not a finish.
 - Text for players is plain English, in sentence case, with no exclamation
   marks.
 
+## The design system
+
+- See it with `npm run catalogue`, or at `/catalogue` on any Vercel link.
+- A component has its own folder in `src/ui` with four things: the component,
+  its stories (every state), its rules (`.mdx`, nine headings) and, when it
+  does something, a test inside its stories (`play`).
+- Components have no `className`. A screen that needs a different look asks for
+  a new variant here.
+- Classes come from the design values. The number in a spacing class is pixels:
+  `p-16` is 16 px. Text uses one class, such as `type-body-m`.
+- `npm run test:components` opens every story in a browser and checks it,
+  including for accessibility. Set `CHROMIUM_PATH` to use an installed Chromium.
+
 ## Working at the same time
 
 - One branch per thread, named after the part: `games`, `accounts`,

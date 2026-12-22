@@ -1,0 +1,55 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Tooltip.stories";
+
+<Meta of={Stories} />
+
+# Tooltip
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** Naming an icon button or showing a shortcut on hover or focus.
+- **Use instead:** Inline helper text for anything the user must read.
+
+## Anatomy
+
+- Ink surface (`radius/sm`), label, optional Kbd.
+
+## States
+
+- None.
+
+## Behaviour
+
+- Appears after 400 ms hover or at once on focus; `motion/fast`.
+- When one is already showing, the next one appears at once.
+
+## Content
+
+- A few words. No full stop.
+
+## Accessibility
+
+- The control has the same words as its aria-label, so the tooltip itself is hidden from screen readers and nothing is read twice.
+- Never the only place for something the user must know, because touch screens don’t show it.
+
+## Tokens
+
+- **Colour & size:** `bg/ink`, `border/on-ink`, `radius/sm`, `radius/xs`, `space/12`, `space/2`, `space/6`, `space/8`, `text/on-ink`
+- **Text:** Label/XS
+
+## Do and don’t
+
+- **Do:** Include the shortcut
+- **Don’t:** Put essential info in a tooltip
+
+## Code
+
+```tsx
+<Tooltip label="Flip board" shortcut="F">
+  <button aria-label="Flip board" />
+</Tooltip>
+```
+
+<Controls />

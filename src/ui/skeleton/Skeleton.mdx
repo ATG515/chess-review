@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Skeleton.stories";
+
+<Meta of={Stories} />
+
+# Skeleton
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** Placeholder shapes while content loads (over 300 ms).
+- **Use instead:** Linear progress for long tasks.
+
+## Anatomy
+
+- Shapes on `bg/inset-strong`.
+
+## States
+
+- None.
+
+## Behaviour
+
+- Fades slowly in and out. Stops with reduced motion.
+
+## Content
+
+- None.
+
+## Accessibility
+
+- aria-busy on the region.
+
+## Tokens
+
+- **Colour & size:** `bg/inset-strong`, `radius/lg`, `radius/sm`, `radius/xs`
+
+## Do and don’t
+
+- **Do:** Match the shape of the real content
+- **Don’t:** Show for less than 300 ms
+
+## Code
+
+```tsx
+<div aria-busy className="h-16">
+  <Skeleton />
+</div>
+```
+
+<Controls />

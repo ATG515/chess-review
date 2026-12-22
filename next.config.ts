@@ -6,6 +6,14 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  // The design system's catalogue, built by "npm run vercel-build".
+  redirects: async () => [
+    {
+      source: "/catalogue",
+      destination: "/catalogue/index.html",
+      permanent: false,
+    },
+  ],
   // The engine's folder name holds its version, so its files never change.
   headers: async () => [
     {

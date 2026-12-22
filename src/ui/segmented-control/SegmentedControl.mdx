@@ -1,0 +1,71 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./SegmentedControl.stories";
+
+<Meta of={Stories} />
+
+# Segmented control
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Two} />
+
+## Purpose
+
+- **Use when:** Switching between views of the same data in place: One board / Side by side, Week / Month.
+- **Use instead:** Tabs for sections of a page; Filter chips to narrow a list.
+- Segment: use when: One option inside a Segmented control.
+- Segment: use instead: Tab inside Tabs for page sections.
+
+## Anatomy
+
+- `bg/inset` track (`radius/md`, 4 px inset) holding 2–4 Segments; the selected one is raised (`radius/sm`, Elevation/1).
+- Label.
+
+## States
+
+- Default · Hover · Selected
+
+## Behaviour
+
+- Arrow keys move the selection. Change applies at once, no confirm.
+- The raised surface slides to the new choice with `motion/panel`.
+
+## Content
+
+- 2–4 options, one or two words each.
+- One or two words.
+
+## Accessibility
+
+- role="radiogroup" with an aria-label. Selected state is not shown by colour alone: it is raised.
+- role="radio" inside a radiogroup.
+
+## Tokens
+
+- **Colour & size:** `bg/inset`, `bg/surface`, `radius/md`, `radius/sm`, `radius/xs`, `space/0`, `space/12`, `space/4`, `space/6`
+- **Effects:** Elevation/1
+- **Colour & size:** `bg/hover`, `bg/surface`, `radius/sm`, `radius/xs`, `space/0`, `space/12`, `space/6`, `text/primary`, `text/secondary`
+- **Text:** Label/S
+
+## Do and don’t
+
+- **Do:** Use when the content below stays the same kind
+- **Don’t:** Use as page navigation
+- **Don’t:** Put more than 4 options
+- **Do:** Keep labels similar in length
+- **Don’t:** Use on its own
+
+## Code
+
+```tsx
+<SegmentedControl
+  label="Period"
+  items={[
+    { value: "week", label: "Week" },
+    { value: "month", label: "Month" },
+  ]}
+  value={period}
+  onChange={setPeriod}
+/>
+```
+
+<Controls />

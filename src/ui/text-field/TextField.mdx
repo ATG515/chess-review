@@ -1,0 +1,63 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./TextField.stories";
+
+<Meta of={Stories} />
+
+# Text field
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Filled} />
+<Canvas of={Stories.Error} />
+<Canvas of={Stories.Disabled} />
+<Canvas of={Stories.HiddenLabel} />
+
+## Purpose
+
+- **Use when:** Typing a single line of text: username, PGN link.
+- **Use instead:** Search field for searching; Select for picking from a list.
+
+## Anatomy
+
+- Optional label, field (`radius/md`, 40 px), optional leading icon, optional helper.
+
+## States
+
+- Default · Hover · Focus · Filled · Error · Disabled
+
+## Behaviour
+
+- Error shows on blur or submit, not while typing.
+- On touch screens the text is 16 px, because iPhones zoom the page in for anything smaller.
+
+## Content
+
+- Label above, not placeholder-only. Helper only when it prevents an error.
+
+## Accessibility
+
+- &lt;label for>; errors linked with aria-describedby; focus uses Focus/Ring.
+
+## Tokens
+
+- **Colour & size:** `bg/disabled`, `bg/surface`, `border/default`, `border/focus`, `border/strong`, `radius/md`, `radius/xs`, `size/control/md`, `space/0`, `space/12`, `space/8`, `status/danger`, `text/disabled`, `text/primary`, `text/tertiary`
+- **Text:** Body/M, Caption, Label/S
+- **Effects:** Focus/Ring
+
+## Do and don’t
+
+- **Do:** Say how to fix an error
+- **Don’t:** Use placeholder as the label
+
+## Code
+
+```tsx
+<TextField
+  label="Chess.com username"
+  leadingIcon="user"
+  value={username}
+  onChange={setUsername}
+  error={problem}
+/>
+```
+
+<Controls />

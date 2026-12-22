@@ -1,0 +1,57 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./EmptyState.stories";
+
+<Meta of={Stories} />
+
+# Empty state
+
+<Canvas of={Stories.Page} />
+<Canvas of={Stories.Inline} />
+
+## Purpose
+
+- **Use when:** A list or page with nothing to show yet, or nothing matching filters.
+- **Use instead:** Skeleton while loading.
+
+## Anatomy
+
+- Icon, title, one line, one action.
+
+## States
+
+- Page · Inline
+
+## Behaviour
+
+- Action does the most likely next step.
+
+## Content
+
+- Say what to do next: "Import a game from Chess.com or Lichess to start."
+
+## Accessibility
+
+- Title is a heading.
+
+## Tokens
+
+- **Colour & size:** `bg/inset`, `bg/signal`, `border/default`, `radius/2xl`, `radius/md`, `radius/xs`, `size/control/md`, `size/control/sm`, `space/12`, `space/16`, `space/24`, `space/32`, `space/6`, `space/8`, `text/primary`, `text/secondary`
+- **Text:** Accent/Quote, Accent/S, Body/M, Body/S, Heading/H3, Heading/H4
+
+## Do and don’t
+
+- **Do:** Offer Clear filters when filters caused it
+- **Don’t:** Blame the user
+
+## Code
+
+```tsx
+<EmptyState
+  title="No games"
+  accent="yet."
+  body="Add your username to see your games here."
+  action={{ label: "Add username", href: "/start" }}
+/>
+```
+
+<Controls />

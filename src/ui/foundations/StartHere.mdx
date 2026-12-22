@@ -1,0 +1,36 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Start here" />
+
+# Chess Review design system
+
+Every part of the app, running as real code. It matches the
+[Figma file](https://www.figma.com/design/UsaIGCNkilQCcdMAyusdQH), and the same
+names are used in both.
+
+- **Foundations** holds the values: colours, type, spacing, corners, icons and
+  motion. Change a value once and everything that uses it follows.
+- **Basics, Navigation, Chess and Cards** hold the components. Each page shows
+  the component working, then its rules.
+
+Use the buttons at the top of the page to switch between light and dark, and
+between the four boards.
+
+## Rules for everyone
+
+- Screens are put together from these components. A screen never changes a
+  component's colour, size or corners. If something doesn't fit, change the
+  component here, so it changes everywhere.
+- Only design values are used. A colour or size that isn't in Foundations fails
+  the checks.
+- One lime Primary button per view.
+- No text under a heading unless it is needed.
+- Everything works with a keyboard, a screen reader and a finger.
+
+## When a component is finished
+
+1. It matches Figma in every state.
+2. Its nine rules are written.
+3. The checks pass: it opens in a real browser, its test runs and it has no
+   accessibility problems.
+4. Ayush has approved it here.

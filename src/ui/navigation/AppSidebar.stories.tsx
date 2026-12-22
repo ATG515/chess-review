@@ -1,0 +1,49 @@
+import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect, fn, screen, userEvent } from "storybook/test";
+import { AppSidebar } from "./AppSidebar";
+
+const meta = {
+  title: "Navigation/App sidebar",
+  component: AppSidebar,
+  parameters: { layout: "fullscreen" },
+  args: {
+    active: "home",
+    account: { username: "ATG_515", site: "Chess.com" },
+    accountItems: [
+      { label: "Settings", icon: "settings", onSelect: fn() },
+      { label: "Switch account", icon: "swap", onSelect: fn() },
+      "divider",
+      { label: "Sign out", icon: "log-out", onSelect: fn() },
+    ],
+  },
+  decorators: [
+    (Story) => (
+      <div className="h-screen">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof AppSidebar>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {
+  play: async ({ canvas }) => {
+    await expect(canvas.getByRole("link", { name: "Home" })).toHaveAttribute(
+      "aria-current",
+      "page"
+    );
+    await userEvent.click(
+      canvas.getByRole("button", { name: /^Account, ATG_515/ })
+    );
+    await expect(
+      await screen.findByRole("menuitem", { name: "Sign out" })
+    ).toBeInTheDocument();
+    await userEvent.keyboard("{Escape}");
+  },
+};
+
+/** On analysis and play, so the board gets the room. */
+export const Collapsed: Story = { args: { collapsed: true, active: "play" } };
+
+export const SignedOut: Story = { args: { account: undefined } };

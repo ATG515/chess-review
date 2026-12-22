@@ -23,3 +23,16 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  components:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:components
+      - run: npm run catalogue:build -- --quiet

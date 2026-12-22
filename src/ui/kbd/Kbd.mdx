@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Kbd.stories";
+
+<Meta of={Stories} />
+
+# Kbd
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Dark} />
+
+## Purpose
+
+- **Use when:** Showing a keyboard shortcut inside a tooltip, menu or the shortcuts dialog.
+- **Use instead:** Plain text when the key is part of a sentence.
+
+## Anatomy
+
+- Key cap with one label.
+
+## States
+
+- None.
+
+## Behaviour
+
+- Static. Never clickable.
+
+## Content
+
+- One key per cap: "F", "Esc", "←". Use "/" for search (Geist has no ⌘ glyph).
+
+## Accessibility
+
+- Use &lt;kbd>. Hidden from screen readers when the shortcut is also in aria-keyshortcuts.
+
+## Tokens
+
+- **Colour & size:** `bg/ink`, `bg/raised`, `border/default`, `border/on-ink`, `radius/xs`, `space/2`, `space/6`, `text/on-ink-muted`, `text/secondary`
+- **Text:** Mono/Meta
+
+## Do and don’t
+
+- **Do:** Show the same shortcut everywhere
+- **Don’t:** Put words in a cap
+
+## Code
+
+```tsx
+<Kbd label="F" />
+```
+
+<Controls />

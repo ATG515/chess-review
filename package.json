@@ -11,10 +11,12 @@
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "vitest run",
+    "test": "vitest run --project unit",
     "tokens": "node --experimental-strip-types --no-warnings scripts/build-tokens.ts && prettier --write --log-level warn src/ui/tokens",
     "catalogue": "storybook dev -p 6006",
-    "catalogue:build": "storybook build"
+    "catalogue:build": "storybook build",
+    "test:components": "vitest run --project components",
+    "vercel-build": "rm -rf public/catalogue && storybook build --quiet -o .catalogue && rm -rf .catalogue/engines && mv .catalogue public/catalogue && next build"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

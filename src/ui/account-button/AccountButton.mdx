@@ -1,0 +1,54 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./AccountButton.stories";
+
+<Meta of={Stories} />
+
+# Account button
+
+<Canvas of={Stories.ChessCom} />
+<Canvas of={Stories.Lichess} />
+<Canvas of={Stories.Google} />
+
+## Purpose
+
+- **Use when:** Choosing how to start on the sign-in page: Chess.com, Lichess or Google.
+- **Use instead:** The account row in App sidebar once someone is signed in.
+
+## Anatomy
+
+- Coloured tile with a piece or letter, label, arrow.
+
+## States
+
+- Default · Hover
+
+## Behaviour
+
+- Goes to the next step at once. Never opens a new tab.
+
+## Content
+
+- "Continue with", then the site’s name as the site writes it.
+
+## Accessibility
+
+- Native button named by its label. The tile is decorative.
+
+## Tokens
+
+- **Colour & size:** `bg/canvas`, `bg/inset-strong`, `bg/surface`, `border/default`, `radius/2xl`, `radius/sm`, `radius/xl`, `status/success`, `text/primary`
+- **Text:** Label/L, Title/L
+- **Effects:** Elevation/1
+
+## Do and don’t
+
+- **Do:** Put Chess.com first
+- **Don’t:** Use a site’s own logo
+
+## Code
+
+```tsx
+<AccountButton account="chesscom" onClick={start} />
+```
+
+<Controls />

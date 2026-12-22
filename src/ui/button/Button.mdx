@@ -1,0 +1,59 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Button.stories";
+
+<Meta of={Stories} />
+
+# Button
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.All} />
+<Canvas of={Stories.WithIcons} />
+<Canvas of={Stories.Disabled} />
+<Canvas of={Stories.Loading} />
+<Canvas of={Stories.AsLink} />
+
+## Purpose
+
+- **Use when:** The one action that moves the user forward on a view (Primary), or any other action (Ink, Secondary, Ghost, Danger).
+- **Use instead:** Icon button when the icon alone is clear; a text link inside running text.
+
+## Anatomy
+
+- Container, optional leading icon, label, optional trailing icon.
+
+## States
+
+- Default · Hover · Disabled
+- Disabled only when the reason is visible nearby. Loading keeps the width and swaps the label for a spinner.
+
+## Behaviour
+
+- Enter and Space activate. Hover and press use `motion/fast`. On touch the hit area is at least 44 px even for Small.
+
+## Content
+
+- Verb first, two words where possible: "Import game", "Show best move". Sentence case, no full stop, no exclamation mark.
+
+## Accessibility
+
+- Native &lt;button>. Focus/Ring on keyboard focus. Text on lime uses `text/on-signal`. Icon-only variants need an aria-label.
+
+## Tokens
+
+- **Colour & size:** `bg/disabled`, `bg/hover`, `bg/ink`, `bg/pressed`, `bg/signal`, `bg/signal-hover`, `bg/surface`, `border/default`, `border/on-ink`, `radius/md`, `size/control/lg`, `size/control/md`, `size/control/sm`, `space/12`, `space/16`, `space/20`, `space/6`, `space/8`, `status/danger`, `status/danger-bg`, `text/disabled`, `text/on-ink`, `text/on-signal`, `text/primary`
+- **Text:** Label/L, Label/M, Label/S
+
+## Do and don’t
+
+- **Do:** One Primary per view
+- **Do:** Keep labels short enough for one line
+- **Don’t:** Two lime buttons side by side
+- **Don’t:** Disable without saying why
+
+## Code
+
+```tsx
+<Button variant="primary" label="Import games" onClick={importGames} />
+```
+
+<Controls />

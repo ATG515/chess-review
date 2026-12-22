@@ -1,0 +1,60 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Dialog.stories";
+
+<Meta of={Stories} />
+
+# Dialog
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Destructive} />
+
+## Purpose
+
+- **Use when:** A decision that blocks: resign, delete a game, leave a review.
+- **Use instead:** Bottom sheet on phones; inline confirmation for small things.
+
+## Anatomy
+
+- Overlay, surface (`radius/2xl`), title, body, actions.
+
+## States
+
+- Default · Destructive
+
+## Behaviour
+
+- Opens with `motion/panel`. Esc and overlay click close unless it is destructive.
+
+## Content
+
+- Title is the question. Buttons say the action ("Resign"), never "Yes".
+
+## Accessibility
+
+- role="dialog", aria-modal, focus trapped and returned.
+
+## Tokens
+
+- **Colour & size:** `bg/signal`, `bg/surface`, `radius/2xl`, `radius/md`, `radius/xs`, `size/control/md`, `space/12`, `space/16`, `space/24`, `space/8`, `status/danger-bg`, `text/primary`, `text/secondary`
+- **Text:** Body/M, Heading/H3
+- **Effects:** Elevation/3
+
+## Do and don’t
+
+- **Do:** Put the safe action on the left
+- **Don’t:** Open a dialog from a dialog
+
+## Code
+
+```tsx
+<Dialog
+  open={asking}
+  onClose={() => setAsking(false)}
+  type="destructive"
+  title="Resign this game?"
+  body="The computer wins, and the game is saved to My games."
+  confirm={{ label: "Resign", onSelect: resign }}
+/>
+```
+
+<Controls />

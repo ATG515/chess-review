@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./PhoneTabBar.stories";
+
+<Meta of={Stories} />
+
+# Phone tab bar
+
+<Canvas of={Stories.Home} />
+<Canvas of={Stories.Games} />
+<Canvas of={Stories.Play} />
+
+## Purpose
+
+- **Use when:** Bottom navigation on phones: Home, My games, Openings, Play and the account.
+- **Use instead:** App sidebar at 768 px and wider.
+
+## Anatomy
+
+- Four items with icon and label, account avatar at the end.
+
+## States
+
+- Active=Home / My games / Openings / Play. Only the active item shows its label.
+
+## Behaviour
+
+- Fixed to the bottom with safe-area padding. Active follows the route.
+
+## Content
+
+- One word per item.
+
+## Accessibility
+
+- nav landmark; each item named; active has aria-current="page". Targets at least 44 px.
+
+## Tokens
+
+- **Colour & size:** `alpha/ink-8`, `bg/ink`, `bg/signal`, `bg/surface`, `tan/100`, `text/on-signal`
+- **Text:** Label/M
+
+## Do and don’t
+
+- **Do:** Keep content clear of the bar
+- **Don’t:** Add a fifth destination
+
+## Code
+
+```tsx
+<PhoneTabBar active="games" account={account} accountItems={items} />
+```
+
+<Controls />

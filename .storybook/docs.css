@@ -1,0 +1,14 @@
+/* Only for the catalogue. Nothing here ships in the app. */
+body {
+  background-color: var(--c-bg-canvas) !important;
+  color: var(--c-text-primary);
+}
+.catalogue-story {
+  padding: 1.5rem;
+}
+.sbdocs-wrapper {
+  background-color: var(--c-bg-surface) !important;
+}
+.sbdocs .sbdocs-content :is(p, li, h1, h2, h3, td, th):not(.sb-story *) {
+  font-family: var(--font-sans);
+}

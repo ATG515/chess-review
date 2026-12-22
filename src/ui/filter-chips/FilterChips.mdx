@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./FilterChips.stories";
+
+<Meta of={Stories} />
+
+# Filter chips
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** Narrowing the list already on screen: All / Won / Lost, a date range.
+- **Use instead:** Tabs to change section; Select when there are more than 5 options.
+
+## Anatomy
+
+- Outlined chip (`border/default`, `radius/sm`, 32 px high) with a label. Selected fills with `bg/ink`.
+
+## States
+
+- Default · Hover · Selected
+
+## Behaviour
+
+- One is chosen at a time, and "All" is first. Changes apply at once.
+
+## Content
+
+- One word where possible. Include "All" first.
+
+## Accessibility
+
+- role="radio" inside a named radiogroup. Arrow keys move the choice.
+
+## Tokens
+
+- **Colour & size:** `bg/hover`, `bg/ink`, `border/default`, `border/strong`, `radius/sm`, `space/12`, `space/6`, `text/on-ink`, `text/primary`, `text/secondary`
+- **Text:** Label/S
+
+## Do and don’t
+
+- **Do:** Sit on its own row below Tabs
+- **Don’t:** Put chips inside a contained track
+- **Don’t:** Use for navigation
+
+## Code
+
+```tsx
+<FilterChips label="Result" chips={chips} value={result} onChange={setResult} />
+```
+
+<Controls />

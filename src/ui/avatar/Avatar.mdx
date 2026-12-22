@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Avatar.stories";
+
+<Meta of={Stories} />
+
+# Avatar
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.All} />
+
+## Purpose
+
+- **Use when:** Showing a player: you, an opponent, a coach.
+- **Use instead:** Piece or flag icons for sides.
+
+## Anatomy
+
+- Circle (`radius/round`) with initials or a photo.
+
+## States
+
+- None.
+
+## Behaviour
+
+- Static. The colour comes from the name, so a player looks the same everywhere.
+
+## Content
+
+- Two initials, uppercase, worked out from the name. One initial at the two smallest sizes.
+
+## Accessibility
+
+- alt is the player name; decorative when the name is next to it.
+
+## Tokens
+
+- **Colour & size:** `alpha/ink-8`, `blue/100`, `blue/800`, `radius/xs`, `sage/100`, `sage/700`, `size/avatar/xl`, `size/avatar/xs`, `tan/100`, `tan/700`
+- **Text:** Label/M, Label/S, Label/XS, Title/L
+
+## Do and don’t
+
+- **Do:** Use the same tint for the same player
+- **Don’t:** Square avatars
+
+## Code
+
+```tsx
+<Avatar name="ATG_515" />
+```
+
+<Controls />

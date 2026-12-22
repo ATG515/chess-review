@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Toast.stories";
+
+<Meta of={Stories} />
+
+# Toast
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** Confirming something that happened out of view: game imported, PGN copied.
+- **Use instead:** Change the thing in place when the user is looking at it.
+
+## Anatomy
+
+- Ink surface (`radius/md`), icon, message, optional action, close.
+
+## States
+
+- Default · Success · Error
+
+## Behaviour
+
+- Slides in with `motion/panel`; stays 4 s, 6 s with an action.
+
+## Content
+
+- Past tense, one line: "PGN copied".
+
+## Accessibility
+
+- role="status" (polite). Action reachable by keyboard.
+
+## Tokens
+
+- **Colour & size:** `alpha/white-12`, `bg/ink`, `radius/md`, `radius/xs`, `space/12`, `space/16`, `space/6`, `space/8`, `text/on-ink`
+- **Text:** Label/M, Label/S
+- **Effects:** Elevation/3
+
+## Do and don’t
+
+- **Do:** Offer Undo when it helps
+- **Don’t:** Stack more than two
+
+## Code
+
+```tsx
+showToast({ message: "PGN copied", tone: "success" });
+```
+
+<Controls />

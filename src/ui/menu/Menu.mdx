@@ -1,0 +1,73 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./Menu.stories";
+
+<Meta of={Stories} />
+
+# Menu
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** A short list of actions or options opened from a button or select.
+- **Use instead:** Bottom sheet on phones.
+- Menu item: use when: One action or option inside a Menu.
+- Menu item: use instead: Button for an action that is always visible.
+
+## Anatomy
+
+- Surface (`radius/lg`, Elevation/2) with Menu items and dividers.
+- Optional icon, label, optional shortcut.
+
+## States
+
+- Default · Hover · Selected · Danger
+
+## Behaviour
+
+- Opens with `motion/fast`. Closes on Esc, outside click or choosing.
+- Hover and keyboard focus look the same.
+
+## Content
+
+- Up to 8 items; group with dividers.
+- Verb first for actions. Danger items say what they delete.
+
+## Accessibility
+
+- role="menu"; focus moves into it and returns to the trigger.
+- role="menuitem".
+
+## Tokens
+
+- **Colour & size:** `bg/hover`, `bg/raised`, `border/subtle`, `radius/lg`, `radius/sm`, `space/0`, `space/12`, `space/2`, `space/6`, `space/8`
+- **Effects:** Elevation/2
+- **Colour & size:** `bg/hover`, `bg/raised`, `border/default`, `radius/sm`, `radius/xs`, `space/0`, `space/12`, `space/2`, `space/6`, `space/8`, `status/danger`, `text/primary`
+- **Text:** Label/M
+
+## Do and don’t
+
+- **Do:** Put destructive items last
+- **Don’t:** Nest menus
+- **Do:** Show shortcuts with Kbd
+- **Don’t:** Fill danger items with red
+
+## Code
+
+```tsx
+<Menu
+  trigger={<Button label="More" />}
+  items={[
+    { label: "Copy PGN", icon: "copy", onSelect: copyPgn },
+    "divider",
+    {
+      label: "Delete game",
+      icon: "x-circle",
+      tone: "danger",
+      onSelect: remove,
+    },
+  ]}
+/>
+```
+
+<Controls />

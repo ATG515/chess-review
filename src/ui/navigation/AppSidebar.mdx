@@ -1,0 +1,57 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./AppSidebar.stories";
+
+<Meta of={Stories} />
+
+# App sidebar
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Collapsed} />
+<Canvas of={Stories.SignedOut} />
+
+## Purpose
+
+- **Use when:** Left navigation on desktop for Home, My games, Openings and Play.
+- **Use instead:** Phone tab bar below 768 px.
+
+## Anatomy
+
+- Brand row, four nav items, Account button at the bottom.
+
+## States
+
+- Active: Home, My games, Openings or Play the computer.
+- Collapsed is 72 px wide, on analysis and play screens, so the board gets the room.
+
+## Behaviour
+
+- Active follows the route. Collapse is set by the screen, not toggled by the user.
+- The account row opens a menu with switch account and sign out.
+
+## Content
+
+- One or two words per item.
+
+## Accessibility
+
+- nav landmark; active item has aria-current="page"; collapsed items keep their names as aria-labels and tooltips.
+
+## Tokens
+
+- **Colour & size:** `alpha/ink-8`, `bg/canvas`, `bg/ink`, `border/subtle`, `lime/400`, `radius/2xl`, `radius/md`, `space/0`, `space/12`, `space/8`, `tan/100`, `text/primary`, `text/tertiary`
+- **Text:** Caption, Label/S
+
+## Do and don’t
+
+- **Do:** Keep 240 px open
+- **Don’t:** Add an item without a new page
+- **Do:** Show the username exactly as the chess site writes it
+- **Don’t:** Show an email address
+
+## Code
+
+```tsx
+<AppSidebar active="home" account={account} accountItems={items} />
+```
+
+<Controls />

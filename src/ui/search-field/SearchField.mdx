@@ -1,0 +1,57 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./SearchField.stories";
+
+<Meta of={Stories} />
+
+# Search field
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Filled} />
+
+## Purpose
+
+- **Use when:** Searching the list on screen: games, openings.
+- **Use instead:** Player search for the hero search on Analysis.
+
+## Anatomy
+
+- Search icon, input, Kbd hint "/" when empty.
+
+## States
+
+- Default · Focus · Filled
+
+## Behaviour
+
+- "/" focuses it. Results update as you type (150 ms debounce). Esc clears.
+
+## Content
+
+- Placeholder says what can be searched: "Search opponent or opening".
+
+## Accessibility
+
+- role="search" around it; aria-label on the input.
+
+## Tokens
+
+- **Colour & size:** `bg/inset`, `bg/raised`, `bg/surface`, `border/default`, `border/focus`, `radius/md`, `radius/xs`, `space/0`, `space/16`, `space/2`, `space/6`, `space/8`, `text/primary`, `text/tertiary`
+- **Text:** Body/M
+- **Effects:** Focus/Ring
+
+## Do and don’t
+
+- **Do:** Keep the Kbd hint
+- **Don’t:** Hide it behind an icon on desktop
+
+## Code
+
+```tsx
+<SearchField
+  label="Search opponent or opening"
+  value={query}
+  onChange={setQuery}
+/>
+```
+
+<Controls />

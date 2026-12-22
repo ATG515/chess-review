@@ -50,18 +50,174 @@
   }
 }
 
-/* A light wash over any background, for hover and press. */
-@utility wash-hover {
-  background-image: linear-gradient(var(--c-bg-hover), var(--c-bg-hover));
+@utility focus-ring-within {
+  &:has(:focus-visible) {
+    border-color: var(--c-border-focus);
+    box-shadow: var(--shadow-focus-ring);
+  }
 }
-@utility wash-pressed {
-  background-image: linear-gradient(var(--c-bg-pressed), var(--c-bg-pressed));
+
+/*
+ * Hover and press: a light layer that fades in over the control. Only its
+ * opacity changes, so it stays smooth. "wash-ink" is for black surfaces.
+ */
+@utility wash {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--c-bg-pressed);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion-fast) var(--ease-standard);
+  }
+  @media (hover: hover) {
+    &:hover::before {
+      opacity: 0.5;
+    }
+  }
+  &:active::before {
+    opacity: 1;
+  }
 }
-@utility wash-on-ink {
-  background-image: linear-gradient(
-    var(--c-border-on-ink),
-    var(--c-border-on-ink)
-  );
+@utility wash-ink {
+  position: relative;
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: var(--c-border-on-ink);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--motion-fast) var(--ease-standard);
+  }
+  @media (hover: hover) {
+    &:hover::before {
+      opacity: 1;
+    }
+  }
+  &:active::before {
+    opacity: 0.6;
+  }
+}
+
+/* The raised surface that slides under the chosen tab or segment. */
+@utility slide-surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: var(--radius-sm);
+  background-color: var(--c-bg-surface);
+  box-shadow: var(--shadow-elevation-1);
+  &[data-ready] {
+    transition:
+      transform var(--motion-panel) var(--ease-standard),
+      width var(--motion-panel) var(--ease-standard);
+  }
+}
+
+/* A row that scrolls sideways when it doesn't fit, without a scrollbar. */
+@utility scroll-row {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Room for the focus ring, which scrolling would cut off. */
+  margin: -4px;
+  padding: 4px;
+}
+
+/* Typing on an iPhone zooms the page when text is under 16 px. */
+@utility type-input {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+  @media (pointer: coarse) {
+    font-size: 1rem;
+  }
+}
+
+/* How things arrive and leave. Base UI sets the data attributes. */
+@utility pop {
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity var(--motion-fast) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-standard);
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  &[data-instant] {
+    transition: none;
+  }
+}
+@utility fade {
+  transition: opacity var(--motion-panel) var(--ease-standard);
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+  }
+}
+@utility rise {
+  transition:
+    opacity var(--motion-panel) var(--ease-standard),
+    transform var(--motion-panel) var(--ease-standard);
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+}
+
+@utility spin {
+  animation: spin 800ms linear infinite;
+}
+@utility shimmer {
+  animation: shimmer 1600ms ease-in-out infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes shimmer {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@utility toast-viewport {
+  position: fixed;
+  z-index: 30;
+  bottom: calc(1.5rem + env(safe-area-inset-bottom) + var(--tab-bar, 0px));
+  left: 50%;
+  width: min(100% - 2rem, 27.5rem);
+  transform: translateX(-50%);
+}
+@utility toast {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  z-index: calc(10 - var(--toast-index));
+  transform: translate(
+      var(--toast-swipe-movement-x, 0),
+      calc(
+        var(--toast-swipe-movement-y, 0px) + var(--toast-offset-y, 0px) * -1 -
+          var(--toast-index) * 8px
+      )
+    )
+    scale(1);
+  transition:
+    transform var(--motion-panel) var(--ease-standard),
+    opacity var(--motion-panel) var(--ease-standard);
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    transform: translateY(calc(100% + 1rem));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -71,5 +227,11 @@
     --motion-mark: 0ms;
     --motion-panel: 0ms;
     --motion-count: 0ms;
+  }
+  .spin {
+    animation-duration: 2400ms;
+  }
+  .shimmer {
+    animation: none;
   }
 }
