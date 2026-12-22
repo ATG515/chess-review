@@ -1,0 +1,54 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./StepBar.stories";
+
+<Meta of={Stories} />
+
+# Step bar
+
+<Canvas of={Stories.Start} />
+<Canvas of={Stories.OneDone} />
+<Canvas of={Stories.AllDone} />
+
+## Purpose
+
+- **Use when:** Progress through a few steps, such as three moves to practise.
+- **Use instead:** A number, when there are more than five steps.
+
+## Anatomy
+
+- One bar for each step, equally wide.
+
+## States
+
+- **Current:** Black.
+- **Done:** Lime.
+- **Waiting:** Grey.
+
+## Behaviour
+
+- The colour fades in when a step changes.
+
+## Content
+
+- No text.
+
+## Accessibility
+
+- One image with a label: “Moves to practise: 2 of 3”.
+
+## Tokens
+
+- **Colour & size:** `bg/signal`, `bg/ink`, `border/default`
+
+## Do and don’t
+
+- **Do:** Keep it at the top of the task
+- **Don’t:** Make it a control
+
+## Code
+
+```tsx
+<StepBar label="Moves to practise" steps={["done", "current", "waiting"]} />
+```
+
+<Controls />

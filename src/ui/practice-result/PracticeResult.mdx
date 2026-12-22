@@ -1,0 +1,62 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./PracticeResult.stories";
+
+<Meta of={Stories} />
+
+# Practice result
+
+<Canvas of={Stories.FirstTry} />
+<Canvas of={Stories.SecondTry} />
+<Canvas of={Stories.Shown} />
+
+## Purpose
+
+- **Use when:** How one move went, at the end of a practice.
+- **Use instead:** Practice picker, while practising.
+
+## Anatomy
+
+- The board after the best move, with its arrow. The move played, crossed out, the best move, the opponent and a tag.
+
+## States
+
+- **First try:** Green tag.
+- **Any other:** Grey tag.
+
+## Behaviour
+
+- Static. A tall card, or a flat one on phones.
+
+## Content
+
+- Moves in standard notation.
+
+## Accessibility
+
+- “You played” and “Better is” are read aloud before the moves.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `arrow/best`, `text/tertiary`
+
+## Do and don’t
+
+- **Do:** Show the better move on the board
+- **Don’t:** Use red for a move that took more tries
+
+## Code
+
+```tsx
+<PracticeResult
+  fen={fen}
+  side="black"
+  opponent="huuthien0393"
+  playedMove="Qxe7"
+  bestMove="Rd7"
+  bestFrom="d1"
+  bestTo="d7"
+  outcome="second-try"
+/>
+```
+
+<Controls />

@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./ScreenTitle.stories";
+
+<Meta of={Stories} />
+
+# Screen title
+
+<Canvas of={Stories.Medium} />
+<Canvas of={Stories.Large} />
+
+## Purpose
+
+- **Use when:** The name of a screen in the app.
+- **Use instead:** Headline, for signing in and for cards.
+
+## Anatomy
+
+- Plain words, then the accent in italics.
+
+## States
+
+- **Medium:** Beside other controls.
+- **Large:** On its own.
+
+## Behaviour
+
+- One line from 768 px, two on phones.
+
+## Content
+
+- Three or four words, then two to five in the accent.
+
+## Accessibility
+
+- One `h1`, read as one sentence.
+
+## Tokens
+
+- **Colour & size:** `text/primary`, `text/accent`
+
+## Do and don’t
+
+- **Do:** Let the accent carry the feeling
+- **Don’t:** Use two on one screen
+
+## Code
+
+```tsx
+<ScreenTitle first="Pick a game" second="to learn from" />
+```
+
+<Controls />

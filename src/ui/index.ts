@@ -36,3 +36,12 @@ export {
 export { MiniBoard } from "./mini-board/MiniBoard";
 export { Piece, type PieceRole } from "./piece/Piece";
 export { ResultChip } from "./result-chip/ResultChip";
+export { GameRow, GameRowHeadings } from "./game-row/GameRow";
+export { OpeningBoards } from "./opening-boards/OpeningBoards";
+export { PracticePicker } from "./practice-picker/PracticePicker";
+export {
+  PracticeResult,
+  type PracticeResultProps,
+} from "./practice-result/PracticeResult";
+export { ScreenTitle } from "./screen-title/ScreenTitle";
+export { StepBar } from "./step-bar/StepBar";

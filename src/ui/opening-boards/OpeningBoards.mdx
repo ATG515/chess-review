@@ -1,0 +1,50 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./OpeningBoards.stories";
+
+<Meta of={Stories} />
+
+# Opening boards
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** The picture on Openings, until that screen is live.
+- **Use instead:** Mini board, to show a real position.
+
+## Anatomy
+
+- Three boards spread like cards, on a soft lime light.
+
+## States
+
+- None.
+
+## Behaviour
+
+- The outer two slide out once, when it appears.
+
+## Content
+
+- No text.
+
+## Accessibility
+
+- Decoration, so it is hidden from screen readers.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `bg/signal`, `elevation/3`
+
+## Do and don’t
+
+- **Do:** Give it a headline below
+- **Don’t:** Use it twice in the app
+
+## Code
+
+```tsx
+<OpeningBoards />
+```
+
+<Controls />
