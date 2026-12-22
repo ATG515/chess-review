@@ -5,6 +5,7 @@ import type { UciEngine } from "@/lib/engine/uciEngine";
 import {
   explainLine,
   explainTry,
+  type Explanation,
   type GameToExplain,
   getHint,
 } from "@/lib/explain";
@@ -109,21 +110,28 @@ export const hintFor = ({ toExplain, ply }: PracticeMove) =>
 
 /** The best move with the reason for it, found or shown. */
 export const bestAnswer = (move: PracticeMove, found: boolean): Answer => {
-  const { text, squares } = explainLine(move.toExplain, move.ply, 0, THEY);
+  const why = explainLine(move.toExplain, move.ply, 0, THEY);
   return {
     ...move.best,
     found,
     quality: "best",
-    text,
-    arrows: pointAt(move.best.uci, squares),
+    text: why.text,
+    arrows: pointAt(move.best, why),
   };
 };
 
-const pointAt = (uci: string, squares: Square[]): Answer["arrows"] => {
-  const { from, to } = squaresOf(uci);
+/** Arrows from the piece that does the work to what the reason is about. */
+const pointAt = (
+  { fen, uci }: Pick<Answer, "fen" | "uci">,
+  { reason, squares }: Explanation
+): Answer["arrows"] => {
+  const { to } = squaresOf(uci);
+  const from = reason.kind === "keepsGuard" ? reason.guard.square : to;
+  const chess = new Chess(fen);
+  const color = chess.get(from)?.color;
   return squares
-    .filter((square) => square !== from && square !== to)
-    .map((square) => ({ from: to, to: square, kind: "best" }));
+    .filter((square) => chess.attackers(square, color).includes(from))
+    .map((square) => ({ from, to: square, kind: "best" }));
 };
 
 /**
@@ -152,7 +160,8 @@ export const judge = async (
     quality = result.moves[0].quality;
   }
 
-  const { found, text, squares } = explainTry(toExplain, ply, uci, after, THEY);
+  const why = explainTry(toExplain, ply, uci, after, THEY);
+  const { found, text } = why;
   const reply = after.lines[0]?.moves[0];
   return {
     ...tried,
@@ -161,7 +170,7 @@ export const judge = async (
     quality,
     text,
     arrows: found
-      ? pointAt(uci, squares)
+      ? pointAt({ ...tried, uci }, why)
       : reply
         ? [{ ...squaresOf(reply), kind: "threat" }]
         : [],
