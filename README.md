@@ -63,12 +63,14 @@ biggest mistakes. [docs/SETUP.md](docs/SETUP.md) explains both.
 
 To browse the design system, run `npm run catalogue`.
 
-## Contributions
+## What you can do with the code
 
-This project isn't open to contributions, so issues and pull requests are
-closed to others. You can read the code and make your own version of it under
-the licence below. If something is broken in the app, write to
-chessreview.contact@gmail.com.
+- **You can** read it, copy it, change your copy and share your own version. The
+  open source licence below allows this and says what you must do in return.
+- **You can't** change this project. It takes no contributions, and only the
+  owner can open issues and pull requests here.
+
+If something is broken in the app, write to chessreview.contact@gmail.com.
 
 ## Privacy
 
