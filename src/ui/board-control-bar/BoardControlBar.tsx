@@ -1,9 +1,14 @@
-import type { MoveQuality } from "@/core";
-import { Button } from "../button/Button";
-import { ClassificationBadge } from "../classification-badge/ClassificationBadge";
+import {
+  BoardActions,
+  type BoardActionsProps,
+} from "../board-actions/BoardActions";
+import { cx } from "../lib/cx";
 import { IconButton } from "../icon-button/IconButton";
 
-export interface BoardControlBarProps {
+export interface BoardControlBarProps extends Pick<
+  BoardActionsProps,
+  "actions" | "note"
+> {
   /** Where the board is: "19. Qg3", or "Start". */
   position: string;
   atStart: boolean;
@@ -14,13 +19,6 @@ export interface BoardControlBarProps {
   onLast: () => void;
   onCopy?: () => void;
   onFlip: () => void;
-  /**
-   * The one lime button on the screen: "Try the best move". `done` makes it a
-   * quiet one, for something the player has done before.
-   */
-  action?: { label: string; onSelect: () => void; done?: boolean };
-  /** Shown when there is no action: "Best move". */
-  note?: { text: string; quality?: MoveQuality };
 }
 
 export function BoardControlBar({
@@ -33,16 +31,19 @@ export function BoardControlBar({
   onLast,
   onCopy,
   onFlip,
-  action,
+  actions,
   note,
 }: BoardControlBarProps) {
+  // Two buttons need more room, so the least used controls give way sooner.
+  const isFull = actions && actions.length > 1;
+  const extra = cx("control-extra", isFull && "control-extra-soon");
   return (
     <div
       role="toolbar"
       aria-label="Board"
       className="control-bar flex h-56 items-center gap-2 rounded-md bg-surface p-8 shadow-elevation-1"
     >
-      <span className="control-extra">
+      <span className={extra}>
         <IconButton
           icon="first"
           label="First move"
@@ -60,7 +61,10 @@ export function BoardControlBar({
       />
       <span
         aria-live="polite"
-        className="w-96 shrink-0 text-center whitespace-nowrap type-mono-notation text-primary"
+        className={cx(
+          "w-96 shrink-0 text-center whitespace-nowrap type-mono-notation text-primary",
+          isFull && "control-position"
+        )}
       >
         {position}
       </span>
@@ -71,7 +75,7 @@ export function BoardControlBar({
         disabled={atEnd}
         onClick={onNext}
       />
-      <span className="control-extra">
+      <span className={extra}>
         <IconButton
           icon="last"
           label="Last move"
@@ -80,36 +84,29 @@ export function BoardControlBar({
           onClick={onLast}
         />
       </span>
-      <span className="h-24 w-1 bg-border-default" />
-      {onCopy && (
-        <IconButton
-          icon="copy"
-          label="Copy board image"
-          shortcut="C"
-          onClick={onCopy}
-        />
-      )}
-      <IconButton
-        icon="flip"
-        label="Turn the board"
-        shortcut="F"
-        onClick={onFlip}
+      <span
+        className={cx("h-24 w-1 bg-border-default", isFull && "control-roomy")}
       />
-      <span className="ml-auto" />
-      {action ? (
-        <Button
-          variant={action.done ? "secondary" : "primary"}
-          label={action.label}
-          onClick={action.onSelect}
-        />
-      ) : (
-        note && (
-          <span className="flex items-center gap-8 px-12 type-label-m text-secondary">
-            {note.quality && <ClassificationBadge quality={note.quality} />}
-            {note.text}
-          </span>
-        )
+      {onCopy && (
+        <span className={extra}>
+          <IconButton
+            icon="copy"
+            label="Copy board image"
+            shortcut="C"
+            onClick={onCopy}
+          />
+        </span>
       )}
+      <span className={isFull ? "control-roomy" : undefined}>
+        <IconButton
+          icon="flip"
+          label="Turn the board"
+          shortcut="F"
+          onClick={onFlip}
+        />
+      </span>
+      <span className="ml-auto" />
+      <BoardActions actions={actions} note={note} />
     </div>
   );
 }

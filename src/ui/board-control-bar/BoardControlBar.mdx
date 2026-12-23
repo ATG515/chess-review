@@ -7,21 +7,25 @@ import * as Stories from "./BoardControlBar.stories";
 
 <Canvas of={Stories.Try} />
 <Canvas of={Stories.Again} />
+<Canvas of={Stories.Two} />
+<Canvas of={Stories.TwoInLittleRoom} />
 <Canvas of={Stories.Note} />
 <Canvas of={Stories.Start} />
 
 ## Purpose
 
-- **Use when:** Under the review board: step, copy image, flip, and Try again.
+- **Use when:** Under the review board: step, copy image, flip, and every button of a try.
 - **Use instead:** Step control in guided reviews.
 
 ## Anatomy
 
-- Previous, move and note, next, flip, copy, action.
+- Previous, move, next, copy, flip, then Board actions: one or two buttons, or a note.
 
 ## States
 
-- Action=Try shows the lime Try the best move. Once that move has been practised, `done` makes it a secondary Practise again. Note shows text.
+- One lime button, such as Try the best move. Once that move has been practised it is a quiet Practise again.
+- Two buttons: the main one is last, so it never changes place. When the bar is narrow, first, last and copy make room. Narrower still, the lesser button uses its `short` label and the flip button goes too. F still turns the board. In the narrowest bar the position goes as well.
+- A note when there is nothing to do.
 
 ## Behaviour
 
@@ -44,14 +48,15 @@ import * as Stories from "./BoardControlBar.stories";
 ## Do and don’t
 
 - **Do:** Lime only when your move was not the best
-- **Don’t:** Show Try again on best moves
+- **Don’t:** Show Try the best move on best moves
+- **Don’t:** Put its buttons in the panel beside the board
 
 ## Code
 
 ```tsx
 <BoardControlBar
   position="19. Qg3"
-  action={{ label: "Try the best move", onSelect: tryIt }}
+  actions={[{ label: "Try the best move", onSelect: tryIt }]}
   {...stepping}
 />
 ```
