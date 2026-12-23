@@ -19,12 +19,12 @@ const SIDES: { value: Played; label: string }[] = [
 export function PasteGame({
   open,
   onClose,
-  player,
+  usernames,
 }: {
   open: boolean;
   onClose: () => void;
-  /** The player's username, to recognise their side. */
-  player: string;
+  /** The player's usernames, to recognise their side. */
+  usernames: string[];
 }) {
   const router = useRouter();
   const [text, setText] = useState("");
@@ -34,7 +34,7 @@ export function PasteGame({
 
   const names = readPastedNames(text);
   const isPlayer = (name: string) =>
-    name.toLowerCase() === player.toLowerCase();
+    usernames.some((username) => username.toLowerCase() === name.toLowerCase());
   const played =
     picked ??
     (isPlayer(names.black)

@@ -32,6 +32,8 @@ export const routes = {
     )}`,
   settings: "/settings",
   login: "/login",
+  /** For someone who already has an account in the app. */
+  addAccount: "/login?from=add",
   loading: "/loading",
   privacy: "/privacy",
 } as const;

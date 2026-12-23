@@ -81,6 +81,16 @@ export const AgainstTheComputer: Story = {
   },
 };
 
+/** In a list with the games of several accounts. */
+export const FromOneOfTheAccounts: Story = {
+  args: { account: "Lichess" },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("link", { name: /played as Lichess$/ })
+    ).toBeVisible();
+  },
+};
+
 export const UnderHeadings: Story = {
   render: (args) => (
     <>
@@ -90,6 +100,7 @@ export const UnderHeadings: Story = {
         {...args}
         opponent="A_player_with_the_longest_name"
         opening="King’s Indian Attack, Double Fianchetto Variation"
+        account="A_player_with_the_longest"
       />
     </>
   ),

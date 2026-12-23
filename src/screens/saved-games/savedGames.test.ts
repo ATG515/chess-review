@@ -41,7 +41,7 @@ const measure = vi.fn(
 
 const watch = (store: ReturnType<typeof createStore>) => {
   const seen: SavedGames[] = [];
-  const stop = watchSavedGames(store, measure, ACCOUNT, (saved) =>
+  const stop = watchSavedGames(store, measure, [ACCOUNT], (saved) =>
     seen.push(saved)
   );
   return { seen, stop };

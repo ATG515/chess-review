@@ -5,9 +5,9 @@ import { routes } from "@/config/routes";
 import { Button, IconButton, Logo, showToast } from "@/ui";
 import { cx } from "../cx";
 import {
+  addAccount,
   gameChecks,
   readCurrentAccount,
-  saveCurrentAccount,
   useCurrentAccount,
 } from "../game-checks";
 import { useGoogleSignIn, useProgress } from "../save-progress";
@@ -23,7 +23,8 @@ type Step = (typeof STEPS)[number];
 /**
  * The steps are in the address, so the browser's Back button works:
  * /login, /login?site=lichess, /login?site=lichess&player=ann
- * `from` says where the first Back leads, or that Google sent them.
+ * `from` says where the first Back leads, that Google sent them, or that they
+ * are adding another account.
  */
 export function SignInScreen() {
   const router = useRouter();
@@ -32,6 +33,7 @@ export function SignInScreen() {
   const site = isSite(router.query.site) ? router.query.site : undefined;
   const player = String(router.query.player ?? "");
   const from = router.query.from;
+  const isAdding = from === "add";
   const [found, setFound] = useState<PlayerFound>();
 
   const isFound =
@@ -58,26 +60,26 @@ export function SignInScreen() {
   const goBack = () => {
     if (step === "confirm") return go({ site });
     if (from === "settings") return router.push(routes.settings);
+    if (isAdding) return go({});
     return router.push(routes.login, undefined, { shallow: true });
   };
 
   const { accountsAvailable, account: login } = useProgress();
   const { signIn } = useGoogleSignIn(`${routes.login}?from=google`, "log-in");
-  const isLoggingIn = useWhoIsHere(router, step, from === "google");
+  const isLoggingIn = useWhoIsHere(router, step, from);
 
   const confirm = async () => {
     if (found?.status !== "found") return;
     const { player: profile, start } = found;
     const { username } = profile;
-    await saveCurrentAccount({
+    await addAccount({
       site: profile.site,
       username,
       profile,
     });
-    gameChecks.start(
-      { site: profile.site, username },
-      { found: { player: profile, start } }
-    );
+    gameChecks.start([{ site: profile.site, username }], {
+      found: { player: profile, start },
+    });
     await router.push(routes.loading);
   };
 
@@ -103,8 +105,18 @@ export function SignInScreen() {
             {step === "start" ? (
               <StartStep
                 onSite={(next) => go({ site: next })}
-                onGoogle={accountsAvailable && !login ? signIn : undefined}
+                onGoogle={
+                  accountsAvailable && !login && !isAdding ? signIn : undefined
+                }
                 isLoggingIn={isLoggingIn}
+                onBack={
+                  isAdding
+                    ? () =>
+                        window.history.length > 1
+                          ? router.back()
+                          : void router.push(routes.home)
+                    : undefined
+                }
               />
             ) : (
               <div className="flex flex-col gap-24 tablet:gap-28">
@@ -192,8 +204,10 @@ function BackButton({ onClick }: { onClick: () => void }) {
 function useWhoIsHere(
   router: ReturnType<typeof useRouter>,
   step: Step,
-  isFromGoogle: boolean
+  from: unknown
 ): boolean {
+  const isFromGoogle = from === "google";
+  const isAdding = from === "add";
   const { ready, account, status } = useProgress();
   const isLoggedIn = account !== undefined;
   // After logging in, wait for the account's own chess accounts to arrive.
@@ -203,7 +217,7 @@ function useWhoIsHere(
   const hasChessAccount = chessAccount !== undefined;
 
   useEffect(() => {
-    if (!router.isReady || step !== "start" || !ready) return;
+    if (!router.isReady || step !== "start" || !ready || isAdding) return;
     if (hasChessAccount) {
       void router.replace(routes.home);
       return;
@@ -235,6 +249,7 @@ function useWhoIsHere(
     isLoggedIn,
     hasChessAccount,
     isFromGoogle,
+    isAdding,
   ]);
 
   return isFromGoogle;

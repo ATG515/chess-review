@@ -9,7 +9,7 @@ import {
   pickSet,
 } from "@/lib/stats";
 import { EmptyState } from "@/ui";
-import { gameChecks, useCurrentAccount } from "../game-checks";
+import { useCurrentAccount, useStartChecks } from "../game-checks";
 import { type SavedGames, useSavedGames } from "../saved-games";
 import { isHabit, nameMistakes } from "../habit";
 import { describeSet, isStage, STAGES } from "../stage";
@@ -19,8 +19,8 @@ import { type PracticeSet, PracticeScreen } from "./PracticeScreen";
 /** The moves that Home offers, or a set from one stage or habit, in the same order. */
 export function PracticePage() {
   const router = useRouter();
-  const { ready, account } = useCurrentAccount();
-  const saved = useSavedGames(account);
+  const { ready, account, shown } = useCurrentAccount();
+  const saved = useSavedGames(shown);
   // Kept from the first look. More games may be checked meanwhile, and the
   // moves must not change under the player's hands.
   const [found, setFound] = useState<{ set: PracticeSet; key: string }>();
@@ -34,9 +34,7 @@ export function PracticePage() {
     // Only when that becomes known. The router is a new object on each page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isNew]);
-  useEffect(() => {
-    if (account) gameChecks.start(account);
-  }, [account]);
+  useStartChecks();
 
   const isEmpty = !set?.moves.length;
   useEffect(() => {

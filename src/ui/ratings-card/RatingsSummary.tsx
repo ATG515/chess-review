@@ -26,9 +26,9 @@ export function RatingsSummary({ ratings }: RatingsSummaryProps) {
       {others.map((item) => (
         <div
           key={item.id}
-          className="flex items-center justify-between border-t border-subtle pt-20"
+          className="flex items-center justify-between gap-12 border-t border-subtle pt-20"
         >
-          <h2 className="type-title-m">{item.label}</h2>
+          <h2 className="min-w-0 truncate type-title-m">{item.label}</h2>
           <p className="type-numeral-xs">{item.rating}</p>
         </div>
       ))}

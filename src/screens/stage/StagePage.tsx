@@ -4,7 +4,7 @@ import { routes } from "@/config/routes";
 import { getStageDetails } from "@/lib/stats";
 import { EmptyState } from "@/ui";
 import { useFrame } from "../frame";
-import { gameChecks, useCurrentAccount } from "../game-checks";
+import { useCurrentAccount, useStartChecks } from "../game-checks";
 import { useSavedGames } from "../saved-games";
 import { isStage, type StageName, STAGES } from "./stages";
 import { StageHeader, StageScreen } from "./StageScreen";
@@ -27,16 +27,14 @@ function OneStage({ stage }: { stage: StageName }) {
   const title = STAGES.find(({ id }) => id === stage)?.title ?? "";
   useFrame({ title });
   const { replace } = useRouter();
-  const { ready, account } = useCurrentAccount();
-  const saved = useSavedGames(account);
+  const { ready, account, shown } = useCurrentAccount();
+  const saved = useSavedGames(shown);
   const isNew = ready && !account;
 
   useEffect(() => {
     if (isNew) void replace(routes.login);
   }, [isNew, replace]);
-  useEffect(() => {
-    if (account) void gameChecks.start(account);
-  }, [account]);
+  useStartChecks();
 
   const details = useMemo(
     () => saved && getStageDetails(stage, saved.games, saved.measures),

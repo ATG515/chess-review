@@ -49,4 +49,15 @@ export const Default: Story = {
 /** On analysis and play, so the board gets the room. */
 export const Collapsed: Story = { args: { collapsed: true, active: "play" } };
 
+/** Several chess accounts seen together. */
+export const AllAccounts: Story = {
+  args: {
+    account: {
+      username: "All accounts",
+      site: "Chess.com, Lichess",
+      avatar: "2",
+    },
+  },
+};
+
 export const SignedOut: Story = { args: { account: undefined } };

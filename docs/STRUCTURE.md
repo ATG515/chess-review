@@ -67,6 +67,10 @@ your own branch and say so in the commit message. Don't rename or remove one.
 - `/` is the landing page and Home is `/home`. People with a chess account in
   the app go from `/` straight to Home. Open `/?welcome` to see the landing page
   anyway.
+- `/login?from=add` adds another chess account. With several, the setting
+  `currentAccount` says which one is shown, or `all`. Screens read the `shown`
+  accounts from `useCurrentAccount()`. Games are counted together, but each
+  account keeps its own ratings.
 - `/home/opening`, `/home/middlegame` and `/home/endgame` show one stage up
   close. `/practice?stage=middlegame&group=better` practises a set from there.
 - `/home/habits/missed-chances` lists every move behind one card of "What costs

@@ -2,14 +2,14 @@ import { useRouter } from "next/router";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import type { GameId } from "@/core";
 import { routes } from "@/config/routes";
+import { useAccountChoices } from "../account";
 import {
-  gameChecks,
-  switchAccount,
   useCurrentAccount,
   useGameChecks,
+  useStartChecks,
 } from "../game-checks";
 import { useSavedGames } from "../saved-games";
-import { SITES } from "../sites";
+import { nameAccount } from "../sites";
 import { describeMyGames } from "./describeMyGames";
 import { type Filters, readFilters, toQuery } from "./filters";
 import { MyGamesPlaceholder } from "./MyGamesPlaceholder";
@@ -28,9 +28,7 @@ export function MyGamesPage() {
     // Only when that becomes known. The router is a new object on each page.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isNew]);
-  useEffect(() => {
-    if (account) gameChecks.start(account);
-  }, [account]);
+  useStartChecks();
 
   // The address is only known in the browser.
   if (!router.isReady || !account) return <MyGamesPlaceholder />;
@@ -39,8 +37,9 @@ export function MyGamesPage() {
 
 function Games() {
   const router = useRouter();
-  const { account, accounts } = useCurrentAccount();
-  const saved = useSavedGames(account);
+  const { account, accounts, shown } = useCurrentAccount();
+  const { label, choices } = useAccountChoices();
+  const saved = useSavedGames(shown);
   const others = useOtherGames();
   const checks = useGameChecks();
   const { checking, check } = useCheckGame();
@@ -71,40 +70,25 @@ function Games() {
   const isWaiting =
     !all?.games.length &&
     (phase === "idle" || phase === "collecting" || collected > 0);
-  if (!account || !all || isWaiting) return <MyGamesPlaceholder />;
+  if (!account || !label || !all || isWaiting) return <MyGamesPlaceholder />;
 
   const view = describeMyGames({
     ...all,
-    ratings: account.profile?.ratings,
+    accounts: shown,
     filters: listFilters,
     checking: phase === "checking" ? { checked, toCheck } : undefined,
     now: new Date(),
   });
-  const nameOf = ({ username, site }: typeof account) =>
-    `${username} on ${SITES[site].name}`;
 
   return (
     <MyGamesScreen
       view={view}
       filters={filters}
       onChange={change}
-      player={account.username}
-      playerLabel={nameOf(account)}
-      playerItems={[
-        ...accounts.map((item) => ({
-          label: nameOf(item),
-          selected: item === account,
-          onSelect: () => {
-            if (item !== account) void switchAccount(item);
-          },
-        })),
-        "divider",
-        {
-          label: "Add another account",
-          icon: "plus",
-          onSelect: () => void router.push(routes.login),
-        },
-      ]}
+      usernames={accounts.map(({ username }) => username)}
+      avatar={label.avatar ?? label.username}
+      accountLabel={shown.length > 1 ? label.username : nameAccount(account)}
+      accountItems={choices}
       checking={checking}
       onCheck={check}
     />

@@ -5,11 +5,14 @@ export function StartStep({
   onSite,
   onGoogle,
   isLoggingIn,
+  onBack,
 }: {
   onSite: (site: Site) => void;
   /** Missing while logging in with Google isn't possible. */
   onGoogle?: () => void;
   isLoggingIn: boolean;
+  /** Set when someone is adding another account. */
+  onBack?: () => void;
 }) {
   return (
     <div
@@ -17,7 +20,11 @@ export function StartStep({
       inert={isLoggingIn}
       className="mt-auto flex w-full flex-col gap-20 tablet:mt-0 tablet:gap-32"
     >
-      <Headline first="See how you" second="really play." on="signal" />
+      {onBack ? (
+        <Headline first="Where else" second="do you play?" on="signal" />
+      ) : (
+        <Headline first="See how you" second="really play." on="signal" />
+      )}
       <div className="flex flex-col gap-8 tablet:gap-12">
         <AccountButton account="chesscom" onClick={() => onSite("chesscom")} />
         <AccountButton account="lichess" onClick={() => onSite("lichess")} />
@@ -30,6 +37,15 @@ export function StartStep({
         >
           Logging you in…
         </p>
+      ) : onBack ? (
+        <div className="tablet:-ml-12">
+          <Button
+            variant="ghost"
+            label="Back"
+            leadingIcon="arrow-left"
+            onClick={onBack}
+          />
+        </div>
       ) : (
         <>
           <div className="hidden items-center gap-4 tablet:flex">
