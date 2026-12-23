@@ -51,12 +51,12 @@ const describeWith = (change: Partial<MyGamesInput> = {}) =>
   });
 
 describe("describeMyGames", () => {
-  it("groups the newest month by day", () => {
+  it("groups every game by day", () => {
     const view = describeWith();
     expect(view).toMatchObject({
-      month: "2026-12",
-      monthLabel: "December 2026",
-      shortMonthLabel: "Dec 2026",
+      month: "all",
+      monthLabel: "All months",
+      shortMonthLabel: "All months",
       form: { won: 2, drawn: 0, lost: 1, recent: ["win", "win", "loss"] },
       groups: [
         { title: "Yesterday", note: "2 games" },
@@ -67,14 +67,14 @@ describe("describeMyGames", () => {
     expect(view.empty).toBeUndefined();
   });
 
-  it("offers every month of the last year", () => {
-    const games = Array.from({ length: 14 }, (_, i) =>
+  it("offers every month with games, however old", () => {
+    const games = Array.from({ length: 40 }, (_, i) =>
       createGame(i, 1, { endedAt: new Date(2026, 11 - i, 5).toISOString() })
     );
     const { months } = describeWith({ games });
-    expect(months).toHaveLength(14);
-    expect(months[12].label).toBe("December 2025");
-    expect(months[13].value).toBe("all");
+    expect(months).toHaveLength(41);
+    expect(months[0]).toEqual({ value: "all", label: "All months" });
+    expect(months[40].label).toBe("September 2023");
   });
 
   it("lists a pasted game that others played", () => {
@@ -168,6 +168,14 @@ describe("describeMyGames", () => {
       accent: "yet.",
       action: { href: "/play" },
     });
+  });
+
+  it("says when older games are still coming", () => {
+    const { groups } = describeWith({ loadingOlder: true });
+    expect(groups.map(({ note }) => note)).toEqual([
+      "Getting your older games",
+      "1 game",
+    ]);
   });
 
   it("shows the rating of a kind that wasn't played this month", () => {

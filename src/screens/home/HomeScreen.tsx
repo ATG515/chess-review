@@ -52,7 +52,13 @@ export function HomeScreen({ view, onRetry, notice }: HomeScreenProps) {
 
       {view.kind === "patterns" && (
         <div className="flex flex-col gap-16 transition-opacity motion-panel desktop:gap-32 starting:opacity-0">
-          <GameFlowCard {...view.flow} />
+          <div className="flex flex-col gap-12 desktop:gap-16">
+            <div data-slide className="flex flex-col gap-4">
+              <h2 className="type-h3 text-primary">How your games go</h2>
+              <p className="type-body-m text-secondary">{view.coverage}</p>
+            </div>
+            <GameFlowCard {...view.flow} />
+          </div>
           <Stages stages={view.stages} />
           {view.insights.length > 0 && (
             <section data-slide className="flex flex-col gap-12 desktop:gap-16">

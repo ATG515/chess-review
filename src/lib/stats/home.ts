@@ -52,6 +52,14 @@ export type HomeStats = {
 );
 
 export interface HomePatterns {
+  /** Which games the patterns are from. */
+  coverage: {
+    checked: number;
+    /** Games of this kind, checked or not. */
+    played: number;
+    /** When the oldest checked one ended (ISO 8601). */
+    since: string;
+  };
   headline: Headline;
   lastGames: LastGames;
   /** Oldest game first. Empty if no win slipped away. */
@@ -133,7 +141,7 @@ export const getHomeStats = (
   }
   if (checked.length < GAMES_NEEDED) return { ...base, status: "checking" };
 
-  return { ...base, status: "ready", ...getPatterns(checked) };
+  return { ...base, status: "ready", ...getPatterns(checked, played) };
 };
 
 /** The games that patterns are about: one kind, checked the same way. */
@@ -172,21 +180,31 @@ export const getCheckedGames = (
         const found = usable.get(game.id);
         return outcome && found ? [{ game, outcome, measures: found }] : [];
       })
-      .sort((a, b) => a.game.endedAt.localeCompare(b.game.endedAt)),
+      .sort((a, b) => a.game.endedAt.localeCompare(b.game.endedAt))
+      .slice(-MOST_IN_PATTERNS),
   };
 };
 
 /** What someone plays now, not what they played most of the year. */
-const RECENT_GAMES = 100;
+const RECENT_DAYS = 90;
+/** With fewer in that time, this many of the newest. */
+const RECENT_GAMES = 30;
+/** Checking more than this takes too long, and says little about today. */
+export const MOST_IN_PATTERNS = 500;
 
 /**
  * The most played of the newest games, and the first of those when it's a tie,
  * so rapid.
  */
 export const getMainTimeClass = (games: GameRecord[]): TimeClass => {
-  const recent = [...games]
-    .sort((a, b) => b.endedAt.localeCompare(a.endedAt))
-    .slice(0, RECENT_GAMES);
+  const sorted = [...games].sort((a, b) => b.endedAt.localeCompare(a.endedAt));
+  const from = new Date(
+    Date.parse(sorted[0]?.endedAt ?? "1970-01-01") -
+      RECENT_DAYS * 24 * 60 * 60 * 1000
+  ).toISOString();
+  const recent = sorted.filter(
+    ({ endedAt }, index) => index < RECENT_GAMES || endedAt >= from
+  );
   const countGames = (timeClass: TimeClass) =>
     recent.filter((game) => game.timeClass === timeClass).length;
 
@@ -196,10 +214,15 @@ export const getMainTimeClass = (games: GameRecord[]): TimeClass => {
 };
 
 /** `checked` is one time class, oldest first. */
-const getPatterns = (checked: CheckedGame[]): HomePatterns => {
+const getPatterns = (checked: CheckedGame[], played: number): HomePatterns => {
   const last = checked.slice(-LAST_GAMES);
 
   return {
+    coverage: {
+      checked: checked.length,
+      played,
+      since: checked[0].game.endedAt,
+    },
     headline: getHeadline(last),
     lastGames: getLastGames(last),
     movesToPractise: getMovesToPractise(last),

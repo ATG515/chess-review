@@ -16,6 +16,7 @@ import {
   LinkedAccount,
   PracticeResult,
   ProgressState,
+  StoredAnalysis,
   StoredGame,
   StoredItem,
 } from "./types";
@@ -382,7 +383,8 @@ export class Progress implements GameStore {
         return isOnlyHere(current) ? next : asUnsaved(next);
       }
     );
-    this.changed(written.map((game) => game.id));
+    this.tellGames(written.map((game) => game.id));
+    if (written.some((game) => game.dirty)) this.syncSoon();
   }
 
   /** Also deletes their analysis. Saving a game again brings it back. */
@@ -419,15 +421,33 @@ export class Progress implements GameStore {
           ? asUnsaved(current)
           : undefined
     );
-    await local.edit(
-      "analyses",
-      [{ gameId, preset, analysis }],
-      (current, next) =>
-        current && current.analysis.version >= next.analysis.version
-          ? undefined
-          : next
-    );
+    await local.edit("analyses", [{ gameId, preset, analysis }], newerAnalysis);
     this.changed([gameId]);
+  }
+
+  /**
+   * For checks nobody asked for one by one. Those of older games stay in this
+   * browser with their games. See `saveOlderGames`.
+   */
+  async saveOlderAnalyses(analyses: GameAnalysis[]) {
+    const local = await this.openLocal();
+    const inAccount = new Set<GameId>();
+    for (const { gameId } of analyses) {
+      const game = await local.get("games", gameId);
+      if (game && !isOnlyHere(game)) inAccount.add(gameId);
+    }
+    await local.merge(
+      "analyses",
+      analyses.map((analysis) => ({
+        gameId: analysis.gameId,
+        preset: analysis.preset,
+        analysis,
+        ...(inAccount.has(analysis.gameId) && { dirty: crypto.randomUUID() }),
+      })),
+      newerAnalysis
+    );
+    this.tellGames(analyses.map(({ gameId }) => gameId));
+    if (inAccount.size) this.syncSoon();
   }
 
   /**
@@ -568,6 +588,14 @@ const asUnsaved = (game: StoredGame): StoredGame => ({
   ...game,
   dirty: crypto.randomUUID(),
 });
+
+const newerAnalysis = (
+  current: StoredAnalysis | undefined,
+  next: StoredAnalysis
+) =>
+  current && current.analysis.version >= next.analysis.version
+    ? undefined
+    : next;
 
 const accountId = ({ site, username }: ChessAccount) =>
   `${site}:${username.toLowerCase()}`;

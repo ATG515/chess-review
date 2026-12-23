@@ -62,7 +62,8 @@ export function MyGamesScreen({
   const months: MenuEntry[] = view.months.map(({ value, label }) => ({
     label,
     selected: value === view.month,
-    onSelect: () => onChange({ ...filters, month: value }),
+    onSelect: () =>
+      onChange({ ...filters, month: value === "all" ? undefined : value }),
   }));
 
   return (

@@ -10,10 +10,10 @@ import type { GamesCursor } from "@/lib/games";
 import { type FoundPlayer, GameChecks } from "./gameChecks";
 import type { Progress } from "@/lib/progress";
 import { isSameAccount } from "../sites";
-import { pickGames } from "./pickGames";
+import { pickGames, pickOlderGames } from "./pickGames";
 
 const ACCOUNT: ChessAccount = { site: "chesscom", username: "Ann" };
-const NOTE = "olderGames:chesscom:ann";
+const NOTE = "allGames:chesscom:ann";
 const START = "2026/12" as GamesCursor;
 const FOUND: FoundPlayer = {
   player: { ...ACCOUNT, ratings: {} },
@@ -62,6 +62,9 @@ const setUp = (engines = 2) => {
         void analyses.set(analysis.gameId, analysis),
       saveOlderGames: vi.fn(async (list: GameRecord[]) =>
         list.forEach((item) => saved.has(item.id) || saved.set(item.id, item))
+      ),
+      saveOlderAnalyses: vi.fn(async (list: GameAnalysis[]) =>
+        list.forEach((analysis) => analyses.set(analysis.gameId, analysis))
       ),
       getNote: async (name: string) => notes.get(name),
       saveNote: async (name: string, value: string) =>
@@ -293,7 +296,7 @@ it("asks again straight away for Get new games", async () => {
   );
 });
 
-describe("the rest of the year", () => {
+describe("the older games", () => {
   const YEAR_AGO = Date.UTC(2025, 11, 22);
   const DAY = 24 * 60 * 60 * 1000;
   /** Ended this many days after the year began. */
@@ -312,7 +315,7 @@ describe("the rest of the year", () => {
     parts.loadGames
       .mockResolvedValueOnce(page(games(35), "2026/02"))
       .mockResolvedValueOnce(page([old(50)], "2025/12"))
-      .mockResolvedValueOnce(page([old(5), old(-5)], "2025/11"));
+      .mockResolvedValueOnce(page([old(5), old(-500)], null));
     checks.start([ACCOUNT], { found: FOUND });
     await until("done");
     await vi.waitFor(() => expect(notes.get(NOTE)).toBe("all"));
@@ -322,10 +325,10 @@ describe("the rest of the year", () => {
       "2026/02",
       "2025/12",
     ]);
-    // The one from more than a year ago isn't kept.
-    expect(saved.size).toBe(37);
+    // However long ago they were.
+    expect(saved.size).toBe(38);
     // They are among the newest 40, so they are checked, without leaving Home.
-    await vi.waitFor(() => expect(parts.analyseGame).toHaveBeenCalledTimes(37));
+    await vi.waitFor(() => expect(parts.analyseGame).toHaveBeenCalledTimes(38));
     expect(phases.filter((phase) => phase === "collecting")).toHaveLength(1);
   });
 
@@ -412,10 +415,74 @@ describe("the rest of the year", () => {
     checks.start([ACCOUNT], { found: FOUND });
     await until("done");
     await vi.waitFor(() => expect(parts.loadGames).toHaveBeenCalledTimes(2));
+    expect(checks.getState().older).toBe("loading");
     checks.stop();
+    expect(checks.getState().older).toBeUndefined();
     finish(page([old(50)], null));
     await new Promise((resolve) => setTimeout(resolve));
     expect(parts.progress.saveOlderGames).not.toHaveBeenCalled();
+  });
+});
+
+describe("checking the older games", () => {
+  it("follows in the background, without leaving done", async () => {
+    const { checks, parts, analyses, phases, until } = setUp();
+    parts.loadGames.mockResolvedValueOnce({
+      status: "loaded",
+      games: [
+        ...games(65),
+        ...games(5, "blitz").map((item, i) => ({
+          ...item,
+          id: `chesscom:b${i}` as GameId,
+        })),
+      ],
+      next: null,
+    });
+    const seen: unknown[] = [];
+    checks.watch(() => {
+      const { older } = checks.getState();
+      if (seen.at(-1) !== older) seen.push(older);
+    });
+    checks.start([ACCOUNT], { found: FOUND });
+    await until("done");
+    await vi.waitFor(() => expect(seen).toEqual(["checking", undefined]));
+
+    // Every rapid game. Of the others, only those among the first 40.
+    for (const { id } of games(65)) expect(analyses.has(id)).toBe(true);
+    expect(phases.at(-1)).toBe("done");
+    // A few at a time, because Home counts everything again after each.
+    const sizes = parts.progress.saveOlderAnalyses.mock.calls.map(
+      ([list]) => list.length
+    );
+    expect(sizes.length).toBeLessThanOrEqual(5);
+    expect(sizes.reduce((a, b) => a + b)).toBe(analyses.size - 40);
+  });
+
+  it("checks at most 500", () => {
+    expect(pickOlderGames(games(700))).toHaveLength(500);
+    expect(pickOlderGames(games(700))[0].id).toBe("chesscom:700");
+  });
+
+  it("stops when logging out", async () => {
+    const { checks, parts, until } = setUp(1);
+    parts.loadGames.mockResolvedValueOnce({
+      status: "loaded",
+      games: games(60),
+      next: null,
+    });
+    let calls = 0;
+    parts.analyseGame.mockImplementation(async (_: unknown, { id }) =>
+      ++calls > 40
+        ? new Promise<GameAnalysis>(() => {})
+        : ({ gameId: id } as GameAnalysis)
+    );
+    checks.start([ACCOUNT], { found: FOUND });
+    await until("done");
+    await vi.waitFor(() => expect(calls).toBe(41));
+    checks.stop();
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(checks.getState().older).toBeUndefined();
+    expect(parts.progress.saveOlderAnalyses).not.toHaveBeenCalled();
   });
 });
 
@@ -498,9 +565,10 @@ describe("several accounts", () => {
       checked: 40,
       lastUpdate: { newGames: 60, answered: true },
     });
-    const sites = parts.analyseGame.mock.calls.map(([, { source, account }]) =>
-      account ? account.site : source
-    );
+    // The first ones. The background goes on with the rest.
+    const sites = parts.analyseGame.mock.calls
+      .slice(0, 40)
+      .map(([, { source, account }]) => (account ? account.site : source));
     expect(sites.filter((site) => site === "lichess")).toHaveLength(20);
   });
 
@@ -580,7 +648,10 @@ describe("pickGames", () => {
   });
 
   it("goes by what was played lately, not most of the year", () => {
-    const spring = games(500, "bullet");
+    const spring = games(500, "bullet").map((item) => ({
+      ...item,
+      endedAt: item.endedAt.replace("2026", "2025"),
+    }));
     const lately = Array.from({ length: 60 }, (_, i) => game(600 + i));
     expect(pickGames([...spring, ...lately])[0].timeClass).toBe("rapid");
   });

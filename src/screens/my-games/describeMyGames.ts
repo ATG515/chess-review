@@ -76,6 +76,7 @@ export interface MyGamesInput {
   filters: Filters;
   /** While the engine is going through the newest games. */
   checking?: { checked: number; toCheck: number };
+  loadingOlder?: boolean;
   now: Date;
 }
 
@@ -101,8 +102,6 @@ const OUTCOMES: Record<GameOutcome, string> = {
   loss: "lost",
 };
 
-/** A year touches 13 months. Older games are under "All months". */
-const MONTHS_IN_MENU = 13;
 const DOTS = 10;
 
 export const describeMyGames = ({
@@ -111,20 +110,17 @@ export const describeMyGames = ({
   accounts,
   filters,
   checking,
+  loadingOlder,
   now,
 }: MyGamesInput): MyGamesView => {
   const { tab, outcome, search } = filters;
   const { months } = getMyGames(games, { tab: "all" });
-  const month = filters.month ?? months[0] ?? "all";
-  const found = getMyGames(games, {
-    ...filters,
-    month: month === "all" ? undefined : month,
-  });
+  const month = filters.month ?? "all";
+  const found = getMyGames(games, filters);
   // The same tab and month with nothing narrowed, for the dots and the count.
-  const shown = getMyGames(games, {
-    tab,
-    month: month === "all" ? undefined : month,
-  }).days.flatMap((day) => day.games);
+  const shown = getMyGames(games, { tab, month: filters.month }).days.flatMap(
+    (day) => day.games
+  );
 
   const toView = (game: GameRecord, when: string) => ({
     ...describeGame(game, when, accuracies.get(game.id)),
@@ -156,6 +152,8 @@ export const describeMyGames = ({
 
   if (groups[0] && checking && !search && !outcome) {
     groups[0].note = `${checking.checked} of ${checking.toCheck} checked`;
+  } else if (groups[0] && loadingOlder) {
+    groups[0].note = "Getting your older games";
   }
 
   return {
@@ -167,7 +165,7 @@ export const describeMyGames = ({
     month,
     monthLabel: nameMonth(month, "long"),
     shortMonthLabel: nameMonth(month, "short"),
-    months: [...months.slice(0, MONTHS_IN_MENU), "all"].map((value) => ({
+    months: ["all", ...months].map((value) => ({
       value,
       label: nameMonth(value, "long"),
     })),
@@ -257,7 +255,9 @@ const describeEmpty = (
     return {
       title: outcome ? `No games ${OUTCOMES[outcome]} with` : "No games with",
       accent: `${search}.`,
-      body: "Check the spelling, or pick another month.",
+      body: filters.month
+        ? "Check the spelling, or pick another month."
+        : "Check the spelling.",
       action: outcome
         ? {
             label: "Clear filters",
@@ -284,7 +284,9 @@ const describeEmpty = (
     return {
       title: `No ${tab} games`,
       accent: when,
-      body: "Pick another month, or look at your other games.",
+      body: filters.month
+        ? "Pick another month, or look at your other games."
+        : "Your other games are still here.",
       action: {
         label: other ? `See ${other} games` : "See all games",
         filters: { tab: other ?? "all", month: filters.month },
