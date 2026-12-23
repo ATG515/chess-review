@@ -126,8 +126,8 @@ function MomentCard({
           id={body}
           className="flex flex-col gap-24 px-12 pt-4 pb-16 transition-opacity motion-panel starting:opacity-0"
         >
-          <div className="flex flex-col gap-8">
-            <h4 className="type-h2 text-primary">{title}</h4>
+          <div className="flex flex-col gap-4">
+            <h4 className="type-h3 text-primary">{title}</h4>
             <Explanation text={text} />
           </div>
           {better && (
