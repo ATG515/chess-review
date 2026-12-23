@@ -338,6 +338,19 @@ describe("loading games from Lichess", () => {
     expect(onProgress).toHaveBeenCalledWith(1);
   });
 
+  it("doesn't mistake being turned away for having no games", async () => {
+    const site = setUp({
+      "https://lichess.org/api/user/ann": {
+        username: "Ann",
+        count: { all: 9 },
+      },
+    });
+    const found = await site.findPlayer("lichess", "ann");
+    if (found.status !== "found") throw new Error(found.status);
+    const result = await site.loadGames(found.player, found.start);
+    expect(result.status).toBe("not-answering");
+  });
+
   it("finds out why a game was drawn", async () => {
     const { games } = await load(
       lichessGame("a", {

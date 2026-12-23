@@ -8,7 +8,7 @@ import type {
 } from "@/core";
 import { readLichessOpening } from "./openingName";
 import { getDrawReason, readHeader, readPgn } from "./pgn";
-import { NOT_FOUND, SiteClient } from "./siteClient";
+import { NOT_FOUND, SiteClient, SiteNotAnsweringError } from "./siteClient";
 import { limitRate, mapInPieces } from "./smooth";
 import { GamesCursor, GameSiteApi } from "./types";
 
@@ -60,7 +60,10 @@ export const createLichessApi = (client: SiteClient): GameSiteApi => ({
         signal,
       }
     );
-    const received = page === NOT_FOUND ? [] : page;
+    // The player exists, so this is Lichess turning us away, not an empty list.
+    if (page === NOT_FOUND)
+      throw new SiteNotAnsweringError(Date.now() + 60_000);
+    const received = page;
 
     const games = await mapInPieces(
       received.sort((a, b) => b.lastMoveAt - a.lastMoveAt),

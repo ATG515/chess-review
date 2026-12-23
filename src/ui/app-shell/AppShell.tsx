@@ -37,10 +37,7 @@ export function AppShell({
   const navigation = { active, account, accountItems };
   return (
     <div
-      className={cx(
-        "min-h-dvh app-surface tablet:flex",
-        collapsed && "app-surface-board"
-      )}
+      className="min-h-dvh app-surface tablet:flex"
       data-collapsed={collapsed || undefined}
     >
       <Head>

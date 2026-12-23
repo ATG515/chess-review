@@ -11,15 +11,10 @@
 
 /* Text and backgrounds a screen starts from. */
 @utility app-surface {
-  background-color: var(--c-bg-canvas);
+  background-color: var(--c-bg-inset-strong);
   color: var(--c-text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-}
-
-/* Behind a board, a shade darker so the white panels stand out. */
-@utility app-surface-board {
-  background-color: var(--c-bg-inset-strong);
 }
 
 /* Keyboard focus. The transparent outline shows in high-contrast mode. */

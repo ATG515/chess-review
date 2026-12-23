@@ -22,7 +22,7 @@ export function PhoneTabBar({
       aria-label="Main"
       className="flex h-64 items-center gap-4 rounded-2xl bg-ink p-6 shadow-elevation-3"
     >
-      <ul className="flex flex-1 gap-4">
+      <ul className="flex flex-1 justify-between gap-4">
         {DESTINATIONS.map(({ id, label, shortLabel, icon, href }) => {
           const isActive = id === active;
           return (
