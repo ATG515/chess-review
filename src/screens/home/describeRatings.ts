@@ -49,5 +49,5 @@ const describeMonth = (isoDate: string): string =>
     year: "numeric",
   });
 
-export const capitalise = (text: string): string =>
+const capitalise = (text: string): string =>
   text.charAt(0).toUpperCase() + text.slice(1);

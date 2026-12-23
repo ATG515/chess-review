@@ -97,7 +97,6 @@ describe("describeHome", () => {
       headline: { title: "Welcome, Player." },
       card: { done: 24, total: 37, caption: "of 37 games" },
     });
-    expect(view.recent.games).toHaveLength(4);
   });
 
   it("says how many games are found before it knows the total", () => {
@@ -170,7 +169,6 @@ describe("describeHome", () => {
       "The middlegame costs you none of 20 good starts."
     );
     expect(view.stages.some(({ isWeakest }) => isWeakest)).toBe(false);
-    expect(view.recent.games[0].stages?.intoEndgame.label).toBe("Better");
   });
 
   it("says that wins slipped when some were drawn", () => {

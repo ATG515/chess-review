@@ -30,7 +30,6 @@ export const GAMES_NEEDED = 10;
 const LAST_GAMES = 20;
 const MOVES_TO_PRACTISE = 3;
 const OPENING_ROWS = 4;
-const RECENT_GAMES = 5;
 
 /** The speeds Home can be about. Daily games are a different kind of chess. */
 const MAIN_TIME_CLASSES: TimeClass[] = [
@@ -68,8 +67,6 @@ export interface HomePatterns {
   findings: Finding[];
   /** What one game usually adds to the rating, or takes off it. */
   ratingStep?: number;
-  /** Newest first. */
-  recentGames: CheckedGame[];
 }
 
 /** "win", "draw" and "loss" are for games in which the player was winning. */
@@ -211,7 +208,6 @@ const getPatterns = (checked: CheckedGame[]): HomePatterns => {
     ),
     findings: getFindings(checked),
     ratingStep: getRatingStep(last.map(({ game }) => game)),
-    recentGames: checked.slice(-RECENT_GAMES).reverse(),
   };
 };
 

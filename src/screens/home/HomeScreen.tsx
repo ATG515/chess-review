@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { routes } from "@/config/routes";
 import {
   GameFlowCard,
   GamesSoFarCard,
@@ -9,7 +8,6 @@ import {
   RatingsCard,
   RatingsSummary,
   ReadingCard,
-  RecentGames,
   type Stage,
   StageCard,
   StageList,
@@ -26,7 +24,7 @@ export interface HomeScreenProps {
 }
 
 export function HomeScreen({ view, onRetry, notice }: HomeScreenProps) {
-  const { headline, ratings, mainRating, recent } = view;
+  const { headline, ratings, mainRating } = view;
   return (
     <div className="flex flex-col gap-16 desktop:gap-32">
       <Headline size="screen" first={headline.title} second={headline.accent} />
@@ -72,16 +70,6 @@ export function HomeScreen({ view, onRetry, notice }: HomeScreenProps) {
               </div>
             </section>
           )}
-        </div>
-      )}
-
-      {recent.games.length > 0 && (
-        <div data-slide>
-          <RecentGames
-            title={recent.title}
-            games={recent.games}
-            allGamesHref={routes.games}
-          />
         </div>
       )}
     </div>
