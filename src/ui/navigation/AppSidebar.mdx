@@ -22,11 +22,11 @@ import * as Stories from "./AppSidebar.stories";
 ## States
 
 - Active: Home, My games, Openings or Play the computer.
-- Collapsed is 72 px wide, on analysis and play screens, so the board gets the room.
+- Open, 200 to 320 px wide. Closed, 72 px wide with only the icons in view.
 
 ## Behaviour
 
-- Active follows the route. Collapse is set by the screen, not toggled by the user.
+- Active follows the route. The width comes from the App shell, where the player changes it. Names fade when they no longer fit.
 - The account row opens a menu to switch account, add one and sign out.
 - With several accounts together it says “All accounts”, and the circle counts them.
 
@@ -36,7 +36,7 @@ import * as Stories from "./AppSidebar.stories";
 
 ## Accessibility
 
-- nav landmark; active item has aria-current="page"; collapsed items keep their names as aria-labels and tooltips.
+- nav landmark; active item has aria-current="page"; closed items keep their names for screen readers and in tooltips.
 
 ## Tokens
 
@@ -45,7 +45,7 @@ import * as Stories from "./AppSidebar.stories";
 
 ## Do and don’t
 
-- **Do:** Keep 240 px open
+- **Do:** Start at 240 px
 - **Don’t:** Add an item without a new page
 - **Do:** Show the username exactly as the chess site writes it
 - **Don’t:** Show an email address

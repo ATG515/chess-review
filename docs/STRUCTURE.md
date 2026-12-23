@@ -77,7 +77,8 @@ your own branch and say so in the commit message. Don't rename or remove one.
   you games", and `/practice?habit=missed-chances` practises them.
 - A page is typed `AppPage` (from `@/screens/frame`) and says which frame it
   wants: `Page.frame = { title: "My games", active: "games" }`. Add
-  `collapsed: true` when it has a board. `Page.frame = false` fills the window.
+  `board: true` when it has a board. The sidebar then starts closed.
+  Players can change its width, and the browser keeps it (`frame/sidebar.ts`). `Page.frame = false` fills the window.
 
 ## Keeping it smooth
 

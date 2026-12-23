@@ -6,7 +6,8 @@ import * as Stories from "./AppShell.stories";
 # App shell
 
 <Canvas of={Stories.Default} />
-<Canvas of={Stories.Collapsed} />
+<Canvas of={Stories.WithBoard} />
+<Canvas of={Stories.ChangeWidth} />
 
 ## Purpose
 
@@ -19,10 +20,14 @@ import * as Stories from "./AppShell.stories";
 
 ## States
 
-- Open, or collapsed for screens with a board.
+- The sidebar is open, or closed to its icons. It starts open at 240 px, and closed on screens with a board.
+- Its edge: resting, a line in `bg/ink` on hover and while dragging, focus.
 
 ## Behaviour
 
+- Drag the sidebar’s edge to change its width, from 200 to 320 px. Pulled in further, it snaps shut to the icons, and pulled out it snaps open. A double click does either.
+- The width is the same everywhere. Screens with a board remember for themselves whether it is open.
+- The page follows the edge while dragging. On a snap the layout changes once and slides into place with `motion/panel`.
 - The sidebar stays in place while the page scrolls. The page has room at the end, so the tab bar never covers anything.
 
 ## Content
@@ -32,6 +37,8 @@ import * as Stories from "./AppShell.stories";
 ## Accessibility
 
 - The first Tab stop is "Skip to content".
+- The edge is a separator that the Tab key reaches. Arrow keys change the width, Home closes, End opens fully, Enter opens or closes.
+- A press with the mouse doesn’t focus the edge, so the arrow keys stay with the board.
 
 ## Tokens
 
@@ -39,7 +46,7 @@ import * as Stories from "./AppShell.stories";
 
 ## Do and don’t
 
-- **Do:** Set `collapsed` on every screen with a board
+- **Do:** Set `board` on every screen with a board
 - **Don’t:** Add a second sidebar or header
 
 ## Code

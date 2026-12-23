@@ -10,14 +10,15 @@ import { AppShell, type Destination } from "@/ui";
 import { useAccountMenu, useLogOut } from "../account";
 import { useMoveSounds } from "../moveSounds";
 import { SaveProgressPrompt } from "../save-progress";
+import { useSidebar } from "./sidebar";
 
 export interface PageFrame {
   /** The screen's name, for the browser's tab. */
   title: string;
   /** The place in the navigation this screen belongs to. */
   active?: Destination;
-  /** Give the room to a board. */
-  collapsed?: boolean;
+  /** It has a board, which gets the room. */
+  board?: boolean;
   /** Set to false to leave the tab bar out on phones. */
   tabBar?: boolean;
 }
@@ -35,22 +36,17 @@ const ChangeFrame = createContext<(change?: Partial<PageFrame>) => void>(
  * Changes the frame while a screen is open, such as when a game starts. It goes
  * back to the page's own frame when the screen closes.
  */
-export function useFrame({
-  title,
-  active,
-  collapsed,
-  tabBar,
-}: Partial<PageFrame>) {
+export function useFrame({ title, active, board, tabBar }: Partial<PageFrame>) {
   const change = useContext(ChangeFrame);
   useLayoutEffect(() => {
-    const wanted = { title, active, collapsed, tabBar };
+    const wanted = { title, active, board, tabBar };
     change(
       Object.fromEntries(
         Object.entries(wanted).filter(([, value]) => value !== undefined)
       )
     );
     return () => change(undefined);
-  }, [change, title, active, collapsed, tabBar]);
+  }, [change, title, active, board, tabBar]);
 }
 
 /**
@@ -84,8 +80,9 @@ function WithAccount({
   useMoveSounds();
   const { logOut, dialog } = useLogOut();
   const menu = useAccountMenu(logOut);
+  const sidebar = useSidebar();
   return (
-    <AppShell {...frame} {...menu} notice={<SaveProgressPrompt />}>
+    <AppShell {...frame} {...menu} {...sidebar} notice={<SaveProgressPrompt />}>
       {children}
       {dialog}
     </AppShell>

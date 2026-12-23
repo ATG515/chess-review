@@ -8,7 +8,7 @@ export interface SidebarItemProps {
   icon: IconName;
   href: string;
   active?: boolean;
-  /** Shows the icon only, with the label in a tooltip. */
+  /** Only the icon is in view, so the label shows in a tooltip. */
   collapsed?: boolean;
 }
 
@@ -19,28 +19,21 @@ export function SidebarItem({
   active = false,
   collapsed = false,
 }: SidebarItemProps) {
-  const link = (
-    <Link
-      href={href}
-      aria-current={active ? "page" : undefined}
-      aria-label={collapsed ? label : undefined}
-      className={cx(
-        "flex h-control-md items-center rounded-md type-label-m focus-ring transition-colors motion-fast",
-        collapsed ? "justify-center" : "gap-12 pr-8 pl-12",
-        active ? "bg-ink text-on-ink" : "text-primary wash"
-      )}
-    >
-      <span className={active ? "text-signal" : undefined}>
-        <Icon name={icon} />
-      </span>
-      {!collapsed && label}
-    </Link>
-  );
-  return collapsed ? (
-    <Tooltip label={label} side="right">
-      {link}
+  return (
+    <Tooltip label={label} side="right" disabled={!collapsed}>
+      <Link
+        href={href}
+        aria-current={active ? "page" : undefined}
+        className={cx(
+          "sidebar-item flex h-control-md items-center gap-12 overflow-hidden rounded-md type-label-m focus-ring transition-colors motion-fast",
+          active ? "bg-ink text-on-ink" : "text-primary wash"
+        )}
+      >
+        <span className={cx("shrink-0", active && "text-signal")}>
+          <Icon name={icon} />
+        </span>
+        <span className="sidebar-word">{label}</span>
+      </Link>
     </Tooltip>
-  ) : (
-    link
   );
 }

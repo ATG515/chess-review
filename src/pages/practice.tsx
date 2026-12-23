@@ -5,7 +5,7 @@ const Practice: AppPage = () => <PracticePage />;
 Practice.frame = {
   title: "Practise",
   active: "home",
-  collapsed: true,
+  board: true,
   tabBar: false,
 };
 export default Practice;

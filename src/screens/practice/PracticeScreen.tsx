@@ -73,7 +73,7 @@ function Practising({
   set: PracticeSet;
   practice: ReturnType<typeof usePractice>;
 }) {
-  useFrame({ title: "Practise", collapsed: true, tabBar: false });
+  useFrame({ title: "Practise", board: true, tabBar: false });
   const router = useRouter();
   const { move, index, attempt, attempts, tryMove } = practice;
   const board = describeBoard(move, attempt);

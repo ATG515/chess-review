@@ -18,7 +18,7 @@ export function PracticeDone({
   back,
   onRestart,
 }: PracticeDoneProps) {
-  useFrame({ title: "Practice done", collapsed: false, tabBar: true });
+  useFrame({ title: "Practice done", board: false, tabBar: true });
   const isLong = moves.length > FEW;
   const missed = moves.filter((_, i) => attempts[i].phase !== "found");
   const tries = attempts.map(outcomeOf);
