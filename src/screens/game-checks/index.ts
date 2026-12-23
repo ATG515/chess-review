@@ -33,6 +33,7 @@ export const useGameChecks = () =>
   );
 
 export {
+  readCurrentAccount,
   removeAccount,
   saveCurrentAccount,
   switchAccount,

@@ -1,10 +1,11 @@
 import { useRouter } from "next/router";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { routes } from "@/config/routes";
-import { Button, IconButton, Logo } from "@/ui";
+import { Button, IconButton, Logo, showToast } from "@/ui";
 import { cx } from "../cx";
 import {
   gameChecks,
+  readCurrentAccount,
   saveCurrentAccount,
   useCurrentAccount,
 } from "../game-checks";
@@ -59,7 +60,7 @@ export function SignInScreen() {
     return router.push(routes.login, undefined, { shallow: true });
   };
 
-  const { accountsAvailable } = useProgress();
+  const { accountsAvailable, account: login } = useProgress();
   const { signIn } = useGoogleSignIn(`${routes.login}?from=google`, "log-in");
   const isLoggingIn = useWhoIsHere(router, step, from === "google");
 
@@ -101,7 +102,7 @@ export function SignInScreen() {
             {step === "start" ? (
               <StartStep
                 onSite={(next) => go({ site: next })}
-                onGoogle={accountsAvailable ? signIn : undefined}
+                onGoogle={accountsAvailable && !login ? signIn : undefined}
                 isLoggingIn={isLoggingIn}
               />
             ) : (
@@ -176,8 +177,8 @@ function BackButton({ onClick }: { onClick: () => void }) {
 }
 
 /**
- * Sends people who are already set up on to Home, and those Google just sent
- * to the next step. True while that is being found out.
+ * Sends people who are already set up on to Home. Those Google just sent, with
+ * no chess account yet, stay to choose one. True while that is being found out.
  */
 function useWhoIsHere(
   router: ReturnType<typeof useRouter>,
@@ -185,34 +186,47 @@ function useWhoIsHere(
   isFromGoogle: boolean
 ): boolean {
   const { ready, account, status } = useProgress();
+  const isLoggedIn = account !== undefined;
   // After logging in, wait for the account's own chess accounts to arrive.
-  const isWaiting =
-    isFromGoogle && (!ready || (!!account && status === "syncing"));
+  const isSyncing = !ready || (isLoggedIn && status === "syncing");
 
-  const { ready: isKnown, account: chessAccount } = useCurrentAccount();
+  const { account: chessAccount } = useCurrentAccount();
   const hasChessAccount = chessAccount !== undefined;
 
   useEffect(() => {
-    if (!router.isReady || step !== "start") return;
-    if (!ready || !isKnown || isWaiting) return;
-    if (hasChessAccount) void router.replace(routes.home);
-    else if (isFromGoogle) {
-      void router.replace(
-        account ? `${routes.login}?site=chesscom` : routes.login,
-        undefined,
-        { shallow: true }
-      );
+    if (!router.isReady || step !== "start" || !ready) return;
+    if (hasChessAccount) {
+      void router.replace(routes.home);
+      return;
     }
+    if (!isFromGoogle || isSyncing) return;
+
+    let isCurrent = true;
+    const decide = async () => {
+      // What just arrived is saved, but `useCurrentAccount` may not have it yet.
+      const saved = await readCurrentAccount().catch(() => undefined);
+      if (!isCurrent || saved?.account) return;
+      if (isLoggedIn) {
+        showToast({
+          message: "Logged in. Now choose where you play",
+          tone: "success",
+        });
+      }
+      await router.replace(routes.login, undefined, { shallow: true });
+    };
+    void decide();
+    return () => {
+      isCurrent = false;
+    };
   }, [
     router,
     step,
     ready,
-    isKnown,
-    isWaiting,
+    isSyncing,
+    isLoggedIn,
     hasChessAccount,
-    account,
     isFromGoogle,
   ]);
 
-  return isWaiting;
+  return isFromGoogle;
 }

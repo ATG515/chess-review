@@ -22,24 +22,27 @@ let stopWatching: (() => void) | undefined;
 let lastRead = 0;
 const listeners = new Set<() => void>();
 
-const read = async () => {
+/** Reads what is saved right now, which `useCurrentAccount` may be behind on. */
+export const readCurrentAccount = async (): Promise<CurrentAccount> => {
   const number = ++lastRead;
   const [accounts, chosen] = await Promise.all([
     progress.listChessAccounts(),
     progress.getSetting<string>(SETTING),
   ]);
-  if (number !== lastRead) return;
-
   const account =
     accounts.find((item) => toText(item) === chosen) ?? accounts[0];
   const next = { ready: true, account, accounts };
+
   // Reading gives new objects each time. Only a real change redraws.
-  if (JSON.stringify(next) === JSON.stringify(current)) return;
-  current = next;
-  listeners.forEach((listener) => listener());
+  const isNewest = number === lastRead;
+  if (isNewest && JSON.stringify(next) !== JSON.stringify(current)) {
+    current = next;
+    listeners.forEach((listener) => listener());
+  }
+  return next;
 };
 
-const readAgain = () => read().catch(console.error);
+const readAgain = () => readCurrentAccount().catch(console.error);
 
 const watch = (listener: () => void) => {
   listeners.add(listener);
@@ -81,11 +84,11 @@ export const saveCurrentAccount = async (account: LinkedAccount) => {
 
 export const switchAccount = async (account: ChessAccount) => {
   await progress.saveSetting(SETTING, toText(account));
-  await read();
+  await readCurrentAccount();
 };
 
 /** Also deletes its games from here. */
 export const removeAccount = async (account: ChessAccount) => {
   await progress.removeChessAccount(account);
-  await read();
+  await readCurrentAccount();
 };
