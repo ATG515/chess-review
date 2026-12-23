@@ -12,7 +12,8 @@ export interface EvalBarProps {
 /** "+0.8" from White's side, "M3" for mate. */
 export function formatScore({ cp = 0, mate }: EngineScore): string {
   if (mate !== undefined) return `M${Math.abs(mate)}`;
-  const pawns = (cp / 100).toFixed(1);
+  // From 100 on, the part after the dot says nothing and takes up room.
+  const pawns = (cp / 100).toFixed(Math.abs(cp) < 9995 ? 1 : 0);
   if (Number(pawns) === 0) return "0.0";
   return cp > 0 ? `+${pawns}` : pawns.replace("-", "−");
 }
@@ -37,7 +38,7 @@ export function EvalBar({
     <div
       role="img"
       aria-label={describeScore(score)}
-      className="relative h-full w-20 shrink-0 overflow-hidden rounded-xs border border-default bg-eval-black"
+      className="relative h-full w-36 shrink-0 overflow-hidden rounded-xs border border-default bg-eval-black"
     >
       <span
         className={cx(
@@ -49,7 +50,7 @@ export function EvalBar({
       <span className="absolute inset-x-0 top-1/2 h-1 bg-graph-midline" />
       <span
         className={cx(
-          "absolute inset-x-0 text-center bar-number",
+          "absolute inset-x-0 text-center type-label-xs",
           atBottom ? "bottom-4" : "top-4",
           whiteAhead ? "text-eval-text-on-white" : "text-eval-text-on-black"
         )}

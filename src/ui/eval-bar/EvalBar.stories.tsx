@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect } from "storybook/test";
 import { EvalBar } from "./EvalBar";
 
 const meta = {
@@ -23,5 +24,25 @@ export const BlackBetter: Story = {
 export const Equal: Story = { args: { score: { cp: 0 }, whiteWinChance: 50 } };
 export const Mate: Story = {
   args: { score: { mate: -3 }, whiteWinChance: 0 },
+};
+/** The widest numbers keep some room on both sides. */
+export const LongNumbers: Story = {
+  render: () => (
+    <div className="flex gap-16">
+      <EvalBar score={{ cp: -1240 }} whiteWinChance={2} />
+      <EvalBar score={{ cp: 8860 }} whiteWinChance={99} />
+      <EvalBar score={{ cp: -15240 }} whiteWinChance={1} />
+      <EvalBar score={{ mate: 24 }} whiteWinChance={100} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    for (const text of ["−12.4", "+88.6", "−152", "M24"]) {
+      const number = canvas.getByText(text);
+      const range = document.createRange();
+      range.selectNodeContents(number);
+      const { width } = range.getBoundingClientRect();
+      await expect(width).toBeLessThanOrEqual(number.clientWidth - 2);
+    }
+  },
 };
 export const BlackAtTheBottom: Story = { args: { orientation: "black" } };

@@ -274,10 +274,7 @@ function TopLines({
   return (
     <section className="flex flex-col gap-8">
       {!only && lines.length > 1 && (
-        <h3 className="type-title-m text-primary">
-          Top {lines.length} lines for{" "}
-          {player === "you" ? "you" : next.black ? "Black" : "White"}
-        </h3>
+        <h3 className="type-title-m text-primary">Top {lines.length} lines</h3>
       )}
       {lines.map((line, index) => {
         const open = mode.kind === "line" && mode.index === index;
