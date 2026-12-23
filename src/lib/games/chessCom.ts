@@ -1,20 +1,84 @@
 import type { GameEnding, GameRecord, PlayerProfile, TimeClass } from "@/core";
 import { readChessComOpening } from "./openingName";
 import { readHeader, readPgn } from "./pgn";
-import { NOT_FOUND, SiteClient } from "./siteClient";
+import { NOT_FOUND, SiteClient, SiteNotAnsweringError } from "./siteClient";
 import { mapInPieces } from "./smooth";
 import { GamesCursor, GameSiteApi } from "./types";
 
 const API = "https://api.chess.com/pub/player";
 
 /**
+ * Chess.com says its lists are good for 5 seconds, but can hand out the same
+ * copy for much longer. One older than this may miss the latest games.
+ */
+const OLD_LIST_MS = 60 * 1000;
+/** One request for each, so this stays low. The next update gets the others. */
+const MOST_OPPONENTS = 5;
+
+/**
  * Chess.com's public data: https://www.chess.com/news/view/published-data-api
  * Games come a whole month at a time, so a page is a month. The cursor lists the
  * months still to load, newest first.
  */
-export const createChessComApi = (client: SiteClient): GameSiteApi => {
+export const createChessComApi = (
+  client: SiteClient,
+  now: () => number = Date.now
+): GameSiteApi => {
   const getJson = <T>(path: string, signal?: AbortSignal) =>
     client.get<T>(`${API}/${path}`, { read: (res) => res.json(), signal });
+
+  /**
+   * Games that ended after `since` and aren't in the player's own list yet. The
+   * same month as text is a separate copy, often a newer one. It has no game
+   * numbers, so each game itself comes from the opponent's list.
+   */
+  const findMissing = async (
+    player: PlayerProfile,
+    month: string,
+    since: string,
+    signal?: AbortSignal
+  ): Promise<{ games: GameRecord[]; listedAt?: string }> => {
+    const name = player.username.toLowerCase();
+    const list = await client.get(`${API}/${name}/games/${month}/pgn`, {
+      accept: "application/x-chess-pgn",
+      read: async (res) => ({
+        text: await res.text(),
+        listedAt: readListedAt(res),
+      }),
+      signal,
+    });
+    if (list === NOT_FOUND) return { games: [] };
+
+    // Oldest first, and none after one that can't be found: the next update
+    // starts at the newest saved game and would never look before it.
+    const missing = readEndings(list.text, name)
+      .filter(({ endedAt }) => endedAt > since)
+      .sort((a, b) => a.endedAt.localeCompare(b.endedAt));
+    const months = new Map<string, ApiGame[]>();
+    const games: GameRecord[] = [];
+    for (const { opponent, endedAt } of missing) {
+      if (!months.has(opponent)) {
+        if (months.size === MOST_OPPONENTS) break;
+        const page = await getJson<{ games?: ApiGame[] }>(
+          `${opponent}/games/${month}`,
+          signal
+        );
+        months.set(opponent, page === NOT_FOUND ? [] : (page.games ?? []));
+      }
+      const found = months
+        .get(opponent)
+        ?.find(
+          ({ white, black, end_time }) =>
+            [white, black].some((p) => p.username.toLowerCase() === name) &&
+            toIsoDate(end_time) === endedAt
+        );
+      if (!found) break;
+      const game = toGameRecord(found, player.username);
+      if (game) games.unshift(game);
+    }
+    const isComplete = games.length === missing.length;
+    return { games, listedAt: isComplete ? list.listedAt : undefined };
+  };
 
   return {
     findPlayer: async (username, signal) => {
@@ -46,27 +110,79 @@ export const createChessComApi = (client: SiteClient): GameSiteApi => {
         : { status: "no-games", player };
     },
 
-    loadPage: async (player, cursor, { onProgress, signal }) => {
+    loadPage: async (player, cursor, { onProgress, since, signal }) => {
       const [month, ...olderMonths] = cursor.split(",");
-      const page = await getJson<{ games?: ApiGame[] }>(
-        `${player.username.toLowerCase()}/games/${month}`,
-        signal
+      const page = await client.get(
+        `${API}/${player.username.toLowerCase()}/games/${month}`,
+        {
+          read: async (res) => ({
+            ...((await res.json()) as { games?: ApiGame[] }),
+            listedAt: readListedAt(res),
+          }),
+          signal,
+        }
       );
 
       const received = page === NOT_FOUND ? [] : (page.games ?? []);
+      let listedAt = page === NOT_FOUND ? undefined : page.listedAt;
       const games = await mapInPieces(
         received.sort((a, b) => b.end_time - a.end_time),
         (game) => toGameRecord(game, player.username)
       );
+      if (since && listedAt && now() - Date.parse(listedAt) > OLD_LIST_MS) {
+        const newest = received.length
+          ? toIsoDate(received[0].end_time)
+          : since;
+        try {
+          const missing = await findMissing(
+            player,
+            month,
+            newest > since ? newest : since,
+            signal
+          );
+          games.unshift(...missing.games);
+          if (missing.listedAt && missing.listedAt > listedAt) {
+            listedAt = missing.listedAt;
+          }
+        } catch (error) {
+          // The player's own list did arrive, so that is still an answer.
+          if (!(error instanceof SiteNotAnsweringError)) throw error;
+        }
+      }
       onProgress?.(games.length);
 
       return {
         games,
         next: olderMonths.length ? (olderMonths.join() as GamesCursor) : null,
+        listedAt,
       };
     },
   };
 };
+
+/** Chess.com writes "Wednesday, 23-Dec-2026 10:19:34 GMT+0000". */
+const readListedAt = ({ headers }: Response): string | undefined => {
+  const [, day, month, year, time] =
+    headers
+      .get("last-modified")
+      ?.match(/(\d{1,2})[- ](\w{3})[- ](\d{4}) (\d\d:\d\d:\d\d)/) ?? [];
+  const date = Date.parse(`${day} ${month} ${year} ${time} GMT`);
+  return Number.isNaN(date) ? undefined : new Date(date).toISOString();
+};
+
+/** Who each game in a month's text was against, and when it ended. */
+const readEndings = (text: string, name: string) =>
+  text.split(/^(?=\[Event )/m).flatMap((pgn) => {
+    const [white, black] = ["White", "Black"].map((side) =>
+      readHeader(pgn, side)?.toLowerCase()
+    );
+    const opponent = white === name ? black : white;
+    const day = readHeader(pgn, "EndDate")?.replaceAll(".", "-");
+    const ended = Date.parse(`${day}T${readHeader(pgn, "EndTime")}Z`);
+    return opponent && !Number.isNaN(ended)
+      ? [{ opponent, endedAt: new Date(ended).toISOString() }]
+      : [];
+  });
 
 /** The address keeps the player's own capitals; `username` is lower case. */
 const getSpelling = ({ username, url }: ApiProfile): string => {

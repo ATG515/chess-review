@@ -71,6 +71,8 @@ export const createSiteClient = ({
     try {
       const response = await fetchFn(url, {
         headers: { accept, ...getIdentity() },
+        // Never an old copy from the browser without asking if it changed.
+        cache: "no-cache",
         signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
       });
 

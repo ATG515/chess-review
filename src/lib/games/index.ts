@@ -63,11 +63,13 @@ export const createGameLoader = (sites: GameSites) => ({
       while (loaded.next && (since || loaded.games.length < minGames)) {
         const page = await sites[player.site].loadPage(player, loaded.next, {
           onProgress: (count) => onProgress?.(loaded.games.length + count),
+          since,
           signal,
         });
         const newGames = page.games.filter((game) => game.endedAt > since);
 
         loaded.games.push(...newGames);
+        loaded.listedAt ??= page.listedAt;
         loaded.next = page.next;
         if (newGames.length < page.games.length) break;
       }
