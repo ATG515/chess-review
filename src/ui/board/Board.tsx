@@ -388,7 +388,7 @@ export function Board({
           className="pointer-events-none absolute top-0 left-0 size-1/8 appear"
           style={{ transform: place(missed.to, orientation) }}
         >
-          <span className="block opacity-70">
+          <span className="block opacity-20">
             <Piece {...missed.piece} />
           </span>
         </span>
