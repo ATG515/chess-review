@@ -17,9 +17,5 @@ export const readBetterMove = ({
   }
 };
 
-/** "Against Anna, move 25" */
-export const readSource = ({ game, moveNumber }: MoveInGame): string =>
-  `Against ${opponentOf(game).name}, move ${moveNumber}`;
-
 export const opponentOf = (game: GameRecord) =>
   game.userSide === "black" ? game.white : game.black;
