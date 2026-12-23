@@ -18,7 +18,7 @@ import * as Stories from "./LineExplorer.stories";
 
 ## Anatomy
 
-- Rank, eval, win chance, line, idea; Open adds step notes and progress.
+- Score, line, idea, and a note such as “You played this”. Open adds step notes and progress.
 - SAN.
 
 ## States
@@ -34,17 +34,17 @@ import * as Stories from "./LineExplorer.stories";
 
 ## Content
 
-- Idea in plain words, always shown. Closed, it is cut to two lines. Win chance green at 50% or more, red below, with the number shown.
+- Idea in plain words, always shown. Closed, it is cut to two lines. The score stands out: green when it is good for the player, red when it is bad, plain when the game is even. No rank and no percentage: the best line comes first.
 - SAN only.
 
 ## Accessibility
 
-- Disclosure with aria-expanded; playback controls named.
+- Disclosure with aria-expanded; playback controls named. The score is read out as “White is ahead by 3.3”.
 - Button with aria-current.
 
 ## Tokens
 
-- **Colour & size:** `bg/ink`, `bg/inset`, `bg/inset-strong`, `bg/surface`, `radius/md`, `radius/xs`, `size/control/sm`, `status/success`, `text/accent`, `text/primary`, `text/secondary`, `text/tertiary`
+- **Colour & size:** `bg/ink`, `bg/inset`, `bg/inset-strong`, `bg/surface`, `radius/md`, `radius/xs`, `radius/sm`, `size/control/sm`, `status/danger`, `status/danger-bg`, `status/success`, `status/success-bg`, `text/accent`, `text/primary`, `text/secondary`, `text/tertiary`
 - **Text:** Body/M, Body/S, Caption, Label/S, Mono/Notation, Mono/Notation S, Title/M
 - **Effects:** Elevation/2
 - **Colour & size:** `bg/ink`, `bg/inset`, `radius/md`, `radius/xs`, `text/on-ink`, `text/secondary`
@@ -61,9 +61,8 @@ import * as Stories from "./LineExplorer.stories";
 
 ```tsx
 <LineExplorer
-  rank="Best line"
   score={line}
-  winChance={83}
+  tone="good"
   moves={moves}
   startsAt={{ number: 19, black: false }}
   open={open}

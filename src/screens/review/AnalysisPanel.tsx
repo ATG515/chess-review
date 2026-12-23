@@ -27,8 +27,6 @@ import type { LineComment, LineOnBoard, MoveComment } from "./commentary";
 import type { OwnVerdict } from "./useOwnMoves";
 import type { Explanation } from "@/lib/explain";
 
-const RANKS = ["Best line", "Second line", "Third line"];
-
 export interface AnalysisPanelProps {
   game: GameRecord;
   analysis: GameAnalysis;
@@ -244,10 +242,16 @@ function TopLines({
   const perspective = nearSide(game);
   const start = path ? path.moves[path.step - 1].fen : base;
 
-  const rankOf = (index: number, first: string) => {
-    if (first !== played) return RANKS[index];
-    if (only) return player === "you" ? "You played this" : "Played";
-    return `${RANKS[index]}, ${player ? `${player} played this` : "played"}`;
+  const note =
+    player === "you"
+      ? "You played this"
+      : player
+        ? "They played this"
+        : "Played";
+  const toneOf = ({ whiteWinChance }: LineOnBoard) => {
+    const chance =
+      perspective === "white" ? whiteWinChance : 100 - whiteWinChance;
+    return chance >= 55 ? "good" : chance <= 45 ? "bad" : "even";
   };
 
   return (
@@ -264,13 +268,9 @@ function TopLines({
         return (
           <LineExplorer
             key={`${start}-${index}`}
-            rank={rankOf(index, line.moves[0])}
             score={line}
-            winChance={
-              perspective === "white"
-                ? line.whiteWinChance
-                : 100 - line.whiteWinChance
-            }
+            tone={toneOf(line)}
+            note={line.moves[0] === played ? note : undefined}
             moves={line.sans}
             boards={line.boards}
             orientation={orientation}
