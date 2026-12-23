@@ -24,6 +24,8 @@ export type StoreName = "games" | "analyses" | "items";
 type Key<S extends StoreName> = ProgressDatabase[S]["key"];
 type Value<S extends StoreName> = ProgressDatabase[S]["value"];
 
+const GAMES_PER_PIECE = 100;
+
 const STORES = ["games", "analyses", "items"] as const;
 
 const keyOf = {
@@ -70,8 +72,19 @@ export class LocalProgress {
     return this.db.get(store, key);
   }
 
-  games() {
-    return this.db.getAll("games");
+  /** In pieces, so that a year of games doesn't hold up the page. */
+  async games() {
+    const { store } = this.db.transaction("games");
+    const games: StoredGame[] = [];
+    for (;;) {
+      const last = games.at(-1);
+      const piece = await store.getAll(
+        last && IDBKeyRange.lowerBound(last.id, true),
+        GAMES_PER_PIECE
+      );
+      games.push(...piece);
+      if (piece.length < GAMES_PER_PIECE) return games;
+    }
   }
 
   items(kind: ItemKind) {
@@ -164,6 +177,15 @@ export class LocalProgress {
 
   async setCursor(store: StoreName, syncedAt: string) {
     await this.db.put("meta", syncedAt, `cursor:${store}`);
+  }
+
+  /** A small value that stays in this browser until it is cleared. */
+  note(name: string) {
+    return this.db.get("meta", `note:${name}`);
+  }
+
+  async setNote(name: string, value: string) {
+    await this.db.put("meta", value, `note:${name}`);
   }
 
   async clear() {

@@ -97,8 +97,8 @@ const OUTCOMES: Record<GameOutcome, string> = {
   loss: "lost",
 };
 
-/** The menu has room for these. Older games are under "All months". */
-const MONTHS_IN_MENU = 7;
+/** A year touches 13 months. Older games are under "All months". */
+const MONTHS_IN_MENU = 13;
 const DOTS = 10;
 
 export const describeMyGames = ({

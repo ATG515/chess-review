@@ -19,7 +19,7 @@ export type MenuEntry = MenuAction | "divider";
 export interface MenuProps {
   /** The button that opens it. It must accept a ref. */
   trigger: ReactElement;
-  /** Up to eight. */
+  /** Up to eight actions. A list to pick from, such as months, scrolls. */
   items: MenuEntry[];
   side?: "top" | "bottom";
   align?: "start" | "end";
@@ -41,19 +41,19 @@ export function Menu({
           sideOffset={4}
           className="z-20"
         >
-          <Base.Popup className="flex min-w-menu flex-col gap-2 rounded-lg border border-subtle bg-raised p-6 shadow-elevation-2 outline-none pop">
+          <Base.Popup className="flex max-h-(--available-height) min-w-menu flex-col gap-2 rounded-lg border border-subtle bg-raised overflow-y-auto p-6 shadow-elevation-2 outline-none scroll-quiet pop">
             {items.map((item, index) =>
               item === "divider" ? (
                 <Base.Separator
                   key={`divider-${index}`}
-                  className="h-1 bg-border-subtle"
+                  className="h-1 shrink-0 bg-border-subtle"
                 />
               ) : (
                 <Base.Item
                   key={item.label}
                   onClick={item.onSelect}
                   data-danger={item.tone === "danger" || undefined}
-                  className="flex h-36 cursor-pointer items-center gap-12 rounded-sm pr-8 pl-12 type-label-m text-primary outline-none select-none data-danger:text-status-danger data-highlighted:bg-hover"
+                  className="flex h-36 shrink-0 cursor-pointer items-center gap-12 rounded-sm pr-8 pl-12 type-label-m text-primary outline-none select-none data-danger:text-status-danger data-highlighted:bg-hover"
                 >
                   {item.icon && <Icon name={item.icon} size={18} />}
                   <span className="flex-1">{item.label}</span>

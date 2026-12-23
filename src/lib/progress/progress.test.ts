@@ -4,6 +4,7 @@ import {
   afterEach,
   beforeAll,
   beforeEach,
+  describe,
   expect,
   it,
   vi,
@@ -274,6 +275,84 @@ it("doesn't download again what a device already has", async () => {
   expect(phone.requests).toContain("changedGames");
   expect(phone.requests).not.toContain("games");
   expect(phone.requests).not.toContain("analyses");
+});
+
+describe("older games", () => {
+  const OLD = makeGame("chesscom:9", { endedAt: "2026-02-01T10:00:00Z" });
+
+  it("stay out of the account until they are analysed", async () => {
+    const phone = await createDevice();
+    const laptop = await createDevice();
+    await phone.signIn();
+    await phone.progress.saveOlderGames([OLD]);
+    await phone.progress.syncNow();
+    await laptop.signIn();
+    expect(await phone.progress.listGames()).toEqual([OLD]);
+    expect(await phone.local.unsavedCount()).toBe(0);
+    expect(await laptop.progress.listGames()).toEqual([]);
+
+    await phone.progress.saveAnalysis(makeAnalysis(OLD.id));
+    await phone.progress.syncNow();
+    await laptop.progress.syncNow();
+    expect(await laptop.progress.listGames()).toEqual([OLD]);
+    expect(await laptop.progress.getAnalysis(OLD.id, "quick")).toEqual(
+      makeAnalysis(OLD.id)
+    );
+  });
+
+  it("leave a game that is already here alone", async () => {
+    const phone = await createDevice();
+    await phone.signIn();
+    await phone.progress.saveGames([OLD]);
+    await phone.progress.saveOlderGames([OLD]);
+    expect(await phone.local.unsavedCount()).toBe(1);
+    await phone.progress.syncNow();
+    expect((await phone.local.get("games", OLD.id))?.syncedAt).toBeDefined();
+  });
+
+  it("go without telling the account, and can come back", async () => {
+    const phone = await createDevice();
+    await phone.signIn();
+    await phone.progress.saveOlderGames([OLD]);
+    await phone.progress.deleteGames([OLD.id]);
+    expect(await phone.progress.listGames()).toEqual([]);
+    expect(await phone.local.unsavedCount()).toBe(0);
+    await phone.progress.saveOlderGames([OLD]);
+    expect(await phone.progress.listGames()).toEqual([OLD]);
+  });
+
+  it("come back in the account too, if it had them", async () => {
+    const phone = await createDevice();
+    const laptop = await createDevice();
+    await phone.signIn();
+    await phone.progress.saveGames([OLD]);
+    await phone.progress.syncNow();
+    await phone.progress.deleteGames([OLD.id]);
+    await phone.progress.syncNow();
+    await phone.progress.saveOlderGames([OLD]);
+    await phone.progress.syncNow();
+    await laptop.signIn();
+    expect(await laptop.progress.listGames()).toEqual([OLD]);
+  });
+
+  it("are read in pieces, each once", async () => {
+    const phone = await createDevice();
+    await phone.progress.saveOlderGames(
+      Array.from({ length: 250 }, (_, i) => makeGame(`chesscom:${i}`))
+    );
+    const ids = (await phone.progress.listGames()).map(({ id }) => id);
+    expect(new Set(ids).size).toBe(250);
+    expect(ids).toHaveLength(250);
+  });
+});
+
+it("forgets a note when the player signs out", async () => {
+  const phone = await createDevice();
+  await phone.signIn();
+  await phone.progress.saveNote("olderGames", "2026/01");
+  expect(await phone.progress.getNote("olderGames")).toBe("2026/01");
+  expect(await phone.progress.signOut()).toEqual({ unsaved: 0 });
+  expect(await phone.progress.getNote("olderGames")).toBeUndefined();
 });
 
 it("tells screens which games arrived", async () => {

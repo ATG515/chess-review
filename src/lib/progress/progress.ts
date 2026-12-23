@@ -16,6 +16,7 @@ import {
   LinkedAccount,
   PracticeResult,
   ProgressState,
+  StoredGame,
   StoredItem,
 } from "./types";
 
@@ -361,14 +362,38 @@ export class Progress implements GameStore {
     this.changed(written.map((game) => game.id));
   }
 
+  /**
+   * For older games, which the chess site can always give again. They stay in
+   * this browser, because room in the accounts is what runs out first. One that
+   * gets analysed moves into the account. Games already here stay as they are.
+   */
+  async saveOlderGames(games: GameRecord[]) {
+    const local = await this.openLocal();
+    const changedAt = Date.now();
+    const written = await local.merge(
+      "games",
+      games.map((game) => ({ id: game.id, game, deleted: false, changedAt })),
+      (current, next) => {
+        if (!current) return next;
+        if (!current.deleted) return undefined;
+        // The account must hear that a game it saw deleted is back.
+        return isOnlyHere(current) ? next : asUnsaved(next);
+      }
+    );
+    this.changed(written.map((game) => game.id));
+  }
+
   /** Also deletes their analysis. Saving a game again brings it back. */
   async deleteGames(ids: GameId[]) {
     const local = await this.openLocal();
     const changedAt = Date.now();
-    await local.edit(
+    await local.merge(
       "games",
       ids.map((id) => ({ id, deleted: true, changedAt })),
-      (current, next) => (current && !current.deleted ? next : undefined)
+      (current, next) => {
+        if (!current || current.deleted) return undefined;
+        return isOnlyHere(current) ? next : asUnsaved(next);
+      }
     );
     this.changed(ids);
   }
@@ -383,6 +408,15 @@ export class Progress implements GameStore {
   async saveAnalysis(analysis: GameAnalysis) {
     const local = await this.openLocal();
     const { gameId, preset } = analysis;
+    // The account only takes the analysis of a game it has.
+    await local.merge(
+      "games",
+      [{ id: gameId, deleted: false, changedAt: Date.now() }],
+      (current) =>
+        current && !current.deleted && isOnlyHere(current)
+          ? asUnsaved(current)
+          : undefined
+    );
     await local.edit(
       "analyses",
       [{ gameId, preset, analysis }],
@@ -488,6 +522,15 @@ export class Progress implements GameStore {
     await this.writeItem("setting", name, value ?? undefined);
   }
 
+  /** Like a setting, but it doesn't leave this browser. Signing out clears it. */
+  async getNote(name: string) {
+    return (await this.openLocal()).note(name);
+  }
+
+  async saveNote(name: string, value: string) {
+    await (await this.openLocal()).setNote(name, value);
+  }
+
   private async readItems<T>(kind: StoredItem["kind"]) {
     const items = await (await this.openLocal()).items(kind);
     return items.filter((item) => !item.deleted).map((item) => item.data as T);
@@ -515,6 +558,14 @@ export class Progress implements GameStore {
     this.syncSoon();
   }
 }
+
+/** The account doesn't have this game, and isn't waiting for it either. */
+const isOnlyHere = ({ dirty, syncedAt }: StoredGame) => !dirty && !syncedAt;
+
+const asUnsaved = (game: StoredGame): StoredGame => ({
+  ...game,
+  dirty: crypto.randomUUID(),
+});
 
 const accountId = ({ site, username }: ChessAccount) =>
   `${site}:${username.toLowerCase()}`;

@@ -176,10 +176,19 @@ export const getCheckedGames = (
   };
 };
 
-/** The first of the most played, so rapid when it's a tie. */
+/** What someone plays now, not what they played most of the year. */
+const RECENT_GAMES = 100;
+
+/**
+ * The most played of the newest games, and the first of those when it's a tie,
+ * so rapid.
+ */
 export const getMainTimeClass = (games: GameRecord[]): TimeClass => {
+  const recent = [...games]
+    .sort((a, b) => b.endedAt.localeCompare(a.endedAt))
+    .slice(0, RECENT_GAMES);
   const countGames = (timeClass: TimeClass) =>
-    games.filter((game) => game.timeClass === timeClass).length;
+    recent.filter((game) => game.timeClass === timeClass).length;
 
   return MAIN_TIME_CLASSES.reduce((most, timeClass) =>
     countGames(timeClass) > countGames(most) ? timeClass : most

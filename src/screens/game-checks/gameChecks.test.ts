@@ -11,6 +11,7 @@ import { type FoundPlayer, GameChecks } from "./gameChecks";
 import { pickGames } from "./pickGames";
 
 const ACCOUNT: ChessAccount = { site: "chesscom", username: "Ann" };
+const NOTE = "olderGames:chesscom:ann";
 const START = "2026/12" as GamesCursor;
 const FOUND: FoundPlayer = {
   player: { ...ACCOUNT, ratings: {} },
@@ -34,6 +35,7 @@ const setUp = (engines = 2) => {
   const saved = new Map<GameId, GameRecord>();
   const analyses = new Map<GameId, GameAnalysis>();
   const settings = new Map<string, unknown>();
+  const notes = new Map<string, string>();
   const shutdown = vi.fn();
 
   const parts = {
@@ -47,6 +49,12 @@ const setUp = (engines = 2) => {
       getAnalysis: async (id: GameId) => analyses.get(id),
       saveAnalysis: async (analysis: GameAnalysis) =>
         void analyses.set(analysis.gameId, analysis),
+      saveOlderGames: vi.fn(async (list: GameRecord[]) =>
+        list.forEach((item) => saved.has(item.id) || saved.set(item.id, item))
+      ),
+      getNote: async (name: string) => notes.get(name),
+      saveNote: async (name: string, value: string) =>
+        void notes.set(name, value),
       saveChessAccount: vi.fn(async () => {}),
       getSetting: async (name: string) => settings.get(name),
       saveSetting: async (name: string, value: unknown) =>
@@ -81,6 +89,7 @@ const setUp = (engines = 2) => {
     saved,
     analyses,
     settings,
+    notes,
     shutdown,
     clock,
     phases,
@@ -214,7 +223,9 @@ it("asks for every missing game again when an update stops halfway", async () =>
 
 describe("coming back", () => {
   it("downloads nothing within 15 minutes and checks only what is left", async () => {
-    const { checks, parts, saved, analyses, settings, clock, until } = setUp();
+    const { checks, parts, saved, analyses, settings, notes, clock, until } =
+      setUp();
+    notes.set(NOTE, "all");
     games(3).forEach((item) => saved.set(item.id, item));
     analyses.set("chesscom:1", {
       gameId: "chesscom:1",
@@ -270,6 +281,132 @@ it("asks again straight away for Get new games", async () => {
   );
 });
 
+describe("the rest of the year", () => {
+  const YEAR_AGO = Date.UTC(2025, 11, 22);
+  const DAY = 24 * 60 * 60 * 1000;
+  /** Ended this many days after the year began. */
+  const old = (day: number) => ({
+    ...game(1000 + day),
+    endedAt: new Date(YEAR_AGO + day * DAY).toISOString(),
+  });
+  const page = (list: GameRecord[], next: string | null) => ({
+    status: "loaded",
+    games: list,
+    next: next as GamesCursor | null,
+  });
+
+  it("follows once the newest games are checked, a page at a time", async () => {
+    const { checks, parts, saved, notes, phases, until } = setUp();
+    parts.loadGames
+      .mockResolvedValueOnce(page(games(35), "2026/02"))
+      .mockResolvedValueOnce(page([old(50)], "2025/12"))
+      .mockResolvedValueOnce(page([old(5), old(-5)], "2025/11"));
+    checks.start(ACCOUNT, { found: FOUND });
+    await until("done");
+    await vi.waitFor(() => expect(notes.get(NOTE)).toBe("all"));
+
+    expect(parts.loadGames.mock.calls.map((call) => call[1])).toEqual([
+      START,
+      "2026/02",
+      "2025/12",
+    ]);
+    // The one from more than a year ago isn't kept.
+    expect(saved.size).toBe(37);
+    // They are among the newest 40, so they are checked, without leaving Home.
+    await vi.waitFor(() => expect(parts.analyseGame).toHaveBeenCalledTimes(37));
+    expect(phases.filter((phase) => phase === "collecting")).toHaveLength(1);
+  });
+
+  it("carries on where the site stopped answering", async () => {
+    const { checks, parts, saved, notes, until } = setUp();
+    parts.loadGames
+      .mockResolvedValueOnce(page(games(35), "2026/03"))
+      .mockResolvedValueOnce({
+        ...page([], "2026/03"),
+        status: "not-answering",
+        retryAt: 5,
+      });
+    checks.start(ACCOUNT, { found: FOUND });
+    await until("done");
+    await vi.waitFor(() => expect(parts.loadGames).toHaveBeenCalledTimes(2));
+    expect(notes.get(NOTE)).toBe("2026/03");
+    expect(checks.getState().phase).toBe("done");
+
+    parts.loadGames.mockResolvedValueOnce(page([old(80)], null));
+    await vi.waitFor(() => {
+      checks.start(ACCOUNT);
+      expect(notes.get(NOTE)).toBe("all");
+    });
+    expect(saved.size).toBe(36);
+  });
+
+  it("also comes for people who had the app before", async () => {
+    const { checks, parts, saved, settings, notes, clock } = setUp();
+    games(35).forEach((item) => saved.set(item.id, item));
+    settings.set("collected:chesscom:ann", new Date(clock.now).toISOString());
+    parts.loadGames
+      .mockResolvedValueOnce(page([], null))
+      .mockResolvedValueOnce(page(games(35), "2026/04"))
+      .mockResolvedValueOnce(page([old(100)], null));
+    checks.start(ACCOUNT);
+    await vi.waitFor(() => expect(notes.get(NOTE)).toBe("all"));
+
+    expect(parts.loadGames.mock.calls[0][2].since).toBe(game(35).endedAt);
+    expect(parts.loadGames.mock.calls[1][1]).toBe(START);
+    expect(saved.size).toBe(36);
+  });
+
+  it("stops at 3,000 games", async () => {
+    const { checks, parts, saved, notes, until } = setUp();
+    parts.loadGames
+      .mockResolvedValueOnce(page(games(30), "2026/10"))
+      .mockResolvedValueOnce(
+        page(
+          Array.from({ length: 2990 }, (_, i) => ({
+            ...old(200),
+            id: `chesscom:old${i}` as GameId,
+          })),
+          "2026/09"
+        )
+      );
+    checks.start(ACCOUNT, { found: FOUND });
+    await until("done");
+    await vi.waitFor(() => expect(notes.get(NOTE)).toBe("all"));
+    expect(parts.loadGames).toHaveBeenCalledTimes(2);
+    expect(saved.size).toBe(3020);
+  });
+
+  it("doesn't hold up Get new games", async () => {
+    const { checks, parts, until } = setUp();
+    parts.loadGames
+      .mockResolvedValueOnce(page(games(35), "2026/02"))
+      .mockReturnValueOnce(new Promise(() => {}))
+      .mockResolvedValueOnce(page([game(36)], null));
+    checks.start(ACCOUNT, { found: FOUND });
+    await until("done");
+    await vi.waitFor(() => expect(parts.loadGames).toHaveBeenCalledTimes(2));
+    await vi.waitFor(() => {
+      checks.start(ACCOUNT, { refresh: true });
+      expect(checks.getState().lastUpdate?.newGames).toBe(1);
+    });
+  });
+
+  it("saves nothing after logging out", async () => {
+    const { checks, parts, until } = setUp();
+    let finish: (result: unknown) => void = () => {};
+    parts.loadGames
+      .mockResolvedValueOnce(page(games(35), "2026/02"))
+      .mockReturnValueOnce(new Promise((resolve) => (finish = resolve)));
+    checks.start(ACCOUNT, { found: FOUND });
+    await until("done");
+    await vi.waitFor(() => expect(parts.loadGames).toHaveBeenCalledTimes(2));
+    checks.stop();
+    finish(page([old(50)], null));
+    await new Promise((resolve) => setTimeout(resolve));
+    expect(parts.progress.saveOlderGames).not.toHaveBeenCalled();
+  });
+});
+
 describe("stopping", () => {
   it("shuts the engines down and forgets the job", async () => {
     const { checks, parts, shutdown, until } = setUp();
@@ -318,6 +455,12 @@ describe("pickGames", () => {
     );
     expect(picked[0].id).toBe("chesscom:120");
     expect(new Set(picked).size).toBe(40);
+  });
+
+  it("goes by what was played lately, not most of the year", () => {
+    const spring = games(500, "bullet");
+    const lately = Array.from({ length: 60 }, (_, i) => game(600 + i));
+    expect(pickGames([...spring, ...lately])[0].timeClass).toBe("rapid");
   });
 
   it("leaves out games against the computer", () => {
