@@ -369,7 +369,7 @@ const INCLUDED = [
   "Top 3 lines for every move",
   "Games against the computer",
   "Works on phone and computer",
-  "No ads",
+  "Open source",
 ];
 
 function Free() {
@@ -463,6 +463,11 @@ const QUESTIONS = [
     answer:
       "Yes. It stays in your browser. If you log in with Google, you also have it on your other devices.",
   },
+  {
+    question: "Can I see the code?",
+    answer:
+      "Yes. Chess Review is open source, so anyone can read the code and suggest changes. The link is at the bottom of this page.",
+  },
 ];
 
 function Questions() {
@@ -526,6 +531,7 @@ const FOOTER = [
     links: [
       { label: "Contact", href: `mailto:${APP.contactEmail}` },
       { label: "Privacy", href: routes.privacy },
+      { label: "Source code", href: APP.sourceUrl },
     ],
   },
 ];
