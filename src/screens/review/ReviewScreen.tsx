@@ -394,6 +394,37 @@ function OpenReview({
     [game, analysis, early]
   );
 
+  const sideLines = state.sideLines.map(({ base, moves }) => ({
+    base,
+    moves: moves.map(({ san }, i) => {
+      const verdict = verdictOn({ base, moves, step: i + 1 });
+      const judged = verdict !== "failed" ? verdict : undefined;
+      return { san, quality: notable(judged?.quality) };
+    }),
+    step: path?.moves === moves ? path.step : undefined,
+  }));
+
+  // On a phone, the row of moves follows the board out of the game.
+  const own = path
+    ? path.moves.slice(0, alongPath ? undefined : path.step)
+    : [];
+  const strip = {
+    moves: [
+      ...(path || alongLine ? game.moves.slice(0, here) : game.moves),
+      ...own.map(({ san }) => san),
+      ...(alongLine && line ? line.sans : []),
+    ],
+    ply: here + (path?.step ?? 0) + (alongLine ? alongLine.step + 1 : 0),
+    onSelect: (next: number) => {
+      const after = next - here;
+      if (after <= 0) goTo(next);
+      else if (alongLine && after > own.length)
+        stepLine(after - own.length - 1);
+      else if (path) stepPath(path, after);
+      else goTo(next);
+    },
+  };
+
   return (
     <BoardLayout
       header={
@@ -442,7 +473,7 @@ function OpenReview({
             />
           </div>
           <div className="tablet:hidden">
-            <MoveStrip moves={game.moves} ply={here} onSelect={goTo} />
+            <MoveStrip {...strip} />
           </div>
         </>
       }
@@ -505,6 +536,16 @@ function OpenReview({
                   moves={gridMoves}
                   ply={here}
                   onSelect={goTo}
+                  sideLines={sideLines}
+                  onSelectSide={(index, step) =>
+                    explore({ ...state.sideLines[index], step })
+                  }
+                  onRemoveSide={(index) =>
+                    dispatch({
+                      type: "removeSideLine",
+                      line: state.sideLines[index],
+                    })
+                  }
                 />
               </div>
             </div>

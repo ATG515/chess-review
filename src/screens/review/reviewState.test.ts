@@ -94,3 +94,34 @@ it("knows which board of the game was left", () => {
   expect(boardOfGame(run({ type: "openLine", index: 0, base: 36 }))).toBe(36);
   expect(boardOfGame(run({ type: "explore", path }))).toBe(37);
 });
+
+it("keeps your own lines, and adds to the one you are in", () => {
+  const start = (...ucis: string[]): ReviewAction => ({
+    type: "explore",
+    path: { base: 37, moves: ucis.map(move), step: ucis.length },
+  });
+  const linesAfter = (...actions: ReviewAction[]) =>
+    run(...actions).sideLines.map(({ moves }) =>
+      moves.map(({ uci }) => uci).join(" ")
+    );
+  expect(linesAfter(start("e2e4"), start("e2e4", "e7e5"))).toEqual([
+    "e2e4 e7e5",
+  ]);
+  // Another move from the middle of a line leaves that line as it was.
+  expect(
+    linesAfter(start("e2e4", "e7e5"), start("e2e4", "c7c5"), {
+      type: "goTo",
+      ply: 3,
+    })
+  ).toEqual(["e2e4 e7e5", "e2e4 c7c5"]);
+  // Playing its first move again finds the whole line.
+  const again = run(start("e2e4", "e7e5"), start("e2e4"));
+  expect(again.sideLines).toHaveLength(1);
+  expect(again.mode).toMatchObject({ path: { step: 1 } });
+  const [line] = again.sideLines;
+  expect(reviewReducer(again, { type: "removeSideLine", line })).toMatchObject({
+    sideLines: [],
+    ply: 37,
+    mode: { kind: "game" },
+  });
+});

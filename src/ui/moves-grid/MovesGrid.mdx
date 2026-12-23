@@ -7,6 +7,7 @@ import * as Stories from "./MovesGrid.stories";
 
 <Canvas of={Stories.Default} />
 <Canvas of={Stories.Short} />
+<Canvas of={Stories.SideLines} />
 
 ## Purpose
 
@@ -17,10 +18,12 @@ import * as Stories from "./MovesGrid.stories";
 
 - Rows of Grid move.
 - SAN, mark.
+- Side line: the player’s own moves, on `bg/inset` under the move they were played instead of, with a button to remove them.
 
 ## States
 
 - Default · Current
+- With side lines. While the board is in one, its move is the current one, not a move of the game.
 
 ## Behaviour
 
@@ -36,7 +39,7 @@ import * as Stories from "./MovesGrid.stories";
 
 ## Tokens
 
-- **Colour & size:** `bg/surface`, `border/subtle`, `text/tertiary`
+- **Colour & size:** `bg/surface`, `bg/inset`, `border/subtle`, `text/secondary`, `text/tertiary`
 - **Text:** Mono/Notation S
 - **Colour & size:** `bg/ink`, `bg/surface`, `move/blunder/solid`, `radius/xs`, `text/on-ink`, `text/primary`
 

@@ -44,3 +44,34 @@ export const Default: Story = {
 export const Short: Story = {
   args: { moves: SAMPLE_MOVES.slice(0, 5).map((san) => ({ san })), ply: 5 },
 };
+
+/** The player's own moves, where they left the game. */
+export const SideLines: Story = {
+  args: {
+    ply: 6,
+    onSelectSide: fn(),
+    onRemoveSide: fn(),
+    sideLines: [
+      { base: 4, moves: [{ san: "Bc4" }, { san: "Nf6" }] },
+      {
+        base: 7,
+        step: 2,
+        moves: [
+          { san: "d5", quality: "mistake" },
+          { san: "exd5" },
+          { san: "Nxd5" },
+        ],
+      },
+    ],
+  },
+  play: async ({ args, canvas }) => {
+    const move = canvas.getByRole("button", { name: "exd5" });
+    await expect(move).toHaveAttribute("aria-current", "step");
+    await userEvent.click(canvas.getByRole("button", { name: "Nxd5" }));
+    await expect(args.onSelectSide).toHaveBeenCalledWith(1, 3);
+    await userEvent.click(
+      canvas.getAllByRole("button", { name: "Remove this line" })[0]
+    );
+    await expect(args.onRemoveSide).toHaveBeenCalledWith(0);
+  },
+};

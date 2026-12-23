@@ -40,7 +40,7 @@ export function MoveStrip({ moves, ply, onSelect }: MoveStripProps) {
       />
       <ol
         ref={row}
-        className="relative scroll-row flex min-w-0 flex-1 gap-4 fade-edges"
+        className="relative scroll-row flex min-w-0 flex-1 gap-4 pr-16 fade-edges"
       >
         {moves.map((san, i) => (
           <li key={i} className="shrink-0">

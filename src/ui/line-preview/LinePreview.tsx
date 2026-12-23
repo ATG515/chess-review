@@ -107,9 +107,12 @@ export function useLinePreview({
     const close = () => setAt(undefined);
     window.addEventListener("scroll", close, true);
     window.addEventListener("keydown", close, true);
+    // A press can take the move away, and then the pointer never leaves it.
+    window.addEventListener("pointerdown", close, true);
     return () => {
       window.removeEventListener("scroll", close, true);
       window.removeEventListener("keydown", close, true);
+      window.removeEventListener("pointerdown", close, true);
     };
   }, [isOpen]);
 

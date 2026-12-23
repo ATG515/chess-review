@@ -9,6 +9,7 @@ import {
 } from "@/ui";
 import {
   isMistake,
+  moveLabel,
   moveNumber,
   nearSide,
   nextKeyMoment,
@@ -174,13 +175,11 @@ function OwnMoves({
 }: AnalysisPanelProps & {
   path: Path;
 }) {
-  const { game, verdict, state, orientation, dispatch } = props;
+  const { game, verdict, state, dispatch } = props;
   const { moves, step, base } = path;
   const { san } = moves[step - 1];
   const inLine = state.mode.kind === "line";
   const judged = verdict !== "failed" ? verdict : undefined;
-  const score = judged?.positions[1].lines[0];
-  const chance = score?.whiteWinChance;
   return (
     <div className="flex flex-col gap-20">
       <div role="status" className="flex flex-col gap-12">
@@ -189,7 +188,7 @@ function OwnMoves({
             <ClassificationBadge quality={judged.quality} size="chip" />
           )}
           <span className="truncate type-body-m text-secondary">
-            You tried {san}
+            You tried {moveLabel(game, base + step, san)}
           </span>
         </div>
         {!inLine && (
@@ -207,27 +206,6 @@ function OwnMoves({
           />
         )}
       </div>
-      {!inLine && (
-        <LineExplorer
-          rank="Your moves"
-          score={score}
-          winChance={
-            chance !== undefined && nearSide(game) === "black"
-              ? 100 - chance
-              : chance
-          }
-          moves={moves.map((move) => move.san)}
-          boards={moves}
-          orientation={orientation}
-          startsAt={moveNumber(game, base + 1)}
-          open
-          onToggle={() => dispatch({ type: "backToGame" })}
-          step={step - 1}
-          onStep={(next) =>
-            dispatch({ type: "explore", path: { ...path, step: next + 1 } })
-          }
-        />
-      )}
       <TopLines {...props} />
       <span className="tablet:hidden">
         <Button

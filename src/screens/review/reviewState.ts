@@ -31,6 +31,38 @@ export interface Path {
   step: number;
 }
 
+/** Moves of your own that stay in the list after you leave them. */
+export type SideLine = Pick<Path, "base" | "moves">;
+
+const startsWith = (moves: Played[], start: Played[]) =>
+  start.every(({ uci }, i) => moves[i]?.uci === uci);
+
+/**
+ * Puts these moves in the list. They may be there already, or carry on a line
+ * that is. Anything else is a line of its own, so no line is ever lost.
+ */
+export function keepSideLine(
+  lines: SideLine[],
+  { base, moves, step }: Path
+): { lines: SideLine[]; path: Path } {
+  const known = lines.find(
+    (line) => line.base === base && startsWith(line.moves, moves)
+  );
+  if (known) return { lines, path: { base, moves: known.moves, step } };
+
+  const line = { base, moves };
+  const shorter = lines.findIndex(
+    (other) => other.base === base && startsWith(moves, other.moves)
+  );
+  return {
+    lines:
+      shorter < 0
+        ? [...lines, line]
+        : lines.map((other, i) => (i === shorter ? line : other)),
+    path: { base, moves, step },
+  };
+}
+
 /** What the board is being used for. */
 export type Mode =
   | { kind: "game" }
@@ -79,6 +111,7 @@ export interface ReviewState {
   ply: number;
   mode: Mode;
   tab: "overview" | "analysis";
+  sideLines: SideLine[];
 }
 
 export type ReviewAction =
@@ -99,12 +132,14 @@ export type ReviewAction =
   | { type: "try" }
   | { type: "tried"; tried: Tried }
   | { type: "explore"; path: Path }
+  | { type: "removeSideLine"; line: SideLine }
   | { type: "backToGame" };
 
 export const START: ReviewState = {
   ply: 0,
   mode: { kind: "game" },
   tab: "overview",
+  sideLines: [],
 };
 
 export function reviewReducer(
@@ -116,6 +151,7 @@ export function reviewReducer(
     case "goTo":
       // The overview is about the whole game. Looking at a move is not.
       return {
+        ...state,
         ply: action.ply,
         mode: { kind: "game" },
         tab: "analysis",
@@ -175,12 +211,25 @@ export function reviewReducer(
         if (mode.tried?.uci !== action.tried.uci) return state;
       }
       return { ...state, mode: { kind: "try", tried: action.tried } };
-    case "explore":
+    case "explore": {
+      const { lines, path } = keepSideLine(state.sideLines, action.path);
       return {
         ...state,
         tab: "analysis",
-        mode: { kind: "explore", path: action.path },
+        mode: { kind: "explore", path },
+        sideLines: lines,
       };
+    }
+    case "removeSideLine": {
+      const { line } = action;
+      const isOpen = pathOf(mode)?.moves === line.moves;
+      return {
+        ...state,
+        sideLines: state.sideLines.filter((other) => other !== line),
+        ply: isOpen ? line.base : state.ply,
+        mode: isOpen ? { kind: "game" } : mode,
+      };
+    }
     case "backToGame":
       return { ...state, mode: { kind: "game" } };
   }
