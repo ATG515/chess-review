@@ -20,6 +20,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+export const InDanger: Story = { args: { inDanger: "e6" } };
 export const FromBlacksSide: Story = {
   args: { orientation: "black", lastMove: { from: "d1", to: "d8" } },
 };

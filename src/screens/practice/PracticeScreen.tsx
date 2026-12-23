@@ -1,7 +1,6 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Chess } from "chess.js";
 import { useRouter } from "next/router";
-import { routes } from "@/config/routes";
 import {
   Board,
   BoardLayout,
@@ -19,31 +18,59 @@ import { PracticeDone } from "./PracticeDone";
 import { hintFor, type PracticeMove, squaresOf } from "./practiceMove";
 import { type Attempt, usePractice } from "./usePractice";
 
-const SET_NAME = "Moves to practise";
+export interface PracticeSet {
+  /** What the moves have in common: "You were ahead". */
+  name: string;
+  moves: PracticeMove[];
+  /** Where the player came from: "Back to middlegame". */
+  back: { label: string; href: string };
+}
 
 export interface PracticeScreenProps {
-  moves: PracticeMove[];
+  set: PracticeSet;
   startAt?: number;
 }
 
-export function PracticeScreen({ moves, startAt = 0 }: PracticeScreenProps) {
-  const practice = usePractice(moves, startAt);
+export function PracticeScreen({ set, startAt = 0 }: PracticeScreenProps) {
+  // Another round may be about fewer moves: the ones that weren't found.
+  const [round, setRound] = useState({ number: 0, moves: set.moves });
+  return (
+    <Round
+      key={round.number}
+      set={{ ...set, moves: round.moves }}
+      startAt={round.number ? 0 : startAt}
+      onRestart={(moves) => setRound({ number: round.number + 1, moves })}
+    />
+  );
+}
+
+function Round({
+  set,
+  startAt,
+  onRestart,
+}: {
+  set: PracticeSet;
+  startAt: number;
+  onRestart: (moves: PracticeMove[]) => void;
+}) {
+  const practice = usePractice(set.moves, startAt);
   return practice.isDone ? (
     <PracticeDone
-      moves={moves}
+      moves={set.moves}
       attempts={practice.attempts}
-      onRestart={practice.restart}
+      back={set.back}
+      onRestart={onRestart}
     />
   ) : (
-    <Practising moves={moves} practice={practice} />
+    <Practising set={set} practice={practice} />
   );
 }
 
 function Practising({
-  moves,
+  set: { name, moves, back },
   practice,
 }: {
-  moves: PracticeMove[];
+  set: PracticeSet;
   practice: ReturnType<typeof usePractice>;
 }) {
   useFrame({ title: "Practise", collapsed: true, tabBar: false });
@@ -57,10 +84,10 @@ function Practising({
         <div className="flex h-control-lg items-center gap-12">
           <IconButton
             icon="arrow-left"
-            label="Back to Home"
+            label={back.label}
             variant="secondary"
             size="large"
-            onClick={() => void router.push(routes.home)}
+            onClick={() => void router.push(back.href)}
           />
           <h1 className="hidden type-title-m text-primary tablet:block">
             Practise
@@ -69,8 +96,8 @@ function Practising({
             <p className="truncate type-title-l text-primary">
               You vs. {move.opponent.name}
             </p>
-            <p className="type-body-s text-secondary">
-              Practise · {index + 1} of {moves.length}
+            <p className="truncate type-body-s text-secondary">
+              {name} · {index + 1} of {moves.length}
             </p>
           </div>
         </div>
@@ -114,13 +141,13 @@ function Practising({
                 aria-hidden
                 className="hidden items-center justify-between gap-8 tablet:flex"
               >
-                <p className="type-title-m text-primary">{SET_NAME}</p>
+                <p className="type-title-m text-primary">{name}</p>
                 <p className="type-body-s text-secondary">
                   {index + 1} of {moves.length}
                 </p>
               </div>
               <StepBar
-                label={SET_NAME}
+                label={name}
                 steps={attempts.map(({ phase }, i) =>
                   phase === "found" || phase === "shown"
                     ? "done"

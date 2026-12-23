@@ -1,0 +1,57 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./TaskCard.stories";
+
+<Meta of={Stories} />
+
+# Task card
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** Giving the player one thing to work on inside one stage of the game.
+- **Use instead:** Insight card for a habit across all stages.
+
+## Anatomy
+
+- Big count, what it counts, one sentence of advice, and a button that starts practice.
+
+## States
+
+- None. Leave the card out when there is nothing to practise.
+
+## Behaviour
+
+- The count counts up once, when it is first seen.
+
+## Content
+
+- The count is the number of moves to practise, so it is the same as on the button.
+- The advice is something to do at the board.
+
+## Accessibility
+
+- Screen readers get the final number at once.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `radius/2xl`, `elevation/1`
+- **Text:** Numeral/M, Body/M, Title/L
+
+## Do and don’t
+
+- **Do:** Show up to three
+- **Don’t:** Use the button for anything but practice
+
+## Code
+
+```tsx
+<TaskCard
+  count={5}
+  fact="of their 11 blunders went past you."
+  advice="After each of their moves, look for what it left behind."
+  practise={{ label: "Practise these 5", href }}
+/>
+```
+
+<Controls />

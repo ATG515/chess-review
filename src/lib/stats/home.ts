@@ -125,6 +125,30 @@ export const getHomeStats = (
   allGames: GameRecord[],
   measures: ReadonlyMap<GameId, GameMeasures>
 ): HomeStats => {
+  const { checked, played, ...base } = getCheckedGames(allGames, measures);
+  if (played < GAMES_NEEDED) {
+    return {
+      ...base,
+      status: "too-few-games",
+      games: played,
+      gamesToGo: GAMES_NEEDED - played,
+    };
+  }
+  if (checked.length < GAMES_NEEDED) return { ...base, status: "checking" };
+
+  return { ...base, status: "ready", ...getPatterns(checked) };
+};
+
+/** The games that patterns are about: one kind, checked the same way. */
+export const getCheckedGames = (
+  allGames: GameRecord[],
+  measures: ReadonlyMap<GameId, GameMeasures>
+): Pick<HomeStats, "timeClass" | "progress"> & {
+  /** Games of this kind, checked or not. */
+  played: number;
+  /** Oldest first. */
+  checked: CheckedGame[];
+} => {
   const games = allGames.filter(
     (game) => countsInStatistics(game) && outcomeForUser(game)
   );
@@ -140,31 +164,19 @@ export const getHomeStats = (
   );
 
   const timeClass = getMainTimeClass(games);
-  const base = {
+  const played = games.filter((game) => game.timeClass === timeClass);
+  return {
     timeClass,
     progress: { checked: usable.size, total: games.length },
+    played: played.length,
+    checked: played
+      .flatMap((game): CheckedGame[] => {
+        const outcome = outcomeForUser(game);
+        const found = usable.get(game.id);
+        return outcome && found ? [{ game, outcome, measures: found }] : [];
+      })
+      .sort((a, b) => a.game.endedAt.localeCompare(b.game.endedAt)),
   };
-
-  const played = games.filter((game) => game.timeClass === timeClass);
-  if (played.length < GAMES_NEEDED) {
-    return {
-      ...base,
-      status: "too-few-games",
-      games: played.length,
-      gamesToGo: GAMES_NEEDED - played.length,
-    };
-  }
-
-  const checked = played
-    .flatMap((game): CheckedGame[] => {
-      const outcome = outcomeForUser(game);
-      const found = usable.get(game.id);
-      return outcome && found ? [{ game, outcome, measures: found }] : [];
-    })
-    .sort((a, b) => a.game.endedAt.localeCompare(b.game.endedAt));
-  if (checked.length < GAMES_NEEDED) return { ...base, status: "checking" };
-
-  return { ...base, status: "ready", ...getPatterns(checked) };
 };
 
 /** The first of the most played, so rapid when it's a tie. */

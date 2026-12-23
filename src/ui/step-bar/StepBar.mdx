@@ -8,15 +8,17 @@ import * as Stories from "./StepBar.stories";
 <Canvas of={Stories.Start} />
 <Canvas of={Stories.OneDone} />
 <Canvas of={Stories.AllDone} />
+<Canvas of={Stories.ManySteps} />
 
 ## Purpose
 
-- **Use when:** Progress through a few steps, such as three moves to practise.
-- **Use instead:** A number, when there are more than five steps.
+- **Use when:** Progress through a set, such as moves to practise.
+- **Use instead:** Progress bar when the steps can’t be told apart.
 
 ## Anatomy
 
-- One bar for each step, equally wide.
+- One bar for each step, equally wide. The bars get thinner and closer as the set grows.
+- With more than five steps, show the number beside it: “2 of 17”.
 
 ## States
 

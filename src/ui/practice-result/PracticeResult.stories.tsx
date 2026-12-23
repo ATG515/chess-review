@@ -9,9 +9,7 @@ const meta = {
     side: "white",
     opponent: "PaulsFriend",
     playedMove: "Qb7",
-    bestMove: "Qb8+",
-    bestFrom: "b3",
-    bestTo: "b8",
+    best: { move: "Qb8+", from: "b3", to: "b8" },
     outcome: "first-try",
   },
   decorators: [
@@ -29,3 +27,7 @@ type Story = StoryObj<typeof meta>;
 export const FirstTry: Story = {};
 export const SecondTry: Story = { args: { outcome: "second-try" } };
 export const Shown: Story = { args: { outcome: "shown" } };
+/** Without the best move, so that it can be tried again. */
+export const TryAgain: Story = {
+  args: { best: undefined, outcome: "skipped" },
+};

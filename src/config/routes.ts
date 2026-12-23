@@ -11,7 +11,17 @@ export const routes = {
     `/games/${encodeURIComponent(id)}${ply ? `?move=${ply}` : ""}`,
   openings: "/openings",
   play: "/play",
+  /** "opening", "middlegame" or "endgame", up close. */
+  stage: (stage: string) => `/home/${stage}`,
+  /** The moves Home offers, or a set of moves from one stage. */
   practice: "/practice",
+  practiceSet: (
+    stage: string,
+    set: { group?: string; filter?: string; task?: string }
+  ) =>
+    `/practice?${new URLSearchParams(
+      Object.entries({ stage, ...set }).filter(([, value]) => value)
+    )}`,
   settings: "/settings",
   login: "/login",
   loading: "/loading",

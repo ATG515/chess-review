@@ -1,0 +1,61 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./MistakeCard.stories";
+
+<Meta of={Stories} />
+
+# Mistake card
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.First} />
+<Canvas of={Stories.OnlyOne} />
+
+## Purpose
+
+- **Use when:** Going through a set of the player’s own mistakes, one at a time.
+- **Use instead:** Insight card for one example of a habit.
+
+## Anatomy
+
+- Black card: the set and the place in it, two arrows, the board after the mistake, one sentence, where it is from, and two buttons.
+
+## States
+
+- First and last: that arrow is off · Only one: no arrows
+
+## Behaviour
+
+- The arrows step through the set. “Practise” takes the whole set, not only this one.
+- Between a phone and a computer, the board is beside the words.
+
+## Content
+
+- The sentence says what the move did. It never gives the better move away, because the player can practise it.
+
+## Accessibility
+
+- The sentence is read aloud when it changes. The board is hidden from screen readers.
+
+## Tokens
+
+- **Colour & size:** `bg/ink`, `text/on-ink`, `text/on-ink-muted`, `highlight/check`, `arrow/threat`, `radius/2xl`
+- **Text:** Title/M, Heading/H4, Body/S
+
+## Do and don’t
+
+- **Do:** Start with the costliest
+- **Don’t:** Use two black cards on one screen
+
+## Code
+
+```tsx
+<MistakeCard
+  title="You were ahead"
+  number={2}
+  of={17}
+  {...mistake}
+  onPrevious={back}
+  onNext={forward}
+/>
+```
+
+<Controls />

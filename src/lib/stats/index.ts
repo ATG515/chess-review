@@ -1,4 +1,5 @@
 export type { BlunderCause } from "./blunderCause";
+export type { Fault } from "./fault";
 export type { Finding, MoveInGame } from "./findings";
 export type { Headline, HeadlineFacts, HeadlinePattern } from "./headline";
 export * from "./home";
@@ -15,3 +16,4 @@ export { getStages } from "./measureGame";
 export { measureGames } from "./measureGames";
 export * from "./myGames";
 export * from "./ratings";
+export * from "./stageDetails";

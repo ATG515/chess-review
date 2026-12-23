@@ -68,6 +68,9 @@ export const outcomeOf = ({
   return wrongTries === 1 ? "second-try" : "later-try";
 };
 
+/** Up to this many, each move's result is shown. More are added up. */
+export const FEW = 3;
+
 const NUMBERS = ["None", "One", "Two", "Three"];
 
 export const describeDone = (
@@ -75,12 +78,27 @@ export const describeDone = (
 ): { first: string; second: string } => {
   const all = attempts.length;
   const found = attempts.filter(({ phase }) => phase === "found").length;
-  if (!found) return { first: "None found yet.", second: "Try them again." };
-  if (found < all) {
+  const isFew = all <= FEW;
+  if (!found) {
     return {
-      first: `${NUMBERS[found]} of ${NUMBERS[all].toLowerCase()} found.`,
-      second: "Try the rest again.",
+      first: "None found yet.",
+      second: isFew ? "Try them again." : "Have another go.",
     };
+  }
+  if (found < all) {
+    const left = all - found;
+    return isFew
+      ? {
+          first: `${NUMBERS[found]} of ${NUMBERS[all].toLowerCase()} found.`,
+          second: "Try the rest again.",
+        }
+      : {
+          first: `${found} of ${all} found.`,
+          second:
+            left === 1
+              ? "Try the last one again."
+              : `Try the last ${left} again.`,
+        };
   }
   return {
     first:
@@ -88,7 +106,7 @@ export const describeDone = (
         ? "You found it."
         : all === 2
           ? "Both found."
-          : "All three found.",
+          : `All ${isFew ? "three" : all} found.`,
     second: "Now in a real game.",
   };
 };

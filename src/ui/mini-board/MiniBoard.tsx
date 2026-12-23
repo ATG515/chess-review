@@ -10,6 +10,8 @@ export interface MiniBoardProps {
   /** Describe it when nothing beside it does: "Final position". */
   label?: string;
   lastMove?: { from: Square; to: Square };
+  /** A piece that can be taken, marked in coral. */
+  inDanger?: Square;
 }
 
 /** Fills the width it is given. For looking at only. */
@@ -18,6 +20,7 @@ export const MiniBoard = memo(function MiniBoard({
   orientation = "white",
   label,
   lastMove,
+  inDanger,
 }: MiniBoardProps) {
   const at = (square: Square) => {
     const [x, y] = toXY(square, orientation);
@@ -38,6 +41,12 @@ export const MiniBoard = memo(function MiniBoard({
             style={at(square)}
           />
         ))}
+      {inDanger && (
+        <span
+          className="absolute size-1/8 bg-board-highlight-check"
+          style={at(inDanger)}
+        />
+      )}
       {parseFen(fen).map(({ square, color, type }) => (
         <span key={square} className="absolute size-1/8" style={at(square)}>
           <Piece color={color} type={type} />

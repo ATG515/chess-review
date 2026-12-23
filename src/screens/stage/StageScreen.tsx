@@ -1,0 +1,134 @@
+import { useRouter } from "next/router";
+import { useState } from "react";
+import { routes } from "@/config/routes";
+import type { StageDetails } from "@/lib/stats";
+import {
+  FilterChips,
+  Headline,
+  Icon,
+  IconButton,
+  Menu,
+  MistakeCard,
+  StageChart,
+  TaskCard,
+} from "@/ui";
+import { cx } from "../cx";
+import { ALL, describeStage, type StageChoice } from "./describeStage";
+import { STAGES } from "./stages";
+
+export interface StageScreenProps {
+  details: StageDetails;
+}
+
+/** One stage of the game up close: where it goes wrong, and what to practise. */
+export function StageScreen({ details }: StageScreenProps) {
+  const [choice, setChoice] = useState<StageChoice>({});
+  const view = describeStage(details, choice);
+  const { headline, filters, chart, mistake, tasks } = view;
+
+  return (
+    <div className="flex flex-col gap-16 desktop:gap-32">
+      <StageHeader title={view.title} current={details.stage} />
+      <Headline size="screen" first={headline.first} second={headline.second} />
+
+      {chart && (
+        <div className="grid gap-16 desktop:grid-cols-3">
+          <section
+            aria-label={view.title}
+            className="flex min-w-0 flex-col gap-16 rounded-2xl bg-surface p-16 shadow-elevation-1 tablet:gap-24 tablet:px-28 tablet:py-24 desktop:col-span-2"
+          >
+            {filters.length > 0 && (
+              <FilterChips
+                label="Show"
+                chips={filters}
+                value={choice.filter ?? ALL}
+                onChange={(value) =>
+                  setChoice({ filter: value === ALL ? undefined : value })
+                }
+              />
+            )}
+            <div className="mt-auto">
+              <StageChart
+                bars={chart.bars}
+                selected={chart.selected}
+                selectedBlock={chart.selectedBlock}
+                onSelect={(group, move) =>
+                  setChoice({ filter: choice.filter, group, move })
+                }
+              />
+            </div>
+            <p className="type-body-s text-secondary">
+              <span className={cx(chart.shortHint && "hidden tablet:inline")}>
+                {chart.hint}
+              </span>
+              <span className="tablet:hidden">{chart.shortHint}</span>
+            </p>
+          </section>
+          {mistake ? (
+            <MistakeCard
+              {...mistake}
+              onPrevious={() => setChoice({ ...choice, move: view.previous })}
+              onNext={() => setChoice({ ...choice, move: view.next })}
+            />
+          ) : (
+            <div className="grid min-h-128 place-items-center rounded-2xl bg-ink p-24 text-center text-on-ink">
+              <p className="type-title-m">{view.empty}</p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {tasks.cards.length > 0 && (
+        <section className="flex flex-col gap-16">
+          <h2 className="px-4 type-h3 text-primary tablet:px-0">
+            {tasks.title}
+          </h2>
+          <div className="grid gap-16 desktop:auto-cols-fr desktop:grid-flow-col">
+            {tasks.cards.map(({ id, ...card }) => (
+              <TaskCard key={id} {...card} />
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}
+
+/** Back to Home, and the way to the other two stages. */
+export function StageHeader({
+  title,
+  current,
+}: {
+  title: string;
+  current: StageDetails["stage"];
+}) {
+  const router = useRouter();
+  return (
+    <div className="flex items-center gap-4">
+      <IconButton
+        icon="arrow-left"
+        label="Back to Home"
+        variant="secondary"
+        onClick={() => void router.push(routes.home)}
+      />
+      <Menu
+        trigger={
+          <button
+            type="button"
+            className="relative hit-area flex h-control-md cursor-pointer items-center gap-4 rounded-md pr-8 pl-12 type-title-l text-primary focus-ring wash"
+          >
+            <span className="sr-only">Stage: </span>
+            {title}
+            <Icon name="chevron-down" size={20} />
+          </button>
+        }
+        items={STAGES.map((stage) => ({
+          label: stage.title,
+          selected: stage.id === current,
+          // Going back leads to Home, not through every stage looked at.
+          onSelect: () => void router.replace(routes.stage(stage.id)),
+        }))}
+      />
+    </div>
+  );
+}

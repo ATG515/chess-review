@@ -2,21 +2,30 @@ import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { routes } from "@/config/routes";
 import { progress } from "@/lib/progress";
-import { getHomeStats, type MoveToPractise } from "@/lib/stats";
+import {
+  getHomeStats,
+  getStageDetails,
+  type MoveToPractise,
+  pickSet,
+} from "@/lib/stats";
 import { EmptyState } from "@/ui";
 import { gameChecks, useCurrentAccount } from "../game-checks";
-import { useSavedGames } from "../saved-games";
+import { type SavedGames, useSavedGames } from "../saved-games";
+import { describeSet, isStage, STAGES } from "../stage";
 import { type PracticeMove, toPracticeMove } from "./practiceMove";
-import { PracticeScreen } from "./PracticeScreen";
+import { type PracticeSet, PracticeScreen } from "./PracticeScreen";
 
-/** The moves that Home offers, in the same order. */
+/** The moves that Home offers, or a set from one stage, in the same order. */
 export function PracticePage() {
   const router = useRouter();
   const { ready, account } = useCurrentAccount();
   const saved = useSavedGames(account);
   // Kept from the first look. More games may be checked meanwhile, and the
   // moves must not change under the player's hands.
-  const [moves, setMoves] = useState<PracticeMove[]>();
+  const [found, setFound] = useState<{ set: PracticeSet; key: string }>();
+  // Another address is another set.
+  const { asPath: key, isReady, query } = router;
+  const set = found?.key === key ? found.set : undefined;
   const isNew = ready && !account;
 
   useEffect(() => {
@@ -28,51 +37,101 @@ export function PracticePage() {
     if (account) gameChecks.start(account);
   }, [account]);
 
-  const isEmpty = !moves?.length;
+  const isEmpty = !set?.moves.length;
   useEffect(() => {
-    if (!saved || !isEmpty) return;
+    if (!isReady || !saved || !isEmpty) return;
     let isGone = false;
-    const stats = getHomeStats(saved.games, saved.measures);
-    const wanted = stats.status === "ready" ? stats.movesToPractise : [];
-    void readMoves(wanted).then((found) => {
-      if (!isGone) setMoves(found);
+    const { moves: wanted, ...about } = findSet(saved, query);
+    void readMoves(wanted, () => isGone).then((moves) => {
+      if (!isGone) setFound({ key, set: { ...about, moves } });
     });
     return () => {
       isGone = true;
     };
-  }, [saved, isEmpty]);
+    // The query is a new object on each page, and the key says the same.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isReady, saved, isEmpty, key]);
 
-  if (!router.isReady || !moves) {
+  if (!set) {
     return <div role="region" aria-busy aria-label="Loading your moves" />;
   }
-  if (!moves.length) {
+  if (!set.moves.length) {
     return (
       <div className="grid min-h-dvh place-items-center">
         <EmptyState
           icon="target"
           title="Nothing to practise"
           accent="yet."
-          body="Moves show up here when a winning game slips away."
-          action={{ label: "Back to Home", href: routes.home }}
+          body={
+            set.back.href === routes.home
+              ? "Moves show up here when a winning game slips away."
+              : "These moves aren’t there any more. Your newer games may have others."
+          }
+          action={set.back}
         />
       </div>
     );
   }
-  const wanted = Number(router.query.move) - 1;
-  return <PracticeScreen moves={moves} startAt={moves[wanted] ? wanted : 0} />;
+  const wanted = Number(query.move) - 1;
+  return (
+    <PracticeScreen
+      key={key}
+      set={set}
+      startAt={set.moves[wanted] ? wanted : 0}
+    />
+  );
 }
 
-const readMoves = async (moves: MoveToPractise[]): Promise<PracticeMove[]> => {
-  const found = await Promise.all(
-    moves.map(async (move) => {
-      try {
-        const analysis = await progress.getAnalysis(move.game.id, "quick");
-        return (analysis && toPracticeMove(move, analysis)) ?? [];
-      } catch (error) {
-        console.error(error);
-        return [];
-      }
-    })
-  );
-  return found.flat();
+/** What the address asks for, and where to go when it is done. */
+const findSet = (
+  { games, measures }: SavedGames,
+  query: Record<string, string | string[] | undefined>
+): Omit<PracticeSet, "moves"> & { moves: MoveToPractise[] } => {
+  const read = (name: string) => {
+    const value = query[name];
+    return typeof value === "string" ? value : undefined;
+  };
+  const stage = read("stage");
+  if (!isStage(stage)) {
+    const stats = getHomeStats(games, measures);
+    return {
+      name: "Moves to practise",
+      back: { label: "Back to Home", href: routes.home },
+      moves: stats.status === "ready" ? stats.movesToPractise : [],
+    };
+  }
+  const details = getStageDetails(stage, games, measures);
+  const wanted = {
+    group: read("group"),
+    filter: read("filter"),
+    task: read("task"),
+  };
+  const title = STAGES.find(({ id }) => id === stage)?.title ?? "";
+  return {
+    name: details ? describeSet(details, wanted) : title,
+    back: {
+      label: `Back to ${title.toLowerCase()}`,
+      href: routes.stage(stage),
+    },
+    moves: details ? pickSet(details, wanted) : [],
+  };
+};
+
+/** One after another, so that a big set doesn't hold up the page. */
+const readMoves = async (
+  moves: MoveToPractise[],
+  isGone: () => boolean
+): Promise<PracticeMove[]> => {
+  const found: PracticeMove[] = [];
+  for (const move of moves) {
+    if (isGone()) break;
+    try {
+      const analysis = await progress.getAnalysis(move.game.id, "quick");
+      const ready = analysis && toPracticeMove(move, analysis);
+      if (ready) found.push(ready);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+  return found;
 };

@@ -18,16 +18,16 @@ import * as Stories from "./StageCard.stories";
 ## Anatomy
 
 - Card with the stage, a tag, the number of blunders, and a panel with up to four rows.
-- Stage list, in the same folder, is the short form for phones: one line per stage, which opens.
+- Stage list, in the same folder, is the short form for phones: one line per stage.
 
 ## States
 
-- Holding up · Work here · Nothing to show · List closed and open
+- Holding up · Work here · Nothing to show · List
 
 ## Behaviour
 
 - The number counts up once, the first time it is seen, with `motion/count`.
-- In the list, what is below glides down when a line opens. Heights are never animated.
+- The whole card, or line, opens the screen about that stage.
 
 ## Content
 
@@ -35,7 +35,7 @@ import * as Stories from "./StageCard.stories";
 
 ## Accessibility
 
-- Lines in the list are buttons that say whether they are open.
+- The link is the stage’s name. Its area covers the card.
 - Screen readers get the final number at once. The small bars are hidden from them.
 
 ## Tokens
@@ -57,6 +57,7 @@ import * as Stories from "./StageCard.stories";
   blunders={7}
   isWeakest={false}
   stats={stats}
+  href="/home/opening"
 />
 ```
 

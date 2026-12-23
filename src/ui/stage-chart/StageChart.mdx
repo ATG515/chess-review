@@ -1,0 +1,63 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./StageChart.stories";
+
+<Meta of={Stories} />
+
+# Stage chart
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Games} />
+<Canvas of={Stories.ManyBlocks} />
+
+## Purpose
+
+- **Use when:** Comparing two to four groups in which every blunder or game can be opened.
+- **Use instead:** Stage card for counts that don’t open anything.
+
+## Anatomy
+
+- For each group: a big number, a bar of blocks, a name and one line about it.
+
+## States
+
+- **Selected bar:** Its number is darker, and its blocks are coral when blocks are blunders.
+- **Selected block:** A dark outline. It keeps its colour.
+- **Nothing to open:** The bar is not a button.
+
+## Behaviour
+
+- Pressing a bar opens its first item. Pressing a block opens that one.
+- Blocks get thinner when there are many, and never taller than a sixth of the chart.
+
+## Content
+
+- One line that says how to read the number: “One every 10 moves”.
+- Give a short form for phones and tablets.
+
+## Accessibility
+
+- Each bar is one button that says whether it is chosen. The blocks are for the pointer. The keyboard steps through them in the card beside the chart.
+
+## Tokens
+
+- **Colour & size:** `result/loss`, `border/default`, `icon/primary`, `radius/xs`
+- **Text:** Numeral/M, Numeral/S, Title/M, Label/S, Body/S, Caption
+
+## Do and don’t
+
+- **Do:** Put the costliest at the top
+- **Don’t:** Colour the selected block black
+- **Don’t:** Use lines to compare before and after
+
+## Code
+
+```tsx
+<StageChart
+  bars={bars}
+  selected="better"
+  selectedBlock={block}
+  onSelect={open}
+/>
+```
+
+<Controls />

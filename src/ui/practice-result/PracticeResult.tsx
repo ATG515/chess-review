@@ -5,15 +5,14 @@ import { MiniBoard } from "../mini-board/MiniBoard";
 import { Tag } from "../tag/Tag";
 
 export interface PracticeResultProps {
-  /** The board after the best move. */
+  /** The board after the best move, or before the mistake without one. */
   fen: string;
   side: Side;
   opponent: string;
   /** In standard notation: "Qxe7". */
   playedMove: string;
-  bestMove: string;
-  bestFrom: Square;
-  bestTo: Square;
+  /** Leave it out when the player gets to try again. */
+  best?: { move: string; from: Square; to: Square };
   outcome: "first-try" | "second-try" | "later-try" | "shown" | "skipped";
 }
 
@@ -31,9 +30,7 @@ export function PracticeResult({
   side,
   opponent,
   playedMove,
-  bestMove,
-  bestFrom,
-  bestTo,
+  best,
   outcome,
 }: PracticeResultProps) {
   const { label, tone } = OUTCOME[outcome];
@@ -43,12 +40,14 @@ export function PracticeResult({
         <MiniBoard
           fen={fen}
           orientation={side}
-          label={`${bestMove}, the best move`}
+          label={best ? `${best.move}, the best move` : `Before ${playedMove}`}
         />
-        <BoardArrows
-          arrows={[{ from: bestFrom, to: bestTo, kind: "best" }]}
-          orientation={side}
-        />
+        {best && (
+          <BoardArrows
+            arrows={[{ ...best, kind: "best" }]}
+            orientation={side}
+          />
+        )}
       </div>
       <div className="flex min-w-0 flex-1 flex-col items-start gap-12 tablet:flex-row tablet:items-center tablet:gap-8">
         <div className="flex w-full min-w-0 flex-1 flex-col gap-2">
@@ -57,10 +56,12 @@ export function PracticeResult({
               <span className="sr-only">You played </span>
               {playedMove}
             </s>
-            <span className="text-primary">
-              <span className="sr-only">Better is </span>
-              {bestMove}
-            </span>
+            {best && (
+              <span className="text-primary">
+                <span className="sr-only">Better is </span>
+                {best.move}
+              </span>
+            )}
           </p>
           <p className="truncate type-body-s text-secondary">{opponent}</p>
         </div>

@@ -152,5 +152,11 @@ describe("the words beside the board", () => {
     expect(describeDone([found, found, found]).first).toBe("All three found.");
     expect(describeDone([found, ask, found]).first).toBe("Two of three found.");
     expect(describeDone([ask]).first).toBe("None found yet.");
+    const many = [...Array<Attempt>(14).fill(found), ask, ask, ask];
+    expect(describeDone(many)).toEqual({
+      first: "14 of 17 found.",
+      second: "Try the last 3 again.",
+    });
+    expect(describeDone(many.slice(0, 14)).first).toBe("All 14 found.");
   });
 });
