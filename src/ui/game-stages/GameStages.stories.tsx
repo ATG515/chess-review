@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { GameStageCard, GameStages } from "./GameStages";
 
 const meta = {
@@ -44,6 +44,13 @@ export const Default: Story = {
   play: async ({ canvas }) => {
     await expect(canvas.getAllByRole("listitem")).toHaveLength(3);
     await expect(canvas.queryByRole("button")).toBeNull();
+
+    // The moves show only while the heading is hovered.
+    const page = within(document.body);
+    await expect(page.queryByText("Moves 11–23")).toBeNull();
+    await userEvent.hover(canvas.getByText("Middlegame"));
+    await waitFor(() => expect(page.getByText("Moves 11–23")).toBeVisible());
+    await userEvent.unhover(canvas.getByText("Middlegame"));
   },
 };
 export const PlayedWell: Story = {
