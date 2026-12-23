@@ -10,6 +10,8 @@ const Page: AppPage = () => (
     <Head>
       <title>{TITLE}</title>
       <meta property="og:title" content={TITLE} />
+      <meta property="og:url" content={APP.url} />
+      <link rel="canonical" href={APP.url} />
       <script dangerouslySetInnerHTML={{ __html: startLanding }} />
     </Head>
     <LandingPage />
