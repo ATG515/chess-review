@@ -79,6 +79,14 @@ export const OpenAndStep: Story = {
 /** Rest the mouse on a move to see the board after it. */
 export const HoverAMove: Story = {
   play: async ({ args, canvas }) => {
+    // The simulated mouse ignores what lies on top. A real one doesn't.
+    for (const name of ["19. Nd2", "Qd4+"]) {
+      const move = canvas.getByRole("button", { name });
+      const { left, top, width, height } = move.getBoundingClientRect();
+      await expect(
+        document.elementFromPoint(left + width / 2, top + height / 2)
+      ).toBe(move);
+    }
     const preview = () => document.querySelector("[data-line-preview]");
     await userEvent.hover(canvas.getByRole("button", { name: "19. Nd2" }));
     await waitFor(() => expect(preview()).toHaveTextContent("19. Nd2"));
