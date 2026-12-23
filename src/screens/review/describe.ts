@@ -111,20 +111,6 @@ const GRAPH_MOMENTS: MoveQuality[] = [
 export const momentsOf = (analysis: GameAnalysis) =>
   analysis.moves.filter(({ quality }) => GRAPH_MOMENTS.includes(quality));
 
-/** The player's next mistake worth trying again, or none. */
-export function nextKeyMoment(
-  game: GameRecord,
-  analysis: GameAnalysis,
-  after: number
-): number | undefined {
-  return analysis.moves.find(
-    ({ ply, side, quality }) =>
-      ply > after &&
-      (game.userSide === null || side === game.userSide) &&
-      (quality === "mistake" || quality === "blunder")
-  )?.ply;
-}
-
 export function countQualities(analysis: GameAnalysis, side: Side) {
   const counts: Partial<Record<MoveQuality, number>> = {};
   for (const move of analysis.moves) {
