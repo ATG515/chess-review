@@ -20,7 +20,7 @@ progress.subscribe((ids) => reload(ids)); // An empty list means reload all.
 | Screen                              | What to call                                                                                                          |
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | Is this you?                        | `saveChessAccount({ site, username, profile })`                                                                       |
-| Save your progress                  | `signInWithGoogle(returnTo)`. The page leaves for Google and comes back to `returnTo`, such as `/`                    |
+| Save your progress                  | `signInWithGoogle(returnTo)`. The page leaves for Google and comes back to `returnTo`, such as `/home`                |
 | Skipping that pop-up                | `saveSetting("savePromptSkipped", true)`                                                                              |
 | Progress saved                      | `getState().status` becomes `"saved"` after signing in                                                                |
 | Signing in was cancelled            | `getState().signInFailed`                                                                                             |

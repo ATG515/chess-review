@@ -1,28 +1,27 @@
 # How the code is organised
 
 Read this before adding a file. It says where code goes, which shapes are
-shared, and who looks after each part while several people or threads build at
-the same time.
+shared, and what each part is for.
 
 ## Folders
 
-| Folder                                                                   | What is in it                                                                                         | Looked after by        |
-| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- | ---------------------- |
-| `src/core`                                                               | The shared shapes: `GameRecord`, `GameAnalysis`, `GameStore`. No behaviour, no React.                 | Main build             |
-| `src/lib/engine`                                                         | Stockfish, the fixed analysis settings, move classification, `analyseGame()`                          | Main build             |
-| `src/ui`                                                                 | The design system: values, icons, motion, components, each with its rules                             | Main build             |
-| `src/screens`                                                            | One folder per screen, put together from `src/ui`                                                     | Main build             |
-| `src/pages`                                                              | Addresses only. Each page is a few lines that show a screen. `api/` holds server routes               | Main build             |
-| `src/lib/games`                                                          | Downloading games from Chess.com and Lichess and turning them into `GameRecord`s                      | Game loading and stats |
-| `src/lib/stats`                                                          | The numbers on Home and My games                                                                      | Game loading and stats |
-| `src/lib/progress`                                                       | `GameStore` in the browser and in the account, sign-in, saved progress, deletion                      | Accounts               |
-| `supabase`                                                               | Database changes, as numbered SQL files, and their tests                                              | Accounts               |
-| `src/lib/explain`                                                        | Sentences about moves, and the AI's wording                                                           | Move explanations      |
-| `src/lib/play`                                                           | Playing the computer: levels, the game in progress, resigning, resuming                               | Playing the computer   |
-| `src/sections`, `src/components`, `src/hooks`, single files in `src/lib` | Old Chesskit code. Read it and copy from it, but don't build on it: it is deleted as new screens land | Nobody                 |
+| Folder                                                                   | What is in it                                                                                         |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `src/core`                                                               | The shared shapes: `GameRecord`, `GameAnalysis`, `GameStore`. No behaviour, no React.                 |
+| `src/lib/engine`                                                         | Stockfish, the fixed analysis settings, move classification, `analyseGame()`                          |
+| `src/ui`                                                                 | The design system: values, icons, motion, components, each with its rules                             |
+| `src/screens`                                                            | One folder per screen, put together from `src/ui`                                                     |
+| `src/pages`                                                              | Addresses only. Each page is a few lines that show a screen. `api/` holds server routes               |
+| `src/lib/games`                                                          | Downloading games from Chess.com and Lichess and turning them into `GameRecord`s                      |
+| `src/lib/stats`                                                          | The numbers on Home and My games                                                                      |
+| `src/lib/progress`                                                       | `GameStore` in the browser and in the account, sign-in, saved progress, deletion                      |
+| `supabase`                                                               | Database changes, as numbered SQL files, and their tests                                              |
+| `src/lib/explain`                                                        | Sentences about moves, and the AI's wording                                                           |
+| `src/lib/play`                                                           | Playing the computer: levels, the game in progress, resigning, resuming                               |
+| `src/sections`, `src/components`, `src/hooks`, single files in `src/lib` | Old Chesskit code. Read it and copy from it, but don't build on it: it is deleted as new screens land |
 
-Server routes belong to the part that needs them: `src/pages/api/auth/*` to
-accounts, `src/pages/api/explain` to move explanations.
+Server routes belong to the part that needs them: `src/pages/api/explain` to
+`src/lib/explain`.
 
 ## Rules between folders
 
@@ -90,8 +89,9 @@ Smooth movement is a requirement of this app, not a finish.
 
 ## Rules that protect the project
 
-- Free for players. No paid service without asking Ayush.
-- Keys never go in the code, the repository or a chat. They are set in Vercel.
+- Free for players. No paid service without asking the owner.
+- Keys never go in the code or the repository. [SETUP.md](SETUP.md) says where
+  they go.
 - If Chess.com refuses a download, show the message. Don't retry or go around.
 - Keep Chesskit's licence and credit. New libraries need a licence that works
   with AGPL-3.0.
@@ -113,20 +113,10 @@ Smooth movement is a requirement of this app, not a finish.
 - `npm run test:components` opens every story in a browser and checks it,
   including for accessibility. Set `CHROMIUM_PATH` to use an installed Chromium.
 
-## Working at the same time
+## Tests
 
-- One branch per thread, named after the part: `games`, `accounts`,
-  `explanations`, `play`. Stay in your own folders.
-- Small commits. Bring in `main` often with `git rebase origin/main`.
-- Adding a library: `npm install <name>`. If `package-lock.json` conflicts,
-  take the one from `main` and run `npm install` again.
-- Before pushing: `npm run format:check && npm run lint && npm run typecheck &&
-npm test && npm run build`. GitHub runs the same checks.
 - Tests sit beside the code as `*.test.ts`. Tests never contact Chess.com,
   Lichess, Supabase or an AI service.
-
-## Merging
-
-Ayush has agreed that finished work is merged without waiting for them, once
-GitHub's checks pass. Only in ATG515/chess-review: nothing is ever pushed,
-opened or posted on the original Chesskit repository.
+- Database rules are tested in `supabase/tests`, on a real Postgres that runs
+  inside the tests.
+- [CONTRIBUTING.md](../CONTRIBUTING.md) lists the checks to run.

@@ -5,7 +5,7 @@ export interface HeadlineWords {
   accent: string;
 }
 
-/** Approved by Ayush on 22 December 2026. `src/lib/stats` picks the pattern. */
+/** The approved wording. `src/lib/stats` picks the pattern. */
 export const HEADLINES: Record<HeadlinePattern, HeadlineWords> = {
   clock: {
     title: "Your clock runs out first.",

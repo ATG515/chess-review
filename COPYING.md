@@ -41,3 +41,9 @@ public/engines/stockfish-19.0.2 | [Stockfish.js](https://github.com/nmrugg/stock
 The files in public/brand, the favicon and the app icons are the Chess Review
 logo. Its name is drawn from the Recia typeface as outlines. The Recia font
 files themselves are not free to redistribute, so never add them here.
+
+## Pictures
+
+The 3D pictures in public/landing and public/sign-in were made for Chess Review
+and are part of it. The pictures of the app in public/landing show the cburnett
+chess pieces listed above.
