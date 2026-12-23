@@ -12,6 +12,7 @@ import {
   type HomePatterns,
   type HomeStats,
   MOST_IN_PATTERNS,
+  type SolvedMoments,
 } from "@/lib/stats";
 import type {
   GameFlowCardProps,
@@ -40,6 +41,8 @@ export interface HomeData {
   /** In any order. */
   games: GameRecord[];
   measures: ReadonlyMap<GameId, GameMeasures>;
+  /** What the player has found while practising. */
+  solved?: SolvedMoments;
   checks: GameChecksState;
   now: Date;
 }
@@ -65,8 +68,8 @@ export type HomeView = {
 );
 
 export const describeHome = (data: HomeData): HomeView => {
-  const { accounts, games, measures, checks, now } = data;
-  const stats = getHomeStats(games, measures);
+  const { accounts, games, measures, solved, checks, now } = data;
+  const stats = getHomeStats(games, measures, solved);
   const played = games
     .filter((game) => countsInStatistics(game) && outcomeForUser(game))
     .sort((a, b) => b.endedAt.localeCompare(a.endedAt));

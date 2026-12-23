@@ -8,13 +8,14 @@ const meta = {
   args: {
     title: "You were ahead",
     number: 2,
-    of: 17,
+    of: 20,
+    pickedFrom: 164,
     fen: "r1bqkb1r/pppp1ppp/5n2/4n3/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 5",
     side: "white",
     threat: { from: "f6", to: "e4", takes: true },
     text: "Nc3 lost your pawn to the knight.",
     source: "Move 4 against Anna",
-    practise: { label: "Practise all 17", href: "/practice" },
+    practise: { label: "Practise these 20", href: "/practice" },
     gameHref: "/games/chesscom%3A1?move=7",
     onPrevious: fn(),
     onNext: fn(),
@@ -36,7 +37,7 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Next" }));
     await expect(args.onNext).toHaveBeenCalledOnce();
     await expect(
-      canvas.getByRole("link", { name: "Practise all 17" })
+      canvas.getByRole("link", { name: "Practise these 20" })
     ).toHaveAttribute("href", "/practice");
   },
 };
@@ -55,6 +56,7 @@ export const OnlyOne: Story = {
   args: {
     number: 1,
     of: 1,
+    pickedFrom: undefined,
     threat: undefined,
     played: { from: "e2", to: "e4" },
     text: "e4 weakened your position.",

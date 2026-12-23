@@ -11,6 +11,8 @@ export interface MistakeCardProps {
   /** Where it is in the set, counted from 1. */
   number: number;
   of: number;
+  /** How many there are in all, when only some were picked. */
+  pickedFrom?: number;
   /** The board after the mistake, from the player's side. */
   fen: string;
   side: Side;
@@ -22,18 +24,19 @@ export interface MistakeCardProps {
   text: string;
   /** "Move 16 against Anna" */
   source: string;
-  /** "Practise all 17" */
+  /** "Practise these 20" */
   practise: { label: string; href: string };
   gameHref: string;
   onPrevious: () => void;
   onNext: () => void;
 }
 
-/** One mistake out of a set, on the black card, with a way to practise all. */
+/** One mistake out of a set, on the black card, with a way to practise them. */
 export function MistakeCard({
   title,
   number,
   of,
+  pickedFrom,
   fen,
   side,
   played,
@@ -54,7 +57,8 @@ export function MistakeCard({
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <h2 className="type-title-m">{title}</h2>
           <p className="type-body-s text-on-ink-muted">
-            {of > 1 ? `${number} of ${of}, costliest first` : "Just one"}
+            {of > 1 ? `${number} of ${of}` : "Just one"}
+            {pickedFrom && `, picked from ${pickedFrom}`}
           </p>
         </div>
         {of > 1 && (

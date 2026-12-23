@@ -1,6 +1,7 @@
-import type { GameRecord } from "@/core";
+import type { GameId, GameRecord } from "@/core";
 import { getTimeControl } from "./clock";
 import type { CheckedGame } from "./home";
+import { pickMoments, type SolvedMoments } from "./pickMoments";
 import { getDrop, type MeasuredMove, type MovedPiece } from "./measureGame";
 
 /** A move to show as an example, with the game it comes from. */
@@ -17,8 +18,8 @@ export type Finding = {
   of: number;
   /** All `count` of them, the costliest first. */
   moves: MoveInGame[];
-  /** The clearest case, from a different game than the other findings'. */
-  example?: MoveInGame;
+  /** The few that teach the most, from other games than the other findings'. */
+  picked: MoveInGame[];
 } & (
   | /** The opponent blundered, and the reply was a mistake or a blunder. */
     { kind: "missed-chances" }
@@ -34,7 +35,11 @@ export type Finding = {
   | { kind: "short-of-time" }
 );
 
-type Found = Finding & {
+type Found = (Finding extends infer Each
+  ? Each extends Finding
+    ? Omit<Each, "picked">
+    : never
+  : never) & {
   /** How far past its cut-off it is. 1 is only just worth saying. */
   strength: number;
 };
@@ -59,7 +64,10 @@ const PIECES: MovedPiece[] = [
 ];
 
 /** `checked` is one time class. The strongest findings come first. */
-export const getFindings = (checked: CheckedGame[]): Finding[] => {
+export const getFindings = (
+  checked: CheckedGame[],
+  solved?: SolvedMoments
+): Finding[] => {
   const moves = checked.flatMap(({ game, measures }) =>
     measures.moves.map((move): MoveInGame => ({ ...move, game }))
   );
@@ -81,14 +89,12 @@ export const getFindings = (checked: CheckedGame[]): Finding[] => {
     .sort((a, b) => b.strength - a.strength)
     .slice(0, FINDINGS_SHOWN);
 
-  const used = new Set<string>();
+  const used = new Set<GameId>();
   return found.map((finding) => {
     const moves = [...finding.moves].sort((a, b) => getDrop(b) - getDrop(a));
-    const costliest = moves.filter(({ bestMove }) => bestMove);
-    const example =
-      costliest.find(({ game }) => !used.has(game.id)) ?? costliest[0];
-    if (example) used.add(example.game.id);
-    return { ...finding, moves, example };
+    const picked = pickMoments(finding.moves, { solved, avoid: used });
+    for (const { game } of picked) used.add(game.id);
+    return { ...finding, moves, picked } as Finding;
   });
 };
 

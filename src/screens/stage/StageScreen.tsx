@@ -1,7 +1,7 @@
 import { useRouter } from "next/router";
 import { useState } from "react";
 import { routes } from "@/config/routes";
-import type { StageDetails } from "@/lib/stats";
+import type { SolvedMoments, StageDetails } from "@/lib/stats";
 import {
   FilterChips,
   Headline,
@@ -12,18 +12,19 @@ import {
   StageChart,
   TaskCard,
 } from "@/ui";
-import { cx } from "../cx";
 import { ALL, describeStage, type StageChoice } from "./describeStage";
 import { STAGES } from "./stages";
 
 export interface StageScreenProps {
   details: StageDetails;
+  /** What the player has found while practising. */
+  solved?: SolvedMoments;
 }
 
 /** One stage of the game up close: where it goes wrong, and what to practise. */
-export function StageScreen({ details }: StageScreenProps) {
+export function StageScreen({ details, solved }: StageScreenProps) {
   const [choice, setChoice] = useState<StageChoice>({});
-  const view = describeStage(details, choice);
+  const view = describeStage(details, choice, solved);
   const { headline, filters, chart, mistake, tasks } = view;
 
   return (
@@ -51,18 +52,14 @@ export function StageScreen({ details }: StageScreenProps) {
               <StageChart
                 bars={chart.bars}
                 selected={chart.selected}
-                selectedBlock={chart.selectedBlock}
-                onSelect={(group, move) =>
-                  setChoice({ filter: choice.filter, group, move })
+                onSelect={(group) =>
+                  setChoice({ filter: choice.filter, group })
                 }
               />
             </div>
-            <p className="type-body-s text-secondary">
-              <span className={cx(chart.shortHint && "hidden tablet:inline")}>
-                {chart.hint}
-              </span>
-              <span className="tablet:hidden">{chart.shortHint}</span>
-            </p>
+            {chart.hint && (
+              <p className="type-body-s text-secondary">{chart.hint}</p>
+            )}
           </section>
           {mistake ? (
             <MistakeCard

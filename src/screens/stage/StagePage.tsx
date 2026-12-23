@@ -5,7 +5,7 @@ import { getStageDetails } from "@/lib/stats";
 import { EmptyState } from "@/ui";
 import { useFrame } from "../frame";
 import { useCurrentAccount, useStartChecks } from "../game-checks";
-import { useSavedGames } from "../saved-games";
+import { useSavedGames, useSolved } from "../saved-games";
 import { isStage, type StageName, STAGES } from "./stages";
 import { StageHeader, StageScreen } from "./StageScreen";
 
@@ -29,6 +29,7 @@ function OneStage({ stage }: { stage: StageName }) {
   const { replace } = useRouter();
   const { ready, account, shown } = useCurrentAccount();
   const saved = useSavedGames(shown);
+  const solved = useSolved();
   const isNew = ready && !account;
 
   useEffect(() => {
@@ -37,11 +38,14 @@ function OneStage({ stage }: { stage: StageName }) {
   useStartChecks();
 
   const details = useMemo(
-    () => saved && getStageDetails(stage, saved.games, saved.measures),
-    [stage, saved]
+    () =>
+      saved &&
+      solved &&
+      getStageDetails(stage, saved.games, saved.measures, solved),
+    [stage, saved, solved]
   );
 
-  if (!saved) {
+  if (!saved || !solved) {
     return <div role="region" aria-busy aria-label={`Loading ${title}`} />;
   }
   if (!details) {
@@ -58,5 +62,5 @@ function OneStage({ stage }: { stage: StageName }) {
       </div>
     );
   }
-  return <StageScreen details={details} />;
+  return <StageScreen details={details} solved={solved} />;
 }

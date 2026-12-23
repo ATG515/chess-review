@@ -2,7 +2,7 @@ import { routes } from "@/config/routes";
 import { outcomeForUser } from "@/core";
 import type { Finding, HabitKind, MoveInGame } from "@/lib/stats";
 import type { MoveCardProps } from "@/ui";
-import { describeDate } from "../game-words";
+import { describeDate, describePractise } from "../game-words";
 import { opponentOf, readBetterMove } from "./readMove";
 
 /** Everything here only puts numbers from `src/lib/stats` into words. */
@@ -42,18 +42,17 @@ export const nameMistakes = (finding: Finding, withCount = true): string => {
 };
 
 export const describeHabit = (finding: Finding): HabitView => {
-  const { kind, moves } = finding;
+  const { kind, moves, picked } = finding;
   const games = new Set(moves.map(({ game }) => game.id)).size;
-  const known = moves.filter(({ bestMove }) => bestMove).length;
   return {
     headline: {
       first: `${nameMistakes(finding)}${CIRCUMSTANCE[kind]}`,
       second: games === 1 ? "in one game." : `in ${games} games.`,
     },
     note: "The costliest come first. Open one to see it in the game.",
-    practise: known
+    practise: picked.length
       ? {
-          label: known === 1 ? "Practise this move" : `Practise all ${known}`,
+          label: describePractise(picked.length, moves.length),
           href: routes.practiceHabit(kind),
         }
       : undefined,
@@ -68,8 +67,6 @@ const CIRCUMSTANCE: Record<HabitKind, string> = {
   "one-after-another": " right after another",
   "short-of-time": " short of time",
 };
-
-export const getMoveId = ({ game, ply }: MoveInGame) => `${game.id} ${ply}`;
 
 /** Which game, which move, and what was better. */
 export const describeMove = (

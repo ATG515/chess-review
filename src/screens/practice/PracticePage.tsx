@@ -7,10 +7,11 @@ import {
   getStageDetails,
   type MoveToPractise,
   pickSet,
+  type SolvedMoments,
 } from "@/lib/stats";
 import { EmptyState } from "@/ui";
 import { useCurrentAccount, useStartChecks } from "../game-checks";
-import { type SavedGames, useSavedGames } from "../saved-games";
+import { type SavedGames, useSavedGames, useSolved } from "../saved-games";
 import { isHabit, nameMistakes } from "../habit";
 import { describeSet, isStage, STAGES } from "../stage";
 import { type PracticeMove, toPracticeMove } from "./practiceMove";
@@ -21,6 +22,7 @@ export function PracticePage() {
   const router = useRouter();
   const { ready, account, shown } = useCurrentAccount();
   const saved = useSavedGames(shown);
+  const solved = useSolved();
   // Kept from the first look. More games may be checked meanwhile, and the
   // moves must not change under the player's hands.
   const [found, setFound] = useState<{ set: PracticeSet; key: string }>();
@@ -38,9 +40,9 @@ export function PracticePage() {
 
   const isEmpty = !set?.moves.length;
   useEffect(() => {
-    if (!isReady || !saved || !isEmpty) return;
+    if (!isReady || !saved || !solved || !isEmpty) return;
     let isGone = false;
-    const { moves: wanted, ...about } = findSet(saved, query);
+    const { moves: wanted, ...about } = findSet(saved, solved, query);
     void readMoves(wanted, () => isGone).then((moves) => {
       if (!isGone) setFound({ key, set: { ...about, moves } });
     });
@@ -49,7 +51,7 @@ export function PracticePage() {
     };
     // The query is a new object on each page, and the key says the same.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isReady, saved, isEmpty, key]);
+  }, [isReady, saved, solved, isEmpty, key]);
 
   if (!set) {
     return <div role="region" aria-busy aria-label="Loading your moves" />;
@@ -84,6 +86,7 @@ export function PracticePage() {
 /** What the address asks for, and where to go when it is done. */
 const findSet = (
   { games, measures }: SavedGames,
+  solved: SolvedMoments,
   query: Record<string, string | string[] | undefined>
 ): Omit<PracticeSet, "moves"> & { moves: MoveToPractise[] } => {
   const read = (name: string) => {
@@ -92,7 +95,7 @@ const findSet = (
   };
   const habit = read("habit");
   if (isHabit(habit)) {
-    const stats = getHomeStats(games, measures);
+    const stats = getHomeStats(games, measures, solved);
     const finding =
       stats.status === "ready"
         ? stats.findings.find(({ kind }) => kind === habit)
@@ -100,19 +103,19 @@ const findSet = (
     return {
       name: finding ? nameMistakes(finding, false) : "Moves to practise",
       back: { label: "Back to the list", href: routes.habit(habit) },
-      moves: finding?.moves ?? [],
+      moves: finding?.picked ?? [],
     };
   }
   const stage = read("stage");
   if (!isStage(stage)) {
-    const stats = getHomeStats(games, measures);
+    const stats = getHomeStats(games, measures, solved);
     return {
       name: "Moves to practise",
       back: { label: "Back to Home", href: routes.home },
       moves: stats.status === "ready" ? stats.movesToPractise : [],
     };
   }
-  const details = getStageDetails(stage, games, measures);
+  const details = getStageDetails(stage, games, measures, solved);
   const wanted = {
     group: read("group"),
     filter: read("filter"),
@@ -125,11 +128,11 @@ const findSet = (
       label: `Back to ${title.toLowerCase()}`,
       href: routes.stage(stage),
     },
-    moves: details ? pickSet(details, wanted) : [],
+    moves: details ? pickSet(details, wanted, solved) : [],
   };
 };
 
-/** One after another, so that a big set doesn't hold up the page. */
+/** One after another, so that a set doesn't hold up the page. */
 const readMoves = async (
   moves: MoveToPractise[],
   isGone: () => boolean

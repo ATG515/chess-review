@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { MoveInGame, StageDetails } from "@/lib/stats";
-import { describeSet, describeStage, getMoveId } from "./describeStage";
+import { getMomentId, type MoveInGame, type StageDetails } from "@/lib/stats";
+import { describeSet, describeStage } from "./describeStage";
 
 const createMove = (
   ply: number,
@@ -36,7 +36,13 @@ const createMove = (
   ...change,
 });
 
-const moves = [21, 23, 25].map((ply) => createMove(ply));
+const moves = ["r3k3", "r4k2", "r5k1"].map((rank, index) =>
+  // Another board each time, or it would be the same mistake again.
+  createMove(21 + 2 * index, {
+    fen: `${rank}/8/8/8/8/8/2N5/4K3 w - - 0 1`,
+    winChanceAfter: 30 + index,
+  })
+);
 
 const middlegame: StageDetails = {
   stage: "middlegame",
@@ -65,7 +71,7 @@ const middlegame: StageDetails = {
       move: moves[2],
     },
   ],
-  tasks: [{ kind: "moved-into-attack", of: 3, moves }],
+  tasks: [{ kind: "moved-into-attack", of: 3, moves, picked: moves }],
 };
 
 describe("describeStage", () => {
@@ -76,10 +82,12 @@ describe("describeStage", () => {
       second: "when you were ahead.",
     });
     expect(view.chart?.selected).toBe("better");
-    expect(view.chart?.bars.map(({ value, note }) => [value, note])).toEqual([
-      ["2", "One every 10 moves"],
-      ["1", "One in 7 moves"],
-      ["0", "None in 0 moves"],
+    expect(
+      view.chart?.bars.map(({ value, amount }) => [value, amount])
+    ).toEqual([
+      ["2", 2],
+      ["1", 1],
+      ["0", 0],
     ]);
     expect(view.mistake).toMatchObject({
       title: "You were ahead",
@@ -94,13 +102,13 @@ describe("describeStage", () => {
       },
     });
     expect(view.previous).toBeUndefined();
-    expect(view.next).toBe(getMoveId(moves[1]));
+    expect(view.next).toBe(getMomentId(moves[1]));
   });
 
   it("goes through every bar when one cause is chosen", () => {
     const view = describeStage(middlegame, {
       filter: "left-something-to-take",
-      move: getMoveId(moves[2]),
+      move: getMomentId(moves[2]),
     });
     expect(view.filters.map(({ label }) => label)).toEqual([
       "All 3",
@@ -114,12 +122,11 @@ describe("describeStage", () => {
     });
     // The bar that holds the open blunder.
     expect(view.chart?.selected).toBe("level");
-    expect(view.chart?.bars[0].note).toBe("of 2 blunders");
   });
 
   it("only has practice buttons on the cards", () => {
     const { title, cards } = describeStage(middlegame, {}).tasks;
-    expect(title).toBe("Start with the 3 that left something to be taken");
+    expect(title).toBe("What to work on next");
     expect(cards.map(({ practise }) => practise)).toEqual([
       {
         label: "Practise these 3",
@@ -147,8 +154,8 @@ describe("describeStage", () => {
     expect(view.mistake?.title).toBe("Behind after 1…d5");
     const [first, second] = view.chart!.bars;
     expect(first.value).toBe("1/2");
-    expect(first.blocks.map(({ tone }) => tone)).toEqual(["coral", "quiet"]);
-    expect(second).toMatchObject({ note: "Never behind", disabled: true });
+    expect(first).toMatchObject({ amount: 1, of: 2 });
+    expect(second).toMatchObject({ amount: 0, disabled: true });
 
     const asWhite = describeStage(opening, { filter: "white" });
     expect(asWhite.mistake).toBeUndefined();

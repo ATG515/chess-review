@@ -2,12 +2,13 @@ import { Button } from "../button/Button";
 import { CountUp } from "../lib/CountUp";
 
 export interface TaskCardProps {
+  /** Everything counted, also when only a few are practised. */
   count: number;
   /** Goes on from the count: "of their 11 blunders went past you." */
   fact: string;
   /** What to do about it at the board, in one sentence. */
   advice: string;
-  /** Always practice: "Practise these 5". */
+  /** Always practice: "Practise 10 of them". */
   practise: { label: string; href: string };
 }
 

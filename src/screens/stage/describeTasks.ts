@@ -1,6 +1,7 @@
 import { getTaskId, type StageDetails, type StageTask } from "@/lib/stats";
 import type { TaskCardProps } from "@/ui";
 import { routes } from "@/config/routes";
+import { describePractise } from "../game-words";
 
 /** Everything here only puts numbers from `src/lib/stats` into words. */
 
@@ -10,15 +11,8 @@ export const describeTasks = ({
   stage,
   tasks,
 }: StageDetails): { title: string; cards: TaskView[] } => {
-  const isAboutTaking = ({ kind }: StageTask) =>
-    kind === "already-attacked" ||
-    kind === "moved-into-attack" ||
-    kind === "takers";
   return {
-    title:
-      tasks.length && tasks.every(isAboutTaking)
-        ? `Start with the ${tasks[0].of} that left something to be taken`
-        : "What to work on next",
+    title: "What to work on next",
     cards: tasks.map((task) => {
       const id = getTaskId(task);
       const count = task.moves.length;
@@ -27,7 +21,7 @@ export const describeTasks = ({
         count,
         ...describeTask(task),
         practise: {
-          label: `Practise these ${count}`,
+          label: describePractise(task.picked.length, count),
           href: routes.practiceSet(stage, { task: id }),
         },
       };

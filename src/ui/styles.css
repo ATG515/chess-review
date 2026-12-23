@@ -599,13 +599,17 @@ html:has([data-site]) {
  * One block in a stage chart. --rows is how many fit the chart's height. The
  * gap gives way first, so that a hundred blocks still read as a bar.
  */
-@utility chart-block {
-  height: calc(13.5rem / var(--rows));
+@utility chart-bar {
+  display: flex;
+  align-items: flex-end;
+  height: calc(13.5rem * var(--height));
+  min-height: 0.25rem;
   @media (width >= 48rem) {
-    height: calc(17rem / var(--rows));
+    height: calc(17rem * var(--height));
   }
   & > span {
-    display: block;
-    height: calc(100% - min(0.1875rem, 25%));
+    width: 100%;
+    height: calc(100% * var(--filled));
+    min-height: 0.25rem;
   }
 }

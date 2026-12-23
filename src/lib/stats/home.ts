@@ -17,6 +17,7 @@ import {
   type PlayedMove,
   type Stage,
 } from "./measureGame";
+import type { SolvedMoments } from "./pickMoments";
 import { getRatingStep } from "./ratings";
 
 export interface CheckedGame {
@@ -128,7 +129,9 @@ export type WinRecord<Key> = Key & { won: number; games: number };
  */
 export const getHomeStats = (
   allGames: GameRecord[],
-  measures: ReadonlyMap<GameId, GameMeasures>
+  measures: ReadonlyMap<GameId, GameMeasures>,
+  /** What the player has found before, so that new moves come first. */
+  solved?: SolvedMoments
 ): HomeStats => {
   const { checked, played, ...base } = getCheckedGames(allGames, measures);
   if (played < GAMES_NEEDED) {
@@ -141,7 +144,7 @@ export const getHomeStats = (
   }
   if (checked.length < GAMES_NEEDED) return { ...base, status: "checking" };
 
-  return { ...base, status: "ready", ...getPatterns(checked, played) };
+  return { ...base, status: "ready", ...getPatterns(checked, played, solved) };
 };
 
 /** The games that patterns are about: one kind, checked the same way. */
@@ -214,7 +217,11 @@ export const getMainTimeClass = (games: GameRecord[]): TimeClass => {
 };
 
 /** `checked` is one time class, oldest first. */
-const getPatterns = (checked: CheckedGame[], played: number): HomePatterns => {
+const getPatterns = (
+  checked: CheckedGame[],
+  played: number,
+  solved?: SolvedMoments
+): HomePatterns => {
   const last = checked.slice(-LAST_GAMES);
 
   return {
@@ -238,7 +245,7 @@ const getPatterns = (checked: CheckedGame[], played: number): HomePatterns => {
         ),
       })
     ),
-    findings: getFindings(checked),
+    findings: getFindings(checked, solved),
     ratingStep: getRatingStep(last.map(({ game }) => game)),
   };
 };

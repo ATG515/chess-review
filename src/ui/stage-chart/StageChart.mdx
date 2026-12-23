@@ -7,57 +7,52 @@ import * as Stories from "./StageChart.stories";
 
 <Canvas of={Stories.Default} />
 <Canvas of={Stories.Games} />
-<Canvas of={Stories.ManyBlocks} />
+<Canvas of={Stories.Few} />
 
 ## Purpose
 
-- **Use when:** Comparing two to four groups in which every blunder or game can be opened.
+- **Use when:** Comparing two to four groups of blunders or games, each with something to open.
 - **Use instead:** Stage card for counts that don’t open anything.
 
 ## Anatomy
 
-- For each group: a big number, a bar of blocks, a name and one line about it.
+- For each group: a big number, one solid bar and a name.
 
 ## States
 
-- **Selected bar:** Its number is darker, and its blocks are coral when blocks are blunders.
-- **Selected block:** A dark outline. It keeps its colour.
+- **Selected bar:** Its number is darker, and its coral is stronger.
+- **Part of a whole:** With `of`, the bar is every game and the coral part went wrong.
 - **Nothing to open:** The bar is not a button.
 
 ## Behaviour
 
-- Pressing a bar opens its first item. Pressing a block opens that one.
-- Blocks get thinner when there are many, and never taller than a sixth of the chart.
+- Pressing a bar opens what is behind it.
+- The highest bar fills the chart, unless it stands for fewer than six.
 
 ## Content
 
-- One line that says how to read the number: “One every 10 moves”.
-- Give a short form for phones and tablets.
+- One name under each bar and nothing else. Give a short form for phones and tablets.
 
 ## Accessibility
 
-- Each bar is one button that says whether it is chosen. The blocks are for the pointer. The keyboard steps through them in the card beside the chart.
+- Each bar is one button that says whether it is chosen.
 
 ## Tokens
 
 - **Colour & size:** `result/loss`, `border/default`, `icon/primary`, `radius/xs`
-- **Text:** Numeral/M, Numeral/S, Title/M, Label/S, Body/S, Caption
+- **Text:** Numeral/M, Numeral/S, Title/M, Label/S
 
 ## Do and don’t
 
-- **Do:** Put the costliest at the top
-- **Don’t:** Colour the selected block black
+- **Do:** Count everything, even when only a few can be practised
+- **Don’t:** Split a bar into a block for each blunder. A year of games has hundreds.
+- **Don’t:** Add a second line of numbers under a bar
 - **Don’t:** Use lines to compare before and after
 
 ## Code
 
 ```tsx
-<StageChart
-  bars={bars}
-  selected="better"
-  selectedBlock={block}
-  onSelect={open}
-/>
+<StageChart bars={bars} selected="better" onSelect={open} />
 ```
 
 <Controls />
