@@ -1,0 +1,63 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./MoveCard.stories";
+
+<Meta of={Stories} />
+
+# Move card
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.LongName} />
+<Canvas of={Stories.WithoutBetterMove} />
+
+## Purpose
+
+- **Use when:** Listing the player’s own moves from different games, so they can find one and open it.
+- **Use instead:** Mistake card for going through a set one move at a time. Game row for whole games.
+
+## Anatomy
+
+- Small board, opponent, move number and day, how the game ended, the move played and the better one.
+
+## States
+
+- Default · Hover · Focus · Without a better move
+
+## Behaviour
+
+- The whole card is one link. It opens the game at the move.
+
+## Content
+
+- The board shows the position before the move, with the better move marked.
+- A long name is cut at the end.
+
+## Accessibility
+
+- The board is hidden from screen readers, because the game and both moves are named beside it.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `board/highlight/last-move`, `radius/2xl`, `elevation/1`
+- **Text:** Title/M, Caption, Body/S, Mono/Notation S
+
+## Do and don’t
+
+- **Do:** Show long lists in parts, a dozen at a time
+- **Don’t:** Put buttons inside it
+
+## Code
+
+```tsx
+<MoveCard
+  fen={fen}
+  side="white"
+  played="Nf3"
+  better={{ move: "Qxf7#", from: "h5", to: "f7" }}
+  opponent="Anna"
+  source="Move 4, 19 Dec"
+  result="loss"
+  href={href}
+/>
+```
+
+<Controls />

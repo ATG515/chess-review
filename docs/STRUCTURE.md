@@ -69,6 +69,8 @@ your own branch and say so in the commit message. Don't rename or remove one.
   anyway.
 - `/home/opening`, `/home/middlegame` and `/home/endgame` show one stage up
   close. `/practice?stage=middlegame&group=better` practises a set from there.
+- `/home/habits/missed-chances` lists every move behind one card of "What costs
+  you games", and `/practice?habit=missed-chances` practises them.
 - A page is typed `AppPage` (from `@/screens/frame`) and says which frame it
   wants: `Page.frame = { title: "My games", active: "games" }`. Add
   `collapsed: true` when it has a board. `Page.frame = false` fills the window.

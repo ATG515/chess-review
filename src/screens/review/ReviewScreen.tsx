@@ -65,6 +65,7 @@ import { type Review, useGameAnalysis, useMoveJudge } from "./useGameAnalysis";
 import { useAnswer, useCommentary } from "./useCommentary";
 import { ownMoveOn, useOwnMoves } from "./useOwnMoves";
 import { boardFor } from "./boardFor";
+import { isHabit } from "../habit";
 
 /** How long each move of a line stays on the board while it plays. */
 const LINE_PACE = 1500;
@@ -121,6 +122,10 @@ function OpenReview({
       ? reviewReducer(start, { type: "goTo", ply: at })
       : start;
   });
+  const { habit } = router.query;
+  const back = isHabit(habit)
+    ? { label: "Back to the list", href: routes.habit(habit) }
+    : { label: "Back to my games", href: routes.games };
   const [orientation, setOrientation] = useState(near);
   const { ply, mode } = state;
 
@@ -449,8 +454,8 @@ function OpenReview({
           title={titleOf(game)}
           subtitle={subtitleOf(game)}
           shortSubtitle={subtitleOf(game, true)}
-          backLabel="Back to my games"
-          onBack={() => void router.push(routes.games)}
+          backLabel={back.label}
+          onBack={() => void router.push(back.href)}
           actions={
             <Menu
               align="end"

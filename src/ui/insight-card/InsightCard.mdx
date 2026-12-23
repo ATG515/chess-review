@@ -15,7 +15,7 @@ import * as Stories from "./InsightCard.stories";
 
 ## Anatomy
 
-- Big count, what it counts, the habit in one sentence, what to do about it, and one example with a small board and a button.
+- Big count, what it counts, the habit in one sentence, what to do about it, and one example with a small board and a button, and a button to all the others.
 
 ## States
 
@@ -23,7 +23,7 @@ import * as Stories from "./InsightCard.stories";
 
 ## Behaviour
 
-- The count counts up once, when it is first seen. The button opens the game at the move.
+- The count counts up once, when it is first seen. “See the move” opens the game at the move. The button below opens the list of every case.
 
 ## Content
 
@@ -56,6 +56,7 @@ import * as Stories from "./InsightCard.stories";
   title="Your opponents slip, and you often let them off."
   advice="When they move, look at what it left behind."
   example={example}
+  all={{ label: "See all 20 missed chances", href }}
 />
 ```
 

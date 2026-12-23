@@ -2,6 +2,7 @@ import type { Side } from "@/core";
 import type { Square } from "../board/position";
 import { Button } from "../button/Button";
 import { CountUp } from "../lib/CountUp";
+import { PlayedAndBetter } from "../lib/PlayedAndBetter";
 import { MiniBoard } from "../mini-board/MiniBoard";
 
 export interface InsightCardProps {
@@ -24,6 +25,8 @@ export interface InsightCardProps {
     source: string;
     href: string;
   };
+  /** The way to every case: "See all 20 missed chances". */
+  all?: { label: string; href: string };
 }
 
 /** One habit that costs the player games, with a case of it. */
@@ -33,6 +36,7 @@ export function InsightCard({
   title,
   advice,
   example,
+  all,
 }: InsightCardProps) {
   return (
     <section className="flex h-full flex-col rounded-2xl bg-surface p-8 text-primary shadow-elevation-1">
@@ -62,23 +66,26 @@ export function InsightCard({
               <p className="line-clamp-2 type-caption break-words text-secondary">
                 {example.source}
               </p>
-              <dl className="flex flex-col gap-4 type-body-s">
-                <div className="flex gap-6">
-                  <dt className="text-secondary">You played</dt>
-                  <dd className="type-mono-notation-s">{example.played}</dd>
-                </div>
-                <div className="flex gap-6">
-                  <dt className="text-secondary">Better was</dt>
-                  <dd className="type-mono-notation-s">
-                    {example.better.move}
-                  </dd>
-                </div>
-              </dl>
+              <PlayedAndBetter
+                played={example.played}
+                better={example.better.move}
+              />
             </div>
             <span>
               <Button label="See the move" size="small" href={example.href} />
             </span>
           </div>
+        </div>
+      )}
+      {all && (
+        <div className="pt-8">
+          <Button
+            label={all.label}
+            variant="ghost"
+            trailingIcon="arrow-right"
+            fullWidth
+            href={all.href}
+          />
         </div>
       )}
     </section>

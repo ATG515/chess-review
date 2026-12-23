@@ -11,11 +11,12 @@ import {
 import { EmptyState } from "@/ui";
 import { gameChecks, useCurrentAccount } from "../game-checks";
 import { type SavedGames, useSavedGames } from "../saved-games";
+import { isHabit, nameMistakes } from "../habit";
 import { describeSet, isStage, STAGES } from "../stage";
 import { type PracticeMove, toPracticeMove } from "./practiceMove";
 import { type PracticeSet, PracticeScreen } from "./PracticeScreen";
 
-/** The moves that Home offers, or a set from one stage, in the same order. */
+/** The moves that Home offers, or a set from one stage or habit, in the same order. */
 export function PracticePage() {
   const router = useRouter();
   const { ready, account } = useCurrentAccount();
@@ -91,6 +92,19 @@ const findSet = (
     const value = query[name];
     return typeof value === "string" ? value : undefined;
   };
+  const habit = read("habit");
+  if (isHabit(habit)) {
+    const stats = getHomeStats(games, measures);
+    const finding =
+      stats.status === "ready"
+        ? stats.findings.find(({ kind }) => kind === habit)
+        : undefined;
+    return {
+      name: finding ? nameMistakes(finding, false) : "Moves to practise",
+      back: { label: "Back to the list", href: routes.habit(habit) },
+      moves: finding?.moves ?? [],
+    };
+  }
   const stage = read("stage");
   if (!isStage(stage)) {
     const stats = getHomeStats(games, measures);

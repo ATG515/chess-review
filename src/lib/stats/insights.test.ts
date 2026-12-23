@@ -94,6 +94,11 @@ describe("getFindings", () => {
       kind: "missed-chances",
       count: 3,
       of: 10,
+      moves: [
+        { winChanceAfter: 10, game: { id: "chesscom:2" } },
+        { winChanceAfter: 30, game: { id: "chesscom:3" } },
+        { winChanceAfter: 40, game: { id: "chesscom:2" } },
+      ],
       example: { winChanceAfter: 10, game: { id: "chesscom:2" } },
     });
   });
