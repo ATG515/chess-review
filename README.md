@@ -11,8 +11,7 @@
 
 <p align="center">
   <a href="https://chess-review-home.vercel.app"><b>Open the app</b></a> ·
-  <a href="CONTRIBUTING.md">Contribute</a> ·
-  <a href="https://github.com/ATG515/chess-review/issues/new/choose">Report a problem</a>
+  <a href="mailto:chessreview.contact@gmail.com">Report a problem</a>
 </p>
 
 <p align="center">
@@ -57,13 +56,21 @@ biggest mistakes. [docs/SETUP.md](docs/SETUP.md) explains both.
 
 | Read this                                                | To learn                                      |
 | -------------------------------------------------------- | --------------------------------------------- |
-| [CONTRIBUTING.md](CONTRIBUTING.md)                       | How to suggest or make a change               |
 | [docs/STRUCTURE.md](docs/STRUCTURE.md)                   | Where code goes, and the rules it follows     |
 | [docs/SETUP.md](docs/SETUP.md)                           | How to set up accounts, AI wording and a site |
 | [docs/PLAY_LEVELS.md](docs/PLAY_LEVELS.md)               | How the computer's levels were made           |
 | [src/lib/progress/README.md](src/lib/progress/README.md) | How progress is saved                         |
 
 To browse the design system, run `npm run catalogue`.
+
+## What you can do with the code
+
+- **You can** read it, copy it, change your copy and share your own version. The
+  open source licence below allows this and says what you must do in return.
+- **You can't** change this project. It takes no contributions, and only the
+  owner can open issues and pull requests here.
+
+If something is broken in the app, write to chessreview.contact@gmail.com.
 
 ## Privacy
 

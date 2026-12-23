@@ -1,6 +1,6 @@
 # Security
 
-If you find a security problem, please don't open a public issue. Write to
+If you find a security problem, please don't write about it in public. Write to
 chessreview.contact@gmail.com and say:
 
 - what the problem is and what someone could do with it

@@ -122,4 +122,18 @@ Smooth movement is a requirement of this app, not a finish.
   Lichess, Supabase or an AI service.
 - Database rules are tested in `supabase/tests`, on a real Postgres that runs
   inside the tests.
-- [CONTRIBUTING.md](../CONTRIBUTING.md) lists the checks to run.
+- Add or update a test when you change how something behaves.
+
+Run these before opening a pull request. GitHub runs them again:
+
+```bash
+npm run format:check
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
+
+`npm run format` fixes the formatting. If you changed a component in `src/ui`,
+also run `npx playwright install chromium` once and then
+`npm run test:components`.

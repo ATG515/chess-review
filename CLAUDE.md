@@ -14,7 +14,7 @@ rules every change follows.
 - If `package-lock.json` conflicts, take the one from `main` and run
   `npm install` again.
 - The owner has agreed that finished work is merged without waiting for them,
-  once GitHub's checks pass. This doesn't cover pull requests from other people.
+  once GitHub's checks pass. The project takes no contributions from others.
 - Only in ATG515/chess-review: nothing is ever pushed, opened or posted on the
   original Chesskit repository.
 - This repository is meant to be public. Leave private details out of code,
