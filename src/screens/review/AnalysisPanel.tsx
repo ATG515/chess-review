@@ -1,12 +1,6 @@
 import { type Dispatch, memo } from "react";
 import type { GameAnalysis, GameRecord, Side } from "@/core";
-import {
-  AnswerNote,
-  Button,
-  ClassificationBadge,
-  Headline,
-  LineExplorer,
-} from "@/ui";
+import { AnswerNote, ClassificationBadge, Headline, LineExplorer } from "@/ui";
 import {
   isMistake,
   moveLabel,
@@ -39,10 +33,6 @@ export interface AnalysisPanelProps {
   lineComment?: LineComment;
   hint?: Explanation;
   state: ReviewState;
-  canTry: boolean;
-  /** They have found the best move before, or asked to see it. */
-  isPractised: boolean;
-  onShowBest: () => void;
   orientation: Side;
   dispatch: Dispatch<ReviewAction>;
 }
@@ -50,7 +40,7 @@ export interface AnalysisPanelProps {
 export const AnalysisPanel = memo(function AnalysisPanel(
   props: AnalysisPanelProps
 ) {
-  const { game, analysis, comment, hint, state, canTry, dispatch } = props;
+  const { game, analysis, comment, hint, state } = props;
   const { ply, mode } = state;
   const path = pathOf(mode);
   if (path) return <OwnMoves {...props} path={path} />;
@@ -71,21 +61,8 @@ export const AnalysisPanel = memo(function AnalysisPanel(
   const san = game.moves[ply - 1];
 
   if (mode.kind === "try") {
-    // Once the move is found there is nothing left to do but go back.
-    const isFound = mode.tried?.verdict?.explanation.found;
-    const backButton = (
-      <Button
-        variant={isFound ? "primary" : "ghost"}
-        label="Back to the game"
-        onClick={() => dispatch({ type: "backToGame" })}
-      />
-    );
     if (mode.tried?.verdict || mode.tried?.failed) {
-      return (
-        <TriedMove {...props} tried={mode.tried}>
-          {backButton}
-        </TriedMove>
-      );
+      return <TriedMove {...props} tried={mode.tried} />;
     }
     return (
       <div className="flex flex-col gap-20">
@@ -105,16 +82,6 @@ export const AnalysisPanel = memo(function AnalysisPanel(
         ) : (
           <AnswerNote title="Hint" body={hint?.text ?? ""} />
         )}
-        <div className="flex flex-wrap gap-8">
-          <span className="tablet:hidden">
-            <Button
-              variant="primary"
-              label="Show the best move"
-              onClick={props.onShowBest}
-            />
-          </span>
-          {backButton}
-        </div>
       </div>
     );
   }
@@ -149,30 +116,7 @@ export const AnalysisPanel = memo(function AnalysisPanel(
           <Detail text={comment?.better} />
         </div>
       )}
-      {canTry && !inLine && (
-        <span className="tablet:hidden">
-          <Button
-            variant={props.isPractised ? "secondary" : "primary"}
-            size="large"
-            fullWidth
-            label={props.isPractised ? "Practise again" : "Try the best move"}
-            onClick={() => dispatch({ type: "try" })}
-          />
-        </span>
-      )}
       <TopLines {...props} />
-      {mode.kind === "line" && mode.base < ply && (
-        // The best move that was asked for. Wider screens have it by the board.
-        <span className="tablet:hidden">
-          <Button
-            variant="primary"
-            size="large"
-            fullWidth
-            label="Back to the game"
-            onClick={() => dispatch({ type: "backToGame" })}
-          />
-        </span>
-      )}
     </div>
   );
 });
@@ -190,7 +134,7 @@ function OwnMoves({
 }: AnalysisPanelProps & {
   path: Path;
 }) {
-  const { game, verdict, state, dispatch } = props;
+  const { game, verdict, state } = props;
   const { moves, step, base } = path;
   const { san } = moves[step - 1];
   const inLine = state.mode.kind === "line";
@@ -222,14 +166,6 @@ function OwnMoves({
         )}
       </div>
       <TopLines {...props} />
-      <span className="tablet:hidden">
-        <Button
-          variant="secondary"
-          fullWidth
-          label="Back to the game"
-          onClick={() => dispatch({ type: "backToGame" })}
-        />
-      </span>
     </div>
   );
 }
@@ -318,30 +254,15 @@ function TopLines({
   );
 }
 
-function TriedMove({
-  tried,
-  children,
-  ...props
-}: AnalysisPanelProps & { tried: Tried; children: React.ReactNode }) {
-  const { dispatch } = props;
+function TriedMove({ tried, ...props }: AnalysisPanelProps & { tried: Tried }) {
   const { verdict } = tried;
   if (!verdict) {
     return (
-      <div className="flex flex-col gap-20">
-        <Headline
-          size="panel"
-          first="The engine stopped"
-          second="before it could answer."
-        />
-        <div className="flex flex-wrap gap-8">
-          <Button
-            variant="primary"
-            label="Try again"
-            onClick={() => dispatch({ type: "try" })}
-          />
-          {children}
-        </div>
-      </div>
+      <Headline
+        size="panel"
+        first="The engine stopped"
+        second="before it could answer."
+      />
     );
   }
 
@@ -365,16 +286,6 @@ function TriedMove({
         )}
       </div>
       {explanation.found && <TopLines {...props} />}
-      <div className="flex flex-wrap gap-8">
-        {!explanation.found && (
-          <Button
-            variant="primary"
-            label="Try again"
-            onClick={() => dispatch({ type: "try" })}
-          />
-        )}
-        {children}
-      </div>
     </div>
   );
 }

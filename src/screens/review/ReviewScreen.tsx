@@ -14,6 +14,7 @@ import { replay } from "@/lib/engine/analyseGame";
 import { getLegalMoves } from "@/lib/play/legalMoves";
 import {
   Board,
+  BoardActions,
   BoardControlBar,
   type BoardControlBarProps,
   BoardHeader,
@@ -362,43 +363,31 @@ function OpenReview({
     dispatch({ type: "openLine", index: 0, base: ply - 1 });
   };
 
-  const barEnd = ((): Pick<BoardControlBarProps, "action" | "note"> => {
+  const leave = {
+    label: "Back to the game",
+    short: "Back",
+    onSelect: () => dispatch({ type: "backToGame" }),
+  };
+  const tryIt = () => dispatch({ type: "try" });
+  // Every button of a try is under the board, with the main one always last.
+  const underBoard = ((): Pick<BoardControlBarProps, "actions" | "note"> => {
     if (review.phase === "analysing") return { note: { text: "Analysing" } };
     if (review.phase === "stopped") return { note: { text: "Stopped" } };
     if (mode.kind === "line" || mode.kind === "explore") {
-      return {
-        action: {
-          label: "Back to the game",
-          onSelect: () => dispatch({ type: "backToGame" }),
-        },
-      };
+      return { actions: [leave] };
     }
     if (mode.kind === "try") {
-      if (!mode.tried) {
-        return {
-          action: {
-            label: "Show the best move",
-            onSelect: showBest,
-          },
-        };
-      }
-      const found = mode.tried.verdict?.explanation.found;
-      if (found === undefined) return {};
-      return {
-        note: {
-          text: found ? "You found it" : "Not the best yet",
-          quality: onBoard.quality,
-        },
-      };
+      const { verdict, failed } = mode.tried ?? {};
+      if (verdict?.explanation.found) return { actions: [leave] };
+      const main =
+        verdict || failed
+          ? { label: "Try again", onSelect: tryIt }
+          : { label: "Show the best move", onSelect: showBest };
+      return { actions: [{ ...leave, quiet: true }, main] };
     }
     if (canTry) {
-      return {
-        action: {
-          label: isPractised ? "Practise again" : "Try the best move",
-          done: isPractised,
-          onSelect: () => dispatch({ type: "try" }),
-        },
-      };
+      const label = isPractised ? "Practise again" : "Try the best move";
+      return { actions: [{ label, onSelect: tryIt, quiet: isPractised }] };
     }
     if (!move) return {};
     return {
@@ -521,11 +510,12 @@ function OpenReview({
               {...steps}
               onFlip={flip}
               onCopy={() => void copy()}
-              {...barEnd}
+              {...underBoard}
             />
           </div>
-          <div className="tablet:hidden">
+          <div className="flex flex-col gap-12 tablet:hidden">
             <MoveStrip {...strip} />
+            <BoardActions {...underBoard} wide />
           </div>
         </>
       }
@@ -590,9 +580,6 @@ function OpenReview({
                       lineComment={lineComment}
                       hint={hint}
                       state={shown}
-                      canTry={canTry}
-                      isPractised={isPractised}
-                      onShowBest={showBest}
                       orientation={orientation}
                       dispatch={dispatch}
                     />

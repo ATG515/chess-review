@@ -15,7 +15,7 @@ const meta = {
     onLast: fn(),
     onCopy: fn(),
     onFlip: fn(),
-    action: { label: "Try the best move", onSelect: fn() },
+    actions: [{ label: "Try the best move", onSelect: fn() }],
   },
   decorators: [
     (Story) => (
@@ -31,16 +31,52 @@ type Story = StoryObj<typeof meta>;
 export const Try: Story = {};
 /** A move that was practised before. */
 export const Again: Story = {
-  args: { action: { label: "Practise again", onSelect: fn(), done: true } },
+  args: {
+    actions: [{ label: "Practise again", onSelect: fn(), quiet: true }],
+  },
+};
+/** The main button keeps its place at the end. */
+export const Two: Story = {
+  args: {
+    actions: [
+      { label: "Back to the game", onSelect: fn(), quiet: true },
+      { label: "Show the best move", onSelect: fn() },
+    ],
+  },
+  play: async ({ canvas }) => {
+    const bar = canvas.getByRole("toolbar");
+    await expect(bar.scrollWidth).toBeLessThanOrEqual(bar.clientWidth);
+  },
+};
+/** On a small laptop the lesser button gets a shorter label. */
+export const TwoInLittleRoom: Story = {
+  args: {
+    actions: [
+      { label: "Back to the game", short: "Back", onSelect: fn(), quiet: true },
+      { label: "Show the best move", onSelect: fn() },
+    ],
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 392 }}>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas }) => {
+    const bar = canvas.getByRole("toolbar");
+    await expect(bar.scrollWidth).toBeLessThanOrEqual(bar.clientWidth);
+    await expect(canvas.getByRole("button", { name: "Back" })).toBeVisible();
+  },
 };
 export const Note: Story = {
-  args: { action: undefined, note: { text: "Book move", quality: "book" } },
+  args: { actions: undefined, note: { text: "Book move", quality: "book" } },
 };
 export const Start: Story = {
   args: {
     position: "Start",
     atStart: true,
-    action: undefined,
+    actions: undefined,
     note: { text: "Analysing" },
   },
   play: async ({ args, canvas }) => {

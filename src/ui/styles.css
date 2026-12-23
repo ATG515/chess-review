@@ -336,6 +336,29 @@
   }
 }
 
+@utility control-extra-soon {
+  @container (width < 710px) {
+    display: none;
+  }
+}
+
+/* A bar too narrow for two whole labels, as on a small laptop. */
+@utility control-roomy {
+  @container (width < 570px) {
+    display: none;
+  }
+}
+@utility control-position {
+  @container (width < 436px) {
+    display: none;
+  }
+}
+@utility control-tight {
+  @container (width >= 570px) {
+    display: none;
+  }
+}
+
 /* Board and panel. See BoardLayout, which sets --board-room. */
 @utility board-layout {
   display: grid;

@@ -1,0 +1,62 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./BoardActions.stories";
+
+<Meta of={Stories} />
+
+# Board actions
+
+<Canvas of={Stories.One} />
+<Canvas of={Stories.Quiet} />
+<Canvas of={Stories.Two} />
+<Canvas of={Stories.Note} />
+
+## Purpose
+
+- **Use when:** Under the Move strip on a phone. From tablet up, the Board control bar has it built in.
+- **Use instead:** Button anywhere away from the board.
+
+## Anatomy
+
+- One or two buttons, or a badge and a note.
+
+## States
+
+- One button, two buttons, or a note when there is nothing to do.
+
+## Behaviour
+
+- The main button is always last, so it stays in the same place from step to step.
+- `wide` shares the row between the buttons.
+
+## Content
+
+- Buttons start with a verb. The note is one short line.
+
+## Accessibility
+
+- Plain buttons, in reading order.
+
+## Tokens
+
+- **Colour & size:** `bg/signal`, `bg/surface`, `border/default`, `size/control/md`, `space/8`, `text/primary`, `text/secondary`
+- **Text:** Label/M
+
+## Do and don’t
+
+- **Do:** Put every button that changes what the board is doing here
+- **Don’t:** Repeat them in the panel beside the board
+- **Don’t:** Show two lime buttons
+
+## Code
+
+```tsx
+<BoardActions
+  wide
+  actions={[
+    { label: "Back to the game", onSelect: goBack, quiet: true },
+    { label: "Try again", onSelect: tryAgain },
+  ]}
+/>
+```
+
+<Controls />

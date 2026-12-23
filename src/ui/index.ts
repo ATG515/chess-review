@@ -77,6 +77,7 @@ export { StageList } from "./stage-card/StageList";
 export { type ChartBar, StageChart } from "./stage-chart/StageChart";
 export { TaskCard, type TaskCardProps } from "./task-card/TaskCard";
 export { AnswerNote } from "./answer-note/AnswerNote";
+export { BoardActions } from "./board-actions/BoardActions";
 export {
   BoardControlBar,
   type BoardControlBarProps,
