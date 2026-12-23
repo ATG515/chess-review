@@ -138,3 +138,10 @@ it("puts a key moment on the board and stays with the list", () => {
   const closed = reviewReducer(opened, { type: "moment" });
   expect(closed).toMatchObject({ tab: "moments", moment: undefined, ply: 12 });
 });
+
+it("puts a counted move on the board and stays on the overview", () => {
+  const overview: ReviewAction = { type: "tab", tab: "overview" };
+  expect(
+    run({ type: "try" }, overview, { type: "show", ply: 9 })
+  ).toMatchObject({ tab: "overview", ply: 9, mode: { kind: "game" } });
+});

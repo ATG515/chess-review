@@ -560,6 +560,9 @@ function OpenReview({
                     analysis={review.analysis}
                     stages={stages}
                     summary={summary}
+                    // Not the late one, so that quick presses all count.
+                    current={mode.kind === "game" ? ply : undefined}
+                    onShow={(to) => dispatch({ type: "show", ply: to })}
                   />
                 ) : shown.tab === "moments" ? (
                   <MomentsPanel

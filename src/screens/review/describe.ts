@@ -1,5 +1,6 @@
 import type { GameAnalysis, GameRecord, MoveQuality, Side } from "@/core";
 import { outcomeForUser } from "@/core";
+import type { MovesByQuality } from "@/ui";
 
 const TIME_CLASS: Record<GameRecord["timeClass"], string> = {
   bullet: "Bullet",
@@ -111,13 +112,13 @@ const GRAPH_MOMENTS: MoveQuality[] = [
 export const momentsOf = (analysis: GameAnalysis) =>
   analysis.moves.filter(({ quality }) => GRAPH_MOMENTS.includes(quality));
 
-export function countQualities(analysis: GameAnalysis, side: Side) {
-  const counts: Partial<Record<MoveQuality, number>> = {};
+/** One side's moves of each kind, in the order they were played. */
+export function movesByQuality(analysis: GameAnalysis, side: Side) {
+  const moves: MovesByQuality = {};
   for (const move of analysis.moves) {
-    if (move.side !== side) continue;
-    counts[move.quality] = (counts[move.quality] ?? 0) + 1;
+    if (move.side === side) (moves[move.quality] ??= []).push(move.ply);
   }
-  return counts;
+  return moves;
 }
 
 /**
