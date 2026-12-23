@@ -3,9 +3,15 @@ import { cx } from "../lib/cx";
 export interface StepBarProps {
   /** What the steps are, read aloud: "Moves to practise". */
   label: string;
-  /** Three or so. */
+  /** Many steps get thinner bars, so that they fit a phone. */
   steps: ("done" | "current" | "waiting")[];
 }
+
+const getGap = (steps: number) => {
+  if (steps <= 10) return "gap-8";
+  if (steps <= 24) return "gap-4";
+  return steps <= 60 ? "gap-2" : "gap-1";
+};
 
 const FILL = {
   done: "bg-signal opacity-100",
@@ -24,7 +30,7 @@ export function StepBar({ label, steps }: StepBarProps) {
           ? `${done} of ${steps.length} done`
           : `${current + 1} of ${steps.length}`
       }`}
-      className="flex w-full gap-8"
+      className={cx("flex w-full", getGap(steps.length))}
     >
       {steps.map((step, index) => (
         <span

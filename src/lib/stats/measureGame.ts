@@ -1,7 +1,11 @@
 import type { GameAnalysis, GameId, GameRecord, MoveQuality } from "@/core";
-import { Chess } from "chess.js";
-import { BlunderCause, getBlunderCause } from "./blunderCause";
+import { Chess, type PieceSymbol } from "chess.js";
+import type { BlunderCause } from "./blunderCause";
 import { getClock } from "./clock";
+import { type Fault, readFault } from "./fault";
+import { type MovedPiece, pieceOf } from "./pieces";
+
+export type { MovedPiece } from "./pieces";
 
 export type Stage = "opening" | "middlegame" | "endgame";
 export type Standing = "better" | "level" | "worse";
@@ -41,15 +45,14 @@ export interface PlayedMove {
   winChanceAfter: number;
 }
 
-export type MovedPiece =
-  "pawn" | "knight" | "bishop" | "rook" | "queen" | "king";
-
 export interface MeasuredMove extends PlayedMove {
   /** Castling counts as a king move. */
   piece: MovedPiece;
   quality: MoveQuality;
   /** Whether the opponent had just blundered. */
   isAfterBlunder: boolean;
+  /** For moves that could have been better. */
+  fault?: Fault;
   /** Missing when the site didn't save the clocks. */
   seconds?: number;
   secondsLeft?: number;
@@ -83,8 +86,9 @@ export const measureGame = (
   }
 
   // fens[ply] is the board after that ply, like positions[ply].
-  const fens = replay(game);
-  if (!fens) return undefined;
+  const replayed = replay(game);
+  if (!replayed) return undefined;
+  const { fens, squares } = replayed;
 
   const winChances = positions.map(({ lines }) =>
     userSide === "white"
@@ -109,6 +113,22 @@ export const measureGame = (
         winChanceAfter: analysed.winChanceAfter,
       } satisfies PlayedMove,
     }));
+
+  // Reading a fault replays engine lines, so only the moves that lost something.
+  const faults = new Map(
+    userMoves
+      .filter(({ quality }) => LOST_SOMETHING.includes(quality))
+      .map(({ played: { ply } }) => [
+        ply,
+        readFault(
+          fens[ply - 1],
+          fens[ply],
+          squares[ply - 1],
+          positions[ply - 1].lines[0],
+          positions[ply].lines[0]
+        ),
+      ])
+  );
 
   const countMoves = (stage: Stage) =>
     userMoves.filter(({ played }) => played.stage === stage).length;
@@ -142,12 +162,7 @@ export const measureGame = (
       .filter(({ quality }) => quality === "blunder")
       .map(({ played }) => ({
         ...played,
-        cause: getBlunderCause(
-          fens[played.ply - 1],
-          fens[played.ply],
-          positions[played.ply - 1].lines[0],
-          positions[played.ply].lines[0]
-        ),
+        cause: faults.get(played.ply)?.cause ?? "weakened-position",
       })),
     biggestDrop: userMoves
       .filter(({ quality }) => !NOTHING_BETTER.includes(quality))
@@ -162,21 +177,20 @@ export const measureGame = (
       quality,
       piece: getPiece(played.move),
       isAfterBlunder: qualities.get(played.ply - 1) === "blunder",
+      fault: faults.get(played.ply),
       ...clock?.readMove(played.ply),
     })),
   };
 };
 
-const PIECES: Record<string, MovedPiece> = {
-  N: "knight",
-  B: "bishop",
-  R: "rook",
-  Q: "queen",
-  K: "king",
-  O: "king",
+const getPiece = (move: string): MovedPiece => {
+  if (move.startsWith("O")) return "king";
+  return /^[NBRQK]/.test(move)
+    ? pieceOf(move[0].toLowerCase() as PieceSymbol)
+    : "pawn";
 };
 
-const getPiece = (move: string): MovedPiece => PIECES[move[0]] ?? "pawn";
+const LOST_SOMETHING: MoveQuality[] = ["inaccuracy", "mistake", "blunder"];
 
 /** Practising these would have no answer. */
 const NOTHING_BETTER = ["brilliant", "great", "best", "forced", "book"];
@@ -184,16 +198,20 @@ const NOTHING_BETTER = ["brilliant", "great", "best", "forced", "book"];
 export const getDrop = (move: PlayedMove): number =>
   move.winChanceBefore - move.winChanceAfter;
 
-const replay = ({ moves, startFen }: GameRecord): string[] | undefined => {
+/** The board before each move and after the last, and where each move went. */
+const replay = ({
+  moves,
+  startFen,
+}: GameRecord): { fens: string[]; squares: string[] } | undefined => {
   try {
     const board = new Chess(startFen);
-    return [
-      board.fen(),
-      ...moves.map((move) => {
-        board.move(move);
-        return board.fen();
-      }),
-    ];
+    const fens = [board.fen()];
+    const squares = moves.map((move) => {
+      const { to } = board.move(move);
+      fens.push(board.fen());
+      return to;
+    });
+    return { fens, squares };
   } catch {
     return undefined;
   }
@@ -210,7 +228,7 @@ const getStage = (fen: string, pliesPlayed: number): Stage => {
 export const getStages = (fens: string[]): Stage[] =>
   fens.slice(0, -1).map(getStage);
 
-const getStanding = (winChance: number): Standing => {
+export const getStanding = (winChance: number): Standing => {
   if (winChance >= BETTER_FROM) return "better";
   if (winChance <= WORSE_FROM) return "worse";
   return "level";

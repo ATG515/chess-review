@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./PracticeScore.stories";
+
+<Meta of={Stories} />
+
+# Practice score
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.AllFound} />
+
+## Purpose
+
+- **Use when:** Adding up a practice of more than three moves.
+- **Use instead:** Practice results alone, for three moves or fewer.
+
+## Anatomy
+
+- Three counts, each with one small square for every move.
+
+## States
+
+- None.
+
+## Behaviour
+
+- The numbers count up once.
+
+## Content
+
+- “Not found yet” is for moves that were shown or skipped. Never “failed”.
+
+## Accessibility
+
+- The squares are hidden from screen readers. The counts say the same.
+
+## Tokens
+
+- **Colour & size:** `bg/signal`, `bg/signal-subtle`, `bg/inset-strong`, `radius/2xl`, `radius/sm`
+- **Text:** Numeral/M, Body/M
+
+## Do and don’t
+
+- **Do:** Show the moves to try again below it
+- **Don’t:** Use red
+
+## Code
+
+```tsx
+<PracticeScore firstTry={9} laterTry={5} notFound={3} />
+```
+
+<Controls />

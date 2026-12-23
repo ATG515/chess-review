@@ -543,3 +543,18 @@ html:has([data-site]) {
     animation: none;
   }
 }
+
+/*
+ * One block in a stage chart. --rows is how many fit the chart's height. The
+ * gap gives way first, so that a hundred blocks still read as a bar.
+ */
+@utility chart-block {
+  height: calc(13.5rem / var(--rows));
+  @media (width >= 48rem) {
+    height: calc(17rem / var(--rows));
+  }
+  & > span {
+    display: block;
+    height: calc(100% - min(0.1875rem, 25%));
+  }
+}

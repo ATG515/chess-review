@@ -23,4 +23,12 @@ export const Start: Story = {};
 export const OneDone: Story = {
   args: { steps: ["done", "current", "waiting"] },
 };
+/** Bars get thinner, so that a big set still fits a phone. */
+export const ManySteps: Story = {
+  args: {
+    steps: Array.from({ length: 17 }, (_, index) =>
+      index < 5 ? "done" : index === 5 ? "current" : "waiting"
+    ),
+  },
+};
 export const AllDone: Story = { args: { steps: ["done", "done", "done"] } };

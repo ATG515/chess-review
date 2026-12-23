@@ -107,11 +107,6 @@ export function usePractice(moves: PracticeMove[], startAt: number) {
       if (open === undefined) setDone(true);
       else setIndex(open);
     },
-    restart: () => {
-      setAttempts(moves.map(() => START));
-      setIndex(0);
-      setDone(false);
-    },
   };
 }
 

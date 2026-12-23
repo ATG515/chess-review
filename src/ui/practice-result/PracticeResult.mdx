@@ -8,6 +8,7 @@ import * as Stories from "./PracticeResult.stories";
 <Canvas of={Stories.FirstTry} />
 <Canvas of={Stories.SecondTry} />
 <Canvas of={Stories.Shown} />
+<Canvas of={Stories.TryAgain} />
 
 ## Purpose
 
@@ -22,6 +23,7 @@ import * as Stories from "./PracticeResult.stories";
 
 - **First try:** Green tag.
 - **Any other:** Grey tag.
+- **To try again:** The board before the mistake, without the best move.
 
 ## Behaviour
 
@@ -52,9 +54,7 @@ import * as Stories from "./PracticeResult.stories";
   side="black"
   opponent="RookLifter"
   playedMove="Qxe7"
-  bestMove="Rd7"
-  bestFrom="d1"
-  bestTo="d7"
+  best={{ move: "Rd7", from: "d1", to: "d7" }}
   outcome="second-try"
 />
 ```

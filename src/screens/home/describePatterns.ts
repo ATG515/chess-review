@@ -143,6 +143,7 @@ export const describeStages = ({
     id,
     blunders: stages[id].blunders,
     isWeakest: stages[id].tag === "work-here",
+    href: routes.stage(id),
   });
   return [
     {

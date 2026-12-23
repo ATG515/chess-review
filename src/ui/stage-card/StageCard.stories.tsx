@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, userEvent } from "storybook/test";
+import { expect } from "storybook/test";
 import { StageCard } from "./StageCard";
 import { StageList } from "./StageList";
 
@@ -11,6 +11,7 @@ const meta = {
     title: "Opening",
     blunders: 7,
     isWeakest: false,
+    href: "/home/opening",
     stats: {
       title: "Games won, by opening",
       rows: [
@@ -72,10 +73,8 @@ export const List: Story = {
     />
   ),
   play: async ({ canvas }) => {
-    const opening = canvas.getByRole("button", { name: /^Opening/ });
-    await userEvent.click(opening);
-    await expect(canvas.getByText("Caro-Kann")).toBeInTheDocument();
-    await userEvent.click(opening);
-    await expect(canvas.queryByText("Caro-Kann")).toBeNull();
+    await expect(
+      canvas.getByRole("link", { name: /^Opening/ })
+    ).toHaveAttribute("href", "/home/opening");
   },
 };
