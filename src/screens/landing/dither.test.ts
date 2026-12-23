@@ -21,13 +21,26 @@ it("uses three strengths of each colour only", () => {
 
 it("starts black and lights up from the bottom", () => {
   const target = picture(0);
-  dither(picture(255), target, 0);
+  dither(picture(255), target, { progress: 0 });
   expect(Math.max(...reds(target))).toBe(0);
-  dither(picture(255), target, 0.4);
+  dither(picture(255), target, { progress: 0.4 });
   const rows = reds(target);
   const sum = (from: number) =>
     rows.slice(from, from + 64).reduce((total, value) => total + value, 0);
   expect(sum(192)).toBeGreaterThan(sum(0));
+});
+
+it("keeps the dots still while the picture moves", () => {
+  const still = picture(0);
+  const moved = picture(0);
+  dither(picture(90), still);
+  dither(picture(90), moved, { top: 5.3 });
+  expect(moved.data).toEqual(still.data);
+});
+
+it("draws nothing for a picture outside the window", () => {
+  const { from, to } = dither(picture(90), picture(0), { top: 500 });
+  expect(to).toBe(from);
 });
 
 it("crops around the focus without leaving the picture", () => {

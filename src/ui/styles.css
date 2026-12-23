@@ -494,14 +494,21 @@
   }
 }
 @utility dots {
+  position: fixed;
+  top: 0;
+  left: 0;
   image-rendering: pixelated;
+}
+/* The dots stay still on the screen, so only this can cut them off. */
+@utility cuts-dots {
+  clip-path: inset(0);
 }
 /* The picture below the opening is as tall as it was drawn. */
 @utility site-band {
   height: var(--spacing-site-band-phone);
   @variant tablet {
     height: auto;
-    aspect-ratio: 1440 / 760;
+    aspect-ratio: 3 / 1;
   }
 }
 /* A quarter of a small board, twice its size. */

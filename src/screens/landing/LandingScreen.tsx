@@ -10,7 +10,7 @@ import { inOrder, Sweep } from "./Sweep";
 
 const BLOCK = "overflow-hidden rounded-block bg-raised";
 const COLUMN = "mx-auto w-full max-w-site";
-const START = { label: "Review my games", href: routes.login };
+const START = { label: "Get started", href: routes.login };
 
 /** The design is in Figma, on the page "Website · Landing page". */
 export function LandingScreen() {
@@ -23,7 +23,7 @@ export function LandingScreen() {
       <main className="bg-canvas">
         <Hero />
         <div className="relative site-band">
-          <DitherPicture src="/landing/pawns.webp" focus={0.5525} first />
+          <DitherPicture src="/landing/pawns.webp" focus={0.533} first />
         </div>
         <Features />
         <Steps />
@@ -60,7 +60,12 @@ function Hero() {
       />
       <div className="flex flex-col items-center gap-16">
         <div className="settle" style={inOrder(4)}>
-          <Button {...START} variant="primary" size="huge" />
+          <Button
+            {...START}
+            trailingIcon="arrow-right"
+            variant="primary"
+            size="huge"
+          />
         </div>
         <p
           className="flex items-center gap-8 rounded-round border border-default bg-raised px-12 py-8 type-label-s text-secondary settle"
@@ -402,7 +407,13 @@ function Free() {
               ))}
             </ul>
           </div>
-          <Button {...START} variant="ink" size="huge" fullWidth />
+          <Button
+            {...START}
+            trailingIcon="arrow-right"
+            variant="ink"
+            size="huge"
+            fullWidth
+          />
         </div>
         <div className="min-w-0 flex-1 self-stretch">
           <picture>
@@ -535,7 +546,12 @@ function Close() {
         <Reveal className="flex flex-col items-center gap-32 pb-64 tablet:gap-40 tablet:pb-104">
           <Heading first="Every pawn has" second="a queen in it." large />
           <div className="settle" style={inOrder(2)}>
-            <Button {...START} variant="primary" size="huge" />
+            <Button
+              {...START}
+              trailingIcon="arrow-right"
+              variant="primary"
+              size="huge"
+            />
           </div>
         </Reveal>
         <footer>

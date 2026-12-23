@@ -24,27 +24,48 @@ const STEPS = Float32Array.from({ length: 256 }, (_, value) => {
   return softened * 2;
 });
 
+/** Rows drawn past the picture, for a scroll that runs ahead of the drawing. */
+const SPARE = 40;
+
 /**
- * Redraws a picture as coloured dots, one per pixel of `source`. `progress`
- * runs from 0, all black, to 1, and lights the picture from the bottom up.
+ * Draws a picture as coloured dots on `target`, which stands for the window,
+ * one pixel per dot. `top` is where the picture starts, in dots. The pattern
+ * belongs to the window and not to the picture: dots that move with the page
+ * swap colours on every frame, and that looks like blinking.
+ *
+ * `progress` runs from 0, all black, to 1, and lights the picture from the
+ * bottom up. Returns the rows it drew.
  */
-export function dither(source: ImageData, target: ImageData, progress = 1) {
+export function dither(
+  source: ImageData,
+  target: ImageData,
+  { top = 0, progress = 1 } = {}
+) {
   const { width, height } = source;
-  for (let y = 0; y < height; y++) {
-    const wait = 0.8 * (1 - y / height);
+  const from = Math.max(0, Math.floor(top) - SPARE);
+  const to = Math.min(target.height, Math.ceil(top + height) + SPARE);
+  for (let y = from; y < to; y++) {
+    const row = Math.min(height - 1, Math.max(0, y - top));
+    const upper = Math.floor(row);
+    const mix = row - upper;
+    const above = upper * width * 4;
+    const below = Math.min(height - 1, upper + 1) * width * 4;
+    const wait = 0.8 * (1 - row / height);
     const light = Math.min(1, Math.max(0, progress * 1.8 - wait));
     for (let x = 0; x < width; x++) {
       const at = (y * width + x) * 4;
       const threshold = PATTERN[(y % SIDE) * SIDE + (x % SIDE)] + 1 / 512;
       for (let color = 0; color < 3; color++) {
-        const steps = Math.floor(
-          STEPS[source.data[at + color]] * light + threshold
-        );
-        target.data[at + color] = steps * 127.5;
+        const offset = x * 4 + color;
+        const value =
+          STEPS[source.data[above + offset]] * (1 - mix) +
+          STEPS[source.data[below + offset]] * mix;
+        target.data[at + color] = Math.floor(value * light + threshold) * 127.5;
       }
       target.data[at + 3] = 255;
     }
   }
+  return { from, to: Math.max(from, to) };
 }
 
 /** The part of a picture that fills a box, with `focus` near the middle. */

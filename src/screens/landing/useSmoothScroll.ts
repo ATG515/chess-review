@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { announceScroll } from "./followScroll";
 
 /** Eases the mouse wheel. Touch screens and trackpad gestures keep their own feel. */
 export function useSmoothScroll() {
@@ -9,6 +10,7 @@ export function useSmoothScroll() {
     void import("lenis").then(({ default: Lenis }) => {
       if (isGone) return;
       const scroll = new Lenis({ autoRaf: true });
+      scroll.on("scroll", announceScroll);
       stop = () => scroll.destroy();
     });
     return () => {
