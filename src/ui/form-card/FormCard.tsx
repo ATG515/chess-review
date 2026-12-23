@@ -58,7 +58,7 @@ export function FormCard({
         <p className="type-body-m text-secondary">{body}</p>
       </div>
 
-      <div className="flex min-h-128 flex-1 flex-col gap-12">
+      <div className="flex flex-1 flex-col gap-12">
         <div className="flex items-center justify-between gap-16 type-caption text-secondary">
           <span>Accuracy, last {games.length} games</span>
           <span className="flex gap-12">
@@ -70,7 +70,7 @@ export function FormCard({
             ))}
           </span>
         </div>
-        <div className="flex h-128 flex-1 gap-12 py-8">
+        <div className="flex min-h-128 flex-1 gap-12 py-8">
           <div aria-hidden className="relative w-28 type-caption text-tertiary">
             {[TOP, (TOP + bottom) / 2, bottom].map((value) => (
               <span

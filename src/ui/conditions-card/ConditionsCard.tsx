@@ -22,9 +22,10 @@ export function ConditionsCard({ headline, pairs }: ConditionsCardProps) {
   return (
     <section className="flex h-full flex-col gap-20 rounded-2xl bg-surface p-20 text-primary shadow-elevation-1 desktop:p-28">
       <h3 className="type-h4">{headline}</h3>
-      <dl className="flex flex-1 flex-col justify-between">
+      <div className="flex flex-1 flex-col justify-between">
         {pairs.map(({ id, isClear, rows }) => (
-          <div
+          // A list of its own: a list's rows can't be grouped.
+          <dl
             key={id}
             className="flex flex-col gap-8 border-t border-default py-12"
           >
@@ -45,9 +46,9 @@ export function ConditionsCard({ headline, pairs }: ConditionsCardProps) {
                 </dd>
               </div>
             ))}
-          </div>
+          </dl>
         ))}
-      </dl>
+      </div>
       <p className="type-caption text-secondary">
         Games won, out of games played
       </p>
