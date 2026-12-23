@@ -66,6 +66,16 @@ describe("describeMyGames", () => {
     expect(view.empty).toBeUndefined();
   });
 
+  it("offers every month of the last year", () => {
+    const games = Array.from({ length: 14 }, (_, i) =>
+      createGame(i, 1, { endedAt: new Date(2026, 11 - i, 5).toISOString() })
+    );
+    const { months } = describeWith({ games });
+    expect(months).toHaveLength(14);
+    expect(months[12].label).toBe("December 2025");
+    expect(months[13].value).toBe("all");
+  });
+
   it("lists a pasted game that others played", () => {
     const pasted = createGame(9, 22, {
       id: "pgn:abc",

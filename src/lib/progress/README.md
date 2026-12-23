@@ -50,6 +50,10 @@ progress is repeated.
   that it shows as signed out, and keeps its own copy until someone signs in or
   out there.
 - An account keeps its newest 1,000 games.
+- `saveOlderGames()` keeps games in this browser only. The chess site can give
+  them again, and room in the accounts is what runs out first. A game moves into
+  the account when it is analysed. Another device downloads its own older games.
+- `saveNote()` is a setting that stays in this browser.
 - Two devices changing the same practice result or setting: the latest wins.
 
 ## Setting it up

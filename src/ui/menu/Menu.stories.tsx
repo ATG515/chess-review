@@ -45,3 +45,22 @@ export const Open: Story = {
     await expect(await screen.findByRole("menu")).toBeInTheDocument();
   },
 };
+
+/** More than fits, such as the months on My games. */
+export const Long: Story = {
+  args: {
+    trigger: <Button label="Month" trailingIcon="chevron-down" />,
+    items: Array.from({ length: 40 }, (_, i) => ({
+      label: `Month ${i + 1}`,
+      onSelect: fn(),
+    })),
+  },
+  play: async ({ canvas }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Month" }));
+    const menu = await screen.findByRole("menu");
+    await expect(menu.scrollHeight).toBeGreaterThan(menu.clientHeight);
+    await expect(menu.getBoundingClientRect().height).toBeLessThanOrEqual(
+      window.innerHeight
+    );
+  },
+};

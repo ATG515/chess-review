@@ -79,7 +79,13 @@ const sendGames = async ({ local, remote, signal }: SyncJob) => {
 };
 
 const sendAnalyses = async ({ local, remote, signal }: SyncJob) => {
-  for (const batch of chunk(await local.unsaved("analyses"), PER_REQUEST)) {
+  // The account drops an analysis without its game. A game that only just
+  // became unsaved goes with the next sync, and its analysis waits for it.
+  const waiting = new Set((await local.unsaved("games")).map(({ id }) => id));
+  const ready = (await local.unsaved("analyses")).filter(
+    ({ gameId }) => !waiting.has(gameId)
+  );
+  for (const batch of chunk(ready, PER_REQUEST)) {
     signal.throwIfAborted();
     const saved = await remote.saveAnalyses(batch);
     signal.throwIfAborted();
