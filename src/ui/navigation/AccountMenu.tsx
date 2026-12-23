@@ -14,7 +14,7 @@ export interface Account {
 export interface AccountMenuProps {
   account: Account;
   items: MenuEntry[];
-  /** "row" at the foot of the open sidebar, "avatar" where space is tight. */
+  /** "row" at the foot of the sidebar, "avatar" in the tab bar. */
   look: "row" | "avatar";
 }
 
@@ -28,11 +28,11 @@ export function AccountMenu({ account, items, look }: AccountMenuProps) {
         look === "row" ? (
           <button
             type="button"
-            className="flex w-full cursor-pointer items-center gap-12 rounded-md p-8 text-left text-primary focus-ring wash"
+            className="flex w-full cursor-pointer items-center gap-12 overflow-hidden rounded-md p-8 text-left text-primary focus-ring wash"
           >
             <span className="sr-only">Account,</span>
             <Avatar name={account.avatar ?? account.username} />
-            <span className="flex min-w-0 flex-1 flex-col gap-2">
+            <span className="flex min-w-0 flex-1 flex-col gap-2 sidebar-word">
               <span className="truncate type-label-s text-primary">
                 {account.username}
               </span>
@@ -40,7 +40,9 @@ export function AccountMenu({ account, items, look }: AccountMenuProps) {
                 {account.site}
               </span>
             </span>
-            <Icon name="chevron-down" size={16} />
+            <span className="shrink-0 sidebar-word">
+              <Icon name="chevron-down" size={16} />
+            </span>
           </button>
         ) : (
           <button

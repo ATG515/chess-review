@@ -208,7 +208,7 @@ export function PlayScreen() {
   );
 
   // The board gets the room while a game is open.
-  useFrame({ collapsed: !settingUp, tabBar: settingUp });
+  useFrame({ board: !settingUp, tabBar: settingUp });
   const desktop = useIsDesktop();
   const column = useRef<HTMLDivElement>(null);
   useGlide(column, settingUp ? "setup" : "game");

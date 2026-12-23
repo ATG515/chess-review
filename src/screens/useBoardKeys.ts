@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 
-/** Typing, and things that are open on top of the page. */
+/** Typing, things that are open on top of the page, and the sidebar's edge. */
 const BUSY =
-  "input, textarea, select, [role=menu], [role=dialog], [role=alertdialog]";
+  "input, textarea, select, [role=menu], [role=dialog], [role=alertdialog], [role=separator]";
 
 /**
  * Keys that belong to the board, wherever the last press was. They are caught

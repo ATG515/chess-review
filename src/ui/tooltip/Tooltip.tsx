@@ -7,6 +7,8 @@ export interface TooltipProps {
   label: string;
   shortcut?: string;
   side?: "top" | "right" | "bottom" | "left";
+  /** While the name is already in view. */
+  disabled?: boolean;
   /** The control it names. It must accept a ref. */
   children: ReactElement;
 }
@@ -24,10 +26,11 @@ export function Tooltip({
   label,
   shortcut,
   side = "top",
+  disabled = false,
   children,
 }: TooltipProps) {
   return (
-    <Base.Root>
+    <Base.Root disabled={disabled}>
       <Base.Trigger render={children} />
       <Base.Portal>
         <Base.Positioner side={side} sideOffset={8} className="z-20">

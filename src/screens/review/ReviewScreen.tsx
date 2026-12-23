@@ -522,7 +522,7 @@ function OpenReview({
         </>
       }
       panel={
-        <div className="flex flex-col gap-12 desktop:absolute desktop:inset-0">
+        <div className="board-panel flex flex-col gap-12 desktop:absolute desktop:inset-0">
           <div className="hidden rounded-xl border border-subtle bg-surface p-12 tablet:block">
             {analysis ? (
               <Graph
@@ -537,6 +537,9 @@ function OpenReview({
                 <Skeleton shape="block" />
               </div>
             )}
+          </div>
+          <div className="hidden tablet:moves-above">
+            <MoveStrip {...strip} />
           </div>
           <div className="flex min-h-0 flex-1 gap-12">
             <div className="min-w-0 flex-1 overflow-y-auto rounded-xl border border-subtle bg-surface p-16 scroll-quiet tablet:p-20">
@@ -593,7 +596,7 @@ function OpenReview({
                 )}
               </Tabs>
             </div>
-            <div className="relative hidden w-menu shrink-0 tablet:block">
+            <div className="relative hidden w-menu shrink-0 tablet:block tablet:moves-beside">
               <div className="absolute inset-0 rounded-xl border border-subtle bg-surface">
                 <MovesGrid
                   white={playerName(game, "white")}

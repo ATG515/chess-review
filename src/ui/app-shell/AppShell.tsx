@@ -7,19 +7,24 @@ import type { Account } from "../navigation/AccountMenu";
 import { AppSidebar } from "../navigation/AppSidebar";
 import type { Destination } from "../navigation/destinations";
 import { PhoneTabBar } from "../navigation/PhoneTabBar";
+import { SidebarEdge } from "./SidebarEdge";
+import { DEFAULT_SIDEBAR, type SidebarState } from "./sidebarWidth";
 
 export interface AppShellProps {
   /** Shown in the browser's tab, before the app's name. */
   title: string;
   active?: Destination;
-  /** For screens with a board, so it gets the room. */
-  collapsed?: boolean;
+  /** The screen has a board, which gets the room: the sidebar starts closed. */
+  board?: boolean;
   /** Off on phones while a board has the screen. */
   tabBar?: boolean;
   account?: Account;
   accountItems?: MenuEntry[];
   /** A card above the account in the open sidebar. */
   notice?: ReactNode;
+  /** How the player left the sidebar. */
+  sidebar?: SidebarState;
+  onSidebarChange?: (sidebar: SidebarState) => void;
   children: ReactNode;
 }
 
@@ -27,18 +32,23 @@ export interface AppShellProps {
 export function AppShell({
   title,
   active,
-  collapsed = false,
+  board = false,
   tabBar = true,
   account,
   accountItems,
   notice,
+  sidebar = DEFAULT_SIDEBAR,
+  onSidebarChange = () => {},
   children,
 }: AppShellProps) {
   const navigation = { active, account, accountItems };
+  const place = board ? "boards" : "pages";
   return (
     <div
-      className="min-h-dvh app-surface tablet:flex"
-      data-collapsed={collapsed || undefined}
+      className={cx(
+        "min-h-dvh overflow-x-clip app-surface tablet:flex",
+        board ? "sidebar-on-boards" : "sidebar-on-pages"
+      )}
     >
       <Head>
         <title>{`${title} · ${APP.name}`}</title>
@@ -49,15 +59,24 @@ export function AppShell({
       >
         Skip to content
       </a>
-      <div className="sticky top-0 hidden h-dvh shrink-0 tablet:block">
-        <AppSidebar {...navigation} collapsed={collapsed} notice={notice} />
+      <div className="sticky top-0 hidden h-dvh sidebar-room shrink-0 tablet:block">
+        <AppSidebar
+          {...navigation}
+          collapsed={!sidebar[place]}
+          notice={notice}
+        />
+        <SidebarEdge
+          sidebar={sidebar}
+          place={place}
+          onChange={onSidebarChange}
+        />
       </div>
       <main
         id="content"
         tabIndex={-1}
         className={cx(
           "min-w-0 flex-1 outline-none",
-          collapsed
+          board
             ? "px-12 py-12 tablet:px-page-margin tablet:py-20"
             : "px-page-margin pt-page-margin tablet:pb-page-margin",
           tabBar && "pb-128"

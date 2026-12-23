@@ -47,7 +47,16 @@ export const Default: Story = {
 };
 
 /** On analysis and play, so the board gets the room. */
-export const Collapsed: Story = { args: { collapsed: true, active: "play" } };
+export const Collapsed: Story = {
+  args: { collapsed: true, active: "play" },
+  decorators: [
+    (Story) => (
+      <div className="h-full sidebar-on-boards">
+        <Story />
+      </div>
+    ),
+  ],
+};
 
 /** Several chess accounts seen together. */
 export const AllAccounts: Story = {

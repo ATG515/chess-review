@@ -31,6 +31,11 @@ export { TextField } from "./text-field/TextField";
 export { showToast, ToastProvider } from "./toast/Toast";
 export { Tooltip, TooltipProvider } from "./tooltip/Tooltip";
 export { AppShell } from "./app-shell/AppShell";
+export {
+  DEFAULT_SIDEBAR,
+  SIDEBAR,
+  type SidebarState,
+} from "./app-shell/sidebarWidth";
 export { BoardLayout } from "./board-layout/BoardLayout";
 export {
   Board,

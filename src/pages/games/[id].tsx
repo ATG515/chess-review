@@ -12,7 +12,7 @@ const GamePage: AppPage = () => {
 GamePage.frame = {
   title: "Game review",
   active: "games",
-  collapsed: true,
+  board: true,
   tabBar: false,
 };
 export default GamePage;
