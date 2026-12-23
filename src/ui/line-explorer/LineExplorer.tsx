@@ -82,13 +82,13 @@ export function LineExplorer({
   return (
     <div
       className={cx(
-        "relative isolate rounded-md transition-colors motion-fast",
+        "relative isolate line-card rounded-md transition-colors motion-fast",
         open
           ? "border-2 border-strong bg-surface p-12 shadow-elevation-2"
           : "bg-inset px-12 py-12 wash"
       )}
     >
-      <div className="flex items-start gap-12">
+      <div className="line-card-top">
         <div className="flex shrink-0 gap-4">
           {played && (
             <Tooltip label={played}>
@@ -116,9 +116,13 @@ export function LineExplorer({
             <span className="sr-only">{describeScore(score)}</span>
           </span>
         </div>
-        <div className="min-w-0 flex-1">
-          {!open && (
-            <p data-line className="pt-2 type-mono-notation text-primary">
+        {!open && (
+          <div className="min-w-0 line-card-moves">
+            {/* Two rows at most. The open card has the whole line. */}
+            <p
+              data-line
+              className="line-clamp-2 type-mono-notation text-primary"
+            >
               {moves.map((san, i) => (
                 // A shortcut for the mouse. With the keyboard, open the card.
                 // Above the button that covers the card, or it takes the mouse.
@@ -135,8 +139,8 @@ export function LineExplorer({
                 </button>
               ))}
             </p>
-          )}
-        </div>
+          </div>
+        )}
         <button
           type="button"
           aria-expanded={open}
@@ -144,7 +148,7 @@ export function LineExplorer({
           aria-label={`Line ${numbered[0]}`}
           onClick={onToggle}
           className={cx(
-            "flex size-28 shrink-0 cursor-pointer items-center justify-center rounded-sm focus-ring",
+            "-my-2 flex size-28 shrink-0 cursor-pointer items-center justify-center justify-self-end rounded-sm line-card-toggle focus-ring",
             // The whole closed card opens it.
             !open && "cover-parent"
           )}
