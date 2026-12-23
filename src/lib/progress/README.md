@@ -28,7 +28,7 @@ progress.subscribe((ids) => reload(ids)); // An empty list means reload all.
 | Settings, Google                    | `getState().account?.email`                                                                                           |
 | Log out                             | `signOut()`. If it returns `unsaved` above 0, nothing happened: ask first, then call `signOut({ loseUnsaved: true })` |
 | Delete my data                      | `deleteMyData()`. If it throws, nothing was deleted                                                                   |
-| Practice                            | `savePractice(result)`, `listPractice()`                                                                              |
+| Practice                            | `recordPractice(attempt)`, `savePractice(result)`, `listPractice()`                                                   |
 | An unfinished game, or a preference | `saveSetting(name, value)`, `getSetting(name)`, up to 2,700 characters                                                |
 
 In React, `useSyncExternalStore(progress.watchState, progress.getState,

@@ -16,6 +16,7 @@ import {
 } from "./context";
 import { findMistake, themeOf } from "./mistakes";
 import {
+  attacks,
   balanceOfLine,
   materialWonInLine,
   play,
@@ -475,6 +476,22 @@ export const moveAt = (game: GameToExplain, ply: number): MoveToExplain => {
     quality: analysis.moves[ply - 1]?.quality,
     previous: getPrevious(game, ply),
   };
+};
+
+/**
+ * From the piece that does the work to each square the reason is about, on the
+ * board after the move. For arrows.
+ */
+export const pointsAt = (
+  after: string,
+  uci: string,
+  { reason, squares }: Explanation
+): { from: Square; to: Square }[] => {
+  const to = uci.slice(2, 4) as Square;
+  const from = reason.kind === "keepsGuard" ? reason.guard.square : to;
+  return squares
+    .filter((square) => attacks(after, from, square))
+    .map((square) => ({ from, to: square }));
 };
 
 const say = (

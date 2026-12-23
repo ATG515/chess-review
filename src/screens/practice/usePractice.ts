@@ -51,7 +51,7 @@ export function usePractice(moves: PracticeMove[], startAt: number) {
       if (isLate()) return;
       const wrongTries = attempt.wrongTries + (answer.found ? 0 : 1);
       set({ phase: answer.found ? "found" : "wrong", answer, wrongTries });
-      save(move, wrongTries, answer.found);
+      save(move, wrongTries, answer.found ? "found" : "wrong");
     } catch (error) {
       console.error(error);
       if (isLate()) return;
@@ -94,6 +94,7 @@ export function usePractice(moves: PracticeMove[], startAt: number) {
         answer: bestAnswer(move, false),
         wrongTries: attempt.wrongTries,
       });
+      save(move, attempt.wrongTries, "shown");
     },
     skip: () => {
       turn.current++;
@@ -113,24 +114,12 @@ export function usePractice(moves: PracticeMove[], startAt: number) {
 const save = (
   { game, ply }: PracticeMove,
   wrongTries: number,
-  found: boolean
+  outcome: "found" | "shown" | "wrong"
 ) => {
-  const now = new Date().toISOString();
-  const write = async () => {
-    const earlier = (await progress.listPractice()).find(
-      (result) => result.gameId === game.id && result.ply === ply
-    );
-    const solvedAt = earlier?.solvedAt ?? (found ? now : undefined);
-    await progress.savePractice({
-      gameId: game.id,
-      ply,
-      wrongTries,
-      lastTriedAt: now,
-      ...(solvedAt ? { solvedAt } : {}),
-    });
-  };
   // Practice goes on without it. Nothing on this screen reads it back.
-  write().catch(console.error);
+  progress
+    .recordPractice({ gameId: game.id, ply, wrongTries, outcome })
+    .catch(console.error);
 };
 
 /** Starts the engine early, so the first try is answered as fast as the rest. */
