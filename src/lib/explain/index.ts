@@ -36,7 +36,13 @@ import type {
 } from "./types";
 
 export { loadWording } from "./ai/load";
-export { keyOf as wordingKey } from "./ai/request";
+export { STORY_KEY, wordingKey } from "./ai/request";
+export {
+  type AboutGame,
+  type GameSummary,
+  type Lesson,
+  summariseGame,
+} from "./summary";
 export type {
   Explanation,
   GameToExplain,
@@ -63,7 +69,7 @@ export const explainMove = (
   ply: number,
   wording: Wording = {}
 ): Explanation =>
-  explainPlayed(getMove(game, ply), { ...wording, ...voiceOf(game) });
+  explainPlayed(moveAt(game, ply), { ...wording, ...voiceOf(game) });
 
 const explainPlayed = (played: MoveToExplain, voice: Voice): Explanation => {
   const context = getContext(played);
@@ -218,7 +224,7 @@ export const getHint = (
   game: GameToExplain,
   ply: number,
   wording: Wording = {}
-): Explanation => hintFor(getMove(game, ply), { ...wording, ...voiceOf(game) });
+): Explanation => hintFor(moveAt(game, ply), { ...wording, ...voiceOf(game) });
 
 const hintFor = (played: MoveToExplain, voice: Voice): Explanation => {
   const reason = findHint(played);
@@ -278,7 +284,7 @@ export const explainTry = (
   after: AnalysedPosition,
   wording: Wording = {}
 ): TryExplanation => {
-  const played = getMove(game, ply);
+  const played = moveAt(game, ply);
   const voice = { ...wording, ...voiceOf(game) };
   const mover = turnOf(played.fen);
   const tried = { ...played, move: triedMove, after };
@@ -391,7 +397,7 @@ const findCandidates = (game: GameToExplain): Candidate[] =>
     if (chances.winChanceBefore < HOPELESS) return [];
     if (lost < MIN_LOSS_TO_PRACTISE) return [];
 
-    const played = getMove(game, ply);
+    const played = moveAt(game, ply);
     const best = played.before.lines[0]?.moves[0];
     if (!best || best === played.move) return [];
     return [{ game, ply, played, lost }];
@@ -449,7 +455,7 @@ const getStart = (game: GameToExplain, ply: number): LineStart => ({
   // The board after the last move has lines, but no move was played there.
   played:
     game.uciMoves[ply - 1] && game.analysis.positions[ply]
-      ? getMove(game, ply)
+      ? moveAt(game, ply)
       : undefined,
   previous: getPrevious(game, ply),
 });
@@ -460,7 +466,7 @@ const previousOf = ({ previous }: LineStart): Move | undefined =>
 const getPrevious = ({ fens, uciMoves }: GameToExplain, ply: number) =>
   ply > 1 ? { fen: fens[ply - 2], move: uciMoves[ply - 2] } : undefined;
 
-const getMove = (game: GameToExplain, ply: number): MoveToExplain => {
+export const moveAt = (game: GameToExplain, ply: number): MoveToExplain => {
   const { fens, uciMoves, analysis } = game;
   return {
     fen: fens[ply - 1],

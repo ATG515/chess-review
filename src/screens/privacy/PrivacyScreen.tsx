@@ -93,10 +93,11 @@ export function PrivacyScreen() {
               handles your IP address and keeps short technical logs.
             </li>
             <li>
-              <strong>Cloudflare</strong> runs the AI that explains big
-              mistakes. When you open a game, our website receives its moves and
-              sends Cloudflare a description of up to five mistakes. Names,
-              usernames and your IP address are left out. Cloudflare{" "}
+              <strong>Cloudflare</strong> runs the AI that writes about your
+              games. When you open a game, our website receives its moves,
+              result and clock times. It sends Cloudflare a description of how
+              the game went, up to five mistakes and up to three good moves.
+              Names, usernames and your IP address are left out. Cloudflare{" "}
               <TextLink href="https://developers.cloudflare.com/workers-ai/platform/privacy/">
                 says it doesn’t train AI on this
               </TextLink>

@@ -1,9 +1,10 @@
+import type { AboutGame } from "../summary";
 import type { GameToExplain } from "../types";
 import { toWordingRequest, type WordingResponse } from "./request";
 
 const ADDRESS = "/api/explain";
 /** Goes up when the wording changes enough to write old games again. */
-const VERSION = 1;
+const VERSION = 2;
 const STORAGE_KEY = "chess-review:wording";
 const MAX_GAMES = 100;
 
@@ -33,12 +34,13 @@ const save = (storage: Storage, id: string, texts: Record<string, string>) => {
 };
 
 /**
- * The model's words for a game's biggest mistakes, by `wordingKey`. Asks once
+ * The model's words for a game and its biggest moments, by `wordingKey`. Asks once
  * for each game and remembers the answer. Empty when there is nothing to ask
  * or no answer, and then the app's own sentences stay.
  */
 export const loadWording = async (
   game: GameToExplain,
+  about: AboutGame,
   signal?: AbortSignal,
   storage: Storage = window.localStorage,
   send: typeof fetch = fetch
@@ -47,7 +49,7 @@ export const loadWording = async (
   const known = readSaved(storage).find(([id]) => id === gameId);
   if (known) return known[1];
 
-  const request = toWordingRequest(game);
+  const request = toWordingRequest(game, about);
   if (!request) return {};
   try {
     const response = await send(ADDRESS, {

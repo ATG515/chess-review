@@ -1,33 +1,54 @@
 import { describe, expect, it, vi } from "vitest";
 import sampleGame from "../fixtures/sampleGame.json";
 import { loadWording } from "../index";
+import type { AboutGame } from "../summary";
 import type { GameToExplain } from "../types";
 import { isFaithful } from "./check";
-import { factsFor, toGame } from "./facts";
-import { isWordingRequest, toWordingRequest } from "./request";
+import { factsFor, factsOfGame, toGame } from "./facts";
+import { isWordingRequest, STORY_KEY, toWordingRequest } from "./request";
 import { WordingFailed, writeWording } from "./write";
 
 const game = sampleGame as unknown as GameToExplain;
-const request = toWordingRequest(game)!;
+const about: AboutGame = {
+  winner: "white",
+  ending: "resignation",
+  timeControl: "600",
+};
+const request = toWordingRequest(game, about)!;
 const KEYS = { accountId: "account", token: "secret" };
 
 describe("what is asked", () => {
-  it("covers the biggest mistakes, with the lines around them", () => {
+  it("covers the biggest mistakes and finds, with the lines around them", () => {
     expect(isWordingRequest(request)).toBe(true);
-    expect(request.items.length).toBeLessThanOrEqual(15);
-    for (const { ply, kind } of request.items) {
-      if (kind !== "move") continue;
-      expect(request.items).toContainEqual({ kind: "line", ply });
+    expect(request.items.some(({ kind }) => kind === "mistake")).toBe(true);
+    expect(request.items.length).toBeLessThanOrEqual(8);
+    for (const { ply } of request.items) {
+      expect(request.lines[ply - 1][0].moves.length).toBeGreaterThan(0);
+      expect(request.lines[ply]).toBeDefined();
     }
   });
 
-  it("asks nothing about a game without mistakes", () => {
-    const moves = game.analysis.moves.map((move) => ({
-      ...move,
-      winChanceAfter: move.winChanceBefore,
-    }));
-    const clean = { ...game, analysis: { ...game.analysis, moves } };
-    expect(toWordingRequest(clean)).toBeUndefined();
+  it("asks only about the game as a whole when nothing went wrong", () => {
+    const analysis = {
+      ...game.analysis,
+      moves: game.analysis.moves.map((move) => ({
+        ...move,
+        winChanceAfter: move.winChanceBefore,
+      })),
+      positions: game.analysis.positions.map(({ lines }) => ({
+        lines: lines.slice(0, 1),
+      })),
+    };
+    const clean = toWordingRequest({ ...game, analysis }, about)!;
+    expect(clean.items).toEqual([]);
+    expect(isWordingRequest(clean)).toBe(true);
+  });
+
+  it("sends nothing about who played", () => {
+    const record = { ...about, white: { name: "secret" }, url: "secret" };
+    expect(JSON.stringify(toWordingRequest(game, record))).not.toContain(
+      "secret"
+    );
   });
 
   it("refuses anything but moves and scores", () => {
@@ -38,12 +59,14 @@ describe("what is asked", () => {
       { ...request, uciMoves: [text] },
       { ...request, userSide: text },
       { ...request, startFen: text.repeat(5) },
-      { ...request, items: [] },
+      { ...request, about: { ...about, ending: text } },
+      { ...request, about: { ...about, timeControl: text } },
+      { ...request, chances: [text] },
       { ...request, items: [{ ...item, kind: text }] },
       { ...request, items: [{ ...item, ply: 9999 }] },
       { ...request, qualities: { [item.ply]: text } },
       { ...request, lines: { [item.ply]: { moves: [text] } } },
-      { ...request, items: Array(16).fill(item) },
+      { ...request, items: Array(9).fill(item) },
     ]) {
       expect(isWordingRequest(wrong)).toBe(false);
     }
@@ -52,12 +75,19 @@ describe("what is asked", () => {
 
 describe("the facts", () => {
   it("names every piece with its owner", () => {
-    const facts = request.items.map((item) => factsFor(toGame(request), item));
-    expect(facts[0]).toMatch(/What was wrong: /);
-    for (const text of facts) {
+    for (const item of request.items) {
+      const text = factsFor(toGame(request), item);
+      expect(text).toMatch(/^(THE MISTAKE|A GOOD MOVE): /);
       expect(text).toMatch(/^- \S+: (Your|Black’s|You castle|Black castles)/m);
       expect(text).not.toContain("undefined");
     }
+  });
+
+  it("tells how the game ended and what decided it", () => {
+    const text = factsOfGame(toGame(request), about);
+    expect(text).toMatch(/won by resignation on move \d+\./);
+    expect(text).toContain("Big moments:");
+    expect(text).not.toContain("undefined");
   });
 });
 
@@ -70,6 +100,7 @@ describe("holding a text against the facts", () => {
   it.each([
     "Your queen takes Black’s knight on d5, which leaves you well ahead.",
     "You win a knight for free with Qxd5.",
+    "Qxd5 takes Black’s knight on d5 and leaves you well ahead.",
     "After Qxd5, Black can only bring the other knight out with Nc6.",
   ])("keeps %s", (text) => expect(isFaithful(text, FACTS)).toBe(true));
 
@@ -105,16 +136,30 @@ describe("asking the model", () => {
       )
     );
 
-  it("asks once and keeps only what the facts support", async () => {
-    const facts = factsFor(toGame(request), request.items[0]);
-    const san = /^- (\S+):/m.exec(facts)![1];
-    const good = `The move ${san} gave the other side a good chance.`;
+  it("keeps only what the facts support", async () => {
+    const good = "The other side now has a good chance to win material.";
     const send = answerWith(
-      '```json\n{"1": "' + good + '", "2": "Play Qa9 and win at once."}\n```'
+      "```json\n" +
+        JSON.stringify({
+          story: "The game ended when White won by resignation.",
+          1: { why: good, better: "Play Qa9 and win at once." },
+        }) +
+        "\n```"
     );
     const texts = await writeWording(request, KEYS, send);
-    expect(send).toHaveBeenCalledTimes(1);
-    expect(Object.values(texts)).toEqual([good]);
+    expect(send.mock.calls.length).toBeGreaterThan(1);
+    expect(texts[STORY_KEY]).toMatch(/resignation/);
+    expect(Object.values(texts)).toContain(good);
+    expect(JSON.stringify(texts)).not.toContain("Qa9");
+  });
+
+  it("keeps the other answers when one question fails", async () => {
+    const good = "The other side now has a good chance to win material.";
+    const send = answerWith({ 1: { why: good } });
+    send.mockRejectedValueOnce(new Error("too slow"));
+    const texts = await writeWording(request, KEYS, send);
+    expect(texts[STORY_KEY]).toBeUndefined();
+    expect(Object.values(texts)).toContain(good);
   });
 
   it("gives nothing for an answer that can't be read", async () => {
@@ -141,20 +186,26 @@ describe("loading the words in the browser", () => {
 
   it("asks once for each game", async () => {
     const storage = memory();
-    const texts = { "move:3": "Words about the third move." };
+    const texts = { "why:3": "Words about the third move." };
     const send = vi.fn(async () => Response.json({ texts }));
-    expect(await loadWording(game, undefined, storage, send)).toEqual(texts);
-    expect(await loadWording(game, undefined, storage, send)).toEqual(texts);
+    expect(await loadWording(game, about, undefined, storage, send)).toEqual(
+      texts
+    );
+    expect(await loadWording(game, about, undefined, storage, send)).toEqual(
+      texts
+    );
     expect(send).toHaveBeenCalledTimes(1);
   });
 
   it("asks again later when there was no answer", async () => {
     const storage = memory();
     const send = vi.fn(async () => Response.json({ texts: {} }));
-    await loadWording(game, undefined, storage, send);
-    await loadWording(game, undefined, storage, send);
+    await loadWording(game, about, undefined, storage, send);
+    await loadWording(game, about, undefined, storage, send);
     expect(send).toHaveBeenCalledTimes(2);
     const broken = vi.fn(async () => Promise.reject(new Error("offline")));
-    expect(await loadWording(game, undefined, storage, broken)).toEqual({});
+    expect(await loadWording(game, about, undefined, storage, broken)).toEqual(
+      {}
+    );
   });
 });

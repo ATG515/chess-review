@@ -142,6 +142,7 @@ export const AnalysisPanel = memo(function AnalysisPanel(
             {...splitHeadline(comment?.headline?.text ?? "")}
           />
           <Detail text={comment?.detail} />
+          <Detail text={comment?.better} />
         </div>
       )}
       {canTry && !inLine && (

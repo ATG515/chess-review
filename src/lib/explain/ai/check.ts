@@ -4,7 +4,6 @@
  * the app's own sentence is shown instead.
  */
 const MIN_LENGTH = 20;
-const MAX_LENGTH = 260;
 
 const PIECE = "pawn|knight|bishop|rook|queen|king";
 const SAN =
@@ -20,7 +19,7 @@ const IDEAS: [said: RegExp, needs: RegExp][] = [
   [/\b(check)?mat(e|es|ed|ing)\b/, /checkmate/],
   [/\bstalemate/, /stalemate/],
   [/\bcheck(s|ed|ing)?\b/, /check/],
-  [/\bfork/, /together/],
+  [/\bfork/, /together|\bfork/],
   [/\bpin(s|ned|ning)?\b/, /\bpins?\b/],
   [/\btrap/, /\btrap/],
   [/\bcastl/, /castl/],
@@ -32,13 +31,16 @@ const IDEAS: [said: RegExp, needs: RegExp][] = [
   ],
   [
     /\b(undefended|unprotected|unguarded|hanging|hangs|loose)\b/,
-    /unguarded|unprotected|for free|stopped protecting|can take|wins? a/,
+    /unguarded|unprotected|for free|stopped protecting|nothing protects|no longer protects|can take|wins? a/,
   ],
-  [/\b(even|equal|balanced)\b/, /\beven\b/],
+  [/\b(even|equal|balanced)\b/, /\beven\b|equal|level/],
   [
-    /\b(skewer|discover|zugzwang|en passant|x-ray|battery|back.rank|tempo|smothered|perpetual|passed pawn|open file|draw)/,
+    /\b(skewer|discover|zugzwang|en passant|x-ray|battery|back.rank|tempo|smothered|perpetual)/,
     /(?!)/,
   ],
+  [/\bpassed pawn/, /passed pawn/],
+  [/\bopen file/, /open file/],
+  [/\bdraw/, /drawn|draw\b/],
 ];
 
 /** Reading the moves out says less than the app's own sentence. */
@@ -48,46 +50,67 @@ const LISTING =
 const plain = (text: string) => text.replace(/[’‘]/g, "'");
 const all = (text: string, pattern: RegExp) => text.match(pattern) ?? [];
 
-export const isFaithful = (text: string, facts: string): boolean => {
-  if (text.length < MIN_LENGTH || text.length > MAX_LENGTH) return false;
-  if (!/^[A-Z][^\n!{}*#_[\]<>]*[.]$/.test(text)) return false;
+export const isFaithful = (
+  text: string,
+  facts: string,
+  maxLength = 360
+): boolean => whatIsWrong(text, facts, maxLength) === undefined;
+
+const PLACED = new RegExp(`\\b(${PIECE}) on ([a-h][1-8])`, "g");
+const NUMBER = /\d+/g;
+
+/** What a text adds to its facts, or undefined when it adds nothing. */
+export const whatIsWrong = (
+  text: string,
+  facts: string,
+  maxLength: number
+): string | undefined => {
+  if (text.length < MIN_LENGTH || text.length > maxLength) return "length";
+  // A pawn move, such as "a6", may start a sentence.
+  if (!/^(?:[A-Z]|[a-h][1-8x])[^\n!{}*#_[\]<>]*[.]$/.test(text)) return "form";
 
   const said = plain(text);
   const known = plain(facts);
-  const knownMoves = new Set<string>(all(known, SAN));
-  if (all(said, SAN).some((san) => !knownMoves.has(san))) return false;
-  const knownSquares = new Set<string>(all(known, SQUARE));
-  if (all(said, SQUARE).some((square) => !knownSquares.has(square))) {
-    return false;
-  }
+  const isAdded = (pattern: RegExp, from: string, to: string) => {
+    const allowed = new Set<string>(all(to, pattern));
+    return all(from, pattern).find((found) => !allowed.has(found));
+  };
+  const added = isAdded(SAN, said, known) ?? isAdded(SQUARE, said, known);
+  if (added) return added;
   // Counts and scores. The digit of a square or a move is fine.
-  const bare = said.replace(SAN, "").replace(SQUARE, "");
-  if (/\d|%/.test(bare)) return false;
+  const bare = (of: string) => of.replace(SAN, "").replace(SQUARE, "");
+  const number = isAdded(NUMBER, bare(said), bare(known));
+  if (number || said.includes("%")) return `number ${number}`;
 
   const lower = said.toLowerCase();
   const lowerFacts = known.toLowerCase();
   const hasPlayer = /\byou(r)?\b/.test(lowerFacts);
-  if (!hasPlayer && /\byou(r)?\b/.test(lower)) return false;
+  if (!hasPlayer && /\byou(r)?\b/.test(lower)) return "you";
 
-  const pieces = all(lower, new RegExp(`\\b(${PIECE})(?=s?\\b)`, "g"));
-  if (pieces.some((piece) => !lowerFacts.includes(piece))) return false;
+  const piece =
+    isAdded(PLACED, lower, lowerFacts) ??
+    all(lower, new RegExp(`\\b(${PIECE})(?=s?\\b)`, "g")).find(
+      (name) => !lowerFacts.includes(name)
+    );
+  if (piece) return piece;
 
   const owned = new Set(
-    [...lowerFacts.matchAll(OWNED)].map(([, owner, piece]) => owner + piece)
+    [...lowerFacts.matchAll(OWNED)].map(([, owner, name]) => owner + name)
   );
-  for (const [, owner, piece] of lower.matchAll(OWNED)) {
-    if (["your", "white's", "black's"].includes(owner)) {
-      if (!owned.has(owner + piece)) return false;
-    } else if (!hasPlayer) {
-      // "Their" could be either side when nobody is "you".
-      return false;
-    } else if (!owned.has(`white's${piece}`) && !owned.has(`black's${piece}`)) {
-      return false;
-    }
+  for (const [found, owner, name] of lower.matchAll(OWNED)) {
+    const isNamed = ["your", "white's", "black's"].includes(owner);
+    // "Their" could be either side when nobody is "you".
+    if (!isNamed && !hasPlayer) return found;
+    const isKnown = isNamed
+      ? owned.has(owner + name)
+      : owned.has(`white's${name}`) || owned.has(`black's${name}`);
+    if (!isKnown) return found;
   }
 
-  if (LISTING.test(lower)) return false;
-  return IDEAS.every(
-    ([idea, needs]) => !idea.test(lower) || needs.test(lowerFacts)
+  return (
+    LISTING.exec(lower)?.[0] ??
+    IDEAS.flatMap(([idea, needs]) =>
+      needs.test(lowerFacts) ? [] : (idea.exec(lower)?.[0] ?? [])
+    )[0]
   );
 };

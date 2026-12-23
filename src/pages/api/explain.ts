@@ -39,7 +39,7 @@ const isFromThisApp = ({ headers }: NextApiRequest): boolean => {
 };
 
 /**
- * Words for a game's biggest mistakes, written by a free model. Without a key,
+ * Words for a game and its biggest moments, written by a free model. Without a key,
  * or once the free allowance of the day is used up, it answers with nothing
  * and the app keeps its own sentences.
  */
@@ -64,8 +64,11 @@ export default async function handler(
 
   try {
     const texts = await writeWording(request.body, { accountId, token });
-    const { length: written } = Object.keys(texts);
-    console.info(`Wording: kept ${written} of ${request.body.items.length}`);
+    const { items } = request.body;
+    const mistakes = items.filter(({ kind }) => kind === "mistake").length;
+    // Two texts for a mistake, one for a good move and one for the game.
+    const asked = items.length + mistakes + 1;
+    console.info(`Wording: kept ${Object.keys(texts).length} of ${asked}`);
     return response.status(200).json({ texts });
   } catch (error) {
     const why = error instanceof WordingFailed ? error.message : "no answer";

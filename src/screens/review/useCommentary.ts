@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { type GameToExplain, loadWording } from "@/lib/explain";
+import {
+  type AboutGame,
+  type GameSummary,
+  type GameToExplain,
+  loadWording,
+  STORY_KEY,
+} from "@/lib/explain";
 import { addWording, type MoveComment, type Questions } from "./commentary";
 import type { WorkerReply, WorkerRequest } from "./commentary.worker";
 
@@ -7,6 +13,9 @@ export type Ask = <K extends keyof Questions>(
   kind: K,
   ask: Questions[K]["ask"]
 ) => Promise<Questions[K]["answer"]>;
+
+/** How long the AI may take to replace the summary someone is reading. */
+const STORY_PATIENCE = 12_000;
 
 interface Waiting {
   request: WorkerRequest;
@@ -17,11 +26,15 @@ interface Waiting {
  * The words about each move, written in a worker. Working out one move can take
  * longer than a frame, which would make the pieces stutter while stepping.
  */
-export function useCommentary(game: GameToExplain | undefined) {
+export function useCommentary(
+  game: GameToExplain | undefined,
+  about: AboutGame
+) {
   const [comments, setComments] = useState<Record<number, MoveComment>>({});
   const worker = useRef<Worker>(undefined);
   const waiting = useRef(new Map<number, Waiting>());
   const [texts, setTexts] = useState<Record<string, string>>({});
+  const [story, setStory] = useState<string>();
 
   useEffect(() => {
     if (!game) return;
@@ -56,11 +69,16 @@ export function useCommentary(game: GameToExplain | undefined) {
   useEffect(() => {
     if (!game) return;
     const stopped = new AbortController();
-    void loadWording(game, stopped.signal).then((written) => {
-      if (!stopped.signal.aborted) setTexts(written);
+    const openedAt = performance.now();
+    void loadWording(game, about, stopped.signal).then((written) => {
+      if (stopped.signal.aborted) return;
+      setTexts(written);
+      // Later than this, someone may be in the middle of the app's own words.
+      const isInTime = performance.now() - openedAt < STORY_PATIENCE;
+      if (isInTime) setStory(written[STORY_KEY]);
     });
     return () => stopped.abort();
-  }, [game]);
+  }, [game, about]);
 
   const lastId = useRef(0);
   const ask = useCallback<Ask>(
@@ -78,7 +96,12 @@ export function useCommentary(game: GameToExplain | undefined) {
   );
 
   const worded = useMemo(() => addWording(comments, texts), [comments, texts]);
-  return { comments: worded, ask };
+  const own = useAnswer(ask, "summary", game && about);
+  const summary: GameSummary | undefined = useMemo(
+    () => own && { ...own, story: story ?? own.story },
+    [own, story]
+  );
+  return { comments: worded, summary, ask };
 }
 
 /** Asks when `question` changes. Undefined until the answer is there. */

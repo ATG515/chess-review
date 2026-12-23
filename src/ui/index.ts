@@ -85,6 +85,7 @@ export { MoveStrip } from "./move-strip/MoveStrip";
 export { MovesGrid } from "./moves-grid/MovesGrid";
 export { PlayerRow, SideDot } from "./player-row/PlayerRow";
 export { ProgressBar } from "./progress-bar/ProgressBar";
+export { GameStory } from "./game-story/GameStory";
 export { QualityTable } from "./quality-table/QualityTable";
 export { ScoreCard } from "./score-card/ScoreCard";
 export { boardPicture } from "./board/boardPicture";

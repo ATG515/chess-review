@@ -53,9 +53,9 @@ export const sideFor = (color: Color, voice: Voice): Side => {
   };
 };
 
-const capital = (text: string) => text[0].toUpperCase() + text.slice(1);
+export const capital = (text: string) => text[0].toUpperCase() + text.slice(1);
 
-const midSentence = ({ name }: Side) =>
+export const midSentence = ({ name }: Side) =>
   name === "You" || name === "They" ? name.toLowerCase() : name;
 
 /** Pawns need their square, because there are so many of them. */

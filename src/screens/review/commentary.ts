@@ -6,13 +6,16 @@ import type {
   MoveQuality,
 } from "@/core";
 import {
+  type AboutGame,
   type Explanation,
   explainLine,
   explainLineStep,
   explainMove,
   explainTry,
+  type GameSummary,
   type GameToExplain,
   getHint,
+  summariseGame,
   type TryExplanation,
   wordingKey,
 } from "@/lib/explain";
@@ -31,8 +34,10 @@ export interface LineOnBoard extends EngineLine {
 export interface MoveComment {
   /** About the move just played. Missing at the start of the game. */
   headline?: Explanation;
-  /** More about a big mistake, from the AI. Often missing. */
+  /** Why a big moment went the way it did, from the AI. Often missing. */
   detail?: string;
+  /** The idea behind the move that was better. With `detail`, or missing. */
+  better?: string;
   /** The best lines from here, for whoever moves next. */
   lines: LineOnBoard[];
 }
@@ -115,21 +120,20 @@ export const commentOnMove = (
     .filter((line) => line.moves.length),
 });
 
-/** Puts the AI's words, by `wordingKey`, over the app's own. */
+/** Adds the AI's words, by `wordingKey`, to the app's own. */
 export function addWording(
   comments: Record<number, MoveComment>,
   texts: Record<string, string>
 ): Record<number, MoveComment> {
   return Object.fromEntries(
-    Object.entries(comments).map(([key, comment]) => {
-      const ply = Number(key);
-      const idea = texts[wordingKey({ kind: "line", ply: ply + 1 })];
-      const lines = idea
-        ? comment.lines.map((line, i) => (i === 0 ? { ...line, idea } : line))
-        : comment.lines;
-      const detail = texts[wordingKey({ kind: "move", ply })];
-      return [ply, { ...comment, detail, lines }];
-    })
+    Object.entries(comments).map(([ply, comment]) => [
+      ply,
+      {
+        ...comment,
+        detail: texts[wordingKey("why", Number(ply))],
+        better: texts[wordingKey("better", Number(ply))],
+      },
+    ])
   );
 }
 
@@ -156,6 +160,7 @@ export interface Questions {
     answer: LineComment;
   };
   own: { ask: OwnMove; answer: MoveComment };
+  summary: { ask: AboutGame; answer: GameSummary };
   hint: { ask: { ply: number }; answer: Explanation };
   try: {
     ask: { ply: number; uci: string; after: AnalysedPosition };
@@ -174,6 +179,7 @@ export const ANSWERS: {
       ? commentOnLine(asGame(ask.after, game), 1, ask.index)
       : commentOnLine(game, ask.base, ask.index),
   own: (game, move) => commentOnMove(asGame(move, game), 1),
+  summary: (game, about) => summariseGame(game, about),
   hint: (game, { ply }) => getHint(game, ply),
   try: (game, { ply, uci, after }) => explainTry(game, ply, uci, after),
 };

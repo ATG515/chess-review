@@ -122,7 +122,16 @@ function OpenReview({
     () => analysis && { fens, uciMoves, userSide: game.userSide, analysis },
     [analysis, fens, uciMoves, game]
   );
-  const { comments, ask } = useCommentary(toExplain);
+  const about = useMemo(
+    () => ({
+      winner: game.winner,
+      ending: game.ending,
+      clocks: game.clocks,
+      timeControl: game.timeControl,
+    }),
+    [game]
+  );
+  const { comments, summary, ask } = useCommentary(toExplain, about);
   const comment = comments[ply];
   const { warmUp, judge } = useMoveJudge();
   const path = pathOf(mode);
@@ -509,7 +518,12 @@ function OpenReview({
                 {review.phase !== "ready" ? (
                   <Waiting review={review} carryOn={carryOn} />
                 ) : shown.tab === "overview" ? (
-                  <OverviewPanel game={game} analysis={review.analysis} />
+                  <OverviewPanel
+                    game={game}
+                    analysis={review.analysis}
+                    summary={summary}
+                    onGoTo={(to) => dispatch({ type: "goTo", ply: to })}
+                  />
                 ) : (
                   <AnalysisPanel
                     game={game}

@@ -1,0 +1,54 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./GameStory.stories";
+
+<Meta of={Stories} />
+
+# Game story
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.NothingToWorkOn} />
+
+## Purpose
+
+- **Use when:** Opening a checked game: how it went, and what to take from it.
+- **Use instead:** Headline and text for a single move.
+
+## Anatomy
+
+- Headline, story, and up to two lessons with their move.
+
+## States
+
+- With lessons · Without lessons
+
+## Behaviour
+
+- A lesson goes to the move that shows it.
+- When the story changes, the new one fades in.
+
+## Content
+
+- Two to four sentences: how it began, what decided it, how it ended.
+- A lesson says what happened in this game, then what to do about it.
+
+## Accessibility
+
+- Each lesson is a button named by its title and its move.
+
+## Tokens
+
+- **Colour & size:** `bg/inset`, `radius/md`, `text/accent`, `text/primary`, `text/secondary`
+- **Text:** H3, Accent/Quote, Title/M, Label/M, Body/M, Body/S
+
+## Do and don’t
+
+- **Do:** Lead with the lesson that cost the most
+- **Don’t:** Show more than two lessons
+
+## Code
+
+```tsx
+<GameStory headline={headline} story={story} lessons={lessons} />
+```
+
+<Controls />
