@@ -33,6 +33,36 @@ export const Review: Story = {
   },
 };
 
+/** The better move, and the two pieces it would have attacked at once. */
+export const MissedMove: Story = {
+  args: {
+    fen: "3r1rk1/ppp2pp1/2nbpn1p/8/4PP2/2N1BP2/PPP1B2P/2K3RR b - - 0 15",
+    orientation: "black",
+    label: "Board after 15. f3, Black at the bottom. The best move was e5",
+    lastMove: { from: "f2", to: "f3" },
+    quality: "blunder",
+    missed: {
+      from: "e4",
+      to: "e5",
+      piece: { color: "white", type: "pawn" },
+    },
+    arrows: [
+      { from: "e5", to: "d6", kind: "best" },
+      { from: "e5", to: "f6", kind: "best" },
+    ],
+    rings: [
+      { square: "d6", kind: "danger" },
+      { square: "f6", kind: "danger" },
+    ],
+  },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelectorAll("polygon")).toHaveLength(3);
+    await expect(
+      canvasElement.querySelector("[data-missed] img")
+    ).toHaveAttribute("src", "/piece/cburnett/wP.svg");
+  },
+};
+
 export const BlackAtTheBottom: Story = {
   args: {
     orientation: "black",

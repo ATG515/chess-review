@@ -10,7 +10,7 @@ import type { MoveQuality, Side } from "@/core";
 import { ClassificationBadge } from "../classification-badge/ClassificationBadge";
 import { cx } from "../lib/cx";
 import { playMoveSound, soundBetween } from "../lib/moveSound";
-import { Piece, type PieceRole } from "../piece/Piece";
+import { Piece, type PieceProps, type PieceRole } from "../piece/Piece";
 import { attackedKing } from "./attackedKing";
 import { type ArrowKind, BoardArrows } from "./BoardArrows";
 import { BoardSquares } from "./BoardSquares";
@@ -50,6 +50,11 @@ export interface BoardProps {
   /** The mark on the last move's square. */
   quality?: MoveQuality;
   arrows?: { from: Square; to: Square; kind: ArrowKind }[];
+  /**
+   * A better move that wasn't played: an arrow, the best move's mark, and a
+   * faint piece where it would stand. Leave `piece` out if the square is taken.
+   */
+  missed?: { from: Square; to: Square; piece?: PieceProps };
   /** Squares to point out: red for a piece in danger, lime for a hint. */
   rings?: { square: Square; kind: "danger" | "hint" }[];
   showCoordinates?: boolean;
@@ -114,6 +119,7 @@ export function Board({
   quality,
   arrows = [],
   rings = [],
+  missed,
   showCoordinates = true,
   legalMoves,
   onMove,
@@ -366,13 +372,42 @@ export function Board({
         aria-hidden
         className="pointer-events-none absolute top-0 left-0 size-1/8 ring-drop opacity-0"
       />
-      <BoardArrows arrows={arrows} orientation={orientation} />
+      <BoardArrows
+        arrows={
+          missed
+            ? [{ from: missed.from, to: missed.to, kind: "best" }, ...arrows]
+            : arrows
+        }
+        orientation={orientation}
+      />
+      {missed?.piece && (
+        <span
+          key={`missed-${fen}`}
+          aria-hidden
+          data-missed={missed.to}
+          className="pointer-events-none absolute top-0 left-0 size-1/8 appear"
+          style={{ transform: place(missed.to, orientation) }}
+        >
+          <span className="block opacity-70">
+            <Piece {...missed.piece} />
+          </span>
+        </span>
+      )}
       <BoardArrows
         arrows={marks
           .filter(({ from, to }) => from !== to)
           .map(({ from, to, color }) => ({ from, to, kind: color }))}
         orientation={orientation}
       />
+      {missed && missed.to !== lastMove?.to && (
+        <CornerMark
+          key={`missed-mark-${fen}`}
+          square={missed.to}
+          orientation={orientation}
+        >
+          <ClassificationBadge quality="best" size="medium" />
+        </CornerMark>
+      )}
       {quality && lastMove && (
         <CornerMark
           key={`${fen}-${quality}`}

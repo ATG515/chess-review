@@ -449,6 +449,34 @@ export class Progress implements GameStore {
     });
   }
 
+  /** Adds an attempt to what is known about the move. */
+  async recordPractice({
+    gameId,
+    ply,
+    wrongTries,
+    outcome,
+  }: Pick<PracticeResult, "gameId" | "ply"> & {
+    /** Left out, the number from before stays. */
+    wrongTries?: number;
+    outcome: "found" | "shown" | "wrong";
+  }) {
+    const now = new Date().toISOString();
+    const earlier = (await this.listPractice()).find(
+      (result) => result.gameId === gameId && result.ply === ply
+    );
+    const solvedAt =
+      earlier?.solvedAt ?? (outcome === "found" ? now : undefined);
+    const shownAt = earlier?.shownAt ?? (outcome === "shown" ? now : undefined);
+    await this.savePractice({
+      gameId,
+      ply,
+      wrongTries: wrongTries ?? earlier?.wrongTries ?? 0,
+      lastTriedAt: now,
+      ...(solvedAt ? { solvedAt } : {}),
+      ...(shownAt ? { shownAt } : {}),
+    });
+  }
+
   /** A small value kept under a name of your choice. Follows the player. */
   async getSetting<T extends Json>(name: string) {
     const item = await (await this.openLocal()).get("items", ["setting", name]);

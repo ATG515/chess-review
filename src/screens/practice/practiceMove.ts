@@ -8,6 +8,7 @@ import {
   type Explanation,
   type GameToExplain,
   getHint,
+  pointsAt,
 } from "@/lib/explain";
 import type { MoveToPractise } from "@/lib/stats";
 import type { BoardMove, Square } from "@/ui";
@@ -123,16 +124,9 @@ export const bestAnswer = (move: PracticeMove, found: boolean): Answer => {
 /** Arrows from the piece that does the work to what the reason is about. */
 const pointAt = (
   { fen, uci }: Pick<Answer, "fen" | "uci">,
-  { reason, squares }: Explanation
-): Answer["arrows"] => {
-  const { to } = squaresOf(uci);
-  const from = reason.kind === "keepsGuard" ? reason.guard.square : to;
-  const chess = new Chess(fen);
-  const color = chess.get(from)?.color;
-  return squares
-    .filter((square) => chess.attackers(square, color).includes(from))
-    .map((square) => ({ from, to: square, kind: "best" }));
-};
+  why: Explanation
+): Answer["arrows"] =>
+  pointsAt(fen, uci, why).map((points) => ({ ...points, kind: "best" }));
 
 /**
  * Judges a tried move. The best move and the mistake itself are known from
