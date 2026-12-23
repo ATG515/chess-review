@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { routes } from "@/config/routes";
@@ -134,8 +135,16 @@ export function SignInScreen() {
             )}
           </div>
           {step === "start" && (
-            <p className="mt-auto hidden pt-32 type-caption text-on-signal tablet:mx-auto tablet:block tablet:w-full tablet:max-w-dialog">
-              We never ask for your Chess.com password.
+            <p className="pt-8 text-center type-caption text-on-signal tablet:mx-auto tablet:mt-auto tablet:w-full tablet:max-w-dialog tablet:pt-32 tablet:text-left">
+              <span className="hidden tablet:inline">
+                We never ask for your Chess.com password.{" "}
+              </span>
+              <Link
+                href={routes.privacy}
+                className="hit-area rounded-sm underline underline-offset-2 focus-ring"
+              >
+                Privacy policy
+              </Link>
             </p>
           )}
         </main>

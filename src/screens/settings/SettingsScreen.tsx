@@ -12,7 +12,7 @@ import {
   SettingsSection,
   showToast,
 } from "@/ui";
-import { useLogOut } from "../account";
+import { clearBrowser, useLogOut } from "../account";
 import { gameChecks, removeAccount, useCurrentAccount } from "../game-checks";
 import { useGoogleSignIn, useProgress } from "../save-progress";
 import { useMoveSounds } from "../moveSounds";
@@ -62,6 +62,7 @@ export function SettingsScreen() {
     run(async () => {
       gameChecks.stop();
       await progress.deleteMyData();
+      clearBrowser();
       setIsOpen(false);
       await router.push(routes.login);
       showToast({ message: "Your data is deleted" });
@@ -172,6 +173,12 @@ export function SettingsScreen() {
       </SettingsSection>
 
       <SettingsSection title="Your data">
+        <SettingsRow
+          lead={{ icon: "info" }}
+          title="Privacy policy"
+          detail="What the app keeps, and where"
+          action={<Button size="small" label="Read" href={routes.privacy} />}
+        />
         <SettingsRow
           lead={{ icon: "x-circle" }}
           title="Delete my data"

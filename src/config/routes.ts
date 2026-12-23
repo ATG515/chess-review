@@ -11,4 +11,5 @@ export const routes = {
   settings: "/settings",
   login: "/login",
   loading: "/loading",
+  privacy: "/privacy",
 } as const;
