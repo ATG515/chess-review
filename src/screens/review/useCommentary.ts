@@ -101,7 +101,8 @@ export function useCommentary(
     () => own && { ...own, story: story ?? own.story },
     [own, story]
   );
-  return { comments: worded, summary, ask };
+  const moments = useAnswer(ask, "moments", game && about);
+  return { comments: worded, summary, moments, ask };
 }
 
 /** Asks when `question` changes. Undefined until the answer is there. */

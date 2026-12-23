@@ -5,20 +5,11 @@ import { findMistake, themeOf } from "./mistakes";
 import { play } from "./position";
 import type { GameToExplain, MistakeTheme } from "./types";
 
-/** How a game went, in the player's own terms, and what to take from it. */
+/** How a game went, in the player's own terms. */
 export interface GameSummary {
   headline: { first: string; second?: string };
   /** Two to four sentences. */
   story: string;
-  /** At most two, the most useful first. Empty when nobody is "you". */
-  lessons: Lesson[];
-}
-
-export interface Lesson {
-  title: string;
-  text: string;
-  /** The move that shows it best. */
-  ply: number;
 }
 
 /** What is known about a game besides its moves. */
@@ -33,7 +24,7 @@ const WINNING = 80;
 const LOSING = 20;
 const OPENING_PLIES = 20;
 /** Seconds. Quicker than this is hardly a look at the board. */
-const QUICK = 5;
+export const QUICK = 5;
 
 export interface CostlyMove {
   ply: number;
@@ -64,7 +55,7 @@ export const chancesOf = ({ analysis, userSide }: GameToExplain): number[] => {
 };
 
 /** Seconds each move took, when the game kept a clock. */
-const readClocks = ({ clocks, timeControl }: AboutGame) => {
+export const readClocks = ({ clocks, timeControl }: AboutGame) => {
   const [, start, extra] = /^(\d+)(?:\+(\d+))?$/.exec(timeControl) ?? [];
   if (!clocks?.length || !start) return undefined;
   return {
@@ -101,86 +92,8 @@ export const costlyMoves = (
     });
 };
 
-const LESSONS: Record<MistakeTheme, { title: string; advice: string }> = {
-  leftSomething: {
-    title: "Check what you leave behind",
-    advice:
-      "Before you let go of a piece, see what it was protecting and what can take it.",
-  },
-  tactic: {
-    title: "Look for their strongest reply",
-    advice:
-      "Before you move, look at every check and capture your opponent would have next.",
-  },
-  missedMaterial: {
-    title: "Look for captures first",
-    advice: "Start each turn with the checks and captures you have.",
-  },
-  weakened: {
-    title: "Look after your king",
-    advice: "Castle early, and think twice before moving the pawns around it.",
-  },
-};
-
 const NUMBERS = ["", "one", "two", "three", "four", "five", "six", "seven"];
-const inWords = (count: number) => NUMBERS[count] ?? String(count);
-
-const times = (count: number) =>
-  count === 1 ? "once" : count === 2 ? "twice" : `${inWords(count)} times`;
-
-const HAPPENED: Record<MistakeTheme, string> = {
-  leftSomething: "You left something to take",
-  tactic: "You allowed a strong reply",
-  missedMaterial: "You missed a chance to win material",
-  weakened: "You weakened your king",
-};
-
-const findLessons = (game: GameToExplain, about: AboutGame): Lesson[] => {
-  const costly = costlyMoves(game, about);
-  const lessons: (Lesson & { weight: number })[] = [];
-
-  for (const theme of Object.keys(LESSONS) as MistakeTheme[]) {
-    const moves = costly.filter((move) => move.theme === theme);
-    if (!moves.length) continue;
-    const { title, advice } = LESSONS[theme];
-    const [worst] = moves;
-    lessons.push({
-      title,
-      text: `${HAPPENED[theme]} ${times(moves.length)}${moves.length > 1 ? ", most of all" : ""} with ${nameMove(game, worst.ply)}. ${advice}`,
-      ply: worst.ply,
-      weight: moves.reduce((sum, { lost }) => sum + lost, 0),
-    });
-  }
-
-  const start = readClocks(about)?.start ?? 0;
-  const rushed = costly.filter(
-    ({ spent, left }) =>
-      spent !== undefined && spent <= QUICK && left! > Math.max(30, start / 5)
-  );
-  if (rushed.length > 1 && rushed.length * 2 >= costly.length) {
-    lessons.push({
-      title: "Slow down when it matters",
-      text: `You played ${inWords(rushed.length)} of your ${inWords(costly.length)} costliest moves in ${inWords(QUICK)} seconds or less, with plenty of time left. The biggest was ${nameMove(game, rushed[0].ply)}.`,
-      ply: rushed[0].ply,
-      weight: rushed.reduce((sum, { lost }) => sum + lost, 0) * 0.8,
-    });
-  }
-  const pressed = costly.filter(
-    ({ left }) => left !== undefined && left < start / 10
-  );
-  if (pressed.length > 1) {
-    lessons.push({
-      title: "Save time for the end",
-      text: `You made ${inWords(pressed.length)} of your ${inWords(costly.length)} costliest moves with less than a tenth of your time left, such as ${nameMove(game, pressed[0].ply)}.`,
-      ply: pressed[0].ply,
-      weight: pressed.reduce((sum, { lost }) => sum + lost, 0),
-    });
-  }
-  return lessons
-    .sort((a, b) => b.weight - a.weight)
-    .slice(0, 2)
-    .map(({ title, text, ply }) => ({ title, text, ply }));
-};
+export const inWords = (count: number) => NUMBERS[count] ?? String(count);
 
 /** Close enough to even that the game was still open. */
 const STILL_OPEN = 45;
@@ -268,7 +181,7 @@ const findHeadline = (
   return { first: "A close game", second: "that turned against you." };
 };
 
-const STANDINGS = {
+export const STANDINGS = {
   winning: "well ahead",
   ahead: "a little ahead",
   level: "level",
@@ -308,6 +221,5 @@ export const summariseGame = (
   return {
     headline: findHeadline(game, about),
     story: story.join(" "),
-    lessons: game.userSide ? findLessons(game, about) : [],
   };
 };

@@ -2,13 +2,7 @@ import { useMemo } from "react";
 import type { GameAnalysis, GameRecord } from "@/core";
 import type { GameSummary, GameToExplain } from "@/lib/explain";
 import { GameStages, GameStory, QualityTable, ScoreCard } from "@/ui";
-import {
-  countQualities,
-  moveLabel,
-  nearSide,
-  otherSide,
-  playerName,
-} from "./describe";
+import { countQualities, nearSide, otherSide, playerName } from "./describe";
 import { stagesOf } from "./stages";
 
 export function OverviewPanel({
@@ -34,15 +28,7 @@ export function OverviewPanel({
   return (
     <div className="flex flex-col gap-20">
       {summary && (
-        <GameStory
-          headline={summary.headline}
-          story={summary.story}
-          lessons={summary.lessons.map(({ ply, ...lesson }) => ({
-            ...lesson,
-            move: moveLabel(game, ply, game.moves[ply - 1]),
-            onOpen: () => onGoTo(ply),
-          }))}
-        />
+        <GameStory headline={summary.headline} story={summary.story} />
       )}
       <div className="grid grid-cols-2 gap-12">
         {[near, far].map((side) => (
