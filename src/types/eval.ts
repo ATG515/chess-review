@@ -63,6 +63,13 @@ export interface EvaluateGameParams {
   setEvaluationProgress?: (value: number) => void;
   playersRatings?: { white?: number; black?: number };
   workersNb?: number;
+  /**
+   * Positions already read, by FEN. New ones are added as they finish, so
+   * passing the same map again carries on instead of starting over. Never mix
+   * presets in one map.
+   */
+  finished?: Map<string, PositionEval>;
+  onPosition?: (done: number, total: number) => void;
 }
 
 export interface SavedEval {

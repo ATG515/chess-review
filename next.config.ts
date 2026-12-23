@@ -2,6 +2,7 @@ import { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  agentRules: false,
   reactCompiler: true,
   images: {
     unoptimized: true,

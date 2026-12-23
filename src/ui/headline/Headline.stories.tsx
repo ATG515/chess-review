@@ -61,3 +61,10 @@ export const OnBlack: Story = {
     ),
   ],
 };
+
+export const Panel: Story = {
+  args: { first: "You left your rook", second: "unguarded.", size: "panel" },
+};
+export const PanelOneLine: Story = {
+  args: { first: "Your only move.", second: undefined, size: "panel" },
+};

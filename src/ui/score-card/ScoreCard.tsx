@@ -28,7 +28,9 @@ export function ScoreCard({
       <span className="type-caption text-secondary">Accuracy</span>
       <span className="flex flex-col gap-2 pt-6 type-body-s text-secondary">
         {rating !== undefined && <span>Rating {rating}</span>}
-        {playedLike !== undefined && <span>Played like {playedLike}</span>}
+        {playedLike !== undefined && (
+          <span>Played like {Math.round(playedLike)}</span>
+        )}
       </span>
     </div>
   );

@@ -256,6 +256,8 @@ export class UciEngine {
     setEvaluationProgress,
     playersRatings,
     workersNb = 1,
+    finished,
+    onPosition,
   }: EvaluateGameParams): Promise<GameEval> {
     this.throwErrorIfNotReady();
     this.isReady = false;
@@ -274,6 +276,7 @@ export class UciEngine {
       positions[index] = positionEval;
       const progress = completed / fens.length;
       setEvaluationProgress?.(99 - Math.exp(-4 * progress) * 99);
+      onPosition?.(completed, fens.length);
     };
 
     await Promise.all(
@@ -308,7 +311,9 @@ export class UciEngine {
           return;
         }
 
-        const result = await this.evaluatePosition(fen, nodes);
+        const result =
+          finished?.get(fen) ?? (await this.evaluatePosition(fen, nodes));
+        finished?.set(fen, result);
         updateEval(i, result);
       })
     );

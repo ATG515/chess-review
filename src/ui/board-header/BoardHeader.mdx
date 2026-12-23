@@ -1,0 +1,57 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./BoardHeader.stories";
+
+<Meta of={Stories} />
+
+# Board header
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.TitleOnly} />
+
+## Purpose
+
+- **Use when:** The title above a board.
+- **Use instead:** Headline on screens without a board.
+
+## Anatomy
+
+- Back button, title, one line of details, and up to two icon buttons.
+
+## States
+
+- Single state.
+
+## Behaviour
+
+- Back goes to where the screen belongs, not to the last page in the browser.
+
+## Content
+
+- Details are separated by a middle dot. Give a shorter version for phones.
+
+## Accessibility
+
+- The title is the page’s H1. The arrow says where it goes.
+
+## Tokens
+
+- **Colour & size:** `text/primary`, `text/secondary`
+- **Text:** Title/L, Caption
+
+## Do and don’t
+
+- **Do:** Keep it to one line each
+- **Don’t:** Put a lime button here
+
+## Code
+
+```tsx
+<BoardHeader
+  title="You vs. sinafatai"
+  subtitle="Rapid · Lost"
+  backLabel="Back to my games"
+  onBack={goBack}
+/>
+```
+
+<Controls />

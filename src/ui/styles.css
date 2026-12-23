@@ -314,6 +314,16 @@
   }
 }
 
+/* Beside a small board the bar drops First and Last. Home and End still work. */
+@utility control-bar {
+  container-type: inline-size;
+}
+@utility control-extra {
+  @container (width < 510px) {
+    display: none;
+  }
+}
+
 /* Board and panel. See BoardLayout, which sets --board-room. */
 @utility board-layout {
   display: grid;

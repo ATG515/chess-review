@@ -1,0 +1,55 @@
+import { expect, it } from "vitest";
+import {
+  type ReviewAction,
+  reviewReducer,
+  START,
+  type Tried,
+} from "./reviewState";
+
+const run = (...actions: ReviewAction[]) =>
+  actions.reduce(reviewReducer, { ...START, ply: 37 });
+
+const tried: Tried = { uci: "h2h3", san: "h3", fen: "", from: "h2", to: "h3" };
+
+it("plays a line to its end, then stops", () => {
+  const open: ReviewAction = { type: "openLine", index: 0 };
+  const tick: ReviewAction = { type: "tick", length: 3 };
+  expect(run(open, tick).mode).toMatchObject({ step: 1, playing: true });
+  expect(run(open, tick, tick, tick).mode).toMatchObject({
+    step: 2,
+    playing: false,
+  });
+  expect(
+    run(open, tick, tick, { type: "playPause", length: 3 }).mode
+  ).toMatchObject({ step: 0, playing: true });
+});
+
+it("stops playing when stepping by hand", () => {
+  const { mode } = run(
+    { type: "openLine", index: 1 },
+    { type: "lineStep", step: 4 }
+  );
+  expect(mode).toMatchObject({ index: 1, step: 4, playing: false });
+});
+
+it("ignores a verdict on a move that was taken back", () => {
+  const verdict = { ...tried, failed: true };
+  expect(
+    run(
+      { type: "try" },
+      { type: "tried", tried },
+      { type: "try" },
+      {
+        type: "tried",
+        tried: verdict,
+      }
+    ).mode
+  ).toEqual({ kind: "try" });
+});
+
+it("goes back to the move it left", () => {
+  expect(run({ type: "try" }, { type: "backToGame" })).toMatchObject({
+    ply: 37,
+    mode: { kind: "game" },
+  });
+});

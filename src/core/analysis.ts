@@ -65,4 +65,6 @@ export interface GameAnalysis {
   moves: AnalysedMove[];
   /** 0 to 100, one decimal. */
   accuracy: Record<Side, number>;
+  /** The rating each side seemed to play at in this one game. A rough guess. */
+  playedLike?: Record<Side, number>;
 }

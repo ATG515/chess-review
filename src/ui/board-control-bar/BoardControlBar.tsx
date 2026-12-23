@@ -37,15 +37,17 @@ export function BoardControlBar({
     <div
       role="toolbar"
       aria-label="Board"
-      className="flex h-56 items-center gap-2 rounded-md bg-surface p-8 shadow-elevation-1"
+      className="control-bar flex h-56 items-center gap-2 rounded-md bg-surface p-8 shadow-elevation-1"
     >
-      <IconButton
-        icon="first"
-        label="First move"
-        shortcut="Home"
-        disabled={atStart}
-        onClick={onFirst}
-      />
+      <span className="control-extra">
+        <IconButton
+          icon="first"
+          label="First move"
+          shortcut="Home"
+          disabled={atStart}
+          onClick={onFirst}
+        />
+      </span>
       <IconButton
         icon="chevron-left"
         label="Previous move"
@@ -55,7 +57,7 @@ export function BoardControlBar({
       />
       <span
         aria-live="polite"
-        className="w-96 text-center type-mono-notation text-primary"
+        className="w-96 shrink-0 text-center whitespace-nowrap type-mono-notation text-primary"
       >
         {position}
       </span>
@@ -66,13 +68,15 @@ export function BoardControlBar({
         disabled={atEnd}
         onClick={onNext}
       />
-      <IconButton
-        icon="last"
-        label="Last move"
-        shortcut="End"
-        disabled={atEnd}
-        onClick={onLast}
-      />
+      <span className="control-extra">
+        <IconButton
+          icon="last"
+          label="Last move"
+          shortcut="End"
+          disabled={atEnd}
+          onClick={onLast}
+        />
+      </span>
       <span className="h-24 w-1 bg-border-default" />
       {onCopy && (
         <IconButton

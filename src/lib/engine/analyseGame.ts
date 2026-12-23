@@ -7,7 +7,7 @@ import type {
   MoveQuality,
 } from "@/core";
 import { MoveClassification } from "@/types/enums";
-import type { GameEval } from "@/types/eval";
+import type { GameEval, PositionEval } from "@/types/eval";
 import { getLineWinPercentage } from "./helpers/winPercentage";
 import type { AnalysisPreset } from "./presets";
 import type { UciEngine } from "./uciEngine";
@@ -76,6 +76,7 @@ export function toGameAnalysis(
     positions,
     moves,
     accuracy: result.accuracy,
+    playedLike: result.estimatedElo,
   };
 }
 
@@ -88,13 +89,39 @@ export async function analyseGame(
     /** 0 to 100. */
     onProgress?: (percent: number) => void;
     workersNb?: number;
+    finished?: Map<string, PositionEval>;
+    onPosition?: (done: number, total: number) => void;
   }
 ): Promise<GameAnalysis> {
   const { onProgress, ...rest } = options;
   const result = await engine.evaluateGame({
     ...replay(game),
     ...rest,
+    playersRatings: { white: game.white.rating, black: game.black.rating },
     setEvaluationProgress: onProgress,
   });
   return toGameAnalysis(game, result);
+}
+
+/**
+ * Reads one move that wasn't played, as if it had been. Uses the full settings,
+ * so it can be compared with the game's own analysis.
+ */
+export async function analyseMove(
+  engine: UciEngine,
+  fen: string,
+  uciMove: string
+): Promise<{ after: AnalysedPosition; quality: MoveQuality }> {
+  const chess = new Chess(fen);
+  chess.move(uciMove);
+  const result = await engine.evaluateGame({
+    fens: [fen, chess.fen()],
+    uciMoves: [uciMove],
+    preset: "standard",
+  });
+  const { positions, moves } = toGameAnalysis(
+    { id: "pgn:try", startFen: fen },
+    result
+  );
+  return { after: positions[1], quality: moves[0].quality };
 }

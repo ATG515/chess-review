@@ -32,7 +32,7 @@ export function Tabs<T extends string>({
       data-full={fullWidth || undefined}
       className="group/tabs flex flex-col gap-24"
     >
-      <div className="scroll-row">
+      <div className={fullWidth ? undefined : "scroll-row"}>
         <Base.List
           ref={track}
           aria-label={label}

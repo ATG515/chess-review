@@ -56,7 +56,11 @@ export function Clock({
           ? "bg-clock-low-bg text-clock-low-text"
           : active
             ? "bg-clock-active-bg text-clock-active-text"
-            : "bg-clock-idle-bg text-clock-idle-text"
+            : cx(
+                "text-clock-idle-text",
+                // Beside a name it sits on the darker page, not on a card.
+                size === "small" ? "bg-surface" : "bg-clock-idle-bg"
+              )
       )}
     >
       <span className={low ? "pulse" : undefined}>

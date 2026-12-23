@@ -51,7 +51,7 @@ export function BoardLayout({
         </div>
         {controls && <div className="pt-12 tablet:pt-24">{controls}</div>}
       </div>
-      <div className="min-w-0">{panel}</div>
+      <div className="relative min-w-0">{panel}</div>
     </div>
   );
 }
