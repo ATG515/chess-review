@@ -245,12 +245,12 @@ function TopLines({
   const perspective = nearSide(game);
   const start = path ? path.moves[path.step - 1].fen : base;
 
-  const note =
+  const playedBy =
     player === "you"
-      ? "You played this"
+      ? "You played this next"
       : player
-        ? "They played this"
-        : "Played";
+        ? "They played this next"
+        : "Played next";
   const toneOf = ({ whiteWinChance }: LineOnBoard) => {
     const chance =
       perspective === "white" ? whiteWinChance : 100 - whiteWinChance;
@@ -273,7 +273,7 @@ function TopLines({
             key={`${start}-${index}`}
             score={line}
             tone={toneOf(line)}
-            note={line.moves[0] === played ? note : undefined}
+            played={line.moves[0] === played ? playedBy : undefined}
             moves={line.sans}
             boards={line.boards}
             orientation={orientation}

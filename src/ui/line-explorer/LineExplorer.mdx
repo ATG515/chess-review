@@ -18,7 +18,7 @@ import * as Stories from "./LineExplorer.stories";
 
 ## Anatomy
 
-- Score, line and idea. A note such as “You played this” is a Tag at the top of the card. Open adds step notes and progress.
+- Score, line and idea. An arrow on `bg/ink` before the score marks the line that the game went on with. Open adds step notes and progress.
 - SAN.
 
 ## States
@@ -39,6 +39,7 @@ import * as Stories from "./LineExplorer.stories";
 
 ## Accessibility
 
+- The arrow has a name, “You played this next”, which is also its label on hover.
 - Disclosure with aria-expanded; playback controls named. The score is read out as “White is ahead by 3.3”.
 - Button with aria-current.
 

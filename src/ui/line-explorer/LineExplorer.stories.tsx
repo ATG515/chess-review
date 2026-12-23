@@ -44,12 +44,21 @@ export const Closed: Story = {};
 export const Open: Story = { args: { open: true } };
 export const LowChance: Story = {
   args: {
-    note: "You played this",
+    played: "You played this next",
     score: { mate: -1 },
     tone: "bad",
     moves: ["Kh1", "Rxf1#"],
     boards: undefined,
     startsAt: { number: 26, black: false },
+  },
+  play: async ({ args, canvas }) => {
+    const sign = canvas.getByRole("img", { name: "You played this next" });
+    await userEvent.hover(sign);
+    await waitFor(() =>
+      expect(document.body).toHaveTextContent("You played this next")
+    );
+    await userEvent.click(sign);
+    await expect(args.onToggle).toHaveBeenCalledOnce();
   },
 };
 export const OpenAndStep: Story = {

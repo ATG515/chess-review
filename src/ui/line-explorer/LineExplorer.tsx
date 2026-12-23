@@ -5,15 +5,18 @@ import { Icon } from "../icon/Icon";
 import { IconButton } from "../icon-button/IconButton";
 import { cx } from "../lib/cx";
 import { type LineBoard, useLinePreview } from "../line-preview/LinePreview";
-import { Tag } from "../tag/Tag";
+import { Tooltip } from "../tooltip/Tooltip";
 
 export interface LineExplorerProps {
   /** From White's side, as everywhere. */
   score: EngineScore;
   /** Whether that score is good news for the player. */
   tone: "good" | "even" | "bad";
-  /** A chip on top, only when there is something to add: "You played this". */
-  note?: string;
+  /**
+   * Set when the game went on with this line. Puts an arrow before the score,
+   * with these words on hover and read aloud: "You played this next".
+   */
+  played?: string;
   /** The moves in standard notation. */
   moves: string[];
   /** The board after each move, for the small one that opens on hover. */
@@ -55,7 +58,7 @@ function numberMoves(
 export function LineExplorer({
   score,
   tone,
-  note,
+  played,
   moves,
   boards,
   orientation,
@@ -85,21 +88,34 @@ export function LineExplorer({
           : "bg-inset px-12 py-12 wash"
       )}
     >
-      {note && (
-        <div className="flex pb-8">
-          <Tag label={note} tone="ink" />
-        </div>
-      )}
       <div className="flex items-start gap-12">
-        <span
-          className={cx(
-            "min-w-52 shrink-0 rounded-sm px-8 py-2 text-center type-title-m",
-            TONE[tone]
+        <div className="flex shrink-0 gap-4">
+          {played && (
+            <Tooltip label={played}>
+              <span
+                role="img"
+                aria-label={played}
+                // Above the button that covers the card, so it does the same.
+                onClick={open ? undefined : onToggle}
+                className={cx(
+                  "relative z-1 flex size-24 items-center justify-center rounded-sm bg-ink text-on-ink",
+                  !open && "cursor-pointer"
+                )}
+              >
+                <Icon name="arrow-right" size={16} />
+              </span>
+            </Tooltip>
           )}
-        >
-          <span aria-hidden>{formatScore(score)}</span>
-          <span className="sr-only">{describeScore(score)}</span>
-        </span>
+          <span
+            className={cx(
+              "min-w-52 shrink-0 rounded-sm px-8 py-2 text-center type-title-m",
+              TONE[tone]
+            )}
+          >
+            <span aria-hidden>{formatScore(score)}</span>
+            <span className="sr-only">{describeScore(score)}</span>
+          </span>
+        </div>
         <div className="min-w-0 flex-1">
           {!open && (
             <p data-line className="pt-2 type-mono-notation text-primary">
