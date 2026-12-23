@@ -12,14 +12,10 @@ export type Ask = <K extends keyof Questions>(
  * The words about each move, written in a worker. Working out one move can take
  * longer than a frame, which would make the pieces stutter while stepping.
  */
-export function useCommentary(
-  game: GameToExplain | undefined,
-  startAt: number
-) {
+export function useCommentary(game: GameToExplain | undefined) {
   const [comments, setComments] = useState<Record<number, MoveComment>>({});
   const worker = useRef<Worker>(undefined);
   const waiting = useRef(new Map<number, (answer: unknown) => void>());
-  const first = useRef(startAt);
 
   useEffect(() => {
     if (!game) return;
@@ -42,7 +38,6 @@ export function useCommentary(
     started.postMessage({
       type: "game",
       game,
-      startAt: first.current,
     } satisfies WorkerRequest);
     return () => {
       started.terminate();

@@ -11,6 +11,11 @@ export interface TabsProps<T extends string> {
   onChange: (value: T) => void;
   /** Spreads the tabs over the full width, for phones and panels. */
   fullWidth?: boolean;
+  /**
+   * Set to false where the arrow keys belong to a board. Each tab is then a stop
+   * for the Tab key, and Enter opens it.
+   */
+  keepArrowKeys?: boolean;
   /** The section for the open tab. */
   children?: ReactNode;
 }
@@ -21,6 +26,7 @@ export function Tabs<T extends string>({
   value,
   onChange,
   fullWidth = false,
+  keepArrowKeys = true,
   children,
 }: TabsProps<T>) {
   const { track, indicator } = useSlidingIndicator<HTMLDivElement>(value);
@@ -36,7 +42,7 @@ export function Tabs<T extends string>({
         <Base.List
           ref={track}
           aria-label={label}
-          activateOnFocus
+          activateOnFocus={keepArrowKeys}
           className="relative inline-flex gap-4 rounded-md bg-inset p-4 group-data-full/tabs:flex"
         >
           <span ref={indicator} aria-hidden className="slide-surface" />
@@ -44,6 +50,7 @@ export function Tabs<T extends string>({
             <Base.Tab
               key={tab.value}
               value={tab.value}
+              {...(!keepArrowKeys && { tabIndex: 0 })}
               data-selected={tab.value === value ? "" : undefined}
               className="group/tab relative hit-area flex h-36 cursor-pointer items-center justify-center gap-8 rounded-sm px-12 type-label-m whitespace-nowrap text-secondary select-none group-data-full/tabs:flex-1 focus-ring transition-colors motion-fast hover:text-primary data-selected:text-primary not-data-selected:wash"
             >

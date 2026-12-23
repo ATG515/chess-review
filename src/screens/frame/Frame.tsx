@@ -9,6 +9,7 @@ import {
 } from "react";
 import { AppShell, type Destination } from "@/ui";
 import { useAccountMenu, useLogOut } from "../account";
+import { useMoveSounds } from "../moveSounds";
 import { SaveProgressPrompt } from "../save-progress";
 
 export interface PageFrame {
@@ -84,6 +85,7 @@ function WithAccount({
   frame: PageFrame;
   children: ReactNode;
 }) {
+  useMoveSounds();
   const { logOut, dialog } = useLogOut();
   const menu = useAccountMenu(logOut);
   return (

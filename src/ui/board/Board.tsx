@@ -9,6 +9,7 @@ import {
 import type { MoveQuality, Side } from "@/core";
 import { ClassificationBadge } from "../classification-badge/ClassificationBadge";
 import { cx } from "../lib/cx";
+import { playMoveSound, soundBetween } from "../lib/moveSound";
 import { Piece, type PieceRole } from "../piece/Piece";
 import { type ArrowKind, BoardArrows } from "./BoardArrows";
 import { BoardSquares } from "./BoardSquares";
@@ -32,7 +33,10 @@ export interface BoardMove {
 }
 
 export interface BoardProps {
-  /** The position. When it changes, the pieces slide to their new squares. */
+  /**
+   * The position. When it changes, the pieces slide to their new squares. With a
+   * `lastMove` it also makes the sound of a move.
+   */
   fen: string;
   /** The side at the bottom. */
   orientation?: Side;
@@ -100,6 +104,14 @@ export function Board({
     setSelected(undefined);
     setPromoting(undefined);
   }
+
+  const heard = useRef(fen);
+  const isMove = Boolean(lastMove);
+  useEffect(() => {
+    if (heard.current === fen) return;
+    if (isMove) playMoveSound(soundBetween(heard.current, fen));
+    heard.current = fen;
+  }, [fen, isMove]);
 
   const isPromoting = Boolean(promoting);
   const announcePromoting = useRef(onPromoting);

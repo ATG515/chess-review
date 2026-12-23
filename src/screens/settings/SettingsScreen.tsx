@@ -15,6 +15,7 @@ import {
 import { useLogOut } from "../account";
 import { gameChecks, removeAccount, useCurrentAccount } from "../game-checks";
 import { useGoogleSignIn, useProgress } from "../save-progress";
+import { useMoveSounds } from "../moveSounds";
 import { SITES } from "../sites";
 
 type Question = { ask: "remove"; account: ChessAccount } | { ask: "delete" };
@@ -25,6 +26,7 @@ export function SettingsScreen() {
   const { accounts } = useCurrentAccount();
   const { logOut, isBusy: isLoggingOut, dialog } = useLogOut();
   const { signIn, loading } = useGoogleSignIn(routes.settings);
+  const sounds = useMoveSounds();
   const [question, setQuestion] = useState<Question>();
   const [isOpen, setIsOpen] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
@@ -153,6 +155,21 @@ export function SettingsScreen() {
           />
         </SettingsSection>
       )}
+
+      <SettingsSection title="Board">
+        <SettingsRow
+          lead={{ icon: "volume" }}
+          title="Move sounds"
+          detail={sounds.isOn ? "On" : "Off"}
+          action={
+            <Button
+              size="small"
+              label={sounds.isOn ? "Turn off" : "Turn on"}
+              onClick={() => sounds.change(!sounds.isOn)}
+            />
+          }
+        />
+      </SettingsSection>
 
       <SettingsSection title="Your data">
         <SettingsRow

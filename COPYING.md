@@ -33,7 +33,7 @@ public/piece/celtic | [Maurizio Monge](https://github.com/maurimo/chess-art) | [
 public/piece/kiwen-suwi | [neverRare](https://github.com/neverRare) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 public/piece/mpchess | [Maxime Chupin](https://github.com/chupinmaxime) | [GPL3v3+](https://www.gnu.org/licenses/quick-guide-gplv3.en.html)
 public/piece/firi | [James Faure](https://github.com/jfaure/Firi-pieceset) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
-public/sounds | [Lichess](https://github.com/lichess-org/lila) | [GNU AGPL v3](https://github.com/lichess-org/lila?tab=License-2-ov-file)
+public/sounds | [Lichess](https://github.com/lichess-org/lila) | Listed there as non-free. Only the old screens in `/classic` use them. Remove both before launch.
 public/engines/stockfish-19.0.2 | [Stockfish.js](https://github.com/nmrugg/stockfish.js) by Nathan Rugg and Chess.com, from [Stockfish](https://github.com/official-stockfish/Stockfish) | [GPLv3](https://www.gnu.org/licenses/gpl-3.0.txt)
 
 ## Logo

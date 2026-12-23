@@ -47,6 +47,14 @@ it("ignores a verdict on a move that was taken back", () => {
   ).toEqual({ kind: "try" });
 });
 
+it("opens at the start, and shows the analysis once you step", () => {
+  expect(START).toMatchObject({ ply: 0, tab: "overview" });
+  expect(reviewReducer(START, { type: "goTo", ply: 1 })).toMatchObject({
+    ply: 1,
+    tab: "analysis",
+  });
+});
+
 it("goes back to the move it left", () => {
   expect(run({ type: "try" }, { type: "backToGame" })).toMatchObject({
     ply: 37,

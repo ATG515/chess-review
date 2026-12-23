@@ -57,7 +57,12 @@ export function reviewReducer(
   const { mode } = state;
   switch (action.type) {
     case "goTo":
-      return { ...state, ply: action.ply, mode: { kind: "game" } };
+      // The overview is about the whole game. Looking at a move is not.
+      return {
+        ply: action.ply,
+        mode: { kind: "game" },
+        tab: "analysis",
+      };
     case "tab":
       return { ...state, tab: action.tab };
     case "openLine":

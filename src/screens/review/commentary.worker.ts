@@ -7,7 +7,7 @@ import {
 } from "./commentary";
 
 export type WorkerRequest =
-  | { type: "game"; game: GameToExplain; startAt: number }
+  | { type: "game"; game: GameToExplain }
   | {
       type: "ask";
       id: number;
@@ -28,10 +28,8 @@ let game: GameToExplain;
 
 const pause = () => new Promise((resolve) => setTimeout(resolve));
 
-async function commentOnGame(startAt: number) {
+async function commentOnGame() {
   const plies = game.analysis.moves.map(({ ply }) => ply);
-  // Nearest to where the player is looking first.
-  plies.sort((a, b) => Math.abs(a - startAt) - Math.abs(b - startAt));
   let batch: [number, MoveComment][] = [];
   let sentAt = 0;
   for (const ply of plies) {
@@ -50,7 +48,7 @@ async function commentOnGame(startAt: number) {
 self.onmessage = ({ data }: MessageEvent<WorkerRequest>) => {
   if (data.type === "game") {
     game = data.game;
-    void commentOnGame(data.startAt);
+    void commentOnGame();
     return;
   }
   const answer = (

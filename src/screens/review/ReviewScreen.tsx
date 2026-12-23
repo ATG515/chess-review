@@ -33,6 +33,7 @@ import {
   Skeleton,
   Tabs,
 } from "@/ui";
+import { useBoardKeys } from "../useBoardKeys";
 import { AnalysisPanel } from "./AnalysisPanel";
 import { copyBoardImage } from "./boardImage";
 import {
@@ -41,7 +42,6 @@ import {
   momentsOf,
   moveNumber,
   nearSide,
-  nextKeyMoment,
   notable,
   otherSide,
   playerName,
@@ -53,7 +53,6 @@ import { reviewReducer, START } from "./reviewState";
 import { type Review, useGameAnalysis, useMoveJudge } from "./useGameAnalysis";
 import { useAnswer, useCommentary } from "./useCommentary";
 import { boardFor } from "./boardFor";
-import { useReviewKeys } from "./useReviewKeys";
 
 /** How long each move of a line stays on the board while it plays. */
 const LINE_PACE = 1500;
@@ -103,11 +102,7 @@ function OpenReview({
   const analysis = review.phase === "ready" ? review.analysis : undefined;
   const near = nearSide(game);
 
-  const [state, dispatch] = useReducer(reviewReducer, {
-    ...START,
-    // An analysed game opens on the move that mattered most.
-    ply: analysis ? turningPoint(game, analysis) : 0,
-  });
+  const [state, dispatch] = useReducer(reviewReducer, START);
   const [orientation, setOrientation] = useState(near);
   const { ply, mode } = state;
 
@@ -116,10 +111,7 @@ function OpenReview({
     () => analysis && { fens, uciMoves, userSide: game.userSide, analysis },
     [analysis, fens, uciMoves, game]
   );
-  const { comments, ask } = useCommentary(
-    toExplain,
-    analysis ? turningPoint(game, analysis) : 0
-  );
+  const { comments, ask } = useCommentary(toExplain);
   const comment = comments[ply];
   const lineComment = useAnswer(
     ask,
@@ -145,14 +137,6 @@ function OpenReview({
     [game, analysis, comment, lineComment, state, fens, uciMoves]
   );
   const { position, score, whiteWinChance, ...onBoard } = board;
-
-  // Goes there by itself once, if the player hasn't started looking around.
-  const [wasReady, setWasReady] = useState(Boolean(analysis));
-  if (analysis && !wasReady) {
-    setWasReady(true);
-    if (ply === 0)
-      dispatch({ type: "goTo", ply: turningPoint(game, analysis) });
-  }
 
   // The words may arrive a moment after the pieces, never the other way round.
   const shown = useDeferredValue(state);
@@ -237,7 +221,7 @@ function OpenReview({
         })
     );
 
-  useReviewKeys({
+  useBoardKeys({
     ArrowLeft: steps.onPrevious,
     ArrowRight: steps.onNext,
     Home: steps.onFirst,
@@ -404,6 +388,7 @@ function OpenReview({
               <Tabs
                 label="Review"
                 fullWidth
+                keepArrowKeys={false}
                 tabs={[
                   { value: "overview", label: "Overview" },
                   { value: "analysis", label: "Analysis" },
@@ -456,24 +441,6 @@ function legalMovesOf(fen: string) {
     moves.set(from, [...(moves.get(from) ?? []), to]);
   }
   return moves;
-}
-
-/** The player's costliest move, or the end if nothing went wrong. */
-function turningPoint(game: GameRecord, analysis: GameAnalysis): number {
-  const costly = analysis.moves
-    .filter(
-      ({ side, quality }) =>
-        isMistake(quality) && (game.userSide === null || side === game.userSide)
-    )
-    .sort(
-      (a, b) =>
-        b.winChanceBefore -
-        b.winChanceAfter -
-        (a.winChanceBefore - a.winChanceAfter)
-    );
-  return (
-    costly[0]?.ply ?? nextKeyMoment(game, analysis, 0) ?? game.moves.length
-  );
 }
 
 function Graph({

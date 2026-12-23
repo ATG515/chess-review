@@ -11,6 +11,7 @@ import {
 import { usePlaySession } from "@/lib/play/react";
 import { progress } from "@/lib/progress";
 import { useFrame } from "@/screens/frame";
+import { useBoardKeys } from "@/screens/useBoardKeys";
 import {
   Board,
   BoardLayout,
@@ -139,19 +140,15 @@ export function PlayScreen() {
     return () => events.off("routeChangeComplete", onArrive);
   }, [events, session]);
 
-  useEffect(() => {
-    if (settingUp) return;
-    const onKey = (event: KeyboardEvent) => {
-      if (event.ctrlKey || event.metaKey || event.altKey) return;
-      if (event.key.toLowerCase() === "f") flip();
-      // The board and the move list use the arrow keys themselves.
-      if (event.target !== document.body) return;
-      if (event.key === "ArrowLeft") step(ply - 1);
-      if (event.key === "ArrowRight") step(ply + 1);
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  });
+  useBoardKeys(
+    settingUp
+      ? {}
+      : {
+          ArrowLeft: () => step(ply - 1),
+          ArrowRight: () => step(ply + 1),
+          f: flip,
+        }
+  );
 
   // The board gets the room while a game is open.
   useFrame({ collapsed: !settingUp, tabBar: settingUp });

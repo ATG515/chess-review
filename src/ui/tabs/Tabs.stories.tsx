@@ -45,6 +45,29 @@ export const Default: Story = {
   },
 };
 
+/** Next to a board, where the arrow keys step through the moves. */
+export const BesideABoard: Story = {
+  args: {
+    label: "Review",
+    fullWidth: true,
+    keepArrowKeys: false,
+    value: "overview",
+    tabs: [
+      { value: "overview", label: "Overview" },
+      { value: "analysis", label: "Analysis" },
+    ],
+  },
+  play: async ({ canvas }) => {
+    const overview = canvas.getByRole("tab", { name: "Overview" });
+    const analysis = canvas.getByRole("tab", { name: "Analysis" });
+    await userEvent.click(overview);
+    await userEvent.tab();
+    await expect(analysis).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(analysis).toHaveAttribute("aria-selected", "true");
+  },
+};
+
 export const FullWidth: Story = {
   args: {
     label: "Review",

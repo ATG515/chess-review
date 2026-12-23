@@ -94,3 +94,4 @@ export { LevelPicker } from "./level-picker/LevelPicker";
 export { PlayActions } from "./play-actions/PlayActions";
 export { SidePicker, type SideChoice } from "./side-picker/SidePicker";
 export { UnfinishedGame } from "./unfinished-game/UnfinishedGame";
+export { setMoveSounds } from "./lib/moveSound";
