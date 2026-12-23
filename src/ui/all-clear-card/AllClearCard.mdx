@@ -1,0 +1,65 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./AllClearCard.stories";
+
+<Meta of={Stories} />
+
+# All clear card
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.ManyGames} />
+<Canvas of={Stories.NothingToShow} />
+<Canvas of={Stories.NoWayOn} />
+
+## Purpose
+
+- **Use when:** The black card has no mistake to show for what is open.
+- **Use instead:** Mistake card when there is one. Empty state on light surfaces.
+
+## Anatomy
+
+- Black card: what is open and how much it holds, a lime check, the position, a headline, one line, and up to two buttons.
+
+## States
+
+- Good news: with the check · Nothing to show: without it · No position: no board · No next step: no buttons
+
+## Behaviour
+
+- The first button opens the nearest place that has something to practise.
+- It has the same layout as the mistake card, so nothing jumps when one takes the other’s place.
+
+## Content
+
+- Say what went well in the headline. The line below adds something new, and never repeats it.
+- Don’t call it good news when a better move is just not known.
+
+## Accessibility
+
+- The headline is read aloud when it changes. The board and the check are hidden from screen readers.
+
+## Tokens
+
+- **Colour & size:** `bg/ink`, `bg/signal`, `text/on-ink`, `text/on-ink-muted`, `text/accent`, `radius/2xl`
+- **Text:** Title/M, Heading/H3, Accent/Quote, Body/S
+
+## Do and don’t
+
+- **Do:** Show the player’s own position
+- **Don’t:** Leave the card black with one line of text
+- **Don’t:** Use two black cards on one screen
+
+## Code
+
+```tsx
+<AllClearCard
+  title="2 Nf3"
+  note="1 game"
+  isGood
+  board={{ fen, side: "black" }}
+  headline={{ first: "You were ahead", second: "after move 10." }}
+  text="A good start. Play it again when you can."
+  next={{ label: "See bad starts", onSelect: open }}
+/>
+```
+
+<Controls />

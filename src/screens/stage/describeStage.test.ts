@@ -144,6 +144,25 @@ describe("describeStage", () => {
 });
 
 describe("describeSet", () => {
+  it("offers other blunders when no better move is known", () => {
+    const { mistake, empty } = describeStage(
+      {
+        ...middlegame,
+        items: middlegame.items.map((item) =>
+          item.group === "level" ? { ...item, move: undefined } : item
+        ),
+      } as StageDetails,
+      { group: "level" }
+    );
+    expect(mistake).toBeUndefined();
+    expect(empty).toMatchObject({
+      note: "1 blunder",
+      isGood: false,
+      headline: { first: "Nothing to practise", second: "from here." },
+      next: { label: "See other blunders", choice: { group: "better" } },
+    });
+  });
+
   it("names what is being practised", () => {
     expect(describeSet(middlegame, { group: "level" })).toBe("It was level");
     expect(describeSet(middlegame, { task: "moved-into-attack" })).toBe(

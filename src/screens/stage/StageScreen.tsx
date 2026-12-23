@@ -8,6 +8,7 @@ import {
   Icon,
   IconButton,
   Menu,
+  AllClearCard,
   MistakeCard,
   OpeningChart,
   StageChart,
@@ -27,6 +28,7 @@ export function StageScreen({ details, solved }: StageScreenProps) {
   const [choice, setChoice] = useState<StageChoice>({});
   const view = describeStage(details, choice, solved);
   const { headline, filters, chart, openings, mistake, tasks } = view;
+  const { next } = view.empty;
 
   return (
     <div className="flex flex-col gap-16 desktop:gap-32">
@@ -74,9 +76,15 @@ export function StageScreen({ details, solved }: StageScreenProps) {
               onNext={() => setChoice({ ...choice, move: view.next })}
             />
           ) : (
-            <div className="grid min-h-128 place-items-center rounded-2xl bg-ink p-24 text-center text-on-ink">
-              <p className="type-title-m">{view.empty}</p>
-            </div>
+            <AllClearCard
+              {...view.empty}
+              next={
+                next && {
+                  label: next.label,
+                  onSelect: () => setChoice(next.choice),
+                }
+              }
+            />
           )}
         </div>
       )}
