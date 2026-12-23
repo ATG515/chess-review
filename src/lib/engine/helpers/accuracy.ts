@@ -7,15 +7,26 @@ import {
 import { Accuracy, PositionEval } from "@/types/eval";
 import { getPositionWinPercentage } from "./winPercentage";
 
-export const computeAccuracy = (positions: PositionEval[]): Accuracy => {
+export const computeAccuracy = (
+  positions: PositionEval[],
+  blackStarts = false
+): Accuracy => {
   const positionsWinPercentage = positions.map(getPositionWinPercentage);
 
   const weights = getAccuracyWeights(positionsWinPercentage);
 
-  const movesAccuracy = getMovesAccuracy(positionsWinPercentage);
+  const movesAccuracy = getMovesAccuracy(positionsWinPercentage, blackStarts);
 
-  const whiteAccuracy = getPlayerAccuracy(movesAccuracy, weights, "white");
-  const blackAccuracy = getPlayerAccuracy(movesAccuracy, weights, "black");
+  const whiteAccuracy = getPlayerAccuracy(
+    movesAccuracy,
+    weights,
+    blackStarts ? 1 : 0
+  );
+  const blackAccuracy = getPlayerAccuracy(
+    movesAccuracy,
+    weights,
+    blackStarts ? 0 : 1
+  );
 
   return {
     white: whiteAccuracy,
@@ -26,12 +37,14 @@ export const computeAccuracy = (positions: PositionEval[]): Accuracy => {
 const getPlayerAccuracy = (
   movesAccuracy: number[],
   weights: number[],
-  player: "white" | "black"
+  /** 0 for the side that moved first, 1 for the other. */
+  remainder: 0 | 1
 ): number => {
-  const remainder = player === "white" ? 0 : 1;
   const playerAccuracies = movesAccuracy.filter(
     (_, index) => index % 2 === remainder
   );
+  // A side that never moved made no mistakes.
+  if (!playerAccuracies.length) return 100;
   const playerWeights = weights.filter((_, index) => index % 2 === remainder);
 
   const weightedMean = getWeightedMean(playerAccuracies, playerWeights);
@@ -77,10 +90,13 @@ const getAccuracyWeights = (movesWinPercentage: number[]): number[] => {
   return weights;
 };
 
-const getMovesAccuracy = (movesWinPercentage: number[]): number[] =>
+const getMovesAccuracy = (
+  movesWinPercentage: number[],
+  blackStarts: boolean
+): number[] =>
   movesWinPercentage.slice(1).map((winPercent, index) => {
     const lastWinPercent = movesWinPercentage[index];
-    const isWhiteMove = index % 2 === 0;
+    const isWhiteMove = (index % 2 === 0) !== blackStarts;
     const winDiff = isWhiteMove
       ? Math.max(0, lastWinPercent - winPercent)
       : Math.max(0, winPercent - lastWinPercent);

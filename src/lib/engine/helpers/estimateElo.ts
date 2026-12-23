@@ -4,13 +4,15 @@ import { EstimatedElo, PositionEval } from "@/types/eval";
 export const computeEstimatedElo = (
   positions: PositionEval[],
   whiteElo?: number,
-  blackElo?: number
+  blackElo?: number,
+  blackStarts = false
 ): EstimatedElo | undefined => {
-  if (positions.length < 2) {
+  // Both sides need a move.
+  if (positions.length < 3) {
     return undefined;
   }
 
-  const { whiteCpl, blackCpl } = getPlayersAverageCpl(positions);
+  const { whiteCpl, blackCpl } = getPlayersAverageCpl(positions, blackStarts);
 
   const whiteEstimatedElo = getEloFromRatingAndCpl(
     whiteCpl,
@@ -39,7 +41,8 @@ const getPositionCp = (position: PositionEval): number => {
 };
 
 const getPlayersAverageCpl = (
-  positions: PositionEval[]
+  positions: PositionEval[],
+  blackStarts: boolean
 ): { whiteCpl: number; blackCpl: number } => {
   let previousCp = getPositionCp(positions[0]);
 
@@ -47,7 +50,7 @@ const getPlayersAverageCpl = (
     (acc, position, index) => {
       const cp = getPositionCp(position);
 
-      if (index % 2 === 0) {
+      if ((index % 2 === 0) !== blackStarts) {
         acc.whiteCpl += cp > previousCp ? 0 : Math.min(previousCp - cp, 1000);
       } else {
         acc.blackCpl += cp < previousCp ? 0 : Math.min(cp - previousCp, 1000);
@@ -59,9 +62,11 @@ const getPlayersAverageCpl = (
     { whiteCpl: 0, blackCpl: 0 }
   );
 
+  const first = Math.ceil((positions.length - 1) / 2);
+  const second = Math.floor((positions.length - 1) / 2);
   return {
-    whiteCpl: whiteCpl / Math.ceil((positions.length - 1) / 2),
-    blackCpl: blackCpl / Math.floor((positions.length - 1) / 2),
+    whiteCpl: whiteCpl / (blackStarts ? second : first),
+    blackCpl: blackCpl / (blackStarts ? first : second),
   };
 };
 
