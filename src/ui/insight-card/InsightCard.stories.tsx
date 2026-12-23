@@ -67,7 +67,7 @@ export const Default: Story = {
   },
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("link", { name: "See all 20 missed chances" })
+      canvas.getByRole("link", { name: /See all 20 missed chances/ })
     ).toHaveAttribute("href", "/home/habits/missed-chances");
     const better = () => canvas.getByText("Better was").nextSibling;
     const link = () => canvas.getByRole("link", { name: "See the move" });

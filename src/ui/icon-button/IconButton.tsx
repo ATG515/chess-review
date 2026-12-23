@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { MouseEventHandler, Ref } from "react";
 import { Icon, type IconName } from "../icon/Icon";
 import { cx } from "../lib/cx";
@@ -13,8 +12,6 @@ export interface IconButtonProps {
   variant?: "primary" | "ink" | "secondary" | "ghost";
   size?: "large" | "medium" | "small";
   disabled?: boolean;
-  /** Makes it a link to another page. */
-  href?: string;
   onClick?: MouseEventHandler<HTMLButtonElement>;
   ref?: Ref<HTMLButtonElement>;
 }
@@ -39,27 +36,9 @@ export function IconButton({
   variant = "ghost",
   size = "medium",
   disabled = false,
-  href,
   onClick,
   ref,
 }: IconButtonProps) {
-  const className = cx(
-    "relative hit-area grid shrink-0 place-items-center rounded-md focus-ring transition-colors motion-fast",
-    SIZE[size],
-    disabled ? "cursor-default text-disabled" : "cursor-pointer",
-    disabled ? variant !== "ghost" && "bg-disabled" : VARIANT[variant]
-  );
-  const content = <Icon name={icon} size={size === "small" ? 16 : 20} />;
-
-  if (href && !disabled) {
-    return (
-      <Tooltip label={label}>
-        <Link href={href} aria-label={label} className={className}>
-          {content}
-        </Link>
-      </Tooltip>
-    );
-  }
   return (
     <Tooltip label={label} shortcut={shortcut}>
       <button
@@ -71,9 +50,14 @@ export function IconButton({
         // of a game when "Next move" turns off.
         aria-disabled={disabled || undefined}
         onClick={disabled ? undefined : onClick}
-        className={className}
+        className={cx(
+          "relative hit-area grid shrink-0 place-items-center rounded-md focus-ring transition-colors motion-fast",
+          SIZE[size],
+          disabled ? "cursor-default text-disabled" : "cursor-pointer",
+          disabled ? variant !== "ghost" && "bg-disabled" : VARIANT[variant]
+        )}
       >
-        {content}
+        <Icon name={icon} size={size === "small" ? 16 : 20} />
       </button>
     </Tooltip>
   );
