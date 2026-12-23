@@ -1,13 +1,15 @@
 import type { LevelId, SideChoice } from "@/lib/play";
-import { LEVELS } from "@/lib/play";
+import { LEVELS, TIME_CONTROLS } from "@/lib/play";
 import {
   Button,
   LevelPicker,
   SegmentedControl,
   SidePicker,
   TextField,
+  TimePicker,
   UnfinishedGame,
 } from "@/ui";
+import type { TimeChoice } from "./usePlaySettings";
 
 export type StartFrom = "start" | "own";
 
@@ -16,6 +18,8 @@ export interface SetUpProps {
   onLevel: (level: LevelId) => void;
   side: SideChoice;
   onSide: (side: SideChoice) => void;
+  time: TimeChoice;
+  onTime: (time: TimeChoice) => void;
   startFrom: StartFrom;
   onStartFrom: (from: StartFrom) => void;
   position: string;
@@ -23,7 +27,7 @@ export interface SetUpProps {
   onPositionLeft: () => void;
   /** Set once it is time to say so, not while typing. */
   positionError?: string;
-  /** "Computer 1040, move 12" */
+  /** "Computer 1040, move 12, 4:32 left" */
   unfinished?: string;
   onResume: () => void;
   onStart: () => void;
@@ -48,6 +52,11 @@ export function SetUp(props: SetUpProps) {
         onChange={(id) => props.onLevel(id as LevelId)}
       />
       <SidePicker value={props.side} onChange={props.onSide} />
+      <TimePicker
+        times={TIME_CONTROLS}
+        value={props.time}
+        onChange={props.onTime}
+      />
       <div className="flex flex-col gap-stack-gap">
         <span className="type-label-m text-primary">Start from</span>
         <SegmentedControl

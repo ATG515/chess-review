@@ -15,6 +15,7 @@ import {
 import { getLegalMoves } from "./legalMoves";
 import { getLevel } from "./levels";
 import type { PlayStorage } from "./storage";
+import { getTimeControl } from "./timeControls";
 import type {
   ComputerGame,
   LevelId,
@@ -28,10 +29,23 @@ export type PlayPhase =
   /** Choosing a level and a side. */
   "setup" | "playerTurn" | "computerTurn" | "over";
 
+/** The player's clock. The same object until it starts or stops. */
+export interface ClockState {
+  /** What was left when it last started or stopped. */
+  leftMs: number;
+  /** When it started, as Date.now() gives it. Unset while it stands still. */
+  runningSince?: number;
+}
+
 export interface PlayState {
   phase: PlayPhase;
   /** The game that "Resume" opens. Only set during "setup". */
-  unfinished?: { level: LevelId; moveNumber: number };
+  unfinished?: {
+    level: LevelId;
+    moveNumber: number;
+    /** On the player's clock, if the game has one. */
+    secondsLeft?: number;
+  };
   gameId?: GameId;
   settings?: PlaySettings;
   userSide: Side;
@@ -41,6 +55,8 @@ export interface PlayState {
   /** Where each of the player's pieces can go. Empty unless it's their turn. */
   legalMoves: ReadonlyMap<Square, Square[]>;
   canUndo: boolean;
+  /** Unset in a game without a time control. */
+  clock?: ClockState;
   outcome?: Outcome;
   /** The engine stopped answering. "retry" asks it again. */
   computerFailed: boolean;
@@ -94,6 +110,8 @@ export class PlaySession {
   private computerFailed = false;
   private saved: PlayState["saved"] = "no";
   private thinking?: AbortController;
+  private clock?: ClockState;
+  private timeUp?: ReturnType<typeof setTimeout>;
   /** The unfinished game, already replayed, so that resuming it is instant. */
   private waiting?: ReplayedGame;
   private readonly listeners = new Set<() => void>();
@@ -141,6 +159,8 @@ export class PlaySession {
   /** Back to set-up. A game that isn't over waits there to be resumed. */
   public leave(): void {
     this.stopThinking();
+    this.saveClock();
+    this.stopClock();
     this.game = undefined;
     this.showSetup();
   }
@@ -157,6 +177,11 @@ export class PlaySession {
     promotion?: PromotionPiece
   ): MoveResult {
     if (this.state.phase !== "playerTurn") return "illegal";
+    // The page can be too busy to notice the time on the dot.
+    if (this.clock && timeLeft(this.clock) <= 0) {
+      this.runOutOfTime();
+      return "illegal";
+    }
     if (!this.state.legalMoves.get(from)?.includes(to)) return "illegal";
 
     const isPromotion = this.chess.get(from)?.type === "p" && /[18]$/.test(to);
@@ -195,6 +220,15 @@ export class PlaySession {
     else if (this.saved === "failed") void this.finishGame();
   }
 
+  /** Stores the time left mid-turn. Call it when the page may be closed. */
+  public saveClock(): void {
+    if (!this.game?.clock || !this.clock?.runningSince) return;
+    this.options.storage.saveCurrent({
+      ...this.game,
+      clock: { ...this.game.clock, leftMs: timeLeft(this.clock) },
+    });
+  }
+
   private showSetup(): void {
     const { storage } = this.options;
     const stored = storage.loadCurrent();
@@ -206,14 +240,19 @@ export class PlaySession {
       unfinished: this.waiting && {
         level: this.waiting.game.settings.level,
         moveNumber: this.waiting.chess.moveNumber(),
+        ...(this.waiting.game.clock && {
+          secondsLeft: this.waiting.game.clock.leftMs / 1000,
+        }),
       },
     });
   }
 
   private begin({ game, chess, moves }: ReplayedGame): void {
     this.stopThinking();
+    this.stopClock();
     this.waiting = undefined;
     this.game = game;
+    this.clock = game.clock && { leftMs: game.clock.leftMs };
     this.chess = chess;
     this.moves = moves;
     this.computerFailed = false;
@@ -225,9 +264,13 @@ export class PlaySession {
 
   private play(uci: string): void {
     if (!this.game) return;
-    const move = this.chess.move(fromUci(uci));
-    this.moves = [...this.moves, describeMove(move, this.game.userSide)];
-    this.updateGame({ moves: [...this.game.moves, move.lan] });
+    const move = describeMove(
+      this.chess.move(fromUci(uci)),
+      this.game.userSide
+    );
+    this.moves = [...this.moves, move];
+    if (move.by === "player") this.pressClock();
+    this.updateGame({ moves: [...this.game.moves, move.uci] });
     this.continueGame();
   }
 
@@ -263,6 +306,48 @@ export class PlaySession {
       this.computerFailed = true;
       this.refresh();
     }
+  }
+
+  /** Only ever runs on the player's turn. */
+  private startClock(): void {
+    if (!this.clock || this.clock.runningSince) return;
+    const { leftMs } = this.clock;
+    this.clock = { leftMs, runningSince: Date.now() };
+    this.timeUp = setTimeout(() => this.runOutOfTime(), leftMs);
+  }
+
+  private stopClock(): void {
+    clearTimeout(this.timeUp);
+    if (!this.game?.clock || !this.clock?.runningSince) return;
+    const leftMs = timeLeft(this.clock);
+    this.clock = { leftMs };
+    this.game = { ...this.game, clock: { ...this.game.clock, leftMs } };
+  }
+
+  /** The player has moved: the clock stops and any extra time is added. */
+  private pressClock(): void {
+    this.stopClock();
+    if (!this.game?.clock || !this.game.settings.timeControl) return;
+    const { leftMs, paidUpTo } = this.game.clock;
+    if (this.moves.length <= paidUpTo) return;
+    const { increment } = getTimeControl(this.game.settings.timeControl);
+    const clock = {
+      leftMs: leftMs + increment * 1000,
+      paidUpTo: this.moves.length,
+    };
+    this.clock = { leftMs: clock.leftMs };
+    this.game = { ...this.game, clock };
+  }
+
+  private runOutOfTime(): void {
+    if (!this.game?.clock) return;
+    clearTimeout(this.timeUp);
+    this.clock = { leftMs: 0 };
+    this.updateGame({
+      timedOut: true,
+      clock: { ...this.game.clock, leftMs: 0 },
+    });
+    this.continueGame();
   }
 
   private stopThinking(): void {
@@ -347,6 +432,8 @@ export class PlaySession {
       : getSideToMove(this.chess) === userSide
         ? "playerTurn"
         : "computerTurn";
+    if (phase === "playerTurn") this.startClock();
+    else this.stopClock();
 
     this.setState({
       phase,
@@ -357,6 +444,7 @@ export class PlaySession {
       moves: this.moves,
       legalMoves: phase === "playerTurn" ? getLegalMoves(this.chess) : NO_MOVES,
       canUndo: phase === "playerTurn" && getUndoCount(this.moves) > 0,
+      clock: this.clock,
       outcome,
       computerFailed: this.computerFailed,
       saved: this.saved,
@@ -369,6 +457,9 @@ export class PlaySession {
   }
 }
 
+const timeLeft = ({ leftMs, runningSince }: ClockState): number =>
+  runningSince ? Math.max(0, leftMs - (Date.now() - runningSince)) : leftMs;
+
 const wait = (ms: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, ms));
 
@@ -376,6 +467,7 @@ const wait = (ms: number) =>
 const tryReplay = (game: ComputerGame): ReplayedGame | undefined => {
   try {
     getLevel(game.settings.level);
+    if (game.settings.timeControl) getTimeControl(game.settings.timeControl);
     return { game, ...replayGame(game) };
   } catch {
     return undefined;

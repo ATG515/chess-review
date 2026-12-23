@@ -7,7 +7,7 @@ export interface Player {
   rating?: number;
 }
 
-/** Slow games first: a game against the computer has no clock. */
+/** Slow games first: most games against the computer have no clock. */
 const NEAREST: TimeClass[] = ["rapid", "blitz", "daily", "bullet", "classical"];
 
 /** The linked chess account's name and rating, once they have been read. */

@@ -442,3 +442,133 @@ describe("an engine that stops answering", () => {
     expect(sans()).toEqual(["e4", "e5"]);
   });
 });
+
+describe("a time control", () => {
+  const TIMED: PlaySettings = { ...WHITE, timeControl: "180+2" };
+  const pass = (ms: number) => vi.advanceTimersByTimeAsync(ms);
+
+  it("runs only on the player's turn and adds time for each move", async () => {
+    const { session, move } = setUp(["c7c5"]);
+    session.start(TIMED);
+    expect(session.getState().clock).toMatchObject({ leftMs: 180_000 });
+    expect(session.getState().clock?.runningSince).toBeDefined();
+
+    await pass(10_000);
+    move("e2e4");
+    expect(session.getState().clock).toEqual({ leftMs: 172_000 });
+
+    await pass(500);
+    expect(session.getState().phase).toBe("playerTurn");
+    expect(session.getState().clock).toEqual({
+      leftMs: 172_000,
+      runningSince: Date.now(),
+    });
+  });
+
+  it("doesn't run while the computer thinks", async () => {
+    const { session, move } = setUp();
+    session.start(TIMED);
+    move("e2e4");
+    await pass(1_000_000);
+    expect(session.getState().phase).toBe("computerTurn");
+    expect(session.getState().clock).toEqual({ leftMs: 182_000 });
+  });
+
+  it("loses the game when it runs out", async () => {
+    const { session, move, reply, saveGames } = setUp(["c7c5"]);
+    session.start(TIMED);
+    move("e2e4");
+    await reply();
+    await pass(181_999);
+    expect(session.getState().phase).toBe("playerTurn");
+    await pass(1);
+
+    expect(session.getState()).toMatchObject({
+      phase: "over",
+      outcome: { result: "loss", ending: "time" },
+      clock: { leftMs: 0 },
+      saved: "yes",
+    });
+    expect(vi.mocked(saveGames).mock.calls[0][0][0]).toMatchObject({
+      winner: "black",
+      ending: "time",
+      timeControl: "180+2",
+      timeClass: "blitz",
+    });
+  });
+
+  it("refuses a move that comes too late", () => {
+    const { session, move } = setUp();
+    session.start(TIMED);
+    // The time passes without the timer getting a turn.
+    vi.setSystemTime(Date.now() + 180_000);
+    expect(move("e2e4")).toBe("illegal");
+    expect(session.getState().outcome).toEqual({
+      result: "loss",
+      ending: "time",
+    });
+  });
+
+  it("gains nothing from taking moves back", async () => {
+    const { session, move, reply } = setUp(["c7c5", "c7c5"]);
+    session.start(TIMED);
+    move("e2e4");
+    await reply();
+    await pass(5_000);
+    session.undo();
+    await pass(1_000);
+    move("d2d4");
+    expect(session.getState().clock).toEqual({ leftMs: 176_000 });
+  });
+
+  it("waits with an unfinished game", async () => {
+    const { session, memory } = setUp();
+    session.start(TIMED);
+    await pass(30_000);
+    session.leave();
+    expect(session.getState().unfinished?.secondsLeft).toBe(150);
+
+    await pass(1_000_000);
+    const later = setUp([], { memory }).session;
+    later.resume();
+    expect(later.getState()).toMatchObject({
+      phase: "playerTurn",
+      clock: { leftMs: 150_000 },
+    });
+  });
+
+  it("is kept when the page is closed in the middle of a turn", async () => {
+    const { session, memory } = setUp();
+    session.start(TIMED);
+    await pass(30_000);
+    session.saveClock();
+    expect(
+      setUp([], { memory }).session.getState().unfinished?.secondsLeft
+    ).toBe(150);
+    // The page stayed open after all.
+    await pass(10_000);
+    session.leave();
+    expect(session.getState().unfinished?.secondsLeft).toBe(140);
+  });
+
+  it("stops with the game, and starts afresh with the next", async () => {
+    const { session } = setUp();
+    session.start(TIMED);
+    await pass(30_000);
+    session.resign();
+    expect(session.getState().clock).toEqual({ leftMs: 150_000 });
+    await pass(1_000_000);
+    expect(session.getState().outcome?.ending).toBe("resignation");
+
+    session.playAgain();
+    expect(session.getState().clock?.leftMs).toBe(180_000);
+  });
+
+  it("isn't there without one", async () => {
+    const { session } = setUp();
+    session.start(WHITE);
+    await pass(10_000_000);
+    expect(session.getState().phase).toBe("playerTurn");
+    expect(session.getState().clock).toBeUndefined();
+  });
+});

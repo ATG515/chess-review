@@ -3,8 +3,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { routes } from "@/config/routes";
 import {
   getLevel,
+  getTimeControl,
   NORMAL_START,
   type PlayedMove,
+  type PlayState,
   type PromotionPiece,
   readStartPosition,
 } from "@/lib/play";
@@ -17,6 +19,7 @@ import {
   Board,
   BoardLayout,
   type BoardMove,
+  formatClock,
   GameResult,
   IconButton,
   MovesGrid,
@@ -29,6 +32,7 @@ import { GameStatus } from "./GameStatus";
 import { findOpening, loadOpenings } from "../openingNames";
 import { boardLabel, positionAt, rememberPosition } from "./positions";
 import { SetUp, type StartFrom } from "./SetUp";
+import { TimedPlayerRow } from "./TimedPlayerRow";
 import { useGlide } from "./useGlide";
 import { useIsDesktop } from "./useIsDesktop";
 import { usePlayer } from "./usePlayer";
@@ -42,6 +46,19 @@ const PROMOTION: Record<NonNullable<BoardMove["promotion"]>, PromotionPiece> = {
 };
 
 const PREMOVE_PAUSE = 220;
+
+const describeUnfinished = ({
+  level,
+  moveNumber,
+  secondsLeft,
+}: NonNullable<PlayState["unfinished"]>) =>
+  [
+    `Computer ${getLevel(level).rating}`,
+    `move ${moveNumber}`,
+    secondsLeft !== undefined && `${formatClock(secondsLeft)} left`,
+  ]
+    .filter(Boolean)
+    .join(", ");
 
 /** Setting up, the game and its result. The board stays, the rest changes. */
 export function PlayScreen() {
@@ -152,7 +169,12 @@ export function PlayScreen() {
       return;
     }
     choices.remember();
-    session.start({ level: choices.level, side: choices.side, startFen });
+    session.start({
+      level: choices.level,
+      side: choices.side,
+      startFen,
+      ...(choices.time !== "none" && { timeControl: choices.time }),
+    });
   };
   const leave = () => session.leave();
 
@@ -198,6 +220,22 @@ export function PlayScreen() {
           ? "Choose a piece"
           : "Your move";
 
+  // Before the game it shows the time that was chosen.
+  const clock = useMemo(
+    () =>
+      !settingUp
+        ? state.clock
+        : choices.time === "none"
+          ? undefined
+          : { leftMs: getTimeControl(choices.time).start * 1000 },
+    [settingUp, state.clock, choices.time]
+  );
+  const you = {
+    name: "You",
+    rating: player.rating,
+    side: userSide,
+    fen: settingUp ? undefined : fen,
+  };
   const rows = {
     [computerSide]: (
       <PlayerRow
@@ -207,13 +245,10 @@ export function PlayScreen() {
         fen={settingUp ? undefined : fen}
       />
     ),
-    [userSide]: (
-      <PlayerRow
-        name="You"
-        rating={player.rating}
-        side={userSide}
-        fen={settingUp ? undefined : fen}
-      />
+    [userSide]: clock ? (
+      <TimedPlayerRow {...you} clock={clock} />
+    ) : (
+      <PlayerRow {...you} />
     ),
   };
   const top = bottom === "white" ? "black" : "white";
@@ -312,6 +347,8 @@ export function PlayScreen() {
         onLevel={(id) => choices.pick({ level: id })}
         side={choices.side}
         onSide={(side) => choices.pick({ side })}
+        time={choices.time}
+        onTime={(time) => choices.pick({ time })}
         startFrom={startFrom}
         onStartFrom={setStartFrom}
         position={position}
@@ -321,10 +358,7 @@ export function PlayScreen() {
         }}
         onPositionLeft={() => setShowPositionError(position.trim() !== "")}
         positionError={showPositionError && !read.ok ? read.message : undefined}
-        unfinished={
-          state.unfinished &&
-          `Computer ${getLevel(state.unfinished.level).rating}, move ${state.unfinished.moveNumber}`
-        }
+        unfinished={state.unfinished && describeUnfinished(state.unfinished)}
         onResume={() => session.resume()}
         onStart={start}
       />

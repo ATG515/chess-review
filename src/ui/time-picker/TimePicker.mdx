@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./TimePicker.stories";
+
+<Meta of={Stories} />
+
+# Time picker
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** Choosing how long the player has in a game against the computer.
+- **Use instead:** Clock for the time that is left.
+
+## Anatomy
+
+- The words “Your time” with a note that the computer has no clock, then a card for “No limit” and one for each time.
+
+## States
+
+- Default · Hover · Selected
+
+## Behaviour
+
+- One card is always chosen. The chosen look fades in with `motion/fast` and nothing moves.
+- Six in a row from tablet up, three in a row on phones.
+
+## Content
+
+- “5 min”, or “15 + 10” when each move adds seconds. Shortest first, after “No limit”.
+
+## Accessibility
+
+- A radio group. Arrow keys move the choice. “3 + 2” is read as “3 minutes, plus 2 seconds a move”.
+
+## Tokens
+
+- **Colour & size:** `bg/inset`, `bg/signal-subtle`, `border/strong`, `radius/md`, `size/control/md`, `text/primary`, `text/secondary`
+- **Text:** Label/M, Label/S, Caption
+
+## Do and don’t
+
+- **Do:** Remember the last choice
+- **Don’t:** Offer more times than fit in two rows on a phone
+
+## Code
+
+```tsx
+<TimePicker times={TIME_CONTROLS} value={time} onChange={setTime} />
+```
+
+<Controls />

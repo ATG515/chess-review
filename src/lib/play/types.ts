@@ -1,5 +1,6 @@
 import type { PieceSymbol, Square } from "chess.js";
 import type { GameEnding, GameId, GameOutcome, Side } from "@/core";
+import type { TimeControlId } from "./timeControls";
 
 export type LevelId =
   "beginner" | "casual" | "evenMatch" | "tough" | "expert" | "unbeatable";
@@ -13,6 +14,18 @@ export interface PlaySettings {
   side: SideChoice;
   /** The full FEN the game starts from. */
   startFen: string;
+  /** For the player only. Without it there is no time limit. */
+  timeControl?: TimeControlId;
+}
+
+/** The player's clock, as it was when it last stopped. */
+export interface PlayerClock {
+  leftMs: number;
+  /**
+   * How long the game was when time was last added. A move played again after
+   * "Undo" adds none, so taking moves back never gains time.
+   */
+  paidUpTo: number;
 }
 
 /**
@@ -28,6 +41,9 @@ export interface ComputerGame {
   /** Every move so far in UCI form, such as "e2e4" or "c7c8q". */
   moves: string[];
   resigned: boolean;
+  /** Only in games with a time control. */
+  clock?: PlayerClock;
+  timedOut?: boolean;
   startedAt: string;
   finishedAt?: string;
 }
@@ -39,6 +55,7 @@ export interface Outcome {
     GameEnding,
     | "checkmate"
     | "resignation"
+    | "time"
     | "stalemate"
     | "repetition"
     | "insufficient-material"

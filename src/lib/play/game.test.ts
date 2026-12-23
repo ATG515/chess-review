@@ -95,6 +95,39 @@ describe("how a game ends", () => {
   });
 });
 
+describe("running out of time", () => {
+  const timeOut = (startFen: string) =>
+    getOutcome(new Chess(startFen), {
+      userSide: "white",
+      resigned: false,
+      timedOut: true,
+    });
+
+  it("loses, unless the computer has only its king left", () => {
+    expect(timeOut(NORMAL_START)).toEqual({ result: "loss", ending: "time" });
+    expect(timeOut("7k/8/8/8/8/8/P7/K7 w - - 0 1")).toEqual({
+      result: "draw",
+      ending: "insufficient-material",
+    });
+  });
+
+  it("is written in the game's PGN", () => {
+    const played = play(["e4", "e5"]);
+    const game: ComputerGame = {
+      ...played.game,
+      settings: { ...played.game.settings, timeControl: "600" },
+      timedOut: true,
+    };
+    const { pgn } = toRecord({
+      ...played,
+      game,
+      outcome: getOutcome(played.chess, game),
+    });
+    expect(pgn).toContain('[TimeControl "600"]');
+    expect(pgn).toContain('[Termination "Computer won on time"]');
+  });
+});
+
 describe("a finished game", () => {
   it("can be read back with the same moves and result", () => {
     const record = toRecord(play(FOOLS_MATE, { userSide: "black" }), {
