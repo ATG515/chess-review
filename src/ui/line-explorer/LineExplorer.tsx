@@ -26,7 +26,7 @@ export interface LineExplorerProps {
   startsAt: { number: number; black: boolean };
   open: boolean;
   onToggle: () => void;
-  /** The plan in plain words. Closed, it is cut to two lines. */
+  /** The plan in plain words, for when the card is open. */
   idea?: string;
   /** The move on the board, from 0. */
   step?: number;
@@ -160,7 +160,7 @@ export function LineExplorer({
         </button>
       </div>
       <div id={body}>
-        {open ? (
+        {open && (
           <div className="flex flex-col gap-12 pt-12 appear">
             {idea && <p className="type-body-m text-primary">{idea}</p>}
             <ol data-line className="flex flex-wrap gap-4">
@@ -219,14 +219,6 @@ export function LineExplorer({
               </span>
             </div>
           </div>
-        ) : (
-          <>
-            {idea && (
-              <p className="line-clamp-2 pt-4 type-body-s text-secondary">
-                {idea}
-              </p>
-            )}
-          </>
         )}
       </div>
       {preview}

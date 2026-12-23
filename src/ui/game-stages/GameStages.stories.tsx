@@ -1,8 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { expect, fn, userEvent } from "storybook/test";
-import { GameStages } from "./GameStages";
-
-const openMiddlegame = fn();
+import { expect } from "storybook/test";
+import { GameStageCard, GameStages } from "./GameStages";
 
 const meta = {
   title: "Chess/Game stages",
@@ -16,7 +14,6 @@ const meta = {
         moves: "Moves 1–10",
         verdict: "costly",
         text: "The moves followed known openings up to move 3. You came out of it level. Your costliest move was 9… Nd3+.",
-        onOpen: fn(),
       },
       {
         id: "middlegame",
@@ -24,7 +21,6 @@ const meta = {
         moves: "Moves 11–23",
         verdict: "slips",
         text: "You went in level and finished well ahead. Your costliest move was 17… Qc5.",
-        onOpen: openMiddlegame,
       },
       {
         id: "endgame",
@@ -46,8 +42,8 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole("button", { name: /^Middlegame/ }));
-    await expect(openMiddlegame).toHaveBeenCalled();
+    await expect(canvas.getAllByRole("listitem")).toHaveLength(3);
+    await expect(canvas.queryByRole("button")).toBeNull();
   },
 };
 export const PlayedWell: Story = {
@@ -60,7 +56,6 @@ export const PlayedWell: Story = {
         moves: "Moves 1–10",
         verdict: "perfect",
         text: "You came out of it level. The engine had nothing better on any of your moves.",
-        onOpen: fn(),
       },
       {
         id: "middlegame",
@@ -68,7 +63,6 @@ export const PlayedWell: Story = {
         moves: "Moves 11–30",
         verdict: "well",
         text: "You went in level and came out a little ahead.",
-        onOpen: fn(),
       },
       {
         id: "endgame",
@@ -76,8 +70,12 @@ export const PlayedWell: Story = {
         moves: "Moves 31–48",
         verdict: "well",
         text: "You went in a little ahead and finished well ahead.",
-        onOpen: fn(),
       },
     ],
   },
+};
+
+/** The stage of the move on the board, on top of the analysis. */
+export const OneStage: Story = {
+  render: ({ stages }) => <GameStageCard {...stages[0]} />,
 };

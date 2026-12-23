@@ -23,6 +23,7 @@ import {
   EmptyState,
   EvalBar,
   GameGraph,
+  GameStageCard,
   Headline,
   IconButton,
   Menu,
@@ -53,6 +54,7 @@ import {
 } from "./describe";
 import { MomentsPanel } from "./MomentsPanel";
 import { OverviewPanel } from "./OverviewPanel";
+import { stageAt, type StageOfGame, stagesOf } from "./stages";
 import {
   addToPath,
   boardOfGame,
@@ -144,6 +146,10 @@ function OpenReview({
       timeControl: game.timeControl,
     }),
     [game]
+  );
+  const stages = useMemo(
+    () => (toExplain ? stagesOf(game, toExplain) : []),
+    [game, toExplain]
   );
   const { comments, summary, moments, ask } = useCommentary(toExplain, about);
   const comment = comments[ply];
@@ -559,9 +565,8 @@ function OpenReview({
                   <OverviewPanel
                     game={game}
                     analysis={review.analysis}
-                    toExplain={toExplain}
+                    stages={stages}
                     summary={summary}
-                    onGoTo={(to) => dispatch({ type: "goTo", ply: to })}
                   />
                 ) : shown.tab === "moments" ? (
                   <MomentsPanel
@@ -573,22 +578,25 @@ function OpenReview({
                     dispatch={dispatch}
                   />
                 ) : (
-                  <AnalysisPanel
-                    game={game}
-                    analysis={review.analysis}
-                    uciMoves={uciMoves}
-                    comment={shownComment}
-                    lines={linesOn(shown)}
-                    verdict={shownPath && verdictOn(shownPath)}
-                    lineComment={lineComment}
-                    hint={hint}
-                    state={shown}
-                    canTry={canTry}
-                    isPractised={isPractised}
-                    onShowBest={showBest}
-                    orientation={orientation}
-                    dispatch={dispatch}
-                  />
+                  <div className="flex flex-col gap-20">
+                    <StageOnBoard stages={stages} ply={shown.ply} />
+                    <AnalysisPanel
+                      game={game}
+                      analysis={review.analysis}
+                      uciMoves={uciMoves}
+                      comment={shownComment}
+                      lines={linesOn(shown)}
+                      verdict={shownPath && verdictOn(shownPath)}
+                      lineComment={lineComment}
+                      hint={hint}
+                      state={shown}
+                      canTry={canTry}
+                      isPractised={isPractised}
+                      onShowBest={showBest}
+                      orientation={orientation}
+                      dispatch={dispatch}
+                    />
+                  </div>
                 )}
               </Tabs>
             </div>
@@ -631,6 +639,17 @@ function playOn(fen: string, { from, to, promotion }: BoardMove): Played {
     promotion: promotion && PROMOTION[promotion],
   });
   return { uci: move.lan, san: move.san, fen: chess.fen(), from, to };
+}
+
+/** How the stage went that the move on the board belongs to. */
+function StageOnBoard({ stages, ply }: { stages: StageOfGame[]; ply: number }) {
+  const stage = stageAt(stages, ply);
+  if (!stage) return null;
+  return (
+    <div key={stage.id} className="appear">
+      <GameStageCard {...stage} />
+    </div>
+  );
 }
 
 function Graph({

@@ -75,8 +75,10 @@ export const OpenAndStep: Story = {
       />
     );
   },
-  play: async ({ canvas }) => {
+  play: async ({ args, canvas }) => {
+    await expect(canvas.queryByText(args.idea!)).toBeNull();
     await userEvent.click(canvas.getByRole("button", { name: "Line 19. Nd2" }));
+    await expect(canvas.getByText(args.idea!)).toBeInTheDocument();
     await userEvent.click(
       canvas.getByRole("button", { name: "Next move in this line" })
     );

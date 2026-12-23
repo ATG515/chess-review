@@ -18,11 +18,16 @@ const STAGES: { id: Stage; title: string; missing: string }[] = [
   },
 ];
 
+export interface StageOfGame extends GameStage {
+  /** Its last move, counted from 1. Missing when the game never got here. */
+  last?: number;
+}
+
 /** The game's three stages, split where Home splits them. */
 export function stagesOf(
   game: GameRecord,
   toExplain: GameToExplain
-): (Omit<GameStage, "onOpen"> & { goTo?: number })[] {
+): StageOfGame[] {
   if (!toExplain.uciMoves.length) return [];
   const stages = getStages(toExplain.fens);
   // A new queen can bring the pieces back up. It is still the endgame.
@@ -34,7 +39,7 @@ export function stagesOf(
     const first = inStage.indexOf(id) + 1;
     if (!first) return { id, title, text: missing };
     const last = inStage.lastIndexOf(id) + 1;
-    const { verdict, text, worstPly } = reviewStage(toExplain, first, last);
+    const { verdict, text } = reviewStage(toExplain, first, last);
     const [from, to] = [first, last].map((ply) => moveNumber(game, ply).number);
     return {
       id,
@@ -43,7 +48,11 @@ export function stagesOf(
       moves: from === to ? `Move ${from}` : `Moves ${from}–${to}`,
       verdict,
       text,
-      goTo: worstPly ?? first,
+      last,
     };
   });
 }
+
+/** The stage that a move belongs to. The start belongs to the opening. */
+export const stageAt = (stages: StageOfGame[], ply: number) =>
+  stages.find(({ last }) => last !== undefined && ply <= last);

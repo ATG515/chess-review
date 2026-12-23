@@ -39,6 +39,21 @@ export const parseEvaluationResults = (
       const cp = getResultProperty(result, "cp");
       const mate = getResultProperty(result, "mate");
 
+      // Lines swap places while the engine thinks, and the search can stop
+      // halfway through. The line that this move held before then takes the
+      // one that is pushed out, so that no move is in the list twice.
+      const held = Object.keys(tempResults).find(
+        (place) => place !== multiPv && tempResults[place].pv[0] === pv[0]
+      );
+      if (held) {
+        const pushedOut = tempResults[multiPv];
+        if (pushedOut) {
+          tempResults[held] = { ...pushedOut, multiPv: parseInt(held) };
+        } else {
+          delete tempResults[held];
+        }
+      }
+
       tempResults[multiPv] = {
         pv,
         cp: cp ? parseInt(cp) : undefined,

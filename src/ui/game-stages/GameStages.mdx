@@ -7,10 +7,12 @@ import * as Stories from "./GameStages.stories";
 
 <Canvas of={Stories.Default} />
 <Canvas of={Stories.PlayedWell} />
+<Canvas of={Stories.OneStage} />
 
 ## Purpose
 
 - **Use when:** Showing how one game went in its opening, middlegame and endgame.
+- **One stage:** GameStageCard, above the analysis of a move, shows only the stage that the move belongs to.
 - **Use instead:** Stage card for how the player does in a stage over many games.
 
 ## Anatomy
@@ -23,8 +25,9 @@ import * as Stories from "./GameStages.stories";
 
 ## Behaviour
 
-- A card goes to the player’s costliest move in that stage, or to its first move when none stands out.
-- A stage the game never reached stays in the list, and can’t be pressed.
+- Only to read: nothing to press, and no change on hover.
+- A stage the game never reached stays in the list.
+- On its own, the card fades to the next one when the moves cross into another stage.
 
 ## Content
 
@@ -34,7 +37,7 @@ import * as Stories from "./GameStages.stories";
 
 ## Accessibility
 
-- Each card is one button, named by what is written on it.
+- A list of three. Plain text, so the Tab key passes it by.
 - The verdict is in words, never in colour alone.
 
 ## Tokens
@@ -44,13 +47,14 @@ import * as Stories from "./GameStages.stories";
 
 ## Do and don’t
 
-- **Do:** Always show all three stages, in order
+- **Do:** Show all three stages, in order, or only the one on the board
 - **Don’t:** Give a verdict on the opponent’s moves
 
 ## Code
 
 ```tsx
 <GameStages stages={stages} />
+<GameStageCard {...stage} />
 ```
 
 <Controls />

@@ -90,7 +90,11 @@ export { MoveStrip } from "./move-strip/MoveStrip";
 export { MovesGrid } from "./moves-grid/MovesGrid";
 export { PlayerRow, SideDot } from "./player-row/PlayerRow";
 export { ProgressBar } from "./progress-bar/ProgressBar";
-export { type GameStage, GameStages } from "./game-stages/GameStages";
+export {
+  type GameStage,
+  GameStageCard,
+  GameStages,
+} from "./game-stages/GameStages";
 export { GameStory } from "./game-story/GameStory";
 export { KeyMoments, type Moment } from "./key-moments/KeyMoments";
 export { QualityTable } from "./quality-table/QualityTable";
