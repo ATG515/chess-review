@@ -4,7 +4,7 @@ import { isMobileDevice } from "@/lib/engine/shared";
 import { createStockfish } from "@/lib/engine/stockfish";
 import { findPlayer, loadGames } from "@/lib/games";
 import { progress } from "@/lib/progress";
-import { measureGames } from "@/lib/stats";
+import { measureSavedGames } from "../saved-games/measureSavedGames";
 import { toAccountsKey } from "../sites";
 import { useCurrentAccount } from "./currentAccount";
 import { GameChecks } from "./gameChecks";
@@ -23,7 +23,7 @@ export const gameChecks = new GameChecks({
   progress,
   createEngine: createStockfish,
   analyseGame,
-  measureGames,
+  measureGames: measureSavedGames,
   countEngines,
 });
 

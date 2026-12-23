@@ -370,7 +370,13 @@ export const getBlunderRate = (stage: {
 const getShortName = (family: string): string =>
   family.replace(/ (Defense|Opening|Attack|Game)$/, "");
 
-/** The three best openings and the worst, of those played more than once. */
+/**
+ * With many games, two wins out of two say nothing: an opening has to be one in
+ * this many of the games.
+ */
+const OPENING_SHARE = 40;
+
+/** The three best openings and the worst, of those played often enough. */
 const getOpenings = (checked: CheckedGame[]): HomePatterns["openings"] => {
   const groups = new Map<string, CheckedGame[]>();
   for (const item of checked) {
@@ -379,8 +385,14 @@ const getOpenings = (checked: CheckedGame[]): HomePatterns["openings"] => {
     groups.set(key, [...(groups.get(key) ?? []), item]);
   }
 
-  const rows = [...groups.values()]
+  const often = [...groups.values()]
     .filter((group) => group.length > 1)
+    .sort((a, b) => b.length - a.length);
+  const rows = often
+    .filter(
+      (group, index) =>
+        index < OPENING_ROWS || group.length >= checked.length / OPENING_SHARE
+    )
     .map((group) => ({
       opening: getShortName(group[0].game.opening?.family ?? ""),
       side: group[0].game.userSide ?? "white",

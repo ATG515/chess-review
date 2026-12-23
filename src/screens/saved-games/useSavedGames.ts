@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { ChessAccount } from "@/core";
 import { progress } from "@/lib/progress";
-import { measureGames } from "@/lib/stats";
 import { toAccountsKey } from "../sites";
+import { measureSavedGames } from "./measureSavedGames";
 import { type SavedGames, watchSavedGames } from "./savedGames";
 
 /**
@@ -22,8 +22,11 @@ export function useSavedGames(
   });
   useEffect(() => {
     if (!key) return;
-    return watchSavedGames(progress, measureGames, latest.current, (saved) =>
-      setFound({ key, saved })
+    return watchSavedGames(
+      progress,
+      measureSavedGames,
+      latest.current,
+      (saved) => setFound({ key, saved })
     );
   }, [key]);
 
