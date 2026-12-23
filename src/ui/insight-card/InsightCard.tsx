@@ -76,16 +76,18 @@ export function InsightCard({
               <div
                 // Another case fades in instead of switching.
                 key={example.href}
-                className="flex flex-col gap-8 transition-opacity motion-panel starting:opacity-0"
+                className="flex h-full flex-col justify-between gap-8 transition-opacity motion-panel starting:opacity-0"
               >
-                <div className="flex flex-col gap-2 type-caption text-secondary">
-                  <p className="truncate">Against {example.opponent}</p>
-                  <p>Move {example.moveNumber}</p>
-                </div>
                 <PlayedAndBetter
                   played={example.played}
                   better={example.better?.move}
                 />
+                {/* A long name is cut, never the move number. */}
+                <p className="flex type-caption text-secondary">
+                  <span className="sr-only">Against </span>
+                  <span className="truncate">{example.opponent}</span>
+                  <span className="shrink-0">, move {example.moveNumber}</span>
+                </p>
               </div>
             </div>
           </div>

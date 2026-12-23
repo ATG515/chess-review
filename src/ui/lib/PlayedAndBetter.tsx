@@ -4,19 +4,31 @@ export interface PlayedAndBetterProps {
   better?: string;
 }
 
+/** The better move leads. What was played is the smaller line under it. */
 export function PlayedAndBetter({ played, better }: PlayedAndBetterProps) {
+  if (!better) {
+    return (
+      <dl>
+        <Lead label="You played" move={played} />
+      </dl>
+    );
+  }
   return (
-    <dl className="flex flex-col gap-4 type-body-s">
-      <div className="flex gap-6">
-        <dt className="text-secondary">You played</dt>
-        <dd className="type-mono-notation-s">{played}</dd>
+    <dl className="flex flex-col gap-4">
+      <Lead label="Better was" move={better} />
+      <div className="flex gap-4 type-body-s text-secondary">
+        <dt>You played</dt>
+        <dd>{played}</dd>
       </div>
-      {better && (
-        <div className="flex gap-6">
-          <dt className="text-secondary">Better was</dt>
-          <dd className="type-mono-notation-s">{better}</dd>
-        </div>
-      )}
     </dl>
+  );
+}
+
+function Lead({ label, move }: { label: string; move: string }) {
+  return (
+    <div>
+      <dt className="type-body-s text-secondary">{label}</dt>
+      <dd className="type-h3 text-primary">{move}</dd>
+    </div>
   );
 }
