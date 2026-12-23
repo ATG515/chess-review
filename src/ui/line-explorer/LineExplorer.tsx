@@ -1,9 +1,10 @@
 import { useId } from "react";
-import type { EngineScore } from "@/core";
+import type { EngineScore, Side } from "@/core";
 import { formatScore } from "../eval-bar/EvalBar";
 import { Icon } from "../icon/Icon";
 import { IconButton } from "../icon-button/IconButton";
 import { cx } from "../lib/cx";
+import { type LineBoard, useLinePreview } from "../line-preview/LinePreview";
 
 export interface LineExplorerProps {
   /** "Best line", or "Third line, you played this". */
@@ -14,6 +15,9 @@ export interface LineExplorerProps {
   winChance?: number;
   /** The moves in standard notation. */
   moves: string[];
+  /** The board after each move, for the small one that opens on hover. */
+  boards?: LineBoard[];
+  orientation?: Side;
   /** The number of the first move, and who plays it. */
   startsAt: { number: number; black: boolean };
   open: boolean;
@@ -24,25 +28,22 @@ export interface LineExplorerProps {
   step?: number;
   /** What that move does. */
   stepNote?: string;
+  /** Also called for a move that is pressed while the card is closed. */
   onStep?: (step: number) => void;
   playing?: boolean;
   /** Leave it out for moves that are only stepped through. */
   onPlay?: () => void;
 }
 
-/** "19. Nd2 Qd4+ 20. Kh1", or "19… Qxa1+ 20. Bf1" when Black starts. */
-export function numberMoves(
+/** "19. Nd2", or "19… Qxa1+" for Black. */
+function numberMoves(
   moves: string[],
   { number, black }: LineExplorerProps["startsAt"]
-): string {
-  return moves
-    .map((san, i) => {
-      const ply = i + (black ? 1 : 0);
-      const move = number + Math.floor(ply / 2);
-      if (ply % 2 === 0) return `${move}. ${san}`;
-      return i === 0 ? `${move}… ${san}` : san;
-    })
-    .join(" ");
+): string[] {
+  return moves.map((san, i) => {
+    const ply = i + (black ? 1 : 0);
+    return `${number + Math.floor(ply / 2)}${ply % 2 === 0 ? "." : "…"} ${san}`;
+  });
 }
 
 export function LineExplorer({
@@ -50,6 +51,8 @@ export function LineExplorer({
   score,
   winChance,
   moves,
+  boards,
+  orientation,
   startsAt,
   open,
   onToggle,
@@ -61,6 +64,12 @@ export function LineExplorer({
   onPlay,
 }: LineExplorerProps) {
   const body = useId();
+  const numbered = numberMoves(moves, startsAt);
+  const { hover, preview } = useLinePreview({
+    boards,
+    moves: numbered,
+    orientation,
+  });
   return (
     <div
       className={cx(
@@ -116,13 +125,14 @@ export function LineExplorer({
                 <p className="type-body-m text-primary">{idea}</p>
               </div>
             )}
-            <ol className="flex flex-wrap gap-4">
+            <ol data-line className="flex flex-wrap gap-4">
               {moves.map((san, i) => (
                 <li key={i}>
                   <button
                     type="button"
                     aria-current={i === step ? "step" : undefined}
                     onClick={() => onStep?.(i)}
+                    {...hover(i)}
                     className={cx(
                       "flex h-28 cursor-pointer items-center rounded-md px-8 type-mono-notation-s focus-ring transition-colors motion-fast",
                       i === step
@@ -175,8 +185,21 @@ export function LineExplorer({
           </div>
         ) : (
           <>
-            <p className="pt-4 type-mono-notation text-primary">
-              {numberMoves(moves, startsAt)}
+            <p data-line className="pt-4 type-mono-notation text-primary">
+              {moves.map((san, i) => (
+                // A shortcut for the mouse. With the keyboard, open the card.
+                <button
+                  key={i}
+                  type="button"
+                  tabIndex={-1}
+                  onClick={() => onStep?.(i)}
+                  {...hover(i)}
+                  className="relative cursor-pointer rounded-xs pr-8 wash"
+                >
+                  {/* Black's moves only need a number at the start. */}
+                  {i === 0 || !numbered[i].includes("…") ? numbered[i] : san}
+                </button>
+              ))}
             </p>
             {idea && (
               <p className="line-clamp-2 pt-4 type-body-s text-secondary">
@@ -186,6 +209,7 @@ export function LineExplorer({
           </>
         )}
       </div>
+      {preview}
     </div>
   );
 }

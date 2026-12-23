@@ -417,6 +417,7 @@
   --spacing-sidebar-collapsed: 4.5rem;
   --spacing-panel-analysis: 26.25rem;
   --spacing-board-min: 20rem;
+  --spacing-board-preview: 15rem;
   --spacing-page-margin: var(--l-page-margin);
   --spacing-gutter: var(--l-gutter);
   --spacing-section-gap: var(--l-section-gap);

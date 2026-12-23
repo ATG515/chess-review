@@ -1,0 +1,60 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./LinePreview.stories";
+
+<Meta of={Stories} />
+
+# Line preview
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** A mouse rests on a move of a line, to see the board after it without leaving the board you are on.
+- **Use instead:** The main board, once the move is pressed.
+
+## Anatomy
+
+- A small board with the move marked, and the move with its number.
+
+## States
+
+- Hidden · Under the move · Above the move, when there is no room below.
+
+## Behaviour
+
+- Opens at once, and closes when the pointer leaves the line, the page scrolls or a key is pressed.
+- Going from one move to the next, the pieces slide and the card glides along.
+- Silent. The pointer passes through it, so it never blocks the line below.
+- Touch has no hover: a press shows the move on the main board.
+
+## Content
+
+- The move in standard notation, with its number.
+
+## Accessibility
+
+- Hidden from screen readers, because it only repeats a move that can be opened with the keyboard.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `border/subtle`, `radius/lg`, `size/board/preview`, `text/secondary`
+- **Text:** Mono/Notation S
+- **Effects:** Elevation/3
+
+## Do and don’t
+
+- **Do:** Turn it the same way as the main board
+- **Don’t:** Put anything in it to press
+
+## Code
+
+```tsx
+const { hover, preview } = useLinePreview({ boards, moves, orientation });
+
+<button {...hover(step)}>{san}</button>;
+{
+  preview;
+}
+```
+
+<Controls />

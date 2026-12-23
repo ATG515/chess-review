@@ -84,7 +84,14 @@ export interface ReviewState {
 export type ReviewAction =
   | { type: "goTo"; ply: number }
   | { type: "tab"; tab: ReviewState["tab"] }
-  | { type: "openLine"; index: number; base: number; path?: Path }
+  | {
+      type: "openLine";
+      index: number;
+      base: number;
+      path?: Path;
+      /** Opens at this move. Left out, the line plays from its start. */
+      step?: number;
+    }
   | { type: "closeLine" }
   | { type: "lineStep"; step: number }
   | { type: "playPause"; length: number }
@@ -124,8 +131,8 @@ export function reviewReducer(
           base: action.base,
           path: action.path,
           index: action.index,
-          step: 0,
-          playing: true,
+          step: action.step ?? 0,
+          playing: action.step === undefined,
         },
       };
     case "closeLine": {

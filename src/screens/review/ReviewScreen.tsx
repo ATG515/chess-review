@@ -491,6 +491,7 @@ function OpenReview({
                     hint={hint}
                     state={shown}
                     canTry={canTry}
+                    orientation={orientation}
                     dispatch={dispatch}
                   />
                 )}

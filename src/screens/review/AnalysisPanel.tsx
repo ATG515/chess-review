@@ -1,5 +1,5 @@
 import { type Dispatch, memo } from "react";
-import type { GameAnalysis, GameRecord } from "@/core";
+import type { GameAnalysis, GameRecord, Side } from "@/core";
 import {
   AnswerNote,
   Button,
@@ -42,6 +42,7 @@ export interface AnalysisPanelProps {
   hint?: Explanation;
   state: ReviewState;
   canTry: boolean;
+  orientation: Side;
   dispatch: Dispatch<ReviewAction>;
 }
 
@@ -173,7 +174,7 @@ function OwnMoves({
 }: AnalysisPanelProps & {
   path: Path;
 }) {
-  const { game, verdict, state, dispatch } = props;
+  const { game, verdict, state, orientation, dispatch } = props;
   const { moves, step, base } = path;
   const { san } = moves[step - 1];
   const inLine = state.mode.kind === "line";
@@ -216,6 +217,8 @@ function OwnMoves({
               : chance
           }
           moves={moves.map((move) => move.san)}
+          boards={moves}
+          orientation={orientation}
           startsAt={moveNumber(game, base + 1)}
           open
           onToggle={() => dispatch({ type: "backToGame" })}
@@ -246,6 +249,7 @@ function TopLines({
   lines,
   lineComment,
   state,
+  orientation,
   dispatch,
 }: AnalysisPanelProps) {
   if (!lines?.length) return null;
@@ -290,6 +294,8 @@ function TopLines({
                 : 100 - line.whiteWinChance
             }
             moves={line.sans}
+            boards={line.boards}
+            orientation={orientation}
             startsAt={next}
             open={open}
             onToggle={() =>
@@ -302,7 +308,13 @@ function TopLines({
             idea={line.idea}
             step={step}
             stepNote={open ? lineComment?.notes[step] : undefined}
-            onStep={(next) => dispatch({ type: "lineStep", step: next })}
+            onStep={(next) =>
+              dispatch(
+                open
+                  ? { type: "lineStep", step: next }
+                  : { type: "openLine", index, base, path, step: next }
+              )
+            }
             playing={open && mode.playing}
             onPlay={() =>
               dispatch({ type: "playPause", length: line.sans.length })

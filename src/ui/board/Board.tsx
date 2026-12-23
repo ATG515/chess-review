@@ -64,6 +64,8 @@ export interface BoardProps {
   premove?: { from: Square; to: Square };
   /** A press beside the pieces, which calls it off. */
   onCancelPremove?: () => void;
+  /** For small boards that show a line in passing. */
+  silent?: boolean;
   /** While the player picks what a pawn becomes. */
   onPromoting?: (open: boolean) => void;
 }
@@ -118,6 +120,7 @@ export function Board({
   movable = sideToMove(fen),
   premove,
   onCancelPremove,
+  silent = false,
   onPromoting,
 }: BoardProps) {
   const root = useRef<HTMLDivElement>(null);
@@ -141,12 +144,12 @@ export function Board({
   }
 
   const heard = useRef(fen);
-  const isMove = Boolean(lastMove);
+  const isHeard = Boolean(lastMove) && !silent;
   useEffect(() => {
     if (heard.current === fen) return;
-    if (isMove) playMoveSound(soundBetween(heard.current, fen));
+    if (isHeard) playMoveSound(soundBetween(heard.current, fen));
     heard.current = fen;
-  }, [fen, isMove]);
+  }, [fen, isHeard]);
 
   const isPromoting = Boolean(promoting);
   const announcePromoting = useRef(onPromoting);
