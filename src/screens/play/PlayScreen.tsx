@@ -103,6 +103,11 @@ export function PlayScreen() {
   }
   const ply = Math.min(view.ply, moves.length);
   const live = ply === moves.length;
+  const [first] = moves;
+  const startsAt = first && {
+    number: first.moveNumber,
+    black: first.side === "black",
+  };
   const step = (to: number) =>
     setView((now) => ({
       ...now,
@@ -375,6 +380,7 @@ export function PlayScreen() {
           black={userSide === "white" ? "Computer" : "You"}
           moves={moves as PlayedMove[]}
           ply={ply}
+          startsAt={startsAt}
           onSelect={step}
         />
       }
@@ -400,7 +406,14 @@ export function PlayScreen() {
         board={board}
         controls={
           !settingUp &&
-          !desktop && <MoveStrip moves={sans} ply={ply} onSelect={step} />
+          !desktop && (
+            <MoveStrip
+              moves={sans}
+              ply={ply}
+              startsAt={startsAt}
+              onSelect={step}
+            />
+          )
         }
         panel={panel}
       />

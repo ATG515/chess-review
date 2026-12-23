@@ -238,9 +238,14 @@ const readDate = (text: string, now: Date) => {
   return Number.isNaN(date.getTime()) || date > now ? now : date;
 };
 
+const DAY = 24 * 60 * 60;
+
 /** The same limits as Lichess: the time for a game of 40 moves. */
 const readTimeClass = (timeControl: string): TimeClass => {
-  if (timeControl.includes("/")) return "daily";
+  // "1/86400" is a day for each move. "40/7200:3600" is a long game.
+  const perMove = /^\d+\/(\d+)$/.exec(timeControl)?.[1];
+  if (Number(perMove) >= DAY) return "daily";
+  if (timeControl.includes("/")) return "classical";
   const [, start, extra] = /^(\d+)(?:\+(\d+))?$/.exec(timeControl) ?? [];
   if (!start) return "untimed";
   const seconds = Number(start) + 40 * Number(extra ?? 0);
@@ -251,9 +256,13 @@ const readTimeClass = (timeControl: string): TimeClass => {
 
 const readSiteId = (text: string): GameId | undefined => {
   const chessCom = text.match(
-    /^\[Link "https:\/\/www\.chess\.com\/(?:analysis\/)?(?:game\/)?(?:live|daily)\/(?:game\/)?(\d+)/m
-  )?.[1];
-  if (chessCom) return `chesscom:${chessCom}`;
+    /^\[Link "https:\/\/www\.chess\.com\/(?:analysis\/)?(?:game\/)?(live|daily)\/(?:game\/)?(\d+)/m
+  );
+  if (chessCom) {
+    const [, kind, number] = chessCom;
+    // The same id as in chessCom.ts.
+    return `chesscom:${kind === "live" ? "" : "daily-"}${number}`;
+  }
   const lichess = text.match(
     /^\[(?:Site|GameId) "(?:https:\/\/lichess\.org\/)?(\w{8})(?:\w{4})?(?:\/\w+)?"\]/m
   )?.[1];

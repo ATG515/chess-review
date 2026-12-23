@@ -76,6 +76,10 @@ export const watchSavedGames = (
       while (!isStopped && (needsEverything || changed.size)) {
         await readChanges();
       }
+    } catch (error) {
+      // What had changed is no longer known, so the next change reads it all.
+      needsEverything = true;
+      console.error(error);
     } finally {
       isReading = false;
     }

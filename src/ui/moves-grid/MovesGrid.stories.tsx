@@ -45,6 +45,21 @@ export const Short: Story = {
   args: { moves: SAMPLE_MOVES.slice(0, 5).map((san) => ({ san })), ply: 5 },
 };
 
+/** A game from a position where it was Black's turn. */
+export const BlackStarts: Story = {
+  args: {
+    startsAt: { number: 30, black: true },
+    moves: [{ san: "Kd7" }, { san: "e4" }, { san: "Kd6" }],
+    ply: 1,
+    sideLines: [{ base: 1, moves: [{ san: "e3" }] }],
+  },
+  play: async ({ canvas }) => {
+    const rows = canvas.getAllByRole("listitem");
+    await expect(rows[0]).toHaveTextContent(/^30Kd7$/);
+    await expect(rows[1]).toHaveTextContent(/^31e4Kd631. e3$/);
+  },
+};
+
 /** The player's own moves, where they left the game. */
 export const SideLines: Story = {
   args: {

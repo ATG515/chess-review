@@ -8,6 +8,7 @@ import type {
 import { ANALYSIS_VERSION, AnalysisPreset } from "@/lib/engine/presets";
 import type { AccountService } from "./account";
 import { LocalProgress } from "./local";
+import { isSame } from "./pack";
 import { sync } from "./sync";
 import {
   Account,
@@ -354,9 +355,8 @@ export class Progress implements GameStore {
       "games",
       games.map((game) => ({ id: game.id, game, deleted: false, changedAt })),
       (current, next) =>
-        JSON.stringify(current?.game) === JSON.stringify(next.game)
-          ? undefined
-          : next
+        // Not as text: a game from the account has its fields in another order.
+        isSame(current?.game, next.game) ? undefined : next
     );
     this.changed(written.map((game) => game.id));
   }

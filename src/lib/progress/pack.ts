@@ -51,7 +51,7 @@ const decodeText = (bytes: Uint8Array) =>
 
 /** Equal, with a missing field the same as an undefined one, and allowing for
  * the last digit of a calculation differing between browsers. */
-const isSame = (a: unknown, b: unknown): boolean => {
+export const isSame = (a: unknown, b: unknown): boolean => {
   if (typeof a === "number" && typeof b === "number") {
     return Math.abs(a - b) < 1e-9;
   }

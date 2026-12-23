@@ -15,6 +15,8 @@ export interface GameGraphProps {
   chances: number[];
   ply: number;
   onSelect: (ply: number) => void;
+  /** The number of the first move, and who plays it. Left out: 1, White. */
+  startsAt?: { number: number; black: boolean };
   /** The moves that mattered most. */
   moments?: { ply: number; quality: MoveQuality }[];
   /** Read aloud for the current move: "19. Qg3, blunder". */
@@ -28,6 +30,7 @@ export function GameGraph({
   chances,
   ply,
   onSelect,
+  startsAt = { number: 1, black: false },
   moments = [],
   valueText,
 }: GameGraphProps) {
@@ -61,10 +64,13 @@ export function GameGraph({
   const current = moments.find((moment) => moment.ply === ply);
   // Whole moves to name under the graph, about every fifth.
   const step = last > 160 ? 20 : last > 80 ? 10 : 5;
+  const { number, black } = startsAt;
+  const plyOf = (move: number) => (move - number) * 2 + (black ? 0 : 1);
+  const lastMove = number + Math.floor((last + (black ? 1 : 0)) / 2) - 1;
   const labels = Array.from(
-    { length: Math.floor(last / 2 / step) },
+    { length: Math.floor(lastMove / step) },
     (_, i) => (i + 1) * step
-  );
+  ).filter((move) => move > number);
 
   return (
     <div>
@@ -131,12 +137,12 @@ export function GameGraph({
         aria-hidden
         className="relative mt-4 h-16 type-caption text-tertiary"
       >
-        <span className="absolute left-0">Move 1</span>
+        <span className="absolute left-0">Move {number}</span>
         {labels.map((move) => (
           <span
             key={move}
             className="absolute -translate-x-1/2"
-            style={{ left: at(move * 2 - 1) }}
+            style={{ left: at(plyOf(move)) }}
           >
             {move}
           </span>
