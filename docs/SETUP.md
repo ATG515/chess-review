@@ -44,6 +44,5 @@ same values under Environment Variables. Another host needs to run Next.js, with
 `npm run build` and `npm start`.
 
 If other people can use your version, the [licence](../LICENCE) asks you to offer
-them its source code. Before you open it, change the name, contact address and
-source link in `src/config/app.ts`, and read `src/screens/privacy`, because that
+them its source code. Before you open it, change the name, addresses and source link in `src/config/app.ts`, and read `src/screens/privacy`, because that
 policy describes our site and not yours.

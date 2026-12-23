@@ -12,6 +12,14 @@ export default function Document() {
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content={APP.name} />
         <meta property="og:description" content={APP.description} />
+        <meta property="og:image" content={`${APP.url}/share.jpg`} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta
+          property="og:image:alt"
+          content="See where your games slip away. A pawn with the shadow of a queen."
+        />
+        <meta name="twitter:card" content="summary_large_image" />
       </Head>
       <body>
         <Main />

@@ -30,6 +30,6 @@ files themselves are not free to redistribute, so never add them here.
 
 ## Pictures
 
-The 3D pictures in public/landing and public/sign-in were made for Chess Review
+The 3D pictures in public/landing, public/sign-in and public/share.jpg were made for Chess Review
 and are part of it. The pictures of the app in public/landing show the cburnett
 chess pieces listed above.
