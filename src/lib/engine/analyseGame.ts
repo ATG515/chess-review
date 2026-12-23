@@ -110,18 +110,26 @@ export async function analyseGame(
 export async function analyseMove(
   engine: UciEngine,
   fen: string,
-  uciMove: string
-): Promise<{ after: AnalysedPosition; quality: MoveQuality }> {
+  uciMove: string,
+  /** Boards read before. They aren't read again. */
+  finished?: Map<string, PositionEval>
+): Promise<{
+  before: AnalysedPosition;
+  after: AnalysedPosition;
+  quality: MoveQuality;
+}> {
   const chess = new Chess(fen);
   chess.move(uciMove);
   const result = await engine.evaluateGame({
     fens: [fen, chess.fen()],
     uciMoves: [uciMove],
     preset: "standard",
+    finished,
   });
   const { positions, moves } = toGameAnalysis(
     { id: "pgn:try", startFen: fen },
     result
   );
-  return { after: positions[1], quality: moves[0].quality };
+  const [before, after] = positions;
+  return { before, after, quality: moves[0].quality };
 }

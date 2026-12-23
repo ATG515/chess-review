@@ -1,5 +1,9 @@
 import { expect, it } from "vitest";
 import {
+  addToPath,
+  boardOfGame,
+  type Path,
+  type Played,
   type ReviewAction,
   reviewReducer,
   START,
@@ -12,7 +16,7 @@ const run = (...actions: ReviewAction[]) =>
 const tried: Tried = { uci: "h2h3", san: "h3", fen: "", from: "h2", to: "h3" };
 
 it("plays a line to its end, then stops", () => {
-  const open: ReviewAction = { type: "openLine", index: 0 };
+  const open: ReviewAction = { type: "openLine", index: 0, base: 37 };
   const tick: ReviewAction = { type: "tick", length: 3 };
   expect(run(open, tick).mode).toMatchObject({ step: 1, playing: true });
   expect(run(open, tick, tick, tick).mode).toMatchObject({
@@ -26,7 +30,7 @@ it("plays a line to its end, then stops", () => {
 
 it("stops playing when stepping by hand", () => {
   const { mode } = run(
-    { type: "openLine", index: 1 },
+    { type: "openLine", index: 1, base: 37 },
     { type: "lineStep", step: 4 }
   );
   expect(mode).toMatchObject({ index: 1, step: 4, playing: false });
@@ -60,4 +64,33 @@ it("goes back to the move it left", () => {
     ply: 37,
     mode: { kind: "game" },
   });
+});
+
+const move = (uci: string): Played => ({ ...tried, uci });
+const path: Path = {
+  base: 37,
+  moves: [move("e2e4"), move("e7e5"), move("g1f3")],
+  step: 1,
+};
+
+it("follows your own moves, and starts a new branch at a different one", () => {
+  expect(addToPath(path, move("e7e5"))).toEqual({ ...path, step: 2 });
+  const branch = addToPath(path, move("c7c5"));
+  expect(branch.moves.map(({ uci }) => uci)).toEqual(["e2e4", "c7c5"]);
+  expect(branch.step).toBe(2);
+});
+
+it("closes a line that started from your own moves back onto them", () => {
+  const { mode } = run(
+    { type: "explore", path },
+    { type: "openLine", index: 0, base: 37, path },
+    { type: "closeLine" }
+  );
+  expect(mode).toEqual({ kind: "explore", path });
+});
+
+it("knows which board of the game was left", () => {
+  expect(boardOfGame(run({ type: "try" }))).toBe(36);
+  expect(boardOfGame(run({ type: "openLine", index: 0, base: 36 }))).toBe(36);
+  expect(boardOfGame(run({ type: "explore", path }))).toBe(37);
 });

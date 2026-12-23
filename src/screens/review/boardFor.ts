@@ -3,8 +3,9 @@ import type { GameAnalysis, GameRecord, MoveQuality } from "@/core";
 import type { EngineScore } from "@/core/analysis";
 import type { BoardProps } from "@/ui";
 import { isMistake, moveLabel, moveNumber } from "./describe";
-import type { ReviewState } from "./reviewState";
-import type { LineComment, MoveComment } from "./commentary";
+import { type Path, pathOf, type ReviewState } from "./reviewState";
+import type { LineComment, LineOnBoard, MoveComment } from "./commentary";
+import type { OwnVerdict } from "./useOwnMoves";
 
 export interface ReviewBoard extends Pick<
   BoardProps,
@@ -28,11 +29,15 @@ const evaluate = (analysis: GameAnalysis | undefined, ply: number) => {
   return line ? { score: line, whiteWinChance: line.whiteWinChance } : EVEN;
 };
 
+const evaluateLine = (line: LineOnBoard) => ({
+  score: line,
+  whiteWinChance: line.whiteWinChance,
+});
+
 /** The attack a bad move allowed, and the piece it hits. */
-function threatOf(
-  { headline: { reason, squares } }: MoveComment,
-  reply: string | undefined
-) {
+function threatOf({ headline }: MoveComment, reply: string | undefined) {
+  if (!headline) return {};
+  const { reason, squares } = headline;
   // Something missed isn't a threat, and drawing it would give it away.
   if (!reply || reason.kind.startsWith("missed")) return {};
   if (reason.kind === "betterMove") return {};
@@ -45,12 +50,29 @@ function threatOf(
   };
 }
 
+/** The bar stays where it was until the engine has seen the new move. */
+function latestScore(
+  path: Path,
+  verdictOn: (path: Path) => OwnVerdict | undefined,
+  analysis: GameAnalysis | undefined
+) {
+  for (let step = path.step; step > 0; step--) {
+    const verdict = verdictOn({ ...path, step });
+    const line =
+      verdict && verdict !== "failed" && verdict.positions[1].lines[0];
+    if (line) return { score: line, whiteWinChance: line.whiteWinChance };
+  }
+  return evaluate(analysis, path.base);
+}
+
 /** Everything the board shows for the state the review is in. */
 export function boardFor({
   game,
   analysis,
   comment,
+  lines,
   lineComment,
+  verdictOn,
   state: { ply, mode },
   fens,
   uciMoves,
@@ -59,12 +81,16 @@ export function boardFor({
   analysis?: GameAnalysis;
   /** About the move at this ply, once it is written. */
   comment?: MoveComment;
+  /** The lines that one can be played from. */
+  lines?: LineOnBoard[];
   lineComment?: LineComment;
+  /** What the engine found about the last of these moves. */
+  verdictOn: (path: Path) => OwnVerdict | undefined;
   state: ReviewState;
   fens: string[];
   uciMoves: string[];
 }): ReviewBoard {
-  const line = mode.kind === "line" ? comment?.lines[mode.index] : undefined;
+  const line = mode.kind === "line" ? lines?.[mode.index] : undefined;
   if (mode.kind === "line" && line) {
     const { fen, from, to } = line.boards[mode.step];
     const reason = lineComment?.idea.reason;
@@ -76,9 +102,31 @@ export function boardFor({
         guard && mode.step === 0
           ? [{ from: guard.guard.square, to: guard.square, kind: "best" }]
           : [],
-      position: moveLabel(game, ply + mode.step, line.sans[mode.step]),
-      score: line,
-      whiteWinChance: line.whiteWinChance,
+      position: moveLabel(
+        game,
+        mode.base + (mode.path?.step ?? 0) + mode.step + 1,
+        line.sans[mode.step]
+      ),
+      ...evaluateLine(line),
+    };
+  }
+
+  const path = pathOf(mode);
+  if (path) {
+    const { base, moves, step } = path;
+    const { fen, from, to, san } = moves[step - 1];
+    const verdict = verdictOn(path);
+    const judged = verdict !== "failed" ? verdict : undefined;
+    const reply = judged?.positions[1].lines[0]?.moves[0];
+    return {
+      fen,
+      lastMove: { from, to },
+      quality: judged?.quality,
+      position: moveLabel(game, base + step, san),
+      ...latestScore(path, verdictOn, analysis),
+      ...(judged &&
+        isMistake(judged.quality) &&
+        threatOf(judged.comment, reply)),
     };
   }
 

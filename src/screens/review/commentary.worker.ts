@@ -29,7 +29,7 @@ let game: GameToExplain;
 const pause = () => new Promise((resolve) => setTimeout(resolve));
 
 async function commentOnGame() {
-  const plies = game.analysis.moves.map(({ ply }) => ply);
+  const plies = game.fens.keys();
   let batch: [number, MoveComment][] = [];
   let sentAt = 0;
   for (const ply of plies) {

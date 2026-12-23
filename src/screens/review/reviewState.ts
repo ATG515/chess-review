@@ -2,12 +2,16 @@ import type { Square } from "chess.js";
 import type { AnalysedPosition, MoveQuality } from "@/core";
 import type { TryExplanation } from "@/lib/explain";
 
-export interface Tried {
+export interface Played {
   uci: string;
   san: string;
+  /** The board after it. */
   fen: string;
   from: Square;
   to: Square;
+}
+
+export interface Tried extends Played {
   /** Missing while the engine is still looking at it. */
   verdict?: {
     explanation: TryExplanation;
@@ -18,13 +22,57 @@ export interface Tried {
   failed?: boolean;
 }
 
+/** Moves of your own, played from a board of the game. */
+export interface Path {
+  /** How many of the game's moves come before them. */
+  base: number;
+  moves: Played[];
+  /** How many of them are on the board, from 1. */
+  step: number;
+}
+
 /** What the board is being used for. */
 export type Mode =
   | { kind: "game" }
   /** Playing through one of the engine's lines. */
-  | { kind: "line"; index: number; step: number; playing: boolean }
+  | {
+      kind: "line";
+      /** How many of the game's moves come before the line. */
+      base: number;
+      /** The line starts after these moves of your own. */
+      path?: Path;
+      index: number;
+      step: number;
+      playing: boolean;
+    }
   /** Finding a better move than the one played. */
-  | { kind: "try"; tried?: Tried };
+  | { kind: "try"; tried?: Tried }
+  | { kind: "explore"; path: Path };
+
+/** The moves of your own that are on the board or under the line. */
+export const pathOf = (mode: Mode): Path | undefined =>
+  mode.kind === "explore" || mode.kind === "line" ? mode.path : undefined;
+
+/** Which board of the game is showing, or was left for other moves. */
+export function boardOfGame({ ply, mode }: ReviewState): number {
+  switch (mode.kind) {
+    case "game":
+      return ply;
+    case "try":
+      return ply - 1;
+    case "line":
+      return mode.base;
+    case "explore":
+      return mode.path.base;
+  }
+}
+
+/** Adds a move to your own. Playing the one that follows already only steps. */
+export function addToPath({ base, moves, step }: Path, move: Played): Path {
+  const kept =
+    moves[step]?.uci === move.uci ? moves : [...moves.slice(0, step), move];
+  return { base, moves: kept, step: step + 1 };
+}
 
 export interface ReviewState {
   /** The move being looked at. 0 is the start of the game. */
@@ -36,12 +84,14 @@ export interface ReviewState {
 export type ReviewAction =
   | { type: "goTo"; ply: number }
   | { type: "tab"; tab: ReviewState["tab"] }
-  | { type: "openLine"; index: number }
+  | { type: "openLine"; index: number; base: number; path?: Path }
+  | { type: "closeLine" }
   | { type: "lineStep"; step: number }
   | { type: "playPause"; length: number }
   | { type: "tick"; length: number }
   | { type: "try" }
   | { type: "tried"; tried: Tried }
+  | { type: "explore"; path: Path }
   | { type: "backToGame" };
 
 export const START: ReviewState = {
@@ -69,8 +119,22 @@ export function reviewReducer(
       return {
         ...state,
         tab: "analysis",
-        mode: { kind: "line", index: action.index, step: 0, playing: true },
+        mode: {
+          kind: "line",
+          base: action.base,
+          path: action.path,
+          index: action.index,
+          step: 0,
+          playing: true,
+        },
       };
+    case "closeLine": {
+      const path = pathOf(mode);
+      return {
+        ...state,
+        mode: path ? { kind: "explore", path } : { kind: "game" },
+      };
+    }
     case "lineStep":
       if (mode.kind !== "line") return state;
       // Stepping by hand takes over from playing.
@@ -104,6 +168,12 @@ export function reviewReducer(
         if (mode.tried?.uci !== action.tried.uci) return state;
       }
       return { ...state, mode: { kind: "try", tried: action.tried } };
+    case "explore":
+      return {
+        ...state,
+        tab: "analysis",
+        mode: { kind: "explore", path: action.path },
+      };
     case "backToGame":
       return { ...state, mode: { kind: "game" } };
   }

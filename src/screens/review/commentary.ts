@@ -1,5 +1,10 @@
 import { Chess, type Square } from "chess.js";
-import type { AnalysedPosition, EngineLine, GameAnalysis } from "@/core";
+import type {
+  AnalysedPosition,
+  EngineLine,
+  GameAnalysis,
+  MoveQuality,
+} from "@/core";
 import {
   type Explanation,
   explainLine,
@@ -19,11 +24,21 @@ export interface LineOnBoard extends EngineLine {
   boards: { fen: string; from: Square; to: Square }[];
 }
 
-/** What there is to say about one move of the game. */
+/** What there is to say once a move is on the board. */
 export interface MoveComment {
-  headline: Explanation;
-  /** The best lines in its place. */
+  /** About the move just played. Missing at the start of the game. */
+  headline?: Explanation;
+  /** The best lines from here, for whoever moves next. */
   lines: LineOnBoard[];
+}
+
+/** A move that someone played on the board, which isn't in the game. */
+export interface OwnMove {
+  /** The boards before and after it. */
+  fens: [string, string];
+  uci: string;
+  quality: MoveQuality;
+  positions: [AnalysedPosition, AnalysedPosition];
 }
 
 export interface LineComment {
@@ -45,10 +60,10 @@ function playOut(fen: string, line: EngineLine): LineOnBoard {
 }
 
 /** Cut to the length we show, so that the last note is about the last move. */
-const shorten = (analysis: GameAnalysis, ply: number): GameAnalysis => ({
+const shorten = (analysis: GameAnalysis, base: number): GameAnalysis => ({
   ...analysis,
   positions: analysis.positions.map((position, i) =>
-    i === ply - 1
+    i === base
       ? {
           lines: position.lines.map((line) => ({
             ...line,
@@ -59,34 +74,73 @@ const shorten = (analysis: GameAnalysis, ply: number): GameAnalysis => ({
   ),
 });
 
+/** No move was played from the last board, but there are lines to explain. */
+const withEnd = (game: GameToExplain): GameToExplain => ({
+  ...game,
+  uciMoves: [...game.uciMoves, ""],
+  analysis: {
+    ...game.analysis,
+    positions: [...game.analysis.positions, { lines: [] }],
+  },
+});
+
+/** An own move, as a game of one move. */
+const asGame = (
+  { fens, uci, quality, positions }: OwnMove,
+  { userSide, analysis }: GameToExplain
+): GameToExplain => ({
+  fens,
+  uciMoves: [uci],
+  userSide,
+  analysis: {
+    ...analysis,
+    positions,
+    moves: [
+      {
+        ply: 1,
+        side: fens[0].split(" ")[1] === "w" ? "white" : "black",
+        quality,
+        winChanceBefore: 0,
+        winChanceAfter: 0,
+      },
+    ],
+  },
+});
+
 export const commentOnMove = (
   game: GameToExplain,
   ply: number
 ): MoveComment => ({
-  headline: explainMove(game, ply),
-  lines: game.analysis.positions[ply - 1].lines
+  headline: ply > 0 ? explainMove(game, ply) : undefined,
+  lines: game.analysis.positions[ply].lines
     .filter((line) => line.moves.length)
-    .map((line) => playOut(game.fens[ply - 1], line)),
+    .map((line) => playOut(game.fens[ply], line)),
 });
 
+/** `base` is the number of moves played before the line starts. */
 export function commentOnLine(
   game: GameToExplain,
-  ply: number,
+  base: number,
   index: number
 ): LineComment {
-  const short = { ...game, analysis: shorten(game.analysis, ply) };
-  const { moves } = short.analysis.positions[ply - 1].lines[index];
+  const whole = withEnd(game);
+  const short = { ...whole, analysis: shorten(whole.analysis, base) };
+  const { moves } = short.analysis.positions[base].lines[index];
   return {
-    idea: explainLine(game, ply, index),
+    idea: explainLine(whole, base + 1, index),
     notes: moves.map(
-      (_, step) => explainLineStep(short, ply, index, step).text
+      (_, step) => explainLineStep(short, base + 1, index, step).text
     ),
   };
 }
 
 /** Everything that can be asked of the worker, and what it answers. */
 export interface Questions {
-  line: { ask: { ply: number; index: number }; answer: LineComment };
+  line: {
+    ask: { base: number; index: number } | { after: OwnMove; index: number };
+    answer: LineComment;
+  };
+  own: { ask: OwnMove; answer: MoveComment };
   hint: { ask: { ply: number }; answer: Explanation };
   try: {
     ask: { ply: number; uci: string; after: AnalysedPosition };
@@ -100,7 +154,11 @@ export const ANSWERS: {
     ask: Questions[K]["ask"]
   ) => Questions[K]["answer"];
 } = {
-  line: (game, { ply, index }) => commentOnLine(game, ply, index),
+  line: (game, ask) =>
+    "after" in ask
+      ? commentOnLine(asGame(ask.after, game), 1, ask.index)
+      : commentOnLine(game, ask.base, ask.index),
+  own: (game, move) => commentOnMove(asGame(move, game), 1),
   hint: (game, { ply }) => getHint(game, ply),
   try: (game, { ply, uci, after }) => explainTry(game, ply, uci, after),
 };

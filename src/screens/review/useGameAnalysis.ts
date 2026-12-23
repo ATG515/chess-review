@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GameAnalysis, GameId, GameRecord, MoveQuality } from "@/core";
 import { analyseGame, analyseMove } from "@/lib/engine/analyseGame";
-import { ANALYSIS_PRESETS } from "@/lib/engine/presets";
 import { isMobileDevice } from "@/lib/engine/shared";
 import { createStockfish } from "@/lib/engine/stockfish";
 import type { UciEngine } from "@/lib/engine/uciEngine";
@@ -129,13 +128,19 @@ export function useGameAnalysis(id: GameId | undefined) {
   return { review, carryOn };
 }
 
-/** Judges moves tried on the board. Starts the engine on the first one. */
+/**
+ * Judges moves tried on the board, one after the other. Starts the engine on
+ * the first one.
+ */
 export function useMoveJudge() {
   const engine = useRef<Promise<UciEngine>>(undefined);
+  const last = useRef<Promise<unknown>>(Promise.resolve());
+  const finished = useRef(new Map<string, PositionEval>());
 
   const stop = useCallback(() => {
     void engine.current?.then((running) => running.shutdown()).catch(() => {});
     engine.current = undefined;
+    last.current = Promise.resolve();
   }, []);
   useEffect(() => stop, [stop]);
 
@@ -145,12 +150,21 @@ export function useMoveJudge() {
     return engine.current;
   }, []);
 
+  /** Undefined when nobody is waiting for it by the time its turn comes. */
   const judge = useCallback(
-    async (fen: string, uciMove: string) =>
-      analyseMove(await warmUp(), fen, uciMove),
-    [warmUp]
+    (fen: string, uciMove: string, isWanted: () => boolean) => {
+      const turn = last.current.then(async () =>
+        isWanted()
+          ? analyseMove(await warmUp(), fen, uciMove, finished.current)
+          : undefined
+      );
+      // The next move gets a fresh engine.
+      last.current = turn.catch(stop);
+      return turn;
+    },
+    [warmUp, stop]
   );
-  return { warmUp, judge, stop };
+  return { warmUp, judge };
 }
 
-export const LINES_SHOWN = ANALYSIS_PRESETS.standard.multiPv;
+export type Judge = ReturnType<typeof useMoveJudge>["judge"];

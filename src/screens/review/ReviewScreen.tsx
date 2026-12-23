@@ -1,15 +1,17 @@
-import { Chess, type Square } from "chess.js";
+import { Chess } from "chess.js";
 import { useRouter } from "next/router";
 import {
   useDeferredValue,
   useEffect,
   useMemo,
   useReducer,
+  useRef,
   useState,
 } from "react";
 import { routes } from "@/config/routes";
 import type { GameAnalysis, GameId, GameRecord } from "@/core";
 import { replay } from "@/lib/engine/analyseGame";
+import { getLegalMoves } from "@/lib/play/legalMoves";
 import {
   Board,
   BoardControlBar,
@@ -49,9 +51,18 @@ import {
   titleOf,
 } from "./describe";
 import { OverviewPanel } from "./OverviewPanel";
-import { reviewReducer, START } from "./reviewState";
+import {
+  addToPath,
+  boardOfGame,
+  type Path,
+  pathOf,
+  type Played,
+  reviewReducer,
+  START,
+} from "./reviewState";
 import { type Review, useGameAnalysis, useMoveJudge } from "./useGameAnalysis";
 import { useAnswer, useCommentary } from "./useCommentary";
+import { ownMoveOn, useOwnMoves } from "./useOwnMoves";
 import { boardFor } from "./boardFor";
 
 /** How long each move of a line stays on the board while it plays. */
@@ -113,36 +124,54 @@ function OpenReview({
   );
   const { comments, ask } = useCommentary(toExplain);
   const comment = comments[ply];
-  const lineComment = useAnswer(
+  const { warmUp, judge } = useMoveJudge();
+  const path = pathOf(mode);
+  const verdictOn = useOwnMoves({
+    path,
+    fens,
+    judge,
     ask,
-    "line",
-    mode.kind === "line" ? { ply, index: mode.index } : undefined
-  );
+    ready: Boolean(analysis),
+  });
+  const linesOn = (of: typeof state) => {
+    const own = pathOf(of.mode);
+    if (!own) return comments[boardOfGame(of)]?.lines;
+    const verdict = verdictOn(own);
+    return verdict === "failed" ? undefined : verdict?.comment.lines;
+  };
+  const lines = linesOn(state);
+  const lineQuestion = () => {
+    if (mode.kind !== "line") return undefined;
+    const { base, index } = mode;
+    if (!mode.path) return { base, index };
+    const own = ownMoveOn(mode.path, fens, verdictOn(mode.path));
+    return own && { after: own, index };
+  };
+  const lineComment = useAnswer(ask, "line", lineQuestion());
   const hint = useAnswer(
     ask,
     "hint",
     mode.kind === "try" ? { ply } : undefined
   );
-  const board = useMemo(
-    () =>
-      boardFor({
-        game,
-        analysis,
-        comment,
-        lineComment,
-        state,
-        fens,
-        uciMoves,
-      }),
-    [game, analysis, comment, lineComment, state, fens, uciMoves]
-  );
+  const board = boardFor({
+    game,
+    analysis,
+    comment,
+    lines,
+    lineComment,
+    verdictOn,
+    state,
+    fens,
+    uciMoves,
+  });
   const { position, score, whiteWinChance, ...onBoard } = board;
 
   // The words may arrive a moment after the pieces, never the other way round.
   const shown = useDeferredValue(state);
   const shownComment = comments[shown.ply];
 
-  const line = mode.kind === "line" ? comment?.lines[mode.index] : undefined;
+  const shownPath = pathOf(shown.mode);
+  const line = mode.kind === "line" ? lines?.[mode.index] : undefined;
   const lineLength = line?.sans.length ?? 0;
   const playing = mode.kind === "line" && mode.playing;
   useEffect(() => {
@@ -154,61 +183,110 @@ function OpenReview({
     return () => clearInterval(timer);
   }, [playing, lineLength]);
 
-  const { warmUp, judge } = useMoveJudge();
   const trying = mode.kind === "try";
+  const isOpen = useRef(true);
+  useEffect(() => {
+    isOpen.current = true;
+    return () => {
+      isOpen.current = false;
+    };
+  }, []);
   useEffect(() => {
     if (trying) void warmUp().catch(() => {});
   }, [trying, warmUp]);
 
-  const tryMove = async ({ from, to, promotion }: BoardMove) => {
-    const before = fens[ply - 1];
-    const chess = new Chess(before);
-    const move = chess.move({
-      from,
-      to,
-      promotion: promotion && PROMOTION[promotion],
-    });
-    const tried = { uci: move.lan, san: move.san, fen: chess.fen(), from, to };
-    dispatch({ type: "tried", tried });
+  const tryMove = async (move: Played) => {
+    dispatch({ type: "tried", tried: move });
     try {
-      const { after, quality } = await judge(before, move.lan);
-      const explanation = await ask("try", { ply, uci: move.lan, after });
+      const found = await judge(fens[ply - 1], move.uci, () => isOpen.current);
+      if (!found) return;
+      const { after, quality } = found;
+      const explanation = await ask("try", { ply, uci: move.uci, after });
       dispatch({
         type: "tried",
-        tried: { ...tried, verdict: { explanation, quality, after } },
+        tried: { ...move, verdict: { explanation, quality, after } },
       });
     } catch {
-      dispatch({ type: "tried", tried: { ...tried, failed: true } });
+      dispatch({ type: "tried", tried: { ...move, failed: true } });
     }
   };
+
+  /** A move played on the board: the next one we know, or one of your own. */
+  const playMove = (played: BoardMove) => {
+    const move = playOn(board.fen, played);
+    switch (mode.kind) {
+      case "game":
+        if (move.uci === uciMoves[ply]) return goTo(ply + 1);
+        return explore({ base: ply, moves: [move], step: 1 });
+      case "explore":
+        return explore(addToPath(mode.path, move));
+      case "try":
+        if (!mode.tried) return void tryMove(move);
+        return explore({ base: ply - 1, moves: [mode.tried, move], step: 2 });
+      case "line": {
+        if (!line) return;
+        if (
+          line.moves[mode.step + 1] === move.uci &&
+          mode.step + 1 < lineLength
+        )
+          return stepLine(mode.step + 1);
+        const { base } = mode;
+        const own = mode.path?.moves.slice(0, mode.path.step) ?? [];
+        const followed = line.boards
+          .slice(0, mode.step + 1)
+          .map((at, i) => ({ ...at, uci: line.moves[i], san: line.sans[i] }));
+        const moves = [...own, ...followed, move];
+        return explore({ base, moves, step: moves.length });
+      }
+    }
+  };
+  const explore = (path: Path) => dispatch({ type: "explore", path });
 
   const goTo = (next: number) => {
     if (next < 0 || next > game.moves.length) return;
     dispatch({ type: "goTo", ply: next });
   };
+  // Before a line's first move is the board that it starts from.
   const stepLine = (step: number) => {
-    if (step < 0 || step >= lineLength) return;
-    dispatch({ type: "lineStep", step });
+    if (step >= lineLength) return;
+    if (step >= 0) dispatch({ type: "lineStep", step });
+    else if (path) dispatch({ type: "closeLine" });
+    else goTo(here);
   };
-  // Leaving "Try" by stepping starts from the board that is showing.
-  const here = trying ? ply - 1 : ply;
-  const steps = line
+  const stepPath = (path: Path, step: number) => {
+    if (step > path.moves.length) return;
+    if (step > 0) explore({ ...path, step });
+    else goTo(here);
+  };
+  const here = boardOfGame(state);
+  const alongLine = mode.kind === "line" && line && mode;
+  const alongPath = mode.kind === "explore" && mode.path;
+  const steps = alongLine
     ? {
-        atStart: mode.kind === "line" && mode.step === 0,
-        atEnd: mode.kind === "line" && mode.step === lineLength - 1,
-        onFirst: () => stepLine(0),
-        onPrevious: () => mode.kind === "line" && stepLine(mode.step - 1),
-        onNext: () => mode.kind === "line" && stepLine(mode.step + 1),
+        atStart: false,
+        atEnd: alongLine.step === lineLength - 1,
+        onFirst: () => stepLine(-1),
+        onPrevious: () => stepLine(alongLine.step - 1),
+        onNext: () => stepLine(alongLine.step + 1),
         onLast: () => stepLine(lineLength - 1),
       }
-    : {
-        atStart: here === 0,
-        atEnd: here === game.moves.length,
-        onFirst: () => goTo(0),
-        onPrevious: () => goTo(here - 1),
-        onNext: () => goTo(here + 1),
-        onLast: () => goTo(game.moves.length),
-      };
+    : alongPath
+      ? {
+          atStart: false,
+          atEnd: alongPath.step === alongPath.moves.length,
+          onFirst: () => stepPath(alongPath, 0),
+          onPrevious: () => stepPath(alongPath, alongPath.step - 1),
+          onNext: () => stepPath(alongPath, alongPath.step + 1),
+          onLast: () => stepPath(alongPath, alongPath.moves.length),
+        }
+      : {
+          atStart: here === 0,
+          atEnd: here === game.moves.length,
+          onFirst: () => goTo(0),
+          onPrevious: () => goTo(here - 1),
+          onNext: () => goTo(here + 1),
+          onLast: () => goTo(game.moves.length),
+        };
 
   const flip = () => setOrientation(otherSide);
   const copy = () =>
@@ -229,7 +307,8 @@ function OpenReview({
     f: flip,
     c: () => void copy(),
     Escape: () => {
-      if (mode.kind !== "game") dispatch({ type: "backToGame" });
+      if (mode.kind === "line") dispatch({ type: "closeLine" });
+      else if (mode.kind !== "game") dispatch({ type: "backToGame" });
     },
   });
 
@@ -241,7 +320,7 @@ function OpenReview({
   const barEnd = ((): Pick<BoardControlBarProps, "action" | "note"> => {
     if (review.phase === "analysing") return { note: { text: "Analysing" } };
     if (review.phase === "stopped") return { note: { text: "Stopped" } };
-    if (mode.kind === "line") {
+    if (mode.kind === "line" || mode.kind === "explore") {
       return {
         action: {
           label: "Back to the game",
@@ -254,7 +333,8 @@ function OpenReview({
         return {
           action: {
             label: "Show the best move",
-            onSelect: () => dispatch({ type: "openLine", index: 0 }),
+            onSelect: () =>
+              dispatch({ type: "openLine", index: 0, base: ply - 1 }),
           },
         };
       }
@@ -281,13 +361,12 @@ function OpenReview({
     };
   })();
 
-  const legalMoves = useMemo(
-    () =>
-      mode.kind === "try" && !mode.tried
-        ? legalMovesOf(fens[ply - 1])
-        : undefined,
-    [mode, fens, ply]
-  );
+  // Worked out after the pieces have started to move, to keep them smooth.
+  const settled = useDeferredValue(board.fen);
+  const known = useMemo(() => getLegalMoves(new Chess(settled)), [settled]);
+  // One try at a time: the answer to the last one comes first.
+  const waiting = mode.kind === "try" && mode.tried && !mode.tried.verdict;
+  const legalMoves = waiting || settled !== board.fen ? NO_MOVES : known;
 
   const clocks = clocksAt(game, here);
   const player = (side: typeof near) => {
@@ -298,7 +377,7 @@ function OpenReview({
           name={playerName(game, side)}
           side={side}
           rating={game[side].rating}
-          fen={fens[here]}
+          fen={board.fen}
           clock={seconds === undefined ? undefined : { seconds }}
         />
       </div>
@@ -348,7 +427,7 @@ function OpenReview({
           orientation={orientation}
           label={`Board, ${position}, ${orientation === "white" ? "White" : "Black"} at the bottom`}
           legalMoves={legalMoves}
-          onMove={(tried) => void tryMove(tried)}
+          onMove={playMove}
         />
       }
       controls={
@@ -406,6 +485,8 @@ function OpenReview({
                     analysis={review.analysis}
                     uciMoves={uciMoves}
                     comment={shownComment}
+                    lines={linesOn(shown)}
+                    verdict={shownPath && verdictOn(shownPath)}
                     lineComment={lineComment}
                     hint={hint}
                     state={shown}
@@ -434,13 +515,16 @@ function OpenReview({
 }
 
 const PROMOTION = { queen: "q", rook: "r", bishop: "b", knight: "n" } as const;
+const NO_MOVES = new Map();
 
-function legalMovesOf(fen: string) {
-  const moves = new Map<Square, Square[]>();
-  for (const { from, to } of new Chess(fen).moves({ verbose: true })) {
-    moves.set(from, [...(moves.get(from) ?? []), to]);
-  }
-  return moves;
+function playOn(fen: string, { from, to, promotion }: BoardMove): Played {
+  const chess = new Chess(fen);
+  const move = chess.move({
+    from,
+    to,
+    promotion: promotion && PROMOTION[promotion],
+  });
+  return { uci: move.lan, san: move.san, fen: chess.fen(), from, to };
 }
 
 function Graph({

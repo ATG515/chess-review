@@ -8,9 +8,10 @@ import { cx } from "../lib/cx";
 export interface LineExplorerProps {
   /** "Best line", or "Third line, you played this". */
   rank: string;
-  score: EngineScore;
+  /** Missing while the engine is still looking. */
+  score?: EngineScore;
   /** Your chance of winning, 0 to 100. */
-  winChance: number;
+  winChance?: number;
   /** The moves in standard notation. */
   moves: string[];
   /** The number of the first move, and who plays it. */
@@ -25,6 +26,7 @@ export interface LineExplorerProps {
   stepNote?: string;
   onStep?: (step: number) => void;
   playing?: boolean;
+  /** Leave it out for moves that are only stepped through. */
   onPlay?: () => void;
 }
 
@@ -80,18 +82,22 @@ export function LineExplorer({
         )}
       >
         <span className="flex-1 type-caption text-secondary">{rank}</span>
-        <span className="rounded-xs bg-inset-strong px-6 py-2 type-mono-notation-s text-secondary">
-          {formatScore(score)}
-        </span>
-        <span
-          className={cx(
-            "type-title-m",
-            winChance >= 50 ? "text-status-success" : "text-status-danger"
-          )}
-        >
-          <span className="sr-only">Chance of winning </span>
-          {Math.round(winChance)}%
-        </span>
+        {score && (
+          <span className="rounded-xs bg-inset-strong px-6 py-2 type-mono-notation-s text-secondary">
+            {formatScore(score)}
+          </span>
+        )}
+        {winChance !== undefined && (
+          <span
+            className={cx(
+              "type-title-m",
+              winChance >= 50 ? "text-status-success" : "text-status-danger"
+            )}
+          >
+            <span className="sr-only">Chance of winning </span>
+            {Math.round(winChance)}%
+          </span>
+        )}
         <span
           className={cx(
             "transition-transform motion-fast",
@@ -146,13 +152,15 @@ export function LineExplorer({
                 disabled={step === 0}
                 onClick={() => onStep?.(step - 1)}
               />
-              <IconButton
-                size="small"
-                variant="ink"
-                icon={playing ? "pause" : "play"}
-                label={playing ? "Pause" : "Play this line"}
-                onClick={onPlay}
-              />
+              {onPlay && (
+                <IconButton
+                  size="small"
+                  variant="ink"
+                  icon={playing ? "pause" : "play"}
+                  label={playing ? "Pause" : "Play this line"}
+                  onClick={onPlay}
+                />
+              )}
               <IconButton
                 size="small"
                 icon="chevron-right"

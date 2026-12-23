@@ -14,8 +14,16 @@ import {
   nextKeyMoment,
   splitHeadline,
 } from "./describe";
-import type { ReviewAction, ReviewState, Tried } from "./reviewState";
-import type { LineComment, MoveComment } from "./commentary";
+import {
+  boardOfGame,
+  type Path,
+  pathOf,
+  type ReviewAction,
+  type ReviewState,
+  type Tried,
+} from "./reviewState";
+import type { LineComment, LineOnBoard, MoveComment } from "./commentary";
+import type { OwnVerdict } from "./useOwnMoves";
 import type { Explanation } from "@/lib/explain";
 
 const RANKS = ["Best line", "Second line", "Third line"];
@@ -26,6 +34,10 @@ export interface AnalysisPanelProps {
   uciMoves: string[];
   /** The words. Each is missing for the moment it takes to write it. */
   comment?: MoveComment;
+  /** The lines from the board that is showing. */
+  lines?: LineOnBoard[];
+  /** About your own move on the board. */
+  verdict?: OwnVerdict;
   lineComment?: LineComment;
   hint?: Explanation;
   state: ReviewState;
@@ -38,13 +50,18 @@ export const AnalysisPanel = memo(function AnalysisPanel(
 ) {
   const { game, analysis, comment, hint, state, canTry, dispatch } = props;
   const { ply, mode } = state;
+  const path = pathOf(mode);
+  if (path) return <OwnMoves {...props} path={path} />;
   if (ply === 0) {
     return (
-      <Headline
-        size="panel"
-        first="This is where it starts."
-        second="Step forward to begin."
-      />
+      <div className="flex flex-col gap-20">
+        <Headline
+          size="panel"
+          first="This is where it starts."
+          second="Step forward to begin."
+        />
+        <TopLines {...props} />
+      </div>
     );
   }
 
@@ -87,7 +104,9 @@ export const AnalysisPanel = memo(function AnalysisPanel(
             <Button
               variant="primary"
               label="Show the best move"
-              onClick={() => dispatch({ type: "openLine", index: 0 })}
+              onClick={() =>
+                dispatch({ type: "openLine", index: 0, base: ply - 1 })
+              }
             />
           </span>
           {backButton}
@@ -120,7 +139,7 @@ export const AnalysisPanel = memo(function AnalysisPanel(
           <Headline
             key={ply}
             size="panel"
-            {...splitHeadline(comment?.headline.text ?? "")}
+            {...splitHeadline(comment?.headline?.text ?? "")}
           />
         </div>
       )}
@@ -140,23 +159,101 @@ export const AnalysisPanel = memo(function AnalysisPanel(
   );
 });
 
+/** What the engine thinks of a move you played on the board yourself. */
+function OwnMoves({
+  path,
+  ...props
+}: AnalysisPanelProps & {
+  path: Path;
+}) {
+  const { game, verdict, state, dispatch } = props;
+  const { moves, step, base } = path;
+  const { san } = moves[step - 1];
+  const inLine = state.mode.kind === "line";
+  const judged = verdict !== "failed" ? verdict : undefined;
+  const score = judged?.positions[1].lines[0];
+  const chance = score?.whiteWinChance;
+  return (
+    <div className="flex flex-col gap-20">
+      <div role="status" className="flex flex-col gap-12">
+        <div className="flex min-w-0 items-center gap-8">
+          {judged && (
+            <ClassificationBadge quality={judged.quality} size="chip" />
+          )}
+          <span className="truncate type-body-m text-secondary">
+            You tried {san}
+          </span>
+        </div>
+        {!inLine && (
+          <Headline
+            key={`${step}-${san}-${Boolean(verdict)}`}
+            size="panel"
+            {...(verdict === "failed"
+              ? {
+                  first: "The engine stopped",
+                  second: "before it could answer.",
+                }
+              : judged
+                ? splitHeadline(judged.comment.headline?.text ?? "")
+                : { first: "Looking at your move." })}
+          />
+        )}
+      </div>
+      {!inLine && (
+        <LineExplorer
+          rank="Your moves"
+          score={score}
+          winChance={
+            chance !== undefined && nearSide(game) === "black"
+              ? 100 - chance
+              : chance
+          }
+          moves={moves.map((move) => move.san)}
+          startsAt={moveNumber(game, base + 1)}
+          open
+          onToggle={() => dispatch({ type: "backToGame" })}
+          step={step - 1}
+          onStep={(next) =>
+            dispatch({ type: "explore", path: { ...path, step: next + 1 } })
+          }
+        />
+      )}
+      <TopLines {...props} />
+      <span className="tablet:hidden">
+        <Button
+          variant="secondary"
+          fullWidth
+          label="Back to the game"
+          onClick={() => dispatch({ type: "backToGame" })}
+        />
+      </span>
+    </div>
+  );
+}
+
+/** Where to go from the board that is showing, for whoever moves next. */
 function TopLines({
   game,
   analysis,
   uciMoves,
-  comment,
+  lines,
   lineComment,
-  state: { ply, mode },
+  state,
   dispatch,
 }: AnalysisPanelProps) {
-  const lines = comment?.lines;
   if (!lines?.length) return null;
-  const played = uciMoves[ply - 1];
-  const side = moveNumber(game, ply).black ? "black" : "white";
+  const { mode } = state;
+  const path = pathOf(mode);
+  const base = boardOfGame(state);
+  // Own moves have left the game, so nothing was played after them.
+  const played = path ? undefined : uciMoves[base];
+  const next = moveNumber(game, base + (path?.step ?? 0) + 1);
+  const side = next.black ? "black" : "white";
   const player =
     side === game.userSide ? "you" : game.userSide === null ? "" : "they";
-  const only = analysis.moves[ply - 1].quality === "forced";
+  const only = !path && analysis.moves[base]?.quality === "forced";
   const perspective = nearSide(game);
+  const start = path ? path.moves[path.step - 1].fen : base;
 
   const rankOf = (index: number, first: string) => {
     if (first !== played) return RANKS[index];
@@ -167,14 +264,17 @@ function TopLines({
   return (
     <section className="flex flex-col gap-8">
       {!only && lines.length > 1 && (
-        <h3 className="type-title-m text-primary">Top {lines.length} lines</h3>
+        <h3 className="type-title-m text-primary">
+          Top {lines.length} lines for{" "}
+          {player === "you" ? "you" : next.black ? "Black" : "White"}
+        </h3>
       )}
       {lines.map((line, index) => {
         const open = mode.kind === "line" && mode.index === index;
         const step = open ? mode.step : 0;
         return (
           <LineExplorer
-            key={`${ply}-${index}`}
+            key={`${start}-${index}`}
             rank={rankOf(index, line.moves[0])}
             score={line}
             winChance={
@@ -183,11 +283,13 @@ function TopLines({
                 : 100 - line.whiteWinChance
             }
             moves={line.sans}
-            startsAt={moveNumber(game, ply)}
+            startsAt={next}
             open={open}
             onToggle={() =>
               dispatch(
-                open ? { type: "backToGame" } : { type: "openLine", index }
+                open
+                  ? { type: "closeLine" }
+                  : { type: "openLine", index, base, path }
               )
             }
             idea={open ? lineComment?.idea.text : undefined}
