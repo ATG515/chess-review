@@ -176,6 +176,42 @@ describe("when the site stops answering", () => {
   });
 });
 
+it("asks for every missing game again when an update stops halfway", async () => {
+  const { checks, parts, saved, clock, until } = setUp();
+  parts.loadGames.mockResolvedValueOnce({
+    status: "loaded",
+    games: games(35),
+    next: null,
+  });
+  checks.start(ACCOUNT, { found: FOUND });
+  await until("done");
+
+  // Of games 36 to 40, only the newest two arrive.
+  clock.now += 60 * 60 * 1000;
+  parts.loadGames.mockResolvedValueOnce({
+    status: "not-answering",
+    retryAt: 5,
+    games: [game(40), game(39)],
+    next: "2026/11" as GamesCursor,
+  });
+  checks.start(ACCOUNT);
+  await vi.waitFor(() => expect(parts.measureGames).toHaveBeenCalledTimes(2));
+  expect(checks.getState().lastUpdate?.answered).toBe(false);
+
+  parts.loadGames.mockResolvedValueOnce({
+    status: "loaded",
+    games: [40, 39, 38, 37, 36].map((number) => game(number)),
+    next: null,
+  });
+  await vi.waitFor(() => {
+    checks.start(ACCOUNT);
+    expect(parts.loadGames).toHaveBeenCalledTimes(3);
+  });
+  expect(parts.loadGames.mock.calls[2][1]).toBe(START);
+  expect(parts.loadGames.mock.calls[2][2].since).toBe(game(35).endedAt);
+  await vi.waitFor(() => expect(saved.size).toBe(40));
+});
+
 describe("coming back", () => {
   it("downloads nothing within 15 minutes and checks only what is left", async () => {
     const { checks, parts, saved, analyses, settings, clock, until } = setUp();

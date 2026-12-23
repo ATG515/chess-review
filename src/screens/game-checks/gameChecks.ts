@@ -248,6 +248,12 @@ export class GameChecks {
       signal,
     });
     signal.throwIfAborted();
+    // The newest games come first. With only those saved, the next update would
+    // start after them and never ask for the ones in between.
+    if (isUpdate && result.status === "not-answering") {
+      this.unfinished = undefined;
+      return stopped(result.retryAt);
+    }
     await progress.saveGames(result.games);
     const all = await progress.listGames({ account });
     signal.throwIfAborted();
