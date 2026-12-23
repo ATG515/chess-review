@@ -79,7 +79,7 @@ export function LineExplorer({
   return (
     <div
       className={cx(
-        "relative rounded-md transition-colors motion-fast",
+        "relative isolate rounded-md transition-colors motion-fast",
         open
           ? "border-2 border-strong bg-surface p-12 shadow-elevation-2"
           : "bg-inset px-12 py-12 wash"
@@ -105,13 +105,14 @@ export function LineExplorer({
             <p data-line className="pt-2 type-mono-notation text-primary">
               {moves.map((san, i) => (
                 // A shortcut for the mouse. With the keyboard, open the card.
+                // Above the button that covers the card, or it takes the mouse.
                 <button
                   key={i}
                   type="button"
                   tabIndex={-1}
                   onClick={() => onStep?.(i)}
                   {...hover(i)}
-                  className="relative cursor-pointer rounded-xs pr-8 wash"
+                  className="relative z-1 cursor-pointer rounded-xs pr-8 wash"
                 >
                   {/* Black's moves only need a number at the start. */}
                   {i === 0 || !numbered[i].includes("…") ? numbered[i] : san}
@@ -145,12 +146,7 @@ export function LineExplorer({
       <div id={body}>
         {open ? (
           <div className="flex flex-col gap-12 pt-12 appear">
-            {idea && (
-              <div className="flex flex-col gap-4">
-                <span className="type-label-s text-accent">The idea</span>
-                <p className="type-body-m text-primary">{idea}</p>
-              </div>
-            )}
+            {idea && <p className="type-body-m text-primary">{idea}</p>}
             <ol data-line className="flex flex-wrap gap-4">
               {moves.map((san, i) => (
                 <li key={i}>
