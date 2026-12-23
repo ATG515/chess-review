@@ -15,6 +15,8 @@ import {
   type HomeStats,
 } from "@/lib/stats";
 import type {
+  ConditionsCard,
+  FormCard,
   GameFlowCardProps,
   GamesSoFarCard,
   LastGamesCard,
@@ -33,6 +35,12 @@ import {
   describeStages,
   describeStanding,
 } from "./describePatterns";
+import {
+  describeConditions,
+  describeFinding,
+  describeForm,
+  type InsightView,
+} from "./describeInsights";
 import { capitalise, describeRatings } from "./describeRatings";
 import { HEADLINES, type HeadlineWords } from "./headlines";
 
@@ -62,6 +70,9 @@ export type HomeView = {
   | {
       kind: "patterns";
       last: ComponentProps<typeof LastGamesCard>;
+      insights: InsightView[];
+      form: ComponentProps<typeof FormCard>;
+      conditions?: ComponentProps<typeof ConditionsCard>;
       flow: GameFlowCardProps;
       stages: Stage[];
     }
@@ -132,6 +143,12 @@ export const describeHome = (data: HomeData): HomeView => {
     kind: "patterns",
     headline: HEADLINES[stats.headline.pattern],
     last: describeLastGames(stats, stats.timeClass),
+    insights: stats.findings.map(describeFinding),
+    form: describeForm(
+      stats.form,
+      new Map(games.map((game) => [game.id, game]))
+    ),
+    conditions: describeConditions(stats.conditions),
     flow: describeFlow(stats.flow),
     stages: describeStages(stats),
     recent: {

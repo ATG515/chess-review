@@ -55,3 +55,17 @@ export const getRatingHistories = (
       },
     ];
   });
+
+/** What one game usually adds or takes, from games in order. */
+export const getRatingStep = (games: GameRecord[]): number | undefined => {
+  const ratings = games.flatMap((game) => {
+    const rating = game.userSide && game[game.userSide].ratingAfter;
+    return game.rated && rating ? [rating] : [];
+  });
+  const steps = ratings
+    .slice(1)
+    .map((rating, index) => Math.abs(rating - ratings[index]))
+    .sort((a, b) => a - b);
+  // The middle one, so that a gap in the games doesn't count.
+  return steps.length >= 5 ? steps[Math.floor(steps.length / 2)] : undefined;
+};

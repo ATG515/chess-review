@@ -48,6 +48,7 @@ const measure = (
   intoEndgame: "better",
   movesByStage: { opening: 10, middlegame: 15, endgame: 5 },
   blunders: [],
+  moves: [],
   ...change,
 });
 

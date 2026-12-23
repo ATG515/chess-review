@@ -1,0 +1,62 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./InsightCard.stories";
+
+<Meta of={Stories} />
+
+# Insight card
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.WithoutExample} />
+
+## Purpose
+
+- **Use when:** Telling the player about one habit that costs them games, across all stages.
+- **Use instead:** Stage card for one stage of the game. Practice result for a move they tried again.
+
+## Anatomy
+
+- Big count, what it counts, the habit in one sentence, what to do about it, and one example with a small board and a button.
+
+## States
+
+- Default · Without an example
+
+## Behaviour
+
+- The count counts up once, when it is first seen. The button opens the game at the move.
+
+## Content
+
+- The count is always counted from the player’s games, never estimated.
+- The habit is a fact. The advice is one thing to do at the board.
+- The board shows the position before the move, with the better move marked.
+
+## Accessibility
+
+- The board is hidden from screen readers, because both moves are named beside it.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `bg/inset`, `board/highlight/last-move`, `radius/2xl`, `elevation/1`
+- **Text:** Numeral/M, Heading/H4, Body/M, Body/S, Caption, Mono/Notation S
+
+## Do and don’t
+
+- **Do:** Show up to three, the strongest first
+- **Do:** Take each example from a different game
+- **Don’t:** Show a habit that rests on a few moves
+- **Don’t:** Blame the player
+
+## Code
+
+```tsx
+<InsightCard
+  count={20}
+  countLabel="of 54 chances missed"
+  title="Your opponents slip, and you often let them off."
+  advice="When they move, look at what it left behind."
+  example={example}
+/>
+```
+
+<Controls />

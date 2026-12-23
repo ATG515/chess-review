@@ -8,6 +8,9 @@ import {
   type TimeClass,
 } from "@/core";
 import type { BlunderCause } from "./blunderCause";
+import { type Condition, getConditions } from "./conditions";
+import { type Finding, getFindings } from "./findings";
+import { type Form, getForm } from "./form";
 import { getHeadline, type Headline } from "./headline";
 import {
   CLEARLY_AHEAD,
@@ -16,6 +19,7 @@ import {
   type PlayedMove,
   type Stage,
 } from "./measureGame";
+import { getRatingStep } from "./ratings";
 
 export interface CheckedGame {
   game: GameRecord;
@@ -62,6 +66,13 @@ export interface HomePatterns {
   /** What went wrong in the middlegame, most common first. */
   middlegameCauses: { cause: BlunderCause; count: number }[];
   endgames: WinRecord<{ intoEndgame: GameMeasures["intoEndgame"] }>[];
+  /** What costs the player most, across all stages. The strongest first. */
+  findings: Finding[];
+  /** How often the player wins, by colour, time of day and so on. */
+  conditions: Condition[];
+  form: Form;
+  /** What one game usually adds to the rating, or takes off it. */
+  ratingStep?: number;
   /** Newest first. */
   recentGames: CheckedGame[];
 }
@@ -191,6 +202,10 @@ const getPatterns = (checked: CheckedGame[]): HomePatterns => {
         ),
       })
     ),
+    findings: getFindings(checked),
+    conditions: getConditions(checked),
+    form: getForm(checked),
+    ratingStep: getRatingStep(last.map(({ game }) => game)),
     recentGames: checked.slice(-RECENT_GAMES).reverse(),
   };
 };

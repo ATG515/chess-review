@@ -1,6 +1,7 @@
-import type { GameAnalysis, GameId, GameRecord } from "@/core";
+import type { GameAnalysis, GameId, GameRecord, MoveQuality } from "@/core";
 import { Chess } from "chess.js";
 import { BlunderCause, getBlunderCause } from "./blunderCause";
+import { getClock } from "./clock";
 
 export type Stage = "opening" | "middlegame" | "endgame";
 export type Standing = "better" | "level" | "worse";
@@ -21,6 +22,8 @@ export interface GameMeasures {
   blunders: Blunder[];
   /** The player's move that cost the most, if a better one existed. */
   biggestDrop?: PlayedMove;
+  /** Every move the player made, in order. */
+  moves: MeasuredMove[];
 }
 
 export interface PlayedMove {
@@ -36,6 +39,20 @@ export interface PlayedMove {
   bestMove?: string;
   winChanceBefore: number;
   winChanceAfter: number;
+}
+
+export type MovedPiece =
+  "pawn" | "knight" | "bishop" | "rook" | "queen" | "king";
+
+export interface MeasuredMove extends PlayedMove {
+  /** Castling counts as a king move. */
+  piece: MovedPiece;
+  quality: MoveQuality;
+  /** Whether the opponent had just blundered. */
+  isAfterBlunder: boolean;
+  /** Missing when the site didn't save the clocks. */
+  seconds?: number;
+  secondsLeft?: number;
 }
 
 export interface Blunder extends PlayedMove {
@@ -96,6 +113,9 @@ export const measureGame = (
   const countMoves = (stage: Stage) =>
     userMoves.filter(({ played }) => played.stage === stage).length;
 
+  const clock = getClock(game);
+  const qualities = new Map(analysis.moves.map((m) => [m.ply, m.quality]));
+
   return {
     gameId: game.id,
     preset: analysis.preset,
@@ -137,8 +157,26 @@ export const measureGame = (
           getDrop(played) > (biggest ? getDrop(biggest) : 0) ? played : biggest,
         undefined
       ),
+    moves: userMoves.map(({ quality, played }) => ({
+      ...played,
+      quality,
+      piece: getPiece(played.move),
+      isAfterBlunder: qualities.get(played.ply - 1) === "blunder",
+      ...clock?.readMove(played.ply),
+    })),
   };
 };
+
+const PIECES: Record<string, MovedPiece> = {
+  N: "knight",
+  B: "bishop",
+  R: "rook",
+  Q: "queen",
+  K: "king",
+  O: "king",
+};
+
+const getPiece = (move: string): MovedPiece => PIECES[move[0]] ?? "pawn";
 
 /** Practising these would have no answer. */
 const NOTHING_BETTER = ["brilliant", "great", "best", "forced", "book"];

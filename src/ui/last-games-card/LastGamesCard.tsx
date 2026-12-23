@@ -6,6 +6,8 @@ export interface LastGamesCardProps {
   title: string;
   /** What they show, in one sentence. */
   headline: string;
+  /** What it means for the player, under the headline. */
+  note?: string;
   /** Oldest first. "none" is a game in which the player was never clearly ahead. */
   games: { id: string; mark: Mark }[];
   /** Left out when there is nothing to practise. */
@@ -22,6 +24,7 @@ const LEGEND: { mark: Mark; label: string }[] = [
 export function LastGamesCard({
   title,
   headline,
+  note,
   games,
   action,
 }: LastGamesCardProps) {
@@ -35,6 +38,7 @@ export function LastGamesCard({
       <div className="flex flex-col gap-8 desktop:col-span-3 desktop:gap-12">
         <h2 className="type-overline text-on-ink-muted">{title}</h2>
         <p className="type-h2">{headline}</p>
+        {note && <p className="type-body-m text-on-ink-muted">{note}</p>}
       </div>
       <div className="flex flex-col justify-between gap-20 desktop:col-span-2 desktop:col-start-4 desktop:row-span-2 desktop:row-start-1">
         <div
