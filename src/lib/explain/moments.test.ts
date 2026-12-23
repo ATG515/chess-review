@@ -33,7 +33,7 @@ describe("the key moments of a game", () => {
     expect(new Set(moments.map(({ kind }) => kind)).size).toBe(2);
   });
 
-  it("explains what was missed, what was better and what to learn", () => {
+  it("explains what was missed and what was better", () => {
     const moment = moments.find(({ ply }) => ply === QG3)!;
     expect(moment.title).toBe("You left your rook unguarded.");
     expect(moment.happened).toMatch(
@@ -46,32 +46,28 @@ describe("the key moments of a game", () => {
       move: bestAt(QG3),
       text: explainLine(game, QG3, 0).text,
     });
-    expect(moment.lesson).toBe(
-      "Before you move a piece, see what it was protecting."
-    );
   });
 
   it("always has something to say, for either side or for nobody", () => {
     for (const userSide of ["white", "black", null] as const) {
       const found = findKeyMoments({ ...game, userSide }, about);
       expect(found.length).toBeGreaterThan(0);
-      for (const { kind, title, happened, better, lesson } of found) {
-        const text = [title, happened, better?.text, lesson]
+      for (const { kind, title, happened, better } of found) {
+        const text = [title, happened, better?.text]
           .filter((part) => part !== undefined)
           .join(" ");
         expect(text).not.toMatch(/undefined|NaN| {2}/);
-        expect(happened && lesson).toBeTruthy();
+        expect(happened).toBeTruthy();
         if (kind === "find") expect(better).toBeUndefined();
         if (!userSide) expect(`${title} ${happened}`).not.toMatch(/\byou/i);
       }
     }
   });
 
-  it("notices a mistake that was played in a hurry", () => {
-    const clocks = game.uciMoves.map((_, i) => 599 - Math.floor(i / 2));
-    const hurried = findKeyMoments(game, { ...about, clocks });
-    expect(hurried.find(({ ply }) => ply === QG3)?.lesson).toContain(
-      "You spent about a second on this move"
-    );
+  it("leaves the better move out of the title", () => {
+    const titles = moments
+      .filter(({ better }) => better)
+      .map(({ title }) => title);
+    expect(titles).toContain("You missed a stronger move.");
   });
 });

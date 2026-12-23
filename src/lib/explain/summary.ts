@@ -23,8 +23,6 @@ const COSTLY = 10;
 const WINNING = 80;
 const LOSING = 20;
 const OPENING_PLIES = 20;
-/** Seconds. Quicker than this is hardly a look at the board. */
-export const QUICK = 5;
 
 export interface CostlyMove {
   ply: number;
@@ -55,7 +53,7 @@ export const chancesOf = ({ analysis, userSide }: GameToExplain): number[] => {
 };
 
 /** Seconds each move took, when the game kept a clock. */
-export const readClocks = ({ clocks, timeControl }: AboutGame) => {
+const readClocks = ({ clocks, timeControl }: AboutGame) => {
   const [, start, extra] = /^(\d+)(?:\+(\d+))?$/.exec(timeControl) ?? [];
   if (!clocks?.length || !start) return undefined;
   return {
@@ -91,9 +89,6 @@ export const costlyMoves = (
       };
     });
 };
-
-const NUMBERS = ["", "one", "two", "three", "four", "five", "six", "seven"];
-export const inWords = (count: number) => NUMBERS[count] ?? String(count);
 
 /** Close enough to even that the game was still open. */
 const STILL_OPEN = 45;

@@ -16,16 +16,7 @@ const meta = {
         move: "13. fxe4",
         quality: "great",
         title: "You trap the knight.",
-        parts: [
-          {
-            heading: "Why it was good",
-            text: "After it, you are well ahead. The next best move, Bxe4, was clearly weaker.",
-          },
-          {
-            heading: "What to learn",
-            text: "When a piece has few squares left, see if you can take them away.",
-          },
-        ],
+        text: "It left you well ahead. The next best move, Bxe4, was clearly weaker.",
       },
       {
         id: 37,
@@ -33,20 +24,11 @@ const meta = {
         quality: "blunder",
         title: "You left your rook unguarded.",
         note: "Turning point",
-        parts: [
-          {
-            heading: "What happened",
-            text: "The best answer was Qxa1+. Black wins a rook. Black played it.",
-          },
-          {
-            heading: "Better was Nd2",
-            text: "Your queen stays and protects the rook.",
-          },
-          {
-            heading: "What to learn",
-            text: "Before you move a piece, see what it was protecting.",
-          },
-        ],
+        text: "Black answered with Qxa1+, the best move. Black wins a rook. You went from well ahead to well behind.",
+        better: {
+          title: "Better was Nd2",
+          text: "Your queen stays and protects the rook.",
+        },
         action: { label: "Show me Nd2", onSelect: showBetter },
       },
       {
@@ -54,12 +36,11 @@ const meta = {
         move: "21. Qc7",
         quality: "mistake",
         title: "You could have taken the pawn on e5 for free.",
-        parts: [
-          {
-            heading: "What to learn",
-            text: "Start each turn with the checks and captures you have.",
-          },
-        ],
+        text: "Your chance of winning fell from 62% to 48%.",
+        better: {
+          title: "Better was Qxe5",
+          text: "You win a pawn.",
+        },
       },
     ],
   },

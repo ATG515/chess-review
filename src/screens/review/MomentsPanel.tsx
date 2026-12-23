@@ -29,7 +29,7 @@ export function MomentsPanel({
   }
 
   const toCard = (moment: KeyMoment): Moment => {
-    const { ply, quality, kind, title, better, lesson } = moment;
+    const { ply, quality, title, better } = moment;
     const comment = comments[ply];
     return {
       id: ply,
@@ -37,21 +37,11 @@ export function MomentsPanel({
       quality,
       title,
       note: moment.isTurningPoint ? "Turning point" : undefined,
-      parts: [
-        {
-          heading: kind === "find" ? "Why it was good" : "What happened",
-          text: comment?.detail ?? moment.happened,
-        },
-        ...(better
-          ? [
-              {
-                heading: `Better was ${better.move}`,
-                text: comment?.better ?? better.text,
-              },
-            ]
-          : []),
-        { heading: "What to learn", text: lesson },
-      ].filter(({ text }) => text),
+      text: comment?.detail ?? moment.happened,
+      better: better && {
+        title: `Better was ${better.move}`,
+        text: comment?.better ?? better.text,
+      },
       action: better && {
         label: `Show me ${better.move}`,
         onSelect: () => dispatch({ type: "openLine", index: 0, base: ply - 1 }),
