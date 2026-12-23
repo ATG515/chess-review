@@ -91,7 +91,7 @@ export const measureGame = (
       ? lines[0].whiteWinChance
       : 100 - lines[0].whiteWinChance
   );
-  const stages = moves.map((_, i) => getStage(fens[i], i));
+  const stages = getStages(fens);
   const endgameStart = stages.indexOf("endgame");
 
   const userMoves = analysis.moves
@@ -205,6 +205,10 @@ const getStage = (fen: string, pliesPlayed: number): Stage => {
   const pieces = fen.split(" ")[0].match(/[nbrq]/gi)?.length ?? 0;
   return pieces <= ENDGAME_PIECES ? "endgame" : "middlegame";
 };
+
+/** The stage each move was played in. `fens` starts before the first move. */
+export const getStages = (fens: string[]): Stage[] =>
+  fens.slice(0, -1).map(getStage);
 
 const getStanding = (winChance: number): Standing => {
   if (winChance >= BETTER_FROM) return "better";

@@ -37,6 +37,7 @@ import type {
 
 export { loadWording } from "./ai/load";
 export { STORY_KEY, wordingKey } from "./ai/request";
+export { type StageReview, type StageVerdict, reviewStage } from "./stages";
 export {
   type AboutGame,
   type GameSummary,
@@ -296,7 +297,9 @@ export const explainTry = (
   const { move, best, reply, mateBefore = 0, mateAfter = 0 } = context;
   const lost = winChanceLost(played.before, after, mover);
   const lostTheMate = mateBefore > 0 && mateAfter <= 0;
-  const isClose = lost <= AS_GOOD_AS_BEST && !lostTheMate;
+  // Playing the game's own move again isn't finding a better one.
+  const isClose =
+    lost <= AS_GOOD_AS_BEST && !lostTheMate && triedMove !== played.move;
 
   if (triedMove === best[0] || isClose || move.san.endsWith("#")) {
     const line = { ...after.lines[0], moves: [triedMove, ...reply] };

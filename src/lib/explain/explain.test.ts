@@ -352,6 +352,19 @@ describe("try the best move", () => {
     expect(theme).toBe("weakened");
   });
 
+  it("doesn't count the game's own good move as a better one", () => {
+    const ply = game.uciMoves.findIndex((move, i) => {
+      const best = game.analysis.positions[i].lines[0]?.moves[0];
+      return best && move !== best;
+    });
+    const after = game.analysis.positions[ply];
+    const result = explainTry(game, ply + 1, game.uciMoves[ply], {
+      ...after,
+      lines: [{ ...after.lines[0], moves: [] }],
+    });
+    expect(result.found).toBe(false);
+  });
+
   it("never names the better move after a wrong try", () => {
     const after = positions[21];
     const result = explainTry(game, 21, game.uciMoves[20], after);

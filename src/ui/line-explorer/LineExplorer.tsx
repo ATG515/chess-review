@@ -5,13 +5,14 @@ import { Icon } from "../icon/Icon";
 import { IconButton } from "../icon-button/IconButton";
 import { cx } from "../lib/cx";
 import { type LineBoard, useLinePreview } from "../line-preview/LinePreview";
+import { Tag } from "../tag/Tag";
 
 export interface LineExplorerProps {
   /** From White's side, as everywhere. */
   score: EngineScore;
   /** Whether that score is good news for the player. */
   tone: "good" | "even" | "bad";
-  /** Only when there is something to add: "You played this". */
+  /** A chip on top, only when there is something to add: "You played this". */
   note?: string;
   /** The moves in standard notation. */
   moves: string[];
@@ -84,6 +85,11 @@ export function LineExplorer({
           : "bg-inset px-12 py-12 wash"
       )}
     >
+      {note && (
+        <div className="flex pb-8">
+          <Tag label={note} tone="ink" />
+        </div>
+      )}
       <div className="flex items-start gap-12">
         <span
           className={cx(
@@ -113,7 +119,6 @@ export function LineExplorer({
               ))}
             </p>
           )}
-          {note && <p className="pt-4 type-caption text-secondary">{note}</p>}
         </div>
         <button
           type="button"

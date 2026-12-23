@@ -85,6 +85,10 @@ export function clocksAt(
 export const isMistake = (quality: MoveQuality | undefined) =>
   quality === "inaccuracy" || quality === "mistake" || quality === "blunder";
 
+/** The engine had a better move, even if this one was fine. */
+export const couldBeBetter = (quality: MoveQuality | undefined) =>
+  isMistake(quality) || quality === "good" || quality === "excellent";
+
 /** Marks in the move list: only what is worth a look. */
 const NOTABLE: MoveQuality[] = [
   "brilliant",

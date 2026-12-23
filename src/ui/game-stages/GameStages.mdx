@@ -1,0 +1,56 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./GameStages.stories";
+
+<Meta of={Stories} />
+
+# Game stages
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.PlayedWell} />
+
+## Purpose
+
+- **Use when:** Showing how one game went in its opening, middlegame and endgame.
+- **Use instead:** Stage card for how the player does in a stage over many games.
+
+## Anatomy
+
+- One card per stage: its name, its moves, a Tag with the verdict, and how it went. The opening also has its own name.
+
+## States
+
+- Perfect · Played well · Some slips · Costly · Not reached
+
+## Behaviour
+
+- A card goes to the player’s costliest move in that stage, or to its first move when none stands out.
+- A stage the game never reached stays in the list, and can’t be pressed.
+
+## Content
+
+- Perfect: the engine had nothing better on any move. Played well: at most one inaccuracy. Some slips: a mistake, or several inaccuracies. Costly: a blunder.
+- One to three sentences: where the player stood, and the costliest move.
+- No verdict for a game between other people.
+
+## Accessibility
+
+- Each card is one button, named by what is written on it.
+- The verdict is in words, never in colour alone.
+
+## Tokens
+
+- **Colour & size:** `bg/inset`, `radius/md`, `text/primary`, `text/secondary`
+- **Text:** Title/M, Label/M, Body/S, Caption
+
+## Do and don’t
+
+- **Do:** Always show all three stages, in order
+- **Don’t:** Give a verdict on the opponent’s moves
+
+## Code
+
+```tsx
+<GameStages stages={stages} />
+```
+
+<Controls />

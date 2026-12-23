@@ -143,12 +143,7 @@ export function boardFor({
     const { verdict } = tried;
     const best = verdict?.after.lines[0];
     const quality: MoveQuality | undefined =
-      verdict &&
-      (verdict.explanation.found
-        ? "best"
-        : isMistake(verdict.quality)
-          ? verdict.quality
-          : "inaccuracy");
+      verdict && (verdict.explanation.found ? "best" : verdict.quality);
     return {
       fen: tried.fen,
       lastMove: tried,

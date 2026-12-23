@@ -11,6 +11,7 @@ export type {
   Stage,
   Standing,
 } from "./measureGame";
+export { getStages } from "./measureGame";
 export { measureGames } from "./measureGames";
 export * from "./myGames";
 export * from "./ratings";

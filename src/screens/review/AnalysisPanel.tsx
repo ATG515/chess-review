@@ -88,7 +88,9 @@ export const AnalysisPanel = memo(function AnalysisPanel(
         <Headline
           size="panel"
           first={`You played ${san}.`}
-          second="What is better?"
+          second={
+            isMistake(quality) ? "What is better?" : "What is even better?"
+          }
         />
         {mode.tried ? (
           <AnswerNote
@@ -339,13 +341,7 @@ function TriedMove({
       <div role="status" className="flex flex-col gap-12">
         <ClassificationBadge
           // As good as the best move counts as finding it.
-          quality={
-            explanation.found
-              ? "best"
-              : isMistake(quality)
-                ? quality
-                : "inaccuracy"
-          }
+          quality={explanation.found ? "best" : quality}
           size="chip"
         />
         {explanation.found ? (

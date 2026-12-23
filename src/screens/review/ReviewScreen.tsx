@@ -40,7 +40,7 @@ import { AnalysisPanel } from "./AnalysisPanel";
 import { copyBoardImage } from "./boardImage";
 import {
   clocksAt,
-  isMistake,
+  couldBeBetter,
   momentsOf,
   moveNumber,
   nearSide,
@@ -329,7 +329,8 @@ function OpenReview({
 
   const move = analysis?.moves[ply - 1];
   const canTry =
-    isMistake(move?.quality) &&
+    couldBeBetter(move?.quality) &&
+    move?.bestMove !== uciMoves[ply - 1] &&
     (game.userSide === null || move?.side === game.userSide);
 
   const barEnd = ((): Pick<BoardControlBarProps, "action" | "note"> => {
@@ -527,6 +528,7 @@ function OpenReview({
                   <OverviewPanel
                     game={game}
                     analysis={review.analysis}
+                    toExplain={toExplain}
                     summary={summary}
                     onGoTo={(to) => dispatch({ type: "goTo", ply: to })}
                   />
