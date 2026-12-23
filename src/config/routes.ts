@@ -6,7 +6,9 @@ export const routes = {
   landing: "/",
   home: "/home",
   games: "/games",
-  game: (id: GameId) => `/games/${encodeURIComponent(id)}`,
+  /** `ply` opens the game at a move, counted from 1. */
+  game: (id: GameId, ply?: number) =>
+    `/games/${encodeURIComponent(id)}${ply ? `?move=${ply}` : ""}`,
   openings: "/openings",
   play: "/play",
   practice: "/practice",

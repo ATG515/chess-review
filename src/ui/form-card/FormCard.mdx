@@ -1,0 +1,62 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./FormCard.stories";
+
+<Meta of={Stories} />
+
+# Form card
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.FewGames} />
+<Canvas of={Stories.WithDraws} />
+
+## Purpose
+
+- **Use when:** Showing how well the player played lately, whatever the results were.
+- **Use instead:** Ratings card for the rating. Last games card for wins that slipped away.
+
+## Anatomy
+
+- One sentence, the numbers behind it, a mark for each game at its accuracy, an average line for each half, and up to three numbers.
+
+## States
+
+- Default · Fewer than 20 games, without averages · With draws
+
+## Behaviour
+
+- Hovering over a game names it. Pressing it opens the game. Nothing else moves.
+
+## Content
+
+- The sentence says whether the player got better, and the line under it gives both numbers.
+- The oldest game is first.
+
+## Accessibility
+
+- Every game is a link that says its accuracy, result and opponent.
+- Lost games are squares, so colour is never alone.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `result/win`, `result/draw`, `result/loss`, `border/subtle`, `border/strong`, `radius/2xl`, `elevation/1`
+- **Text:** Heading/H3, Heading/H4, Body/M, Caption, Numeral/S, Body/S
+
+## Do and don’t
+
+- **Do:** Compare the same number of games
+- **Don’t:** Mix kinds of games
+- **Don’t:** Call a small change progress
+
+## Code
+
+```tsx
+<FormCard
+  headline="You blunder less than you did."
+  body="1.5 blunders a game in your last 10, and 2.3 in the 10 before."
+  games={games}
+  averages={{ before: 76, now: 79 }}
+  facts={facts}
+/>
+```
+
+<Controls />

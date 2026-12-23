@@ -15,6 +15,7 @@ const meta = {
   args: {
     title: "Your last 20 rapid games",
     headline: "You lost 5 games you were winning.",
+    note: "Winning one of them instead would have been worth about 30 rating points.",
     games: toGames("ww-l-ww-ll-wll-www-w"),
     action: { label: "Practise 3 moves", href: "/practice" },
   },

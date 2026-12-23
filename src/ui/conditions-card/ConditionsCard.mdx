@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./ConditionsCard.stories";
+
+<Meta of={Stories} />
+
+# Conditions card
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.NoDifference} />
+
+## Purpose
+
+- **Use when:** Comparing how often the player wins in two settings, such as White and Black.
+- **Use instead:** Stage card for one stage of the game.
+
+## Anatomy
+
+- One sentence, then pairs of rows. Each row has a name, a bar and “9 of 14”.
+
+## States
+
+- Default · No clear difference
+
+## Behaviour
+
+- Does not move.
+
+## Content
+
+- The sentence is about the widest gap, if it is wide enough over enough games.
+- Always show the number of games, so the player can judge it.
+
+## Accessibility
+
+- The bars are hidden from screen readers, because “9 of 14” says the same.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `bg/inset-strong`, `result/win`, `result/draw`, `radius/2xl`, `elevation/1`
+- **Text:** Heading/H4, Body/S, Title/M, Caption
+
+## Do and don’t
+
+- **Do:** Leave out a pair with too few games
+- **Don’t:** Say why there is a gap: the games don’t tell
+
+## Code
+
+```tsx
+<ConditionsCard headline="You win more before 9 pm." pairs={pairs} />
+```
+
+<Controls />

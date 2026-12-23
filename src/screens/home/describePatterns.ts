@@ -27,7 +27,11 @@ export const describeStanding = (
 };
 
 export const describeLastGames = (
-  { lastGames, movesToPractise }: HomePatterns,
+  {
+    lastGames,
+    movesToPractise,
+    ratingStep,
+  }: Pick<HomePatterns, "lastGames" | "movesToPractise" | "ratingStep">,
   timeClass: TimeClass
 ): ComponentProps<typeof LastGamesCard> => {
   const { games } = lastGames;
@@ -35,6 +39,11 @@ export const describeLastGames = (
   return {
     title: `Your last ${games.length} ${timeClass} games`,
     headline: describeSlips(lastGames),
+    // A win instead of a loss: what it adds, and what the loss took.
+    note:
+      ratingStep && lastGames.counts.loss
+        ? `Winning one instead of losing it is worth about ${2 * ratingStep} rating points.`
+        : undefined,
     games: games.map(({ id, mark }) => ({
       id,
       mark: mark === "never-ahead" ? "none" : mark,

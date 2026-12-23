@@ -113,7 +113,13 @@ function OpenReview({
   const analysis = review.phase === "ready" ? review.analysis : undefined;
   const near = nearSide(game);
 
-  const [state, dispatch] = useReducer(reviewReducer, START);
+  const [state, dispatch] = useReducer(reviewReducer, START, (start) => {
+    // Links from Home open the game at one move.
+    const at = Number(router.query.move);
+    return at > 0 && at <= game.moves.length
+      ? reviewReducer(start, { type: "goTo", ply: at })
+      : start;
+  });
   const [orientation, setOrientation] = useState(near);
   const { ply, mode } = state;
 
