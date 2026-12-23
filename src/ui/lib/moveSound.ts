@@ -71,18 +71,18 @@ const NOTE_RISE = 0.004;
  * Three tones that clash: the first two are so close that they rattle, and the
  * third is the most uneasy distance above.
  */
-const warning = (at: number, loudness: number): Note[] =>
-  [440, 466, 622].map((tone) => ({
+const warning = (at: number): Note[] =>
+  [220, 233, 311].map((tone) => ({
     voice: "alarm",
     at,
-    loudness,
+    loudness: 0.34,
     tone,
-    fade: 0.055,
+    fade: 0.075,
   }));
 
 const NOTES: Record<Attack, Note[]> = {
   // The same warning twice, quickly: something is wrong.
-  check: [...warning(0.03, 0.3), ...warning(0.16, 0.36)],
+  check: [...warning(0.03), ...warning(0.18)],
   // Three notes down to a low one that rings on: the game is over.
   checkmate: [
     { voice: "chime", at: 0.04, loudness: 0.5, tone: 784, fade: 0.12 },
@@ -91,7 +91,7 @@ const NOTES: Record<Attack, Note[]> = {
     { voice: "chime", at: 0.32, loudness: 0.35, tone: 196, fade: 0.32 },
   ],
 };
-const LENGTH = { quiet: 0.22, check: 0.6, checkmate: 2 };
+const LENGTH = { quiet: 0.22, check: 0.8, checkmate: 2 };
 const PEAK = 0.8;
 
 /** The sound as numbers from -1 to 1, `rate` of them a second. */
