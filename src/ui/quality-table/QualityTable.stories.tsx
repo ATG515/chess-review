@@ -86,3 +86,16 @@ export const StepThrough: Story = {
     await expect(args.onSelect).toHaveBeenLastCalledWith(8);
   },
 };
+
+/** A click anywhere else lets go of the number and leaves the board alone. */
+export const LetGo: Story = {
+  play: async ({ args, canvas }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Great, You: 2" })
+    );
+    await canvas.findByRole("button", { name: "Great, You: 1/2" });
+    await userEvent.click(canvas.getByText("Moves by quality"));
+    await canvas.findByRole("button", { name: "Great, You: 2" });
+    await expect(args.onSelect).toHaveBeenCalledTimes(1);
+  },
+};

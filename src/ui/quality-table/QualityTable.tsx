@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type Ref, useEffect, useRef, useState } from "react";
 import type { MoveQuality } from "@/core";
 import {
   ClassificationBadge,
@@ -43,6 +43,18 @@ export function QualityTable({
     player: number;
     quality: MoveQuality;
   }>();
+  const button = useRef<HTMLButtonElement>(null);
+
+  // A click anywhere else lets go of the number. It listens for the release,
+  // which a scroll never sends, so scrolling up to the board keeps the place.
+  useEffect(() => {
+    if (!pressed) return;
+    const onPointerUp = ({ target }: PointerEvent) => {
+      if (!button.current?.contains(target as Node)) setPressed(undefined);
+    };
+    window.addEventListener("pointerup", onPointerUp, true);
+    return () => window.removeEventListener("pointerup", onPointerUp, true);
+  }, [pressed]);
 
   return (
     <table className="w-full table-fixed border-collapse">
@@ -84,6 +96,7 @@ export function QualityTable({
                 <td key={player} className="text-right">
                   {list.length ? (
                     <Count
+                      ref={isPressed ? button : undefined}
                       label={`${qualityName(quality)}, ${players[player]}`}
                       at={at}
                       total={list.length}
@@ -107,11 +120,13 @@ export function QualityTable({
 
 /** "12", or "3/12" while the third of them is on the board. */
 function Count({
+  ref,
   label,
   at,
   total,
   onPress,
 }: {
+  ref?: Ref<HTMLButtonElement>;
   label: string;
   at: number;
   total: number;
@@ -121,6 +136,7 @@ function Count({
   const text = isOn ? `${at + 1}/${total}` : `${total}`;
   return (
     <button
+      ref={ref}
       type="button"
       aria-label={`${label}: ${text}`}
       onClick={onPress}
