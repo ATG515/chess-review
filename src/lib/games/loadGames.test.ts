@@ -23,7 +23,7 @@ const setUp = (answers: Record<string, Answer>) => {
   });
   const options = { fetch: fetchFn as typeof fetch, now: () => clock.now };
   const loader = createGameLoader({
-    chesscom: createChessComApi(createSiteClient(options)),
+    chesscom: createChessComApi(createSiteClient(options), options.now),
     lichess: createLichessApi(createSiteClient(options)),
   });
   return { ...loader, fetchFn, clock, answers };
@@ -150,6 +150,90 @@ describe("loading games from Chess.com", () => {
 
     expect(games.map((game) => game.id)).toEqual(["chesscom:2"]);
     expect(site.fetchFn).toHaveBeenCalledTimes(4);
+  });
+
+  describe("when Chess.com hands out an old list", () => {
+    const listed = (body: string, time: string) => () =>
+      new Response(body, {
+        headers: { "last-modified": `Tuesday, 22-Dec-2026 ${time} GMT+0000` },
+      });
+    const endedAt = Date.UTC(2026, 11, 21, 23, 30) / 1000;
+    const pgn = `[Event "Live Chess"]
+[White "Bob"]
+[Black "Ann"]
+[EndDate "2026.12.21"]
+[EndTime "23:30:00"]
+[Link "https://www.chess.com/game/live/100ca685-febb"]
+
+1. e4 e5 1-0
+
+[Event "Live Chess"]
+[White "Ann"]
+[Black "Bob"]
+[EndDate "2026.12.03"]
+[EndTime "00:00:00"]
+
+1. e4 e5 1-0
+`;
+    const month = `${CHESSCOM}/games/2026/12`;
+    const bobs = `${CHESSCOM.replace(/ann$/, "bob")}/games/2026/12`;
+    const answers = () => {
+      const all = chessComAnswers();
+      return {
+        ...all,
+        [month]: listed(
+          JSON.stringify((all as Record<string, unknown>)[month]),
+          "00:00:00"
+        ),
+        [`${month}/pgn`]: listed(pgn, "00:09:00"),
+        [bobs]: { games: [chessComGame(9, 21, { end_time: endedAt })] },
+      };
+    };
+    const update = async (all: Record<string, Answer>) => {
+      const site = setUp(all);
+      site.clock.now = Date.UTC(2026, 11, 22, 0, 10);
+      const { player, start } = await findAnn(site);
+      const result = await site.loadGames(player, start, {
+        since: "2026-12-03T00:00:00.000Z",
+      });
+      return { ...result, fetchFn: site.fetchFn };
+    };
+
+    it("finds the latest game in the opponent's list", async () => {
+      const { status, games, listedAt } = await update(answers());
+      expect(status).toBe("loaded");
+      expect(games.map((game) => game.id)).toEqual(["chesscom:9"]);
+      expect(games[0].account?.username).toBe("Ann");
+      expect(listedAt).toBe("2026-12-22T00:09:00.000Z");
+    });
+
+    it("doesn't claim a newer list when the game can't be found", async () => {
+      const { games, listedAt } = await update({
+        ...answers(),
+        [bobs]: { games: [] },
+      });
+      expect(games).toEqual([]);
+      expect(listedAt).toBe("2026-12-22T00:00:00.000Z");
+    });
+
+    it("keeps the answer it has when asking further fails", async () => {
+      const { status, games } = await update({
+        ...answers(),
+        [`${month}/pgn`]: () => new Response("", { status: 429 }),
+      });
+      expect(status).toBe("loaded");
+      expect(games).toEqual([]);
+    });
+
+    it("asks no further when the list is new", async () => {
+      const { fetchFn } = await update({
+        ...answers(),
+        [month]: listed('{"games":[]}', "00:09:30"),
+      });
+      expect(fetchFn.mock.calls.map(([url]) => String(url))).not.toContain(
+        `${month}/pgn`
+      );
+    });
   });
 
   it("leaves out chess variants, and tells draws from losses", async () => {

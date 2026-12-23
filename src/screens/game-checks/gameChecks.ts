@@ -36,7 +36,12 @@ export interface GameChecksState {
   /** With "not-answering": when asking again can work, since 1970. */
   retryAt?: number;
   /** How the last question to the site went. A new object each time. */
-  lastUpdate?: { newGames: number; answered: boolean };
+  lastUpdate?: {
+    newGames: number;
+    answered: boolean;
+    /** When the site made its list of games, if it says (ISO 8601). */
+    listedAt?: string;
+  };
 }
 
 /** What `findPlayer` answers for a player with games. */
@@ -267,7 +272,11 @@ export class GameChecks {
     }
     this.unfinished = undefined;
     this.setState({
-      lastUpdate: { newGames: all.length - saved.length, answered: true },
+      lastUpdate: {
+        newGames: all.length - saved.length,
+        answered: true,
+        listedAt: result.listedAt,
+      },
     });
     await progress.saveSetting(setting, startedAt);
     return true;

@@ -4,6 +4,7 @@ import type { LinkedAccount } from "@/lib/progress";
 import { type MenuEntry, showToast } from "@/ui";
 import { gameChecks, switchAccount, useCurrentAccount } from "../game-checks";
 import { SITES } from "../sites";
+import { describeNoNewGames } from "./describeNoNewGames";
 
 /** What the account button in the sidebar and the tab bar opens. */
 export function useAccountMenu(onLogOut: () => void) {
@@ -67,13 +68,13 @@ const getNewGames = (account: LinkedAccount) => {
     }
     if (!lastUpdate || lastUpdate === before) return;
     stop();
-    const { newGames, answered } = lastUpdate;
+    const { newGames, answered, listedAt } = lastUpdate;
     showToast(
       answered
         ? {
             message:
               newGames === 0
-                ? "No new games"
+                ? describeNoNewGames(SITES[account.site].name, listedAt)
                 : `${newGames} new ${newGames === 1 ? "game" : "games"}`,
             tone: "success",
           }

@@ -20,6 +20,8 @@ export interface LoadedGames {
   games: GameRecord[];
   /** Where the older games start, or null when there are none left. */
   next: GamesCursor | null;
+  /** When the site made the list of the newest games, if it says (ISO 8601). */
+  listedAt?: string;
 }
 
 /** Even when the site stops answering, the games it already gave are kept. */
@@ -47,6 +49,8 @@ export interface GameSiteApi {
     cursor: GamesCursor,
     options: {
       onProgress?: (gamesInPage: number) => void;
+      /** Only games that ended after this are wanted. */
+      since?: string;
       signal?: AbortSignal;
     }
   ): Promise<LoadedGames>;
