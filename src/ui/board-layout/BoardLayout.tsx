@@ -19,6 +19,9 @@ export interface BoardLayoutProps {
 /** The height that everything but the board takes, so the board gets the rest. */
 const ROOM = { base: 160, header: 72, controls: 76 };
 
+/** What the Eval bar and its gap take. Without one, the board grows a little. */
+const SIDE = { bar: 44, none: 28 };
+
 /**
  * The board is as large as the window allows, in both directions, so both
  * players and the controls are always in view.
@@ -37,7 +40,12 @@ export function BoardLayout({
   return (
     <div
       className="board-layout"
-      style={{ "--board-room": `${room}px` } as React.CSSProperties}
+      style={
+        {
+          "--board-room": `${room}px`,
+          "--board-side": `${side ? SIDE.bar : SIDE.none}px`,
+        } as React.CSSProperties
+      }
     >
       <div className="flex min-w-0 flex-col">
         {header && <div className="pb-12 tablet:pb-28">{header}</div>}
