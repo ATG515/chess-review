@@ -41,8 +41,6 @@ export interface HomeData {
   games: GameRecord[];
   measures: ReadonlyMap<GameId, GameMeasures>;
   checks: GameChecksState;
-  /** Whether the last view was of games being read. */
-  wasReading: boolean;
   now: Date;
 }
 
@@ -67,7 +65,7 @@ export type HomeView = {
 );
 
 export const describeHome = (data: HomeData): HomeView => {
-  const { accounts, games, measures, checks, wasReading, now } = data;
+  const { accounts, games, measures, checks, now } = data;
   const stats = getHomeStats(games, measures);
   const played = games
     .filter((game) => countsInStatistics(game) && outcomeForUser(game))
@@ -81,7 +79,7 @@ export const describeHome = (data: HomeData): HomeView => {
     ...describeRatings(accounts, games, stats.timeClass, now),
   };
 
-  if (isReading(stats, checks, played.length, wasReading)) {
+  if (isReading(stats, checks, played.length)) {
     return { ...base, kind: "reading", card: describeReading(checks) };
   }
   if (stats.status === "checking" || (!played.length && hasStopped(checks))) {
@@ -126,17 +124,14 @@ export const describeHome = (data: HomeData): HomeView => {
 const describeCoverage = (
   { checked, played, since }: HomePatterns["coverage"],
   timeClass: string,
-  { older }: GameChecksState
+  checks: GameChecksState
 ): string => {
   const total = Math.min(played, MOST_IN_PATTERNS);
-  if (older === "loading") {
-    return `From ${checked} ${timeClass} games so far. Getting your older games now.`;
-  }
   if (checked < total) {
-    const some = `From ${checked} of your ${total} ${total < played ? "newest " : ""}${timeClass} games`;
-    return older === "checking"
-      ? `${some} so far. The rest are being checked while the app is open.`
-      : `${some}.`;
+    const some = `From ${checked} of your ${total} ${total < played ? "newest " : ""}${timeClass} games.`;
+    return isRunning(checks)
+      ? `${some} The rest are still being checked.`
+      : some;
   }
   const month = new Date(since).toLocaleDateString("en-GB", {
     month: "long",
@@ -171,19 +166,22 @@ const hasStopped = ({ phase }: GameChecksState) =>
 
 /**
  * The patterns wait for a big check to finish, so they don't change under the
- * player's eyes. When only a few games are new, they are added quietly.
+ * player's eyes, unless the player chose to look around. When only a few games
+ * are new, they are added quietly.
  */
 const isReading = (
   stats: HomeStats,
   checks: GameChecksState,
-  gamesPlayed: number,
-  wasReading: boolean
-): boolean =>
-  isRunning(checks) &&
-  (gamesPlayed === 0 ||
-    stats.status === "checking" ||
-    wasReading ||
-    checks.toCheck - checks.checked >= GAMES_NEEDED);
+  gamesPlayed: number
+): boolean => {
+  if (!isRunning(checks)) return false;
+  if (gamesPlayed === 0 || stats.status === "checking") return true;
+  if (checks.isEarly) return false;
+  if (checks.phase === "collecting") return true;
+  if (stats.status !== "ready") return false;
+  const { checked, played } = stats.coverage;
+  return Math.min(played, MOST_IN_PATTERNS) - checked >= GAMES_NEEDED;
+};
 
 const describeReading = ({ collected, toCheck, checked }: GameChecksState) =>
   toCheck

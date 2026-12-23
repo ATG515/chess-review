@@ -1,6 +1,7 @@
 import type {
   ChessAccount,
   GameAnalysis,
+  GameId,
   GameRecord,
   PlayerProfile,
 } from "@/core";
@@ -10,7 +11,7 @@ import type { findPlayer, GamesCursor, loadGames } from "@/lib/games";
 import type { Progress } from "@/lib/progress";
 import type { measureGames } from "@/lib/stats";
 import { toAccountKey, toAccountsKey } from "../sites";
-import { pickGames, pickOlderGames } from "./pickGames";
+import { MAIN_GAMES, pickMainGames, pickOtherGames } from "./pickGames";
 
 export type GameChecksPhase =
   /** Nothing started, or only just: what is saved is being read. */
@@ -32,11 +33,13 @@ export interface GameChecksState {
   accounts?: ChessAccount[];
   /** Games these accounts have so far. */
   collected: number;
-  /** At most 40 games are checked, so this can be less than `collected`. */
+  /** Only the games that Home is about, so it can be less than `collected`. */
   toCheck: number;
   checked: number;
-  /** What happens to the older games in the background, after "done". */
-  older?: "loading" | "checking";
+  /** With "checking": how long the rest may take. Missing until it is known. */
+  msLeft?: number;
+  /** The player didn't want to wait. Home shows what there is so far. */
+  isEarly?: boolean;
   /** With "not-answering": when asking again can work, since 1970. */
   retryAt?: number;
   /** With "not-answering": which site. */
@@ -112,7 +115,9 @@ const ENOUGH_GAMES = 30;
  */
 const MOST_SAVED_GAMES = 3000;
 /** How many checked older games are saved together. */
-const OLDER_AT_ONCE = 10;
+const OLDER_AT_ONCE = 5;
+/** Fewer than this say little about how long the rest takes. */
+const GAMES_TO_TIME = 6;
 /** In place of where the older games start, once they are all here. */
 const ALL_LOADED = "all";
 
@@ -125,19 +130,26 @@ const IDLE: GameChecksState = {
 
 /**
  * Downloads a player's games, saves them and checks them with the engine. With
- * several accounts, it asks for one after the other and checks the newest games
- * of all of them together. It belongs to the app, not to a screen, so it carries on while people look
- * around. Everything is saved as it comes: closing the page loses one game's
- * check at most.
+ * several accounts, it asks for one after the other and checks the games of
+ * all of them together. It belongs to the app, not to a screen, so it carries
+ * on while people look around. Everything is saved as it comes: closing the
+ * page loses the checks of a few games at most.
  */
 export class GameChecks {
   private state = IDLE;
   private readonly listeners = new Set<() => void>();
   private running?: AbortController;
-  /** Getting and checking the older games, once the newest are checked. */
+  /** Checking a few games of other kinds, after everything Home needs. */
   private background?: AbortController;
   /** Where the site stopped answering, by account. */
   private readonly unfinished = new Map<string, FoundPlayer>();
+  /**
+   * When to ask a site for older games again. Without it, every visit to Home
+   * would ask, and go back to the loading page.
+   */
+  private readonly olderRetryAt = new Map<Site, number>();
+  /** Not tried again until the app is reopened, for the same reason. */
+  private readonly unreadable = new Set<GameId>();
 
   constructor(private readonly parts: GameChecksParts) {}
 
@@ -194,8 +206,15 @@ export class GameChecks {
     this.background?.abort();
     this.background = undefined;
     this.unfinished.clear();
+    this.olderRetryAt.clear();
+    this.unreadable.clear();
     this.state = IDLE;
     this.setState({});
+  }
+
+  /** Lets Home open before everything is checked. */
+  lookAround() {
+    this.setState({ isEarly: true });
   }
 
   private setState(change: Partial<GameChecksState>) {
@@ -212,55 +231,50 @@ export class GameChecks {
     signal.throwIfAborted();
     if (!isReady) return;
 
-    try {
-      await this.checkAndMeasure(accounts, signal);
-    } finally {
-      // Not part of this job, so that "Get new games" doesn't wait for it.
-      if (!signal.aborted) this.workInBackground(accounts);
-    }
+    await this.loadOlder(accounts, signal);
+    await this.checkAndMeasure(accounts, signal);
+    this.checkOthers(accounts);
   }
 
   private async checkAndMeasure(accounts: ChessAccount[], signal: AbortSignal) {
-    const games = pickGames(await this.parts.progress.listGames({ accounts }));
+    const games = pickMainGames(
+      await this.parts.progress.listGames({ accounts })
+    );
     const analyses = await this.check(games, signal);
     signal.throwIfAborted();
 
     if (this.state.phase !== "done") this.setState({ phase: "finishing" });
     await this.parts.measureGames(analyses);
     signal.throwIfAborted();
-    this.setState({ phase: "done" });
+    this.setState({ phase: "done", isEarly: undefined });
   }
 
   /**
-   * Gets every older game, quietly and a page at a time. It remembers
-   * how far it got, so closing the app or a site that stops answering only
-   * means that it carries on next time.
+   * Gets every older game, a page at a time. It remembers how far it got, so
+   * closing the app or a site that stops answering only means that it carries
+   * on next time.
    */
   private async loadOlder(accounts: ChessAccount[], signal: AbortSignal) {
-    const stopped = new Set<Site>();
-    let isNew = false;
+    const now = this.parts.now ?? Date.now;
     for (const account of accounts) {
-      if (stopped.has(account.site)) continue;
-      const result = await this.loadOlderOf(account, signal);
-      isNew ||= result.isNew;
-      if (!result.answered) stopped.add(account.site);
+      if ((this.olderRetryAt.get(account.site) ?? 0) > now()) continue;
+      await this.loadOlderOf(account, signal);
     }
-    return isNew;
   }
 
   private async loadOlderOf(account: ChessAccount, signal: AbortSignal) {
     const { progress, loadGames } = this.parts;
     const note = getOlderNote(account);
-    let isNew = false;
     let next = (await progress.getNote(note)) as GamesCursor | undefined;
-    if (!next || next === ALL_LOADED) return { isNew, answered: true };
+    if (!next || next === ALL_LOADED) return;
 
     const saved = await progress.listGames({ account });
     const ids = new Set(saved.map(({ id }) => id));
     const linked = (await progress.listChessAccounts()).length;
     const mostGames = Math.floor(MOST_SAVED_GAMES / Math.max(1, linked));
     signal.throwIfAborted();
-    this.setState({ older: "loading" });
+    this.setState({ phase: "collecting" });
+    const others = this.state.collected - ids.size;
 
     while (next !== ALL_LOADED) {
       signal.throwIfAborted();
@@ -272,73 +286,50 @@ export class GameChecks {
       const { games } = result;
       await progress.saveOlderGames(games);
       signal.throwIfAborted();
-      isNew ||= games.some(({ id }) => !ids.has(id));
       games.forEach(({ id }) => ids.add(id));
+      this.setState({ collected: others + ids.size });
 
       const isEnough = ids.size >= mostGames;
       next = (isEnough ? null : result.next) ?? (ALL_LOADED as GamesCursor);
       await progress.saveNote(note, next);
-      if (result.status === "not-answering") return { isNew, answered: false };
+      if (result.status === "not-answering") {
+        this.olderRetryAt.set(account.site, result.retryAt);
+        return;
+      }
     }
-    return { isNew, answered: true };
   }
 
   /**
-   * Checks the older games that Home's patterns are about. It saves a few at a
-   * time, because Home counts everything again after each save.
+   * A few games of other kinds, for the accuracy on My games. Not part of the
+   * job, so that nothing waits for it.
    */
-  private async checkOlder(accounts: ChessAccount[], signal: AbortSignal) {
-    const { progress } = this.parts;
-    const queue: GameRecord[] = [];
-    for (const game of pickOlderGames(await progress.listGames({ accounts }))) {
-      if (!(await progress.getAnalysis(game.id, "quick"))) queue.push(game);
-      signal.throwIfAborted();
-    }
-    if (!queue.length) return;
-
-    this.setState({ older: "checking" });
-    let ready: GameAnalysis[] = [];
-    const save = async () => {
-      const analyses = ready;
-      ready = [];
-      if (analyses.length) await progress.saveOlderAnalyses(analyses);
-    };
-    // A phone stays cool with one. Elsewhere, one is left for opening a game.
-    const engines = Math.max(1, this.parts.countEngines() - 1);
-    await this.analyse(queue, engines, signal, async (_, analysis) => {
-      if (analysis) ready.push(analysis);
-      if (ready.length >= OLDER_AT_ONCE) await save();
-    });
-    signal.throwIfAborted();
-    await save();
-  }
-
-  /** Loads the older games, then checks them. Stops with `stop()`. */
-  private workInBackground(accounts: ChessAccount[]) {
+  private checkOthers(accounts: ChessAccount[]) {
     if (this.background) return;
     const background = new AbortController();
     this.background = background;
     const { signal } = background;
+    const { progress } = this.parts;
 
     const work = async () => {
-      const isNew = await this.loadOlder(accounts, signal);
+      const queue: GameRecord[] = [];
+      for (const game of pickOtherGames(
+        await progress.listGames({ accounts })
+      )) {
+        if (!(await progress.getAnalysis(game.id, "quick"))) queue.push(game);
+      }
       signal.throwIfAborted();
-      // Some of the older ones may belong to the first to check. After that
-      // this starts again, with nothing left to load.
-      if (isNew && this.state.phase === "done") return true;
-      await this.checkOlder(accounts, signal);
-      return false;
+      // One is left for a game that someone opens.
+      const engines = Math.max(1, this.parts.countEngines() - 1);
+      await this.analyse(queue, engines, signal, async (_, analysis) => {
+        if (analysis) await progress.saveAnalysis(analysis);
+      });
     };
     void work()
       .catch((error: unknown) => {
         if (!signal.aborted) console.error(error);
-        return false;
       })
-      .then((startAgain) => {
-        if (this.background !== background) return;
-        this.background = undefined;
-        if (this.state.older) this.setState({ older: undefined });
-        if (startAgain) this.start(accounts);
+      .finally(() => {
+        if (this.background === background) this.background = undefined;
       });
   }
 
@@ -506,7 +497,8 @@ export class GameChecks {
     };
   }
 
-  private async check(games: GameRecord[], signal: AbortSignal) {
+  private async check(all: GameRecord[], signal: AbortSignal) {
+    const games = all.filter(({ id }) => !this.unreadable.has(id));
     const { progress } = this.parts;
     const analyses: { game: GameRecord; analysis: GameAnalysis }[] = [];
     const queue: GameRecord[] = [];
@@ -522,11 +514,24 @@ export class GameChecks {
         : {}),
       toCheck: games.length,
       checked: analyses.length,
+      msLeft: undefined,
     });
     if (!queue.length) return analyses;
 
+    // Only the newest go into the account, where room is scarce.
+    const newest = new Set(games.slice(0, MAIN_GAMES).map(({ id }) => id));
+    let unsaved: GameAnalysis[] = [];
+    const saveOlder = async () => {
+      const list = unsaved;
+      unsaved = [];
+      if (list.length) await progress.saveOlderAnalyses(list);
+    };
+
+    const now = this.parts.now ?? Date.now;
+    const startedAt = now();
     const waiting = queue.length;
-    let failures = 0;
+    let finished = 0;
+    const failed: GameId[] = [];
     await this.analyse(
       queue,
       this.parts.countEngines(),
@@ -534,14 +539,28 @@ export class GameChecks {
       async (game, analysis) => {
         if (analysis) {
           analyses.push({ game, analysis });
-          await progress.saveAnalysis(analysis);
-        } else failures++;
+          if (newest.has(game.id)) await progress.saveAnalysis(analysis);
+          else {
+            unsaved.push(analysis);
+            if (unsaved.length >= OLDER_AT_ONCE) await saveOlder();
+          }
+        } else failed.push(game.id);
         if (signal.aborted) return;
-        this.setState({ checked: this.state.checked + 1 });
+        finished++;
+        const left = waiting - finished;
+        this.setState({
+          checked: this.state.checked + 1,
+          msLeft:
+            finished < GAMES_TO_TIME
+              ? undefined
+              : ((now() - startedAt) / finished) * left,
+        });
       }
     );
     signal.throwIfAborted();
-    if (failures === waiting) throw new Error("No game could be checked");
+    await saveOlder();
+    if (failed.length === waiting) throw new Error("No game could be checked");
+    failed.forEach((id) => this.unreadable.add(id));
     return analyses;
   }
 

@@ -107,7 +107,12 @@ const isCollected = ({ phase }: GameChecksState) =>
   phase === "checking" || phase === "finishing" || phase === "done";
 
 function Working({ state }: { state: GameChecksState }) {
-  const { accounts, collected, checked, toCheck, phase } = state;
+  const { accounts, collected, checked, toCheck, phase, msLeft } = state;
+  const router = useRouter();
+  const lookAround = () => {
+    gameChecks.lookAround();
+    void router.push(routes.home);
+  };
   const collecting = !isCollected(state);
   const steps: Step[] = [
     {
@@ -143,7 +148,7 @@ function Working({ state }: { state: GameChecksState }) {
 
   return (
     <>
-      <div className="flex w-full flex-col gap-36 tablet:w-fit tablet:gap-44">
+      <div className="flex w-full flex-col gap-36 tablet:w-fit tablet:gap-32">
         <PhaseHeadline
           first={collecting ? "Collecting" : "Checking"}
           second={collecting ? "your games." : "every move."}
@@ -157,23 +162,37 @@ function Working({ state }: { state: GameChecksState }) {
         <StepList steps={steps} />
       </div>
       {!collecting && (
-        <div className="mt-auto w-full pt-32 transition motion-panel starting:opacity-0 tablet:mt-0 tablet:w-fit tablet:pt-44">
-          <div className="tablet:hidden">
+        <div className="mt-auto flex w-full flex-col items-center gap-16 pt-32 transition motion-panel starting:opacity-0 tablet:mt-0 tablet:w-fit">
+          {phase === "checking" && toCheck > checked && (
+            <p className="text-center type-body-m text-on-ink-muted">
+              {msLeft !== undefined && `${describeTimeLeft(msLeft)} `}
+              Keep the app open.
+            </p>
+          )}
+          <div className="w-full tablet:hidden">
             <Button
               size="large"
               label="Look around while we finish"
-              href={routes.home}
+              onClick={lookAround}
               fullWidth
             />
           </div>
           <div className="hidden tablet:block">
-            <Button label="Look around while we finish" href={routes.home} />
+            <Button label="Look around while we finish" onClick={lookAround} />
           </div>
         </div>
       )}
     </>
   );
 }
+
+/** Rounded up, because finishing early is the nicer surprise. */
+export const describeTimeLeft = (ms: number): string => {
+  const minutes = Math.ceil(ms / 60_000);
+  return minutes <= 1
+    ? "Less than a minute left."
+    : `About ${minutes} minutes left.`;
+};
 
 /** Announced when it changes, and it moves in rather than swapping. */
 function PhaseHeadline({ first, second }: { first: string; second: string }) {

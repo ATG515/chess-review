@@ -13,8 +13,15 @@ import { GameChecks } from "./gameChecks";
 const countEngines = () =>
   Math.max(
     1,
-    Math.min((navigator.hardwareConcurrency ?? 2) - 1, isMobileDevice() ? 2 : 4)
+    Math.min((navigator.hardwareConcurrency ?? 2) - 1, getMostEngines())
   );
+
+const getMostEngines = () => {
+  if (isMobileDevice()) return 2;
+  // In GB, and 8 at most. Only some browsers say.
+  const { deviceMemory = 8 } = navigator as { deviceMemory?: number };
+  return deviceMemory < 8 ? 4 : 6;
+};
 
 /** The app's one download-and-check job. */
 export const gameChecks = new GameChecks({

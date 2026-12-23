@@ -40,6 +40,10 @@ export function useAccountMenu(onLogOut: () => void) {
 /** Stays on the page, and says what came of it. */
 const getNewGames = (accounts: LinkedAccount[]) => {
   const { phase: now, lastUpdate: before } = gameChecks.getState();
+  if (now === "collecting") {
+    showToast({ message: "Still getting your games" });
+    return;
+  }
   if (now === "checking" || now === "finishing") {
     showToast({ message: "Still checking the games you have" });
     return;
