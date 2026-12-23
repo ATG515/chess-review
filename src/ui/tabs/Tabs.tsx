@@ -65,7 +65,8 @@ export function Tabs<T extends string>({
         </Base.List>
       </div>
       {children !== undefined && (
-        <Base.Panel value={value} className="rounded-md focus-ring">
+        // Not a stop itself: a press on its text would select the whole panel.
+        <Base.Panel value={value} tabIndex={undefined}>
           {children}
         </Base.Panel>
       )}
