@@ -20,14 +20,14 @@ const example = {
 } as MoveInGame;
 
 describe("describeFinding", () => {
-  it("starts with the example, then goes through the others", () => {
-    const costlier = { ...example, ply: 4 };
+  it("goes through the picked moves, and counts them all", () => {
+    const other = { ...example, ply: 4 };
     const view = describeFinding({
       kind: "missed-chances",
       count: 2,
       of: 54,
-      moves: [costlier, { ...example }],
-      example,
+      moves: [other, example],
+      picked: [example],
     });
     expect(view).toMatchObject({
       countLabel: "of 54 chances missed",
@@ -36,7 +36,7 @@ describe("describeFinding", () => {
         href: "/home/habits/missed-chances",
       },
     });
-    expect(view.moves.map(({ ply }) => ply)).toEqual([2, 4]);
+    expect(view.moves.map(({ ply }) => ply)).toEqual([2]);
   });
 
   it.each([
@@ -52,6 +52,7 @@ describe("describeFinding", () => {
       rate,
       otherRate: 1,
       moves: [],
+      picked: [],
     };
     expect(describeFinding(finding).title).toBe(title);
   });

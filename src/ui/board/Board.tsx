@@ -15,6 +15,12 @@ import { attackedKing } from "./attackedKing";
 import { type ArrowKind, BoardArrows } from "./BoardArrows";
 import { BoardSquares } from "./BoardSquares";
 import {
+  type BigMoment,
+  bigMomentOf,
+  BurstOverPieces,
+  BurstUnderPieces,
+} from "./MoveBurst";
+import {
   type BoardPiece,
   fromXY,
   nextPieces,
@@ -47,7 +53,10 @@ export interface BoardProps {
   /** Read aloud: "Board after 19. Qg3, White at the bottom". */
   label: string;
   lastMove?: { from: Square; to: Square };
-  /** The mark on the last move's square. */
+  /**
+   * The mark on the last move's square. A brilliant move, a great move and a
+   * blunder also get a burst, about a second long.
+   */
   quality?: MoveQuality;
   arrows?: { from: Square; to: Square; kind: ArrowKind }[];
   /**
@@ -82,6 +91,8 @@ interface Pieces {
   ahead: boolean;
   pieces: BoardPiece[];
   taken: BoardPiece[];
+  /** Counts the positions, to start the jolt of a second blunder in a row. */
+  turn: number;
 }
 
 let lastId = 0;
@@ -100,6 +111,17 @@ const MARK: Record<MarkColor, string> = {
   green: "bg-board-mark-green",
   coral: "bg-board-mark-coral",
   blue: "bg-board-mark-blue",
+};
+
+const MARK_ARRIVES: Record<BigMoment, string> = {
+  brilliant: "land-spinning",
+  great: "land-bouncing",
+  blunder: "land-hard",
+};
+const PIECE_REACTS: Record<BigMoment, string> = {
+  brilliant: "piece-leaps",
+  great: "piece-hops",
+  blunder: "piece-shakes",
 };
 
 /** Dropping the king on its own rook castles too. */
@@ -136,13 +158,14 @@ export function Board({
     fen,
     ahead,
     ...nextPieces([], fen, newId),
+    turn: 0,
   }));
   const [selected, setSelected] = useState<Square>();
   const [promoting, setPromoting] = useState<{ from: Square; to: Square }>();
 
   if (state.fen !== fen) {
     const next = nextPieces(state.pieces, fen, newId);
-    setState({ fen, ahead, ...next });
+    setState({ fen, ahead, ...next, turn: state.turn + 1 });
     setPromoting(undefined);
     // A piece picked up during the opponent's turn stays in the hand.
     const held = next.pieces.find(({ square }) => square === selected);
@@ -155,6 +178,7 @@ export function Board({
     setPromoting(undefined);
   }
 
+  const moment = lastMove && bigMomentOf(quality);
   const attacked = attackedKing(fen);
   const attack = attacked?.by;
   const heard = useRef(fen);
@@ -269,7 +293,8 @@ export function Board({
       onContextMenu={(event) => event.preventDefault()}
       className={cx(
         "board-squares relative aspect-square w-full rounded-sm select-none",
-        interactive && "touch-none"
+        interactive && "touch-none",
+        moment === "blunder" && (state.turn % 2 ? "jolt" : "jolt-again")
       )}
     >
       {lastMove && (
@@ -336,6 +361,15 @@ export function Board({
         />
       ))}
       {showCoordinates && <Coordinates orientation={orientation} />}
+      {moment && lastMove && (
+        <BurstUnderPieces
+          key={`under-${fen}-${moment}`}
+          moment={moment}
+          from={lastMove.from}
+          to={lastMove.to}
+          orientation={orientation}
+        />
+      )}
 
       {state.taken.map((piece) => (
         <PieceOnBoard
@@ -359,8 +393,18 @@ export function Board({
               premove?.from === piece.square ? premove.to : piece.square,
               orientation
             )}
+            moment={piece.square === lastMove?.to ? moment : undefined}
           />
         ))}
+      {moment && lastMove && (
+        <BurstOverPieces
+          key={`over-${fen}-${moment}`}
+          moment={moment}
+          from={lastMove.from}
+          to={lastMove.to}
+          orientation={orientation}
+        />
+      )}
 
       {targets.map((square) => (
         <span
@@ -419,6 +463,7 @@ export function Board({
           key={`${fen}-${quality}`}
           square={lastMove.to}
           orientation={orientation}
+          arrival={moment && MARK_ARRIVES[moment]}
         >
           <ClassificationBadge quality={quality} size="medium" />
         </CornerMark>
@@ -467,12 +512,14 @@ const PieceOnBoard = memo(function PieceOnBoard({
   type,
   transform,
   taken = false,
+  moment,
 }: {
   square?: Square;
   color: Side;
   type: PieceRole;
   transform: string;
   taken?: boolean;
+  moment?: BigMoment;
 }) {
   return (
     <div
@@ -481,7 +528,9 @@ const PieceOnBoard = memo(function PieceOnBoard({
       className={cx("board-piece", taken && "board-piece-taken")}
       style={{ transform }}
     >
-      <Piece color={color} type={type} />
+      <span className={cx("block size-full", moment && PIECE_REACTS[moment])}>
+        <Piece color={color} type={type} />
+      </span>
     </div>
   );
 });
@@ -508,10 +557,12 @@ const Highlight = memo(function Highlight({
 function CornerMark({
   square,
   orientation,
+  arrival = "land",
   children,
 }: {
   square: Square;
   orientation: Side;
+  arrival?: string;
   children: ReactNode;
 }) {
   return (
@@ -520,7 +571,7 @@ function CornerMark({
       style={{ transform: place(square, orientation) }}
     >
       <span className="absolute top-0 right-0 translate-x-1/3 -translate-y-1/3">
-        <span className="block land">{children}</span>
+        <span className={`block ${arrival}`}>{children}</span>
       </span>
     </span>
   );

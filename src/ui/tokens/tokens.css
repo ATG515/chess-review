@@ -90,6 +90,7 @@
   --motion-panel: 240ms;
   --motion-count: 600ms;
   --motion-reveal: 900ms;
+  --motion-moment: 1000ms;
 }
 
 @media (max-width: 47.99875rem) {
@@ -937,5 +938,10 @@
 
 @utility motion-reveal {
   transition-duration: var(--motion-reveal);
+  transition-timing-function: var(--ease-standard);
+}
+
+@utility motion-moment {
+  transition-duration: var(--motion-moment);
   transition-timing-function: var(--ease-standard);
 }

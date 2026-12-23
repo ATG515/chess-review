@@ -53,6 +53,8 @@ export interface MeasuredMove extends PlayedMove {
   isAfterBlunder: boolean;
   /** For moves that could have been better. */
   fault?: Fault;
+  /** Whether the opponent answered it well. Missing when they didn't answer. */
+  wasPunished?: boolean;
   /** Missing when the site didn't save the clocks. */
   seconds?: number;
   secondsLeft?: number;
@@ -178,6 +180,7 @@ export const measureGame = (
       piece: getPiece(played.move),
       isAfterBlunder: qualities.get(played.ply - 1) === "blunder",
       fault: faults.get(played.ply),
+      wasPunished: wasGood(qualities.get(played.ply + 1)),
       ...clock?.readMove(played.ply),
     })),
   };
@@ -191,6 +194,9 @@ const getPiece = (move: string): MovedPiece => {
 };
 
 const LOST_SOMETHING: MoveQuality[] = ["inaccuracy", "mistake", "blunder"];
+
+const wasGood = (quality: MoveQuality | undefined) =>
+  quality && !LOST_SOMETHING.includes(quality);
 
 /** Practising these would have no answer. */
 const NOTHING_BETTER = ["brilliant", "great", "best", "forced", "book"];

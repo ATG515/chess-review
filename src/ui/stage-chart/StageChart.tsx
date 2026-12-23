@@ -1,20 +1,14 @@
-import type { CSSProperties, MouseEvent } from "react";
+import type { CSSProperties } from "react";
 import { cx } from "../lib/cx";
 
 export interface ChartBar {
   id: string;
-  /** "17" or "3/6". */
-  value: string;
-  /** For phones and tablets, when the usual one is too wide. */
-  shortValue?: string;
+  /** The big number, and the height of the bar. */
+  value: number;
   /** "You were ahead" */
   label: string;
+  /** For phones and tablets. */
   shortLabel?: string;
-  /** What the number means: "One every 10 moves". */
-  note: string;
-  shortNote?: string;
-  /** From the top down. Coral ones are what the screen is about. */
-  blocks: { id: string; tone: "coral" | "quiet" }[];
   /** There is nothing behind it to open. */
   disabled?: boolean;
 }
@@ -24,37 +18,21 @@ export interface StageChartProps {
   bars: ChartBar[];
   /** The bar that is open beside the chart. */
   selected?: string;
-  /** The block that is open beside the chart. It gets a dark outline. */
-  selectedBlock?: string;
-  /** `block` is missing when the bar itself is pressed. */
-  onSelect: (bar: string, block?: string) => void;
+  onSelect: (bar: string) => void;
 }
 
-/** With fewer blocks than this they would be too tall to look like blocks. */
-const FEWEST_ROWS = 6;
+/** One blunder on its own shouldn't look like a mountain of them. */
+const LOWEST_TOP = 6;
 
-/** A bar chart made of blocks, one for each blunder or game. */
-export function StageChart({
-  bars,
-  selected,
-  selectedBlock,
-  onSelect,
-}: StageChartProps) {
-  const rows = Math.max(
-    FEWEST_ROWS,
-    ...bars.map(({ blocks }) => blocks.length)
-  );
+/** A bar chart that opens what is behind each bar. */
+export function StageChart({ bars, selected, onSelect }: StageChartProps) {
+  const top = Math.max(LOWEST_TOP, ...bars.map(({ value }) => value));
   return (
     <div className="flex items-stretch gap-12 tablet:gap-24">
       {bars.map((bar) => {
         const isSelected = bar.id === selected;
         const content = (
-          <BarContent
-            bar={bar}
-            rows={rows}
-            isSelected={isSelected}
-            selectedBlock={selectedBlock}
-          />
+          <BarContent bar={bar} top={top} isSelected={isSelected} />
         );
         const className =
           "group flex min-w-0 flex-1 basis-0 flex-col justify-end gap-8 rounded-sm text-left tablet:gap-12";
@@ -65,13 +43,12 @@ export function StageChart({
             </div>
           );
         }
-        // One stop for the keyboard. The card beside it steps through the rest.
         return (
           <button
             key={bar.id}
             type="button"
             aria-pressed={isSelected}
-            onClick={(event) => onSelect(bar.id, readBlock(event))}
+            onClick={() => onSelect(bar.id)}
             className={cx(className, "cursor-pointer focus-ring")}
           >
             {content}
@@ -82,24 +59,16 @@ export function StageChart({
   );
 }
 
-const readBlock = ({ target }: MouseEvent): string | undefined =>
-  (target instanceof Element &&
-    target.closest<HTMLElement>("[data-block]")?.dataset.block) ||
-  undefined;
-
 function BarContent({
   bar,
-  rows,
+  top,
   isSelected,
-  selectedBlock,
 }: {
   bar: ChartBar;
-  rows: number;
+  top: number;
   isSelected: boolean;
-  selectedBlock?: string;
 }) {
-  const { value, shortValue = value, label, shortLabel = label } = bar;
-  const { note, shortNote = note, blocks, disabled } = bar;
+  const { value, label, shortLabel = label, disabled } = bar;
   return (
     <>
       <span
@@ -108,39 +77,22 @@ function BarContent({
           isSelected ? "text-primary" : "text-secondary"
         )}
       >
-        <span className="desktop:hidden">{shortValue}</span>
-        <span className="hidden desktop:inline">{value}</span>
+        {value}
       </span>
-      <span
-        aria-hidden
-        className={cx(
-          "flex flex-col transition-opacity motion-fast",
-          !disabled && "group-hover:opacity-80"
-        )}
-        style={{ "--rows": rows } as CSSProperties}
-      >
-        {blocks.map(({ id, tone }) => (
-          <span key={id} data-block={id} className="chart-block">
-            <span
-              className={cx(
-                "rounded-xs",
-                tone === "coral" ? "bg-result-loss" : "bg-border-default",
-                id === selectedBlock &&
-                  "relative outline-2 outline-icon-primary"
-              )}
-            />
-          </span>
-        ))}
-      </span>
-      <span className="flex min-w-0 flex-col gap-2">
-        <span className="type-label-s text-primary desktop:type-title-m">
-          <span className="desktop:hidden">{shortLabel}</span>
-          <span className="hidden desktop:inline">{label}</span>
-        </span>
-        <span className="type-caption text-secondary desktop:type-body-s">
-          <span className="desktop:hidden">{shortNote}</span>
-          <span className="hidden desktop:inline">{note}</span>
-        </span>
+      {value > 0 && (
+        <span
+          aria-hidden
+          className={cx(
+            "chart-bar rounded-xs transition-opacity motion-fast",
+            isSelected ? "bg-result-loss" : "bg-border-default",
+            !disabled && "group-hover:opacity-80"
+          )}
+          style={{ "--share": value / top } as CSSProperties}
+        />
+      )}
+      <span className="type-label-s text-primary desktop:type-title-m">
+        <span className="desktop:hidden">{shortLabel}</span>
+        <span className="hidden desktop:inline">{label}</span>
       </span>
     </>
   );

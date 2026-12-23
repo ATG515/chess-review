@@ -76,6 +76,11 @@ export { RatingsSummary } from "./ratings-card/RatingsSummary";
 export { ReadingCard } from "./reading-card/ReadingCard";
 export { MoveCard, type MoveCardProps } from "./move-card/MoveCard";
 export { MistakeCard, type MistakeCardProps } from "./mistake-card/MistakeCard";
+export {
+  OpeningChart,
+  type OpeningBar,
+  type OpeningChartProps,
+} from "./opening-chart/OpeningChart";
 export { type Stage, StageCard } from "./stage-card/StageCard";
 export { StageList } from "./stage-card/StageList";
 export { type ChartBar, StageChart } from "./stage-chart/StageChart";

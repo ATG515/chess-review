@@ -500,6 +500,363 @@
   }
 }
 
+/*
+ * The burst of a brilliant move, a great move or a blunder (see MoveBurst). It
+ * starts when the piece has landed, and takes its colour from the text colour.
+ * Everything in it is drawn once and then only moved, scaled and faded.
+ */
+@utility burst {
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+@utility burst-square {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12.5%;
+  height: 12.5%;
+}
+@utility burst-flash {
+  background-color: currentColor;
+  animation: burst-flash var(--motion-moment) var(--ease-standard)
+    var(--motion-piece) both;
+}
+@utility burst-rays {
+  position: absolute;
+  inset: -250%;
+  background-image: repeating-conic-gradient(
+    currentColor 0 9deg,
+    transparent 11deg 28deg,
+    currentColor 30deg
+  );
+  mask-image: radial-gradient(closest-side, #000 10%, transparent);
+  animation: burst-rays var(--motion-moment) var(--ease-standard)
+    var(--motion-piece) both;
+}
+@utility burst-cracks {
+  position: absolute;
+  inset: -130%;
+  width: 360%;
+  height: 360%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linejoin: bevel;
+  animation: burst-cracks var(--motion-moment) var(--ease-standard)
+    var(--motion-piece) both;
+}
+@utility burst-trail {
+  position: absolute;
+  inset: 22% 0;
+  border-radius: var(--radius-round);
+  background-image: linear-gradient(to right, transparent, currentColor);
+  transform-origin: right;
+  animation: burst-trail var(--motion-moment) var(--ease-standard)
+    var(--motion-piece) both;
+}
+@utility burst-ring {
+  position: absolute;
+  inset: -150%;
+  border-radius: var(--radius-round);
+  border: 5px solid currentColor;
+  animation: burst-ring var(--motion-moment) var(--ease-standard)
+    var(--motion-piece) both;
+}
+@utility burst-late {
+  animation-delay: calc(var(--motion-piece) + var(--motion-mark));
+}
+@utility burst-bit {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  animation: burst-bit var(--motion-moment) var(--ease-standard)
+    var(--motion-piece) both;
+}
+@utility burst-star {
+  width: calc(var(--size) * 100%);
+  height: calc(var(--size) * 100%);
+  background-color: currentColor;
+  clip-path: polygon(
+    50% 0,
+    60% 40%,
+    100% 50%,
+    60% 60%,
+    50% 100%,
+    40% 60%,
+    0 50%,
+    40% 40%
+  );
+}
+@utility burst-streak {
+  width: 12%;
+  height: calc(var(--size) * 100%);
+  border-radius: var(--radius-round);
+  background-color: currentColor;
+}
+@utility burst-shard {
+  width: calc(var(--size) * 100%);
+  height: calc(var(--size) * 100%);
+  background-color: currentColor;
+  clip-path: polygon(45% 0, 100% 70%, 15% 100%);
+}
+@utility piece-leaps {
+  animation: piece-leaps var(--motion-moment) var(--ease-standard)
+    var(--motion-piece) both;
+}
+@utility piece-hops {
+  animation: piece-hops var(--motion-moment) var(--ease-standard)
+    var(--motion-piece) both;
+}
+@utility piece-shakes {
+  animation: piece-shakes var(--motion-moment) var(--ease-standard)
+    var(--motion-piece) both;
+}
+@utility land-spinning {
+  animation: land-spinning var(--motion-moment) var(--ease-standard)
+    var(--motion-piece) both;
+}
+@utility land-bouncing {
+  animation: land-bouncing var(--motion-moment) var(--ease-standard)
+    var(--motion-piece) both;
+}
+@utility land-hard {
+  animation: land-hard var(--motion-moment) var(--ease-standard)
+    var(--motion-piece) both;
+}
+/* The whole board, by a few pixels. Two names, so that it can start again. */
+@utility jolt {
+  animation: jolt var(--motion-moment) var(--ease-standard) var(--motion-piece)
+    both;
+}
+@utility jolt-again {
+  animation: jolt-again var(--motion-moment) var(--ease-standard)
+    var(--motion-piece) both;
+}
+@keyframes burst-flash {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes burst-rays {
+  0% {
+    opacity: 0;
+    transform: scale(0.2) rotate(-30deg);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1) rotate(35deg);
+  }
+}
+@keyframes burst-cracks {
+  0% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+  10% {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+  24%,
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes burst-trail {
+  0% {
+    opacity: 0;
+  }
+  8%,
+  30% {
+    opacity: 1;
+    transform: none;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+}
+@keyframes burst-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  10% {
+    opacity: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+@keyframes burst-bit {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--turn)) translateY(-20%) scale(0.4);
+  }
+  12% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 1;
+    transform: rotate(var(--turn)) translateY(calc(var(--reach) * 0.85))
+      scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(var(--turn) + 6deg)) translateY(var(--reach))
+      scale(0.5);
+  }
+}
+@keyframes piece-leaps {
+  0%,
+  60% {
+    transform: none;
+  }
+  18% {
+    transform: translateY(-14%) scale(1.35);
+  }
+  38% {
+    transform: scale(0.94);
+  }
+}
+@keyframes piece-hops {
+  0%,
+  45% {
+    transform: none;
+  }
+  16% {
+    transform: scale(1.18);
+  }
+}
+@keyframes piece-shakes {
+  0%,
+  10%,
+  60% {
+    transform: none;
+  }
+  16% {
+    transform: rotate(-13deg);
+  }
+  25% {
+    transform: rotate(11deg);
+  }
+  34% {
+    transform: rotate(-8deg);
+  }
+  44% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes land-spinning {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-200deg);
+  }
+  25% {
+    opacity: 1;
+    transform: scale(1.8) rotate(10deg);
+  }
+  45% {
+    transform: scale(0.9);
+  }
+  60%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes land-bouncing {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+  38% {
+    transform: scale(0.92);
+  }
+  50%,
+  100% {
+    transform: none;
+  }
+}
+/* Comes down from above the board and hits it at 12%, when the jolt starts. */
+@keyframes land-hard {
+  0% {
+    opacity: 0;
+    transform: scale(3.6);
+    animation-timing-function: var(--ease-exit);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(0.85);
+  }
+  24% {
+    transform: scale(1.3);
+  }
+  40%,
+  100% {
+    transform: none;
+  }
+}
+@keyframes jolt {
+  0%,
+  10%,
+  42% {
+    transform: none;
+  }
+  14% {
+    transform: translate(-0.5%, 0.9%);
+  }
+  20% {
+    transform: translate(0.6%, -0.6%);
+  }
+  27% {
+    transform: translate(-0.4%, 0.3%);
+  }
+  34% {
+    transform: translate(0.2%, -0.1%);
+  }
+}
+@keyframes jolt-again {
+  0%,
+  10%,
+  42% {
+    transform: none;
+  }
+  14% {
+    transform: translate(-0.5%, 0.9%);
+  }
+  20% {
+    transform: translate(0.6%, -0.6%);
+  }
+  27% {
+    transform: translate(-0.4%, 0.3%);
+  }
+  34% {
+    transform: translate(0.2%, -0.1%);
+  }
+}
+
 @utility toast-viewport {
   position: fixed;
   z-index: 30;
@@ -655,6 +1012,7 @@ html:has([data-site]) {
     --motion-panel: 0ms;
     --motion-count: 0ms;
     --motion-reveal: 0ms;
+    --motion-moment: 0ms;
   }
   .spin {
     animation-duration: 2400ms;
@@ -668,13 +1026,46 @@ html:has([data-site]) {
  * One block in a stage chart. --rows is how many fit the chart's height. The
  * gap gives way first, so that a hundred blocks still read as a bar.
  */
-@utility chart-block {
-  height: calc(13.5rem / var(--rows));
+@utility chart-bar {
+  height: calc(13.5rem * var(--share));
+  min-height: 0.25rem;
   @media (width >= 48rem) {
-    height: calc(17rem / var(--rows));
+    height: calc(17rem * var(--share));
   }
+}
+
+/* Lying down on phones, where names need the width, and upright elsewhere. */
+@utility split-bar {
+  display: flex;
+  gap: 0.125rem;
+  width: calc(100% * var(--share));
+  height: 2rem;
   & > span {
-    display: block;
-    height: calc(100% - min(0.1875rem, 25%));
+    flex: var(--part) 1 0;
+    min-width: 0.25rem;
+    min-height: 0.25rem;
+  }
+  @media (width >= 48rem) {
+    flex-direction: column;
+    width: 100%;
+    height: calc(17rem * var(--share));
+  }
+}
+
+/* The name and the number share a line on phones. */
+@utility split-chart-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  @media (width >= 48rem) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+  }
+}
+
+@utility split-chart {
+  display: grid;
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(var(--bars), minmax(0, 1fr));
+    grid-template-rows: 1fr auto;
   }
 }

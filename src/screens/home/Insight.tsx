@@ -6,7 +6,7 @@ import { describeExample, type InsightView } from "./describeInsights";
 /** How far the player got in each card, for when they come back to Home. */
 const places = new Map<HabitKind, number>();
 
-/** One habit, with a way through every case of it. */
+/** One habit, with a way through the picked cases. */
 export function Insight({ insight }: { insight: InsightView }) {
   const { id, moves, ...card } = insight;
   const [place, setPlace] = useState(() => places.get(id) ?? 0);

@@ -1,9 +1,14 @@
 import { useRouter } from "next/router";
 import { startTransition, useLayoutEffect, useRef, useState } from "react";
 import { routes } from "@/config/routes";
-import type { Finding, HabitKind, MoveInGame } from "@/lib/stats";
+import {
+  type Finding,
+  getMomentId,
+  type HabitKind,
+  type MoveInGame,
+} from "@/lib/stats";
 import { Button, Headline, IconButton, MoveCard } from "@/ui";
-import { describeHabit, describeMove, getMoveId } from "./describeHabit";
+import { describeHabit, describeMove } from "./describeHabit";
 
 /** A few at a time, so that opening the list stays quick. */
 const SHOWN_AT_ONCE = 12;
@@ -17,7 +22,7 @@ export function HabitScreen({ finding }: { finding: Finding }) {
   const { kind, moves } = finding;
   const { headline, note, practise } = describeHabit(finding);
   const [cameFrom] = useState(() =>
-    moves.findIndex((move) => getMoveId(move) === lastOpened)
+    moves.findIndex((move) => getMomentId(move) === lastOpened)
   );
   const [shown, setShown] = useState(
     () =>
@@ -61,7 +66,7 @@ export function HabitScreen({ finding }: { finding: Finding }) {
       <ul className="grid gap-16 tablet:grid-cols-2 desktop:grid-cols-3">
         {moves.slice(0, shown).map((move, index) => (
           <li
-            key={getMoveId(move)}
+            key={getMomentId(move)}
             ref={index === cameFrom ? place : undefined}
             className="min-w-0 transition-opacity motion-panel starting:opacity-0"
           >
@@ -99,7 +104,7 @@ function OneMove({
     <MoveCard
       {...describeMove(move, habit, now)}
       onOpen={() => {
-        lastOpened = getMoveId(move);
+        lastOpened = getMomentId(move);
       }}
     />
   );

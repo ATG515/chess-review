@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { MoveInGame, StageDetails } from "@/lib/stats";
-import { describeSet, describeStage, getMoveId } from "./describeStage";
+import { getMomentId, type MoveInGame, type StageDetails } from "@/lib/stats";
+import { describeSet, describeStage } from "./describeStage";
 
 const createMove = (
   ply: number,
@@ -36,7 +36,13 @@ const createMove = (
   ...change,
 });
 
-const moves = [21, 23, 25].map((ply) => createMove(ply));
+const moves = ["r3k3", "r4k2", "r5k1"].map((rank, index) =>
+  // Another board each time, or it would be the same mistake again.
+  createMove(21 + 2 * index, {
+    fen: `${rank}/8/8/8/8/8/2N5/4K3 w - - 0 1`,
+    winChanceAfter: 30 + index,
+  })
+);
 
 const middlegame: StageDetails = {
   stage: "middlegame",
@@ -49,23 +55,20 @@ const middlegame: StageDetails = {
     {
       group: "better",
       filter: "left-something-to-take",
-      isBad: true,
       move: moves[0],
     },
     {
       group: "better",
       filter: "weakened-position",
-      isBad: true,
       move: moves[1],
     },
     {
       group: "level",
       filter: "left-something-to-take",
-      isBad: true,
       move: moves[2],
     },
   ],
-  tasks: [{ kind: "moved-into-attack", of: 3, moves }],
+  tasks: [{ kind: "moved-into-attack", of: 3, moves, picked: moves }],
 };
 
 describe("describeStage", () => {
@@ -76,11 +79,7 @@ describe("describeStage", () => {
       second: "when you were ahead.",
     });
     expect(view.chart?.selected).toBe("better");
-    expect(view.chart?.bars.map(({ value, note }) => [value, note])).toEqual([
-      ["2", "One every 10 moves"],
-      ["1", "One in 7 moves"],
-      ["0", "None in 0 moves"],
-    ]);
+    expect(view.chart?.bars.map(({ value }) => value)).toEqual([2, 1, 0]);
     expect(view.mistake).toMatchObject({
       title: "You were ahead",
       number: 1,
@@ -94,13 +93,13 @@ describe("describeStage", () => {
       },
     });
     expect(view.previous).toBeUndefined();
-    expect(view.next).toBe(getMoveId(moves[1]));
+    expect(view.next).toBe(getMomentId(moves[1]));
   });
 
   it("goes through every bar when one cause is chosen", () => {
     const view = describeStage(middlegame, {
       filter: "left-something-to-take",
-      move: getMoveId(moves[2]),
+      move: getMomentId(moves[2]),
     });
     expect(view.filters.map(({ label }) => label)).toEqual([
       "All 3",
@@ -114,45 +113,17 @@ describe("describeStage", () => {
     });
     // The bar that holds the open blunder.
     expect(view.chart?.selected).toBe("level");
-    expect(view.chart?.bars[0].note).toBe("of 2 blunders");
   });
 
   it("only has practice buttons on the cards", () => {
     const { title, cards } = describeStage(middlegame, {}).tasks;
-    expect(title).toBe("Start with the 3 that left something to be taken");
+    expect(title).toBe("What to work on next");
     expect(cards.map(({ practise }) => practise)).toEqual([
       {
         label: "Practise these 3",
         href: "/practice?stage=middlegame&task=moved-into-attack",
       },
     ]);
-  });
-
-  it("colours only the openings that went wrong", () => {
-    const opening: StageDetails = {
-      stage: "opening",
-      groups: [{ id: "black d5" }, { id: "white e4" }],
-      items: [
-        { group: "black d5", filter: "black", isBad: true, move: moves[0] },
-        { group: "black d5", filter: "black", isBad: false },
-        { group: "white e4", filter: "white", isBad: false },
-      ],
-      tasks: [],
-    };
-    const view = describeStage(opening, {});
-    expect(view.headline).toEqual({
-      first: "Your only bad start came",
-      second: "from 1…d5.",
-    });
-    expect(view.mistake?.title).toBe("Behind after 1…d5");
-    const [first, second] = view.chart!.bars;
-    expect(first.value).toBe("1/2");
-    expect(first.blocks.map(({ tone }) => tone)).toEqual(["coral", "quiet"]);
-    expect(second).toMatchObject({ note: "Never behind", disabled: true });
-
-    const asWhite = describeStage(opening, { filter: "white" });
-    expect(asWhite.mistake).toBeUndefined();
-    expect(asWhite.empty).toBe("You were never behind as White.");
   });
 
   it("has words for a stage without blunders, or without moves", () => {

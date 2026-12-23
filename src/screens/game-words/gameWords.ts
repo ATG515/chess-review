@@ -28,3 +28,10 @@ export const describeTime = (isoDate: string): string => {
   const minutes = String(date.getMinutes()).padStart(2, "0");
   return `${date.getHours() % 12 || 12}:${minutes} ${date.getHours() < 12 ? "am" : "pm"}`;
 };
+
+/** "Practise these 10", or "Practise 10 of them" when there are more. */
+export const describePractise = (picked: number, of = picked): string => {
+  if (picked === 1) return "Practise this move";
+  if (picked < of) return `Practise ${picked} of them`;
+  return picked === 2 ? "Practise both" : `Practise these ${picked}`;
+};
