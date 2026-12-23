@@ -1,4 +1,3 @@
-import { Move } from "chess.js";
 import { EngineName, MoveClassification } from "./enums";
 import { AnalysisPreset } from "@/lib/engine/presets";
 
@@ -41,21 +40,6 @@ export interface GameEval {
   settings: EngineSettings;
 }
 
-export interface EvaluatePositionWithUpdateParams {
-  fen: string;
-  depth?: number;
-  multiPv?: number;
-  setPartialEval?: (positionEval: PositionEval) => void;
-}
-
-export interface CurrentPosition {
-  lastMove?: Move;
-  eval?: PositionEval;
-  lastEval?: PositionEval;
-  currentMoveIdx?: number;
-  opening?: string;
-}
-
 export interface EvaluateGameParams {
   fens: string[];
   uciMoves: string[];
@@ -71,11 +55,3 @@ export interface EvaluateGameParams {
   finished?: Map<string, PositionEval>;
   onPosition?: (done: number, total: number) => void;
 }
-
-export interface SavedEval {
-  bestMove?: string;
-  lines: LineEval[];
-  engine: EngineName;
-}
-
-export type SavedEvals = Record<string, SavedEval | undefined>;

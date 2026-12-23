@@ -1,22 +1,15 @@
 import { EngineName } from "@/types/enums";
-import {
-  EvaluateGameParams,
-  EvaluatePositionWithUpdateParams,
-  GameEval,
-  PositionEval,
-} from "@/types/eval";
+import { EvaluateGameParams, GameEval, PositionEval } from "@/types/eval";
 import {
   getResultProperty,
   parseEvaluationResults,
 } from "./helpers/parseResults";
 import { computeAccuracy } from "./helpers/accuracy";
 import { getIsStalemate, getWhoIsCheckmated } from "../chess";
-import { getLichessEval } from "../lichess";
 import { getMovesClassification } from "./helpers/moveClassification";
 import { computeEstimatedElo } from "./helpers/estimateElo";
 import { EngineWorker, WorkerJob } from "@/types/engine";
 import { getEngineWorker, sendCommandsToWorker } from "./worker";
-import { logMessageIfLocalhost } from "../helpers";
 import { ANALYSIS_PRESETS, ANALYSIS_VERSION } from "./presets";
 
 export class UciEngine {
@@ -360,53 +353,6 @@ export class UciEngine {
     return parseEvaluationResults(results, fen);
   }
 
-  public async evaluatePositionWithUpdate({
-    fen,
-    depth = 16,
-    multiPv = this.multiPv,
-    setPartialEval,
-  }: EvaluatePositionWithUpdateParams): Promise<PositionEval> {
-    this.throwErrorIfNotReady();
-
-    const lichessEvalPromise = getLichessEval(fen, multiPv);
-
-    await this.stopAllCurrentJobs();
-    await this.setMultiPv(multiPv);
-
-    let lastUpdate = 0;
-    const THROTTLE_MS = 60; // Limit UI updates to ~16 updates per second to avoid performance issues
-
-    const onNewMessage = (messages: string[]) => {
-      if (!setPartialEval) return;
-
-      const now = performance.now();
-      if (now < lastUpdate + THROTTLE_MS) return;
-      lastUpdate = now;
-
-      const parsedResults = parseEvaluationResults(messages, fen);
-      setPartialEval(parsedResults);
-    };
-
-    logMessageIfLocalhost(`Evaluating position: ${fen}`);
-
-    const lichessEval = await lichessEvalPromise;
-    if (
-      lichessEval.lines.length >= multiPv &&
-      lichessEval.lines[0].depth >= depth
-    ) {
-      setPartialEval?.(lichessEval);
-      return lichessEval;
-    }
-
-    const results = await this.sendCommands(
-      [`position fen ${fen}`, `go depth ${depth}`],
-      "bestmove",
-      onNewMessage
-    );
-
-    return parseEvaluationResults(results, fen);
-  }
-
   public async getEngineNextMove(
     fen: string,
     elo: number,
@@ -416,8 +362,6 @@ export class UciEngine {
 
     await this.stopAllCurrentJobs();
     await this.setElo(elo);
-
-    logMessageIfLocalhost(`Evaluating position: ${fen}`);
 
     const results = await this.sendCommands(
       [`position fen ${fen}`, `go depth ${depth}`],

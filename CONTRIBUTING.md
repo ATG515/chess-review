@@ -46,8 +46,6 @@ GitHub runs all of these on your pull request.
 - Screens are put together from `src/ui`. Colours and sizes come from the design
   values, never from a number typed into a screen.
 - Everything works with a keyboard, with a screen reader and on a phone.
-- The parts in `src/sections`, `src/components` and `src/hooks` are old code
-  that will be removed, so please don't build on them.
 - New libraries, pictures and sounds need a licence that works with AGPL-3.0.
   List pictures, sounds and engines in [COPYING.md](COPYING.md).
 

@@ -1,161 +1,7 @@
-import { APP } from "@/config/app";
-import { EvaluateGameParams, LineEval, PositionEval } from "@/types/eval";
-import { Game, Player } from "@/types/game";
 import { Chess, PieceSymbol, Square } from "chess.js";
-import { getPositionWinPercentage } from "./engine/helpers/winPercentage";
-import { Color } from "@/types/enums";
-import { Piece } from "react-chessboard/dist/chessboard/types";
-
-export const getEvaluateGameParams = (game: Chess): EvaluateGameParams => {
-  const history = game.history({ verbose: true });
-
-  const fens = history.map((move) => move.before);
-  fens.push(history[history.length - 1].after);
-
-  const uciMoves = history.map(
-    (move) => move.from + move.to + (move.promotion || "")
-  );
-
-  return { fens, uciMoves };
-};
-
-export const getGameFromPgn = (pgn: string): Chess => {
-  const game = new Chess();
-  game.loadPgn(pgn);
-
-  return game;
-};
-
-export const formatGameToDatabase = (game: Chess): Omit<Game, "id"> => {
-  const headers: Record<string, string | undefined> = game.getHeaders();
-
-  return {
-    pgn: game.pgn(),
-    event: headers.Event,
-    site: headers.Site,
-    date: headers.Date,
-    round: headers.Round ?? "?",
-    white: {
-      name: headers.White || "White",
-      rating: headers.WhiteElo ? Number(headers.WhiteElo) : undefined,
-    },
-    black: {
-      name: headers.Black || "Black",
-      rating: headers.BlackElo ? Number(headers.BlackElo) : undefined,
-    },
-    result: headers.Result,
-    termination: headers.Termination,
-    timeControl: headers.TimeControl,
-  };
-};
-
-export const getGameToSave = (game: Chess, board: Chess): Chess => {
-  if (game.history().length) return game;
-  return setGameHeaders(board);
-};
 
 export const getLegalMovesNb = (fen: string): number =>
   new Chess(fen).moves().length;
-
-export const setGameHeaders = (
-  game: Chess,
-  params: { white?: Player; black?: Player; resigned?: Color } = {}
-): Chess => {
-  game.setHeader("Event", `${APP.name} game`);
-  game.setHeader("Site", APP.name);
-  game.setHeader(
-    "Date",
-    new Date().toISOString().split("T")[0].replace(/-/g, ".")
-  );
-
-  const { white, black, resigned } = params;
-
-  const whiteHeader = game.getHeaders().White;
-  const blackHeader = game.getHeaders().Black;
-  const whiteName =
-    white?.name || (whiteHeader !== "?" ? whiteHeader : "White");
-  const blackName =
-    black?.name || (blackHeader !== "?" ? blackHeader : "Black");
-
-  game.setHeader("White", whiteName);
-  game.setHeader("Black", blackName);
-
-  if (white?.rating) game.setHeader("WhiteElo", `${white.rating}`);
-  if (black?.rating) game.setHeader("BlackElo", `${black.rating}`);
-
-  if (resigned) {
-    game.setHeader("Result", resigned === "w" ? "0-1" : "1-0");
-    game.setHeader(
-      "Termination",
-      `${resigned === "w" ? blackName : whiteName} won by resignation`
-    );
-  }
-
-  if (!game.isGameOver()) return game;
-
-  if (game.isCheckmate()) {
-    game.setHeader("Result", game.turn() === "w" ? "0-1" : "1-0");
-    game.setHeader(
-      "Termination",
-      `${game.turn() === "w" ? blackName : whiteName} won by checkmate`
-    );
-  }
-
-  if (game.isInsufficientMaterial()) {
-    game.setHeader("Result", "1/2-1/2");
-    game.setHeader("Termination", "Draw by insufficient material");
-  }
-
-  if (game.isStalemate()) {
-    game.setHeader("Result", "1/2-1/2");
-    game.setHeader("Termination", "Draw by stalemate");
-  }
-
-  if (game.isThreefoldRepetition()) {
-    game.setHeader("Result", "1/2-1/2");
-    game.setHeader("Termination", "Draw by threefold repetition");
-  }
-
-  return game;
-};
-
-export const moveLineUciToSan = (
-  fen: string
-): ((moveUci: string) => string) => {
-  const game = new Chess(fen);
-
-  return (moveUci: string): string => {
-    try {
-      const move = game.move(uciMoveParams(moveUci));
-      return move.san;
-    } catch {
-      return moveUci;
-    }
-  };
-};
-
-export const getEvaluationBarValue = (
-  position: PositionEval
-): { whiteBarPercentage: number; label: string } => {
-  const whiteBarPercentage = getPositionWinPercentage(position);
-  const bestLine = position.lines[0];
-
-  if (bestLine.mate) {
-    return { label: `M${Math.abs(bestLine.mate)}`, whiteBarPercentage };
-  }
-
-  const cp = bestLine.cp;
-  if (!cp) return { whiteBarPercentage, label: "0.0" };
-
-  const pEval = Math.abs(cp) / 100;
-  let label = pEval.toFixed(1);
-
-  if (label.toString().length > 3) {
-    label = pEval.toFixed(0);
-  }
-
-  return { whiteBarPercentage, label };
-};
 
 export const getIsStalemate = (fen: string): boolean => {
   const game = new Chess(fen);
@@ -168,7 +14,7 @@ export const getWhoIsCheckmated = (fen: string): "w" | "b" | null => {
   return game.turn();
 };
 
-export const uciMoveParams = (
+const uciMoveParams = (
   uciMove: string
 ): {
   from: Square;
@@ -254,7 +100,7 @@ export const getIsPieceSacrifice = (
   return materialDiffPlayerRelative < 0;
 };
 
-export const getMaterialDifference = (fen: string): number => {
+const getMaterialDifference = (fen: string): number => {
   const game = new Chess(fen);
   const board = game.board().flat();
 
@@ -285,79 +131,6 @@ const getPieceValue = (piece: PieceSymbol): number => {
     default:
       return 0;
   }
-};
-
-export const isCheck = (fen: string): boolean => {
-  const game = new Chess(fen);
-  return game.inCheck();
-};
-
-export const getCapturedPieces = (
-  fen: string,
-  color: Color
-): {
-  piece: string;
-  count: number;
-}[] => {
-  const capturedPieces =
-    color === Color.White
-      ? [
-          { piece: "p", count: 8 },
-          { piece: "b", count: 2 },
-          { piece: "n", count: 2 },
-          { piece: "r", count: 2 },
-          { piece: "q", count: 1 },
-        ]
-      : [
-          { piece: "P", count: 8 },
-          { piece: "B", count: 2 },
-          { piece: "N", count: 2 },
-          { piece: "R", count: 2 },
-          { piece: "Q", count: 1 },
-        ];
-
-  const fenPiecePlacement = fen.split(" ")[0];
-
-  return capturedPieces.map(({ piece, count }) => {
-    const piecesLeftCount = fenPiecePlacement.match(
-      new RegExp(piece, "g")
-    )?.length;
-    const newPiece = pieceFenToSymbol[piece] ?? piece;
-
-    return {
-      piece: newPiece,
-      count: Math.max(0, count - (piecesLeftCount ?? 0)),
-    };
-  });
-};
-
-const pieceFenToSymbol: Record<string, Piece | undefined> = {
-  p: "bP",
-  b: "bB",
-  n: "bN",
-  r: "bR",
-  q: "bQ",
-  k: "bK",
-  P: "wP",
-  B: "wB",
-  N: "wN",
-  R: "wR",
-  Q: "wQ",
-  K: "wK",
-};
-
-export const getLineEvalLabel = (
-  line: Pick<LineEval, "cp" | "mate">
-): string => {
-  if (line.cp !== undefined) {
-    return `${line.cp > 0 ? "+" : ""}${(line.cp / 100).toFixed(2)}`;
-  }
-
-  if (line.mate) {
-    return `${line.mate > 0 ? "+" : "-"}M${Math.abs(line.mate)}`;
-  }
-
-  return "?";
 };
 
 export const formatUciPv = (fen: string, uciMoves: string[]): string[] => {

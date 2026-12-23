@@ -1,16 +1,15 @@
 import { afterEach, expect, it } from "vitest";
 import type { GameRecord } from "@/core";
-import { getGameFromPgn } from "@/lib/chess";
 import { analyseGame } from "@/lib/engine/analyseGame";
 import type { UciEngine } from "@/lib/engine/uciEngine";
-import { OPERA_GAME } from "./games";
+import { OPERA_GAME, readGame } from "./games";
 import { createNodeEngine } from "./nodeEngine";
 
 let engine: UciEngine | undefined;
 afterEach(() => engine?.shutdown());
 
 it("gives an analysis in the app's own shape", async () => {
-  const chess = getGameFromPgn(OPERA_GAME);
+  const { chess } = readGame(OPERA_GAME);
   const game: GameRecord = {
     id: "pgn:opera",
     source: "pgn",

@@ -1,5 +1,4 @@
 import type { NextPage } from "next";
-import dynamic from "next/dynamic";
 import {
   createContext,
   type ReactNode,
@@ -25,10 +24,8 @@ export interface PageFrame {
 
 /** A page says which frame it wants. `false` is the whole window, for sign-in. */
 export type AppPage<Props = object> = NextPage<Props> & {
-  frame: PageFrame | false | "classic";
+  frame: PageFrame | false;
 };
-
-const Classic = dynamic(() => import("@/sections/layout/Classic"));
 
 const ChangeFrame = createContext<(change?: Partial<PageFrame>) => void>(
   () => {}
@@ -68,7 +65,6 @@ export function Frame({
   children: ReactNode;
 }) {
   const [change, setChange] = useState<Partial<PageFrame>>();
-  if (frame === "classic") return <Classic>{children}</Classic>;
   if (!frame) return children;
   return (
     <ChangeFrame value={setChange}>

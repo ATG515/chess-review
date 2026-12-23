@@ -1,9 +1,3 @@
-export enum GameOrigin {
-  Pgn = "pgn",
-  ChessCom = "chesscom",
-  Lichess = "lichess",
-}
-
 export enum EngineName {
   Stockfish19Lite = "stockfish_19_lite",
 }
@@ -19,9 +13,4 @@ export enum MoveClassification {
   Opening = "opening",
   Perfect = "perfect",
   Splendid = "splendid",
-}
-
-export enum Color {
-  White = "w",
-  Black = "b",
 }

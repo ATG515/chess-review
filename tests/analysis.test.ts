@@ -1,9 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { getEvaluateGameParams, getGameFromPgn } from "@/lib/chess";
 import { AnalysisPreset } from "@/lib/engine/presets";
 import { UciEngine } from "@/lib/engine/uciEngine";
 import { MoveClassification } from "@/types/enums";
-import { OPERA_GAME } from "./games";
+import { OPERA_GAME, readGame } from "./games";
 import { createNodeEngine } from "./nodeEngine";
 
 let engine: UciEngine | undefined;
@@ -13,8 +12,10 @@ afterEach(() => engine?.shutdown());
 const analyse = async (preset: AnalysisPreset, workersNb: number) => {
   engine?.shutdown();
   engine = await createNodeEngine();
+  const { fens, uciMoves } = readGame(OPERA_GAME);
   const { settings, ...result } = await engine.evaluateGame({
-    ...getEvaluateGameParams(getGameFromPgn(OPERA_GAME)),
+    fens,
+    uciMoves,
     preset,
     workersNb,
   });
