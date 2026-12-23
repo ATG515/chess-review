@@ -1,3 +1,6 @@
+/** Made once, because making it takes longer than using it. */
+const SHORT_MONTH = new Intl.DateTimeFormat("en-GB", { month: "short" });
+
 /** "today", "yesterday", "19 Dec", or "19 Dec 2025" in another year. */
 export const describeDay = (isoDate: string, now: Date): string => {
   const date = new Date(isoDate);
@@ -11,7 +14,7 @@ export const describeDay = (isoDate: string, now: Date): string => {
 /** "19 Dec", or "19 Dec 2025" in another year. */
 export const describeDate = (isoDate: string, now: Date): string => {
   const date = new Date(isoDate);
-  const month = date.toLocaleDateString("en-GB", { month: "short" });
+  const month = SHORT_MONTH.format(date);
   // Some browsers write "Sept".
   const day = `${date.getDate()} ${month.slice(0, 3)}`;
   return date.getFullYear() === now.getFullYear()

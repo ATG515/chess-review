@@ -9,7 +9,9 @@ import {
   GAMES_NEEDED,
   type GameMeasures,
   getHomeStats,
+  type HomePatterns,
   type HomeStats,
+  MOST_IN_PATTERNS,
 } from "@/lib/stats";
 import type {
   GameFlowCardProps,
@@ -59,6 +61,8 @@ export type HomeView = {
       insights: InsightView[];
       flow: GameFlowCardProps;
       stages: Stage[];
+      /** Which games the patterns are from. */
+      coverage: string;
     }
 );
 
@@ -115,7 +119,32 @@ export const describeHome = (data: HomeData): HomeView => {
     insights: stats.findings.map(describeFinding),
     flow: describeFlow(stats.flow),
     stages: describeStages(stats),
+    coverage: describeCoverage(stats.coverage, stats.timeClass, checks),
   };
+};
+
+const describeCoverage = (
+  { checked, played, since }: HomePatterns["coverage"],
+  timeClass: string,
+  { older }: GameChecksState
+): string => {
+  const total = Math.min(played, MOST_IN_PATTERNS);
+  if (older === "loading") {
+    return `From ${checked} ${timeClass} games so far. Getting your older games now.`;
+  }
+  if (checked < total) {
+    const some = `From ${checked} of your ${total} ${total < played ? "newest " : ""}${timeClass} games`;
+    return older === "checking"
+      ? `${some} so far. The rest are being checked while the app is open.`
+      : `${some}.`;
+  }
+  const month = new Date(since).toLocaleDateString("en-GB", {
+    month: "long",
+    year: "numeric",
+  });
+  return total < played
+    ? `From your newest ${checked} ${timeClass} games, since ${month}.`
+    : `From your ${checked} ${timeClass} games, since ${month}.`;
 };
 
 const COUNTS = [

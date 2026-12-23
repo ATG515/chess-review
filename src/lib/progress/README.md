@@ -52,7 +52,8 @@ progress is repeated.
 - An account keeps its newest 1,000 games, all chess accounts together.
 - `saveOlderGames()` keeps games in this browser only. The chess site can give
   them again, and room in the accounts is what runs out first. A game moves into
-  the account when it is analysed. Another device downloads its own older games.
+  the account when it is analysed, except in the background, with
+  `saveOlderAnalyses()`. Another device downloads its own older games.
 - `saveNote()` is a setting that stays in this browser.
 - Two devices changing the same practice result or setting: the latest wins.
 

@@ -252,6 +252,30 @@ describe("Home", () => {
       ["Modern", 0, 2],
     ]);
   });
+
+  it("leaves out openings that are rare among many games", () => {
+    let day = 0;
+    const play = (opening: string, wins: number, losses: number) =>
+      Array.from({ length: wins + losses }, (_, i): Item => [
+        createGame(day++ % 28, {
+          opening,
+          outcome: i < wins ? "win" : "loss",
+        }),
+      ]);
+    const { openings } = getReady([
+      ...play("Vienna Game", 30, 20),
+      ...play("Caro-Kann Defense", 20, 20),
+      ...play("Scandinavian Defense", 10, 20),
+      ...play("Modern Defense", 5, 15),
+      ...play("English Opening", 2, 0),
+    ]);
+    expect(openings.map(({ opening }) => opening)).toEqual([
+      "Vienna",
+      "Caro-Kann",
+      "Scandinavian",
+      "Modern",
+    ]);
+  });
 });
 
 describe("measuring a game", () => {

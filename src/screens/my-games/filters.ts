@@ -1,10 +1,8 @@
 import type { GameOutcome } from "@/core";
 import type { MyGamesFilters, TimeClassTab } from "@/lib/stats";
 
-/** Leave `month` out for the newest month with games. */
-export interface Filters extends Omit<MyGamesFilters, "month"> {
-  month?: string | "all";
-}
+/** Leave `month` out for every month. */
+export type Filters = MyGamesFilters;
 
 const TABS: TimeClassTab[] = ["all", "blitz", "bullet", "rapid"];
 const OUTCOMES: GameOutcome[] = ["win", "draw", "loss"];
@@ -21,7 +19,7 @@ export const readFilters = (query: Query): Filters => {
   return {
     tab: TABS.find((tab) => tab === text("time")) ?? "all",
     outcome: OUTCOMES.find((outcome) => outcome === text("result")),
-    month: month && /^(all|\d{4}-\d{2})$/.test(month) ? month : undefined,
+    month: month && /^\d{4}-\d{2}$/.test(month) ? month : undefined,
     search: text("search"),
   };
 };

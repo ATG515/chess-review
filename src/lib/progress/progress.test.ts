@@ -300,6 +300,25 @@ describe("older games", () => {
     );
   });
 
+  it("stay out of it when they are checked in the background", async () => {
+    const phone = await createDevice();
+    const laptop = await createDevice();
+    const recent = makeGame("chesscom:10");
+    await phone.signIn();
+    await phone.progress.saveGames([recent]);
+    await phone.progress.saveOlderGames([OLD]);
+    await phone.progress.saveOlderAnalyses([
+      makeAnalysis(OLD.id),
+      makeAnalysis(recent.id),
+    ]);
+    await phone.progress.syncNow();
+    await laptop.signIn();
+    expect(await phone.progress.getAnalysis(OLD.id, "quick")).toBeDefined();
+    expect(await phone.local.unsavedCount()).toBe(0);
+    expect(await laptop.progress.listGames()).toEqual([recent]);
+    expect(await laptop.progress.getAnalysis(recent.id, "quick")).toBeDefined();
+  });
+
   it("leave a game that is already here alone", async () => {
     const phone = await createDevice();
     await phone.signIn();

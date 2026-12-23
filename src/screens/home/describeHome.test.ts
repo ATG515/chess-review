@@ -132,6 +132,26 @@ describe("describeHome", () => {
     expect(describeWith(37, almost).kind).toBe("patterns");
   });
 
+  it("says which games the patterns are from", () => {
+    const cover = (...args: Parameters<typeof describeWith>) => {
+      const view = describeWith(...args);
+      return view.kind === "patterns" ? view.coverage : undefined;
+    };
+    expect(cover(20)).toBe("From your 20 rapid games, since December 2026.");
+    expect(cover(60, { checked: 40 })).toBe("From 40 of your 60 rapid games.");
+    expect(cover(20, { checks: { ...DONE, older: "loading" } })).toBe(
+      "From 20 rapid games so far. Getting your older games now."
+    );
+    expect(
+      cover(600, { checked: 40, checks: { ...DONE, older: "checking" } })
+    ).toBe(
+      "From 40 of your 500 newest rapid games so far. The rest are being checked while the app is open."
+    );
+    expect(cover(600)).toBe(
+      "From your newest 500 rapid games, since December 2026."
+    );
+  });
+
   it("asks for more games when there are fewer than ten", () => {
     expect(describeWith(3)).toMatchObject({
       kind: "too-few",
