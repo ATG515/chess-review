@@ -26,7 +26,7 @@ export interface InsightCardProps {
   title: string;
   /** One case at a time, from the player's own games. */
   example?: InsightExample;
-  /** Which case it is, counted from 1. */
+  /** Which of the picked cases it is, counted from 1. */
   number: number;
   of: number;
   onPrevious: () => void;
@@ -35,7 +35,7 @@ export interface InsightCardProps {
   all: { label: string; href: string };
 }
 
-/** One habit that costs the player games, with every case of it. */
+/** One habit that costs the player games, with a few cases of it. */
 export function InsightCard({
   count,
   countLabel,

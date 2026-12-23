@@ -26,7 +26,7 @@ import * as Stories from "./TaskCard.stories";
 
 ## Content
 
-- The count is the number of moves to practise, so it is the same as on the button.
+- The count is every case. The button says how many of them were picked to practise.
 - The advice is something to do at the board.
 
 ## Accessibility
@@ -47,10 +47,10 @@ import * as Stories from "./TaskCard.stories";
 
 ```tsx
 <TaskCard
-  count={5}
-  fact="of their 11 blunders went past you."
+  count={123}
+  fact="of their 288 blunders went past you."
   advice="After each of their moves, look for what it left behind."
-  practise={{ label: "Practise these 5", href }}
+  practise={{ label: "Practise 10 of them", href }}
 />
 ```
 

@@ -4,7 +4,7 @@ import { routes } from "@/config/routes";
 import { getHomeStats, type HabitKind } from "@/lib/stats";
 import { EmptyState } from "@/ui";
 import { useCurrentAccount, useStartChecks } from "../game-checks";
-import { useSavedGames } from "../saved-games";
+import { useSavedGames, useSolved } from "../saved-games";
 import { isHabit } from "./describeHabit";
 import { HabitScreen } from "./HabitScreen";
 
@@ -25,6 +25,7 @@ function OneHabit({ habit }: { habit: HabitKind }) {
   const { replace } = useRouter();
   const { ready, account, shown } = useCurrentAccount();
   const saved = useSavedGames(shown);
+  const solved = useSolved();
   const isNew = ready && !account;
 
   useEffect(() => {
@@ -33,13 +34,14 @@ function OneHabit({ habit }: { habit: HabitKind }) {
   useStartChecks();
 
   const finding = useMemo(() => {
-    const stats = saved && getHomeStats(saved.games, saved.measures);
+    const stats =
+      saved && solved && getHomeStats(saved.games, saved.measures, solved);
     return stats?.status === "ready"
       ? stats.findings.find(({ kind }) => kind === habit)
       : undefined;
-  }, [saved, habit]);
+  }, [saved, solved, habit]);
 
-  if (!saved) {
+  if (!saved || !solved) {
     return <div role="region" aria-busy aria-label="Loading your moves" />;
   }
   if (!finding) {

@@ -24,7 +24,7 @@ import * as Stories from "./MistakeCard.stories";
 
 ## Behaviour
 
-- The arrows step through the set. “Practise” takes the whole set, not only this one.
+- The arrows step through the set. “Practise” takes all the moves shown here, not only this one.
 - Between a phone and a computer, the board is beside the words.
 
 ## Content
@@ -42,7 +42,8 @@ import * as Stories from "./MistakeCard.stories";
 
 ## Do and don’t
 
-- **Do:** Start with the costliest
+- **Do:** Show a few that teach the most, and say how many they were picked from
+- **Don’t:** Step through a hundred
 - **Don’t:** Use two black cards on one screen
 
 ## Code
@@ -51,7 +52,8 @@ import * as Stories from "./MistakeCard.stories";
 <MistakeCard
   title="You were ahead"
   number={2}
-  of={17}
+  of={20}
+  pickedFrom={164}
   {...mistake}
   onPrevious={back}
   onNext={forward}

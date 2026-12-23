@@ -29,18 +29,24 @@ const createMove = (id: string, change: Partial<MoveInGame> = {}) =>
 const now = new Date(2026, 11, 23);
 
 describe("describeHabit", () => {
-  it("counts the moves, their games, and those with a better move", () => {
+  it("counts the moves and their games, and offers the picked ones", () => {
     const moves = [
       createMove("chesscom:1"),
       createMove("chesscom:1", { ply: 8 }),
       createMove("chesscom:2", { bestMove: undefined }),
     ];
     expect(
-      describeHabit({ kind: "missed-chances", count: 3, of: 9, moves })
+      describeHabit({
+        kind: "missed-chances",
+        count: 3,
+        of: 9,
+        moves,
+        picked: moves.slice(0, 2),
+      })
     ).toMatchObject({
       headline: { first: "3 missed chances", second: "in 2 games." },
       practise: {
-        label: "Practise all 2",
+        label: "Practise 2 of them",
         href: "/practice?habit=missed-chances",
       },
     });
@@ -55,6 +61,7 @@ describe("describeHabit", () => {
       rate: 2,
       otherRate: 1,
       moves: [],
+      picked: [],
     };
     expect(nameMistakes(finding)).toBe("15 rook blunders");
     expect(nameMistakes(finding, false)).toBe("Rook blunders");

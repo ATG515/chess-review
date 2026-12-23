@@ -10,7 +10,7 @@ export type InsightView = Pick<
   "count" | "countLabel" | "title" | "all"
 > & {
   id: Finding["kind"];
-  /** Every case, starting with the one to show first. */
+  /** The few worth looking at, the best one first. */
   moves: MoveInGame[];
 };
 
@@ -18,7 +18,7 @@ export const describeFinding = (finding: Finding): InsightView => ({
   id: finding.kind,
   count: finding.count,
   ...describeHabit(finding),
-  moves: startWith(finding.moves, finding.example),
+  moves: finding.picked,
   all: {
     label: `See all ${nameMistakes(finding)}`,
     href: routes.habit(finding.kind),
@@ -74,12 +74,6 @@ const describeTimes = (ratio: number): string => {
   if (ratio >= 1.9) return "twice as often";
   return `${Math.round(ratio * 10) / 10} times as often`;
 };
-
-const startWith = (moves: MoveInGame[], first?: MoveInGame): MoveInGame[] =>
-  first ? [first, ...moves.filter((move) => !isSame(move, first))] : moves;
-
-const isSame = (a: MoveInGame, b: MoveInGame) =>
-  a.game.id === b.game.id && a.ply === b.ply;
 
 /** Reads the board, so do it for one move at a time. */
 export const describeExample = (

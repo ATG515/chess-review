@@ -16,11 +16,14 @@ import {
 
 const ROOKS = "4k3/8/8/8/8/8/4R3/4K2r w - - 0 40";
 
+let boards = 0;
+
+/** Each on a board of its own, unless the test says which. */
 const createMove = (change: Partial<MeasuredMove> = {}): MeasuredMove => ({
   ply: 31,
   moveNumber: 16,
   stage: "middlegame",
-  fen: "4k3/8/8/8/8/8/8/Q3K2R w - - 0 1",
+  fen: `4k3/8/8/8/8/8/8/Q3K2R w - ${++boards}`,
   move: "e4",
   bestMove: "d2d4",
   winChanceBefore: 50,
@@ -69,7 +72,10 @@ interface Case {
 
 /** Fills up to ten games, because patterns need them. */
 const read = (stage: "opening" | "middlegame" | "endgame", cases: Case[]) => {
-  const all = [...cases, ...Array<Case>(10 - cases.length).fill({})];
+  const all = [
+    ...cases,
+    ...Array<Case>(Math.max(0, 10 - cases.length)).fill({}),
+  ];
   const games = all.map(
     ({ played = ["b3", "e5"], side = "white", won = true }, index) =>
       ({
@@ -78,7 +84,7 @@ const read = (stage: "opening" | "middlegame" | "endgame", cases: Case[]) => {
         userSide: side,
         winner: won === (side === "white") ? "white" : "black",
         timeClass: "rapid",
-        endedAt: `2026-12-0${index}T12:00:00Z`,
+        endedAt: `2026-12-${String(index + 1).padStart(2, "0")}T12:00:00Z`,
         moves: played,
       }) as GameRecord
   );
@@ -206,6 +212,20 @@ describe("getStageDetails", () => {
     expect(pickSet(details, { filter: "weakened-position" })).toHaveLength(3);
   });
 
+  it("lets nobody practise a hundred moves", () => {
+    const boards = Array.from({ length: 30 }, (_, index) =>
+      blunder(70, { fen: `board${index} w - -` })
+    );
+    const details = read(
+      "middlegame",
+      boards.map((move) => ({ moves: [move] }))
+    );
+    expect(details.items).toHaveLength(30);
+    expect(pickSet(details, { group: "better" })).toHaveLength(20);
+    expect(details.tasks[0].moves).toHaveLength(30);
+    expect(details.tasks[0].picked).toHaveLength(10);
+  });
+
   it("offers sets with at least two moves to practise", () => {
     const { tasks } = read("middlegame", [
       {
@@ -248,7 +268,11 @@ describe("getStageDetails", () => {
     const details = read("opening", [
       { ...bad, played: ["d4", "d5"] },
       // The same setup in another order.
-      { ...bad, played: ["Nf3", "d5", "d4"] },
+      {
+        ...bad,
+        played: ["Nf3", "d5", "d4"],
+        moves: [{ ...slip, fen: "4k3/8/8/8/8/8/8/R3K2R w - - 0 7" }],
+      },
       { side: "black", played: ["e4", "d5"] },
       { afterMove10: "over-early" },
     ]);

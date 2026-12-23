@@ -3,9 +3,12 @@ import type { GameRecord } from "@/core";
 import {
   type BlunderCause,
   type EndgameKind,
+  getMomentId,
   getTaskId,
   type MoveInGame,
   type OpeningKind,
+  pickSet,
+  type SolvedMoments,
   type StageDetails,
   type StageItem,
   type StageSet,
@@ -13,6 +16,7 @@ import {
 } from "@/lib/stats";
 import type { ChartBar, MistakeCardProps, Square } from "@/ui";
 import { routes } from "@/config/routes";
+import { describePractise } from "../game-words";
 import { describeTasks, nameTask, type TaskView } from "./describeTasks";
 import { STAGES } from "./stages";
 
@@ -22,7 +26,7 @@ import { STAGES } from "./stages";
 export interface StageChoice {
   filter?: string;
   group?: string;
-  /** From `getMoveId`. */
+  /** From `getMomentId`. */
   move?: string;
 }
 
@@ -34,9 +38,7 @@ export interface StageView {
   chart?: {
     bars: ChartBar[];
     selected?: string;
-    selectedBlock?: string;
-    hint: string;
-    shortHint?: string;
+    hint?: string;
   };
   mistake?: Omit<MistakeCardProps, "onPrevious" | "onNext">;
   /** The moves before and after the open one. */
@@ -49,11 +51,10 @@ export interface StageView {
 
 export const ALL = "all";
 
-export const getMoveId = ({ game, ply }: MoveInGame) => `${game.id} ${ply}`;
-
 export const describeStage = (
   details: StageDetails,
-  choice: StageChoice
+  choice: StageChoice,
+  solved?: SolvedMoments
 ): StageView => {
   const { stage } = details;
   const items: StageItem[] = details.items;
@@ -63,19 +64,22 @@ export const describeStage = (
   const group = choice.group ?? (choice.filter ? undefined : biggest);
   const set: StageSet = { group, filter: choice.filter };
 
-  const open = bad.flatMap((item) =>
-    item.move &&
-    (!group || item.group === group) &&
-    (!choice.filter || item.filter === choice.filter)
-      ? [{ group: item.group, move: item.move, id: getMoveId(item.move) }]
-      : []
-  );
+  const open = pickSet(details, set, solved).map((move) => ({
+    move,
+    id: getMomentId(move),
+  }));
+  const outOf = bad.filter(
+    (item) =>
+      (!group || item.group === group) &&
+      (!choice.filter || item.filter === choice.filter)
+  ).length;
   const index = Math.max(
     0,
     open.findIndex(({ id }) => id === choice.move)
   );
   const current = open.at(index);
-  const selected = group ?? current?.group;
+  const selected =
+    group ?? bad.find(({ move }) => move && move === current?.move)?.group;
 
   return {
     title: STAGES.find(({ id }) => id === stage)?.title ?? "",
@@ -83,10 +87,12 @@ export const describeStage = (
     filters: describeFilters(details),
     chart: items.length
       ? {
-          bars: describeBars(details, choice.filter, selected),
+          bars: describeBars(details, choice.filter),
           selected,
-          selectedBlock: current?.id,
-          ...HINTS[stage],
+          hint:
+            stage === "opening"
+              ? "Bars count your games. Red ones left you behind after move 10."
+              : undefined,
         }
       : undefined,
     mistake: current && {
@@ -94,13 +100,9 @@ export const describeStage = (
       title: nameSet(details, set),
       number: index + 1,
       of: open.length,
+      pickedFrom: outOf > open.length ? outOf : undefined,
       practise: {
-        label:
-          open.length === 1
-            ? "Practise this move"
-            : open.length === 2
-              ? "Practise both"
-              : `Practise all ${open.length}`,
+        label: describePractise(open.length),
         href: routes.practiceSet(stage, set),
       },
     },
@@ -115,20 +117,6 @@ export const describeStage = (
 export const describeSet = (details: StageDetails, set: StageSet): string => {
   const task = details.tasks.find((known) => getTaskId(known) === set.task);
   return task ? nameTask(task) : nameSet(details, set);
-};
-
-const HINTS = {
-  opening: {
-    hint: "One block is one game. Red games left you behind after move 10.",
-  },
-  middlegame: {
-    hint: "Click a bar to go through its blunders, or one block to open it.",
-    shortHint: "Tap a bar to go through its blunders.",
-  },
-  endgame: {
-    hint: "Click a bar to go through its blunders, or one block to open it.",
-    shortHint: "Tap a bar to go through its blunders.",
-  },
 };
 
 const getBiggest = ({ groups }: StageDetails, bad: StageItem[]) => {
@@ -311,71 +299,27 @@ const describeFilters = ({ stage, items }: StageDetails) => {
 
 const describeBars = (
   details: StageDetails,
-  filter: string | undefined,
-  selected: string | undefined
+  filter: string | undefined
 ): ChartBar[] => {
   const { stage } = details;
-  const groups: { id: string; moves?: number }[] = details.groups;
-  return groups.flatMap(({ id, moves = 0 }): ChartBar[] => {
-    const own = (details.items as StageItem[]).filter(
-      ({ group }) => group === id
+  return details.groups.flatMap(({ id }): ChartBar[] => {
+    const shown = (details.items as StageItem[]).filter(
+      (item) => item.group === id && (!filter || item.filter === filter)
     );
-    const shown = own.filter((item) => !filter || item.filter === filter);
     const bad = shown.filter(({ isBad }) => isBad).length;
     const { full, short } = nameGroup(stage, id);
     const base = {
       id,
       label: full,
       shortLabel: short,
+      amount: bad,
       disabled: !shown.some(({ move }) => move),
-      blocks: shown.map(({ isBad, move }, index) => ({
-        id: move ? getMoveId(move) : `${id} ${index}`,
-        tone:
-          isBad && (stage === "opening" || id === selected)
-            ? ("coral" as const)
-            : ("quiet" as const),
-      })),
     };
-    if (stage === "opening") {
-      if (!shown.length) return [];
-      const all = shown.length;
-      return [
-        {
-          ...base,
-          value: `${bad}/${all}`,
-          shortValue: String(bad),
-          note: bad ? `Behind in ${bad} of ${all}` : "Never behind",
-          shortNote: `of ${all} behind`,
-        },
-      ];
-    }
-    return [
-      {
-        ...base,
-        value: String(bad),
-        ...(filter
-          ? {
-              note: `of ${own.length} ${own.length === 1 ? "blunder" : "blunders"}`,
-            }
-          : describeRate(bad, moves)),
-      },
-    ];
+    if (stage !== "opening") return [{ ...base, value: String(bad) }];
+    if (!shown.length) return [];
+    const of = shown.length;
+    return [{ ...base, of, value: `${bad}/${of}` }];
   });
-};
-
-const describeRate = (blunders: number, moves: number) => {
-  const inMoves = `in ${moves} ${moves === 1 ? "move" : "moves"}`;
-  if (!blunders)
-    return { note: `None ${inMoves}`, shortNote: `None ${inMoves}` };
-  if (blunders === 1) {
-    return { note: `One ${inMoves}`, shortNote: `1 ${inMoves}` };
-  }
-  const every = Math.round(moves / blunders);
-  if (every < 2) return { note: "Nearly every move" };
-  return {
-    note: `One every ${every} moves`,
-    shortNote: `Every ${every} moves`,
-  };
 };
 
 const describeEmpty = (

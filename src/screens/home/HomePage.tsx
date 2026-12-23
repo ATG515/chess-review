@@ -8,7 +8,7 @@ import {
   useStartChecks,
 } from "../game-checks";
 import { SaveProgressPrompt } from "../save-progress";
-import { useSavedGames } from "../saved-games";
+import { useSavedGames, useSolved } from "../saved-games";
 import { toAccountsKey } from "../sites";
 import { describeHome } from "./describeHome";
 import { HomePlaceholder } from "./HomePlaceholder";
@@ -19,6 +19,7 @@ export function HomePage() {
   const { replace } = useRouter();
   const { ready, account, shown } = useCurrentAccount();
   const saved = useSavedGames(shown);
+  const solved = useSolved();
   const checks = useGameChecks();
   const isNew = ready && !account;
 
@@ -28,10 +29,11 @@ export function HomePage() {
   useStartChecks();
 
   const view =
-    account && saved
+    account && saved && solved
       ? describeHome({
           accounts: shown,
           ...saved,
+          solved,
           // Just after switching, the job may still be about the other account.
           checks:
             toAccountsKey(checks.accounts ?? []) === toAccountsKey(shown)

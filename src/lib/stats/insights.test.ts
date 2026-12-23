@@ -6,13 +6,17 @@ import type { CheckedGame } from "./home";
 import type { GameMeasures, MeasuredMove } from "./measureGame";
 import { getRatingStep } from "./ratings";
 
+let boards = 0;
+
+/** Each on a board of its own, or they would be the same mistake. */
 const createMove = (change: Partial<MeasuredMove> = {}): MeasuredMove => ({
   ply: 1,
   moveNumber: 1,
   stage: "middlegame",
-  fen: "",
+  fen: `board${++boards}`,
   move: "e4",
   bestMove: "d2d4",
+  fault: { cause: "weakened-position" },
   winChanceBefore: 50,
   winChanceAfter: 50,
   piece: "pawn",
@@ -99,7 +103,11 @@ describe("getFindings", () => {
         { winChanceAfter: 30, game: { id: "chesscom:3" } },
         { winChanceAfter: 40, game: { id: "chesscom:2" } },
       ],
-      example: { winChanceAfter: 10, game: { id: "chesscom:2" } },
+      picked: [
+        { winChanceAfter: 10, game: { id: "chesscom:2" } },
+        { winChanceAfter: 30, game: { id: "chesscom:3" } },
+        { winChanceAfter: 40, game: { id: "chesscom:2" } },
+      ],
     });
   });
 
@@ -140,18 +148,22 @@ describe("getFindings", () => {
     ]);
   });
 
-  it("takes each example from another game", () => {
-    const rushedAhead = blunder({ seconds: 1, winChanceBefore: 90 });
-    const found = getFindings([
-      createItem(1, { moves: spread(repeat(9, () => rushedAhead)) }),
-      createItem(2, {
-        moves: spread([{ ...rushedAhead, winChanceAfter: 40 }]),
-      }),
+  it("picks from other games for each finding", () => {
+    const found = getFindings(
+      repeat(20, (index) =>
+        createItem(index, {
+          moves: [blunder({ seconds: 1, winChanceBefore: 90 })],
+        })
+      )
+    );
+    expect(found.map(({ kind, picked }) => [kind, picked.length])).toEqual([
+      ["rushed", 10],
+      ["while-ahead", 10],
     ]);
-    expect(found.map(({ kind, example }) => [kind, example?.game.id])).toEqual([
-      ["rushed", "chesscom:1"],
-      ["while-ahead", "chesscom:2"],
-    ]);
+    const games = found.flatMap(({ picked }) =>
+      picked.map(({ game }) => game.id)
+    );
+    expect(new Set(games).size).toBe(20);
   });
 });
 

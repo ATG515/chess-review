@@ -10,13 +10,14 @@ import {
   type Stage,
   type Standing,
 } from "./measureGame";
+import { canPractise, pickMoments, type SolvedMoments } from "./pickMoments";
 
 export type EndgameKind = "rooks" | "minor-pieces" | "queens";
 
 /** An opening by the player's own first move, such as "white e4". */
 export type OpeningKind = `${Side} ${string}` | "other";
 
-/** One block in the chart: a blunder, or in the opening a game. */
+/** What the chart counts: a blunder, or in the opening a game. */
 export interface StageItem<
   Group extends string = string,
   Filter extends string = string,
@@ -53,12 +54,19 @@ export type StageDetails = {
 );
 
 /** Something to work on, with the moves to practise it on. */
-export type StageTask = {
+export type StageTask = TaskKind & {
   /** Costliest first. Their number is the count to show. */
   moves: MoveInGame[];
+  /** The few of them that teach the most. */
+  picked: MoveInGame[];
   /** What they are counted out of. */
   of: number;
-} & (
+};
+
+/** Before the ones to practise are picked. */
+type FoundTask = TaskKind & Pick<StageTask, "moves" | "of">;
+
+type TaskKind =
   | /** Took a loss that was already on the board. */
     { kind: "already-attacked" }
   | { kind: "moved-into-attack" }
@@ -74,12 +82,13 @@ export type StageTask = {
   | { kind: "allowed-check"; byRooks: boolean }
   /** Endgames lost after being better in them. */
   | { kind: "lost-from-ahead" }
-  | { kind: "cause"; cause: Exclude<BlunderCause, "left-something-to-take"> }
-);
+  | { kind: "cause"; cause: Exclude<BlunderCause, "left-something-to-take"> };
 
 export type StageTaskKind = StageTask["kind"];
 
 const TASKS_SHOWN = 3;
+/** For a whole bar, which holds more kinds of mistakes than a task. */
+const MOST_IN_SET = 20;
 const MOVES_NEEDED = 2;
 const OPENINGS_SHOWN = 3;
 /** The first moves people know by heart. */
@@ -91,10 +100,23 @@ const MOST = 2 / 3;
 export const getStageDetails = (
   stage: Stage,
   allGames: GameRecord[],
-  measures: ReadonlyMap<GameId, GameMeasures>
+  measures: ReadonlyMap<GameId, GameMeasures>,
+  /** What the player has found before, so that new moves come first. */
+  solved?: SolvedMoments
 ): StageDetails | undefined => {
   const { checked } = getCheckedGames(allGames, measures);
   if (checked.length < GAMES_NEEDED) return undefined;
+  const { tasks, ...counts } = countStage(stage, checked);
+  return { ...counts, tasks: pickTasks(tasks, solved) } as StageDetails;
+};
+
+type Counts = StageDetails extends infer Details
+  ? Details extends StageDetails
+    ? Omit<Details, "tasks"> & { tasks: FoundTask[] }
+    : never
+  : never;
+
+const countStage = (stage: Stage, checked: CheckedGame[]): Counts => {
   switch (stage) {
     case "opening":
       return getOpening(checked);
@@ -105,7 +127,7 @@ export const getStageDetails = (
   }
 };
 
-const getOpening = (checked: CheckedGame[]): StageDetails => {
+const getOpening = (checked: CheckedGame[]): Counts => {
   const moves = getMoves(checked, "opening");
   const blunders = moves.filter(isBlunder);
   const starts = checked
@@ -152,9 +174,9 @@ const getOpening = (checked: CheckedGame[]): StageDetails => {
       ...named.map(({ id }) => ({ id })),
       ...(named.length < kinds.length ? [{ id: "other" as const }] : []),
     ],
-    tasks: pickTasks([
+    tasks: [
       ...groupBy(starts, ({ side, own, theirs }) => [side, own, theirs].join())
-        .map(([, group]): StageTask => ({
+        .map(([, group]): FoundTask => ({
           kind: "first-moves",
           side: group[0].side,
           own: group[0].own,
@@ -171,7 +193,7 @@ const getOpening = (checked: CheckedGame[]): StageDetails => {
         of: blunders.length,
       },
       ...getCauses(blunders),
-    ]),
+    ],
   };
 };
 
@@ -180,7 +202,7 @@ const getWhiteSetup = (moves: string[]): string =>
   [moves[0], moves[2], moves[4]].find((move) => /^[de]4$/.test(move ?? "")) ??
   moves[0];
 
-const getMiddlegame = (checked: CheckedGame[]): StageDetails => {
+const getMiddlegame = (checked: CheckedGame[]): Counts => {
   const moves = getMoves(checked, "middlegame");
   const blunders = moves.filter(isBlunder);
   const standingOf = ({ winChanceBefore }: MoveInGame) =>
@@ -200,15 +222,15 @@ const getMiddlegame = (checked: CheckedGame[]): StageDetails => {
       id,
       moves: moves.filter((move) => standingOf(move) === id).length,
     })),
-    tasks: pickTasks([
+    tasks: [
       ...getTakingTasks(blunders),
       getMissedChances(moves),
       ...getCauses(blunders),
-    ]),
+    ],
   };
 };
 
-const getEndgame = (checked: CheckedGame[]): StageDetails => {
+const getEndgame = (checked: CheckedGame[]): Counts => {
   const moves = getMoves(checked, "endgame");
   const blunders = moves.filter(isBlunder);
   const lost = checked.filter(
@@ -236,7 +258,7 @@ const getEndgame = (checked: CheckedGame[]): StageDetails => {
         moves: moves.filter(({ fen }) => getEndgameKind(fen) === id).length,
       }))
       .filter(({ moves: played }) => played),
-    tasks: pickTasks([
+    tasks: [
       getChecks(blunders),
       {
         kind: "lost-from-ahead",
@@ -246,7 +268,7 @@ const getEndgame = (checked: CheckedGame[]): StageDetails => {
       getMissedChances(moves),
       ...getTakingTasks(blunders),
       ...getCauses(blunders),
-    ]),
+    ],
   };
 };
 
@@ -258,10 +280,6 @@ const getMoves = (checked: CheckedGame[], stage: Stage): MoveInGame[] =>
   );
 
 const isBlunder = ({ quality }: MoveInGame) => quality === "blunder";
-
-/** Without a better move there is nothing to find. */
-const canPractise = ({ bestMove, fault }: MoveInGame) =>
-  bestMove !== undefined && fault !== undefined;
 
 const byCost = (a: MoveInGame, b: MoveInGame) => getDrop(b) - getDrop(a);
 
@@ -282,7 +300,7 @@ export const getEndgameKind = (fen: string): EndgameKind => {
   return /r/i.test(pieces) ? "rooks" : "minor-pieces";
 };
 
-const getMissedChances = (moves: MoveInGame[]): StageTask => {
+const getMissedChances = (moves: MoveInGame[]): FoundTask => {
   const chances = moves.filter(({ isAfterBlunder }) => isAfterBlunder);
   return {
     kind: "missed-chances",
@@ -293,7 +311,7 @@ const getMissedChances = (moves: MoveInGame[]): StageTask => {
   };
 };
 
-const getTakingTasks = (blunders: MoveInGame[]): StageTask[] => {
+const getTakingTasks = (blunders: MoveInGame[]): FoundTask[] => {
   const left = blunders.filter(
     ({ fault }) => fault?.cause === "left-something-to-take"
   );
@@ -325,7 +343,7 @@ const getTakingTasks = (blunders: MoveInGame[]): StageTask[] => {
   ];
 };
 
-const getChecks = (blunders: MoveInGame[]): StageTask => {
+const getChecks = (blunders: MoveInGame[]): FoundTask => {
   const checks = blunders.filter(({ fault }) => fault?.reply?.isCheck);
   const isRookEnding = ({ fen }: MoveInGame) => getEndgameKind(fen) === "rooks";
   const byRooks = checks.filter(
@@ -346,7 +364,7 @@ const getChecks = (blunders: MoveInGame[]): StageTask => {
       };
 };
 
-const getCauses = (blunders: MoveInGame[]): StageTask[] =>
+const getCauses = (blunders: MoveInGame[]): FoundTask[] =>
   (
     [
       "walked-into-tactic",
@@ -354,7 +372,7 @@ const getCauses = (blunders: MoveInGame[]): StageTask[] =>
       "weakened-position",
     ] as const
   )
-    .map((cause): StageTask => ({
+    .map((cause): FoundTask => ({
       kind: "cause",
       cause,
       moves: blunders.filter(({ fault }) => fault?.cause === cause),
@@ -363,14 +381,22 @@ const getCauses = (blunders: MoveInGame[]): StageTask[] =>
     .sort((a, b) => b.moves.length - a.moves.length);
 
 /** The first ones with enough moves to practise. */
-const pickTasks = (tasks: StageTask[]): StageTask[] =>
-  tasks
+const pickTasks = (tasks: FoundTask[], solved?: SolvedMoments): StageTask[] => {
+  // The cards stand side by side, so each brings other games.
+  const avoid = new Set<GameId>();
+  return tasks
     .map((task) => ({
       ...task,
       moves: task.moves.filter(canPractise).sort(byCost),
     }))
     .filter(({ moves }) => moves.length >= MOVES_NEEDED)
-    .slice(0, TASKS_SHOWN);
+    .slice(0, TASKS_SHOWN)
+    .map((task) => {
+      const picked = pickMoments(task.moves, { solved, avoid });
+      for (const { game } of picked) avoid.add(game.id);
+      return { ...task, picked };
+    });
+};
 
 const groupBy = <Item, Key>(
   items: Item[],
@@ -392,19 +418,23 @@ export interface StageSet {
   task?: string;
 }
 
-/** The moves in a set, costliest first. */
+/** The moves of a set to practise: a few that teach the most, best first. */
 export const pickSet = (
   { items, tasks }: StageDetails,
-  { group, filter, task }: StageSet
+  { group, filter, task }: StageSet,
+  solved?: SolvedMoments
 ): MoveInGame[] =>
   task
-    ? (tasks.find((known) => getTaskId(known) === task)?.moves ?? [])
-    : (items as StageItem[]).flatMap((item) =>
-        (!group || item.group === group) &&
-        (!filter || item.filter === filter) &&
-        item.move
-          ? [item.move]
-          : []
+    ? (tasks.find((known) => getTaskId(known) === task)?.picked ?? [])
+    : pickMoments(
+        (items as StageItem[]).flatMap((item) =>
+          (!group || item.group === group) &&
+          (!filter || item.filter === filter) &&
+          item.move
+            ? [item.move]
+            : []
+        ),
+        { solved, count: MOST_IN_SET }
       );
 
 /** Unique within a stage. */
