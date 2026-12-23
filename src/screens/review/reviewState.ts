@@ -118,6 +118,8 @@ export interface ReviewState {
 
 export type ReviewAction =
   | { type: "goTo"; ply: number }
+  /** Puts a move on the board and stays on the open tab. */
+  | { type: "show"; ply: number }
   /** Opens a key moment and puts it on the board. None closes the open one. */
   | { type: "moment"; ply?: number }
   | { type: "tab"; tab: ReviewState["tab"] }
@@ -160,6 +162,8 @@ export function reviewReducer(
         mode: { kind: "game" },
         tab: "analysis",
       };
+    case "show":
+      return { ...state, ply: action.ply, mode: { kind: "game" } };
     case "moment":
       return action.ply === undefined
         ? { ...state, moment: undefined }

@@ -17,11 +17,12 @@ import * as Stories from "./QualityTable.stories";
 
 ## States
 
-- None.
+- A number: resting, hover, and on the board (“3/12” on `bg/ink`). Zero.
 
 ## Behaviour
 
-- Static.
+- Press a number to put the first move of that kind on the board. Press it again for the next one. After the last comes the first.
+- The tab stays open. When the board goes to another move, the number goes back to resting, and starts from the first again.
 
 ## Content
 
@@ -29,11 +30,11 @@ import * as Stories from "./QualityTable.stories";
 
 ## Accessibility
 
-- Table row.
+- A table. Each number is a button, named by its kind, its player and how many: “Best, You: 3/12”. A zero isn’t a button.
 
 ## Tokens
 
-- **Colour & size:** `bg/surface`, `border/subtle`, `move/best/solid`, `text/primary`
+- **Colour & size:** `bg/ink`, `bg/surface`, `border/subtle`, `radius/sm`, `move/best/solid`, `text/on-ink`, `text/primary`, `text/tertiary`
 - **Text:** Label/M, Mono/Clock M
 
 ## Do and don’t
@@ -44,7 +45,12 @@ import * as Stories from "./QualityTable.stories";
 ## Code
 
 ```tsx
-<QualityTable players={["You", "sinafatai"]} counts={[yours, theirs]} />
+<QualityTable
+  players={["You", "sinafatai"]}
+  moves={[yours, theirs]}
+  current={ply}
+  onSelect={show}
+/>
 ```
 
 <Controls />

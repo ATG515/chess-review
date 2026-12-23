@@ -97,7 +97,10 @@ export {
 } from "./game-stages/GameStages";
 export { GameStory } from "./game-story/GameStory";
 export { KeyMoments, type Moment } from "./key-moments/KeyMoments";
-export { QualityTable } from "./quality-table/QualityTable";
+export {
+  type MovesByQuality,
+  QualityTable,
+} from "./quality-table/QualityTable";
 export { ScoreCard } from "./score-card/ScoreCard";
 export { boardPicture } from "./board/boardPicture";
 export { BoardHeader } from "./board-header/BoardHeader";

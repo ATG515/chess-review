@@ -1,7 +1,7 @@
 import type { GameAnalysis, GameRecord } from "@/core";
 import type { GameSummary } from "@/lib/explain";
 import { GameStages, GameStory, QualityTable, ScoreCard } from "@/ui";
-import { countQualities, nearSide, otherSide, playerName } from "./describe";
+import { movesByQuality, nearSide, otherSide, playerName } from "./describe";
 import type { StageOfGame } from "./stages";
 
 export function OverviewPanel({
@@ -9,12 +9,17 @@ export function OverviewPanel({
   analysis,
   stages,
   summary,
+  current,
+  onShow,
 }: {
   game: GameRecord;
   analysis: GameAnalysis;
   stages: StageOfGame[];
   /** Missing for the moment it takes to write it. */
   summary?: GameSummary;
+  /** The move on the board. */
+  current?: number;
+  onShow: (ply: number) => void;
 }) {
   const near = nearSide(game);
   const far = otherSide(near);
@@ -37,7 +42,9 @@ export function OverviewPanel({
       </div>
       <QualityTable
         players={[playerName(game, near), playerName(game, far)]}
-        counts={[countQualities(analysis, near), countQualities(analysis, far)]}
+        moves={[movesByQuality(analysis, near), movesByQuality(analysis, far)]}
+        current={current}
+        onSelect={onShow}
       />
       {stages.length > 0 && <GameStages stages={stages} />}
     </div>
