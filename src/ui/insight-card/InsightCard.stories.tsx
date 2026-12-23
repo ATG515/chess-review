@@ -9,8 +9,6 @@ const meta = {
     count: 20,
     countLabel: "of 54 chances missed",
     title: "Your opponents slip, and you often let them off.",
-    advice:
-      "When they move, look at what it left behind before you go on with your plan.",
     example: {
       fen: "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
       side: "white",

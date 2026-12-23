@@ -20,15 +20,13 @@ export const describeFinding = (finding: Finding): InsightView => ({
 
 const describeHabit = (
   finding: Finding
-): Pick<InsightCardProps, "countLabel" | "title" | "advice"> => {
+): Pick<InsightCardProps, "countLabel" | "title"> => {
   const { of } = finding;
   switch (finding.kind) {
     case "missed-chances":
       return {
         countLabel: `of ${of} chances missed`,
         title: "Your opponents slip, and you often let them off.",
-        advice:
-          "When they move, look at what it left behind before you go on with your plan.",
       };
     case "rushed":
       return {
@@ -36,15 +34,11 @@ const describeHabit = (
           finding.seconds === 1 ? "second" : "seconds"
         }`,
         title: "You rush with time to spare.",
-        advice:
-          "More than half your time was left on each of them. Look once more before you move.",
       };
     case "while-ahead":
       return {
         countLabel: `of ${of} blunders while ahead`,
         title: "You slip most when you’re better.",
-        advice:
-          "When you’re ahead, look for their threat before your next move.",
       };
     case "piece": {
       const { piece } = finding;
@@ -53,21 +47,17 @@ const describeHabit = (
         title: `Your ${piece} moves go wrong ${describeTimes(
           finding.rate / finding.otherRate
         )} as the rest.`,
-        advice: `Before you move a ${piece}, check what it was guarding and what can attack it next.`,
       };
     }
     case "one-after-another":
       return {
         countLabel: `of ${of} blunders right after another`,
         title: "One slip often brings the next.",
-        advice:
-          "After a mistake, look at the board as if you had just sat down to it.",
       };
     case "short-of-time":
       return {
         countLabel: `of ${of} blunders short of time`,
         title: "You blunder when the clock runs low.",
-        advice: "Play the easy moves faster, to have time for the hard ones.",
       };
   }
 };

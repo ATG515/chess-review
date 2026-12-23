@@ -11,8 +11,6 @@ export interface InsightCardProps {
   countLabel: string;
   /** The habit, in one sentence. */
   title: string;
-  /** What to do about it, in one or two sentences. */
-  advice: string;
   /** The clearest case, from the player's own games. */
   example?: {
     /** The board before the move, seen from the player's side. */
@@ -34,7 +32,6 @@ export function InsightCard({
   count,
   countLabel,
   title,
-  advice,
   example,
   all,
 }: InsightCardProps) {
@@ -47,10 +44,7 @@ export function InsightCard({
           </span>{" "}
           {countLabel}
         </p>
-        <div className="flex flex-col gap-8">
-          <h3 className="type-h4">{title}</h3>
-          <p className="type-body-m text-secondary">{advice}</p>
-        </div>
+        <h3 className="type-h4">{title}</h3>
       </div>
       {example && (
         <div className="flex gap-16 rounded-lg bg-inset p-16">

@@ -15,7 +15,7 @@ import * as Stories from "./InsightCard.stories";
 
 ## Anatomy
 
-- Big count, what it counts, the habit in one sentence, what to do about it, and one example with a small board and a button, and a button to all the others.
+- Big count, what it counts, the habit in one sentence, and one example with a small board and a button, and a button to all the others.
 
 ## States
 
@@ -28,7 +28,7 @@ import * as Stories from "./InsightCard.stories";
 ## Content
 
 - The count is always counted from the player’s games, never estimated.
-- The habit is a fact. The advice is one thing to do at the board.
+- The habit is a fact. No advice.
 - The board shows the position before the move, with the better move marked.
 
 ## Accessibility
@@ -38,7 +38,7 @@ import * as Stories from "./InsightCard.stories";
 ## Tokens
 
 - **Colour & size:** `bg/surface`, `bg/inset`, `board/highlight/last-move`, `radius/2xl`, `elevation/1`
-- **Text:** Numeral/M, Heading/H4, Body/M, Body/S, Caption, Mono/Notation S
+- **Text:** Numeral/M, Heading/H4, Body/S, Caption, Mono/Notation S
 
 ## Do and don’t
 
@@ -54,7 +54,6 @@ import * as Stories from "./InsightCard.stories";
   count={20}
   countLabel="of 54 chances missed"
   title="Your opponents slip, and you often let them off."
-  advice="When they move, look at what it left behind."
   example={example}
   all={{ label: "See all 20 missed chances", href }}
 />
