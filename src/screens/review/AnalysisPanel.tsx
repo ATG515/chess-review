@@ -12,7 +12,6 @@ import {
   moveLabel,
   moveNumber,
   nearSide,
-  nextKeyMoment,
   splitHeadline,
 } from "./describe";
 import {
@@ -72,9 +71,11 @@ export const AnalysisPanel = memo(function AnalysisPanel(
   const san = game.moves[ply - 1];
 
   if (mode.kind === "try") {
+    // Once the move is found there is nothing left to do but go back.
+    const isFound = mode.tried?.verdict?.explanation.found;
     const backButton = (
       <Button
-        variant="ghost"
+        variant={isFound ? "primary" : "ghost"}
         label="Back to the game"
         onClick={() => dispatch({ type: "backToGame" })}
       />
@@ -160,6 +161,18 @@ export const AnalysisPanel = memo(function AnalysisPanel(
         </span>
       )}
       <TopLines {...props} />
+      {mode.kind === "line" && mode.base < ply && (
+        // The best move that was asked for. Wider screens have it by the board.
+        <span className="tablet:hidden">
+          <Button
+            variant="primary"
+            size="large"
+            fullWidth
+            label="Back to the game"
+            onClick={() => dispatch({ type: "backToGame" })}
+          />
+        </span>
+      )}
     </div>
   );
 });
@@ -313,7 +326,7 @@ function TriedMove({
   children,
   ...props
 }: AnalysisPanelProps & { tried: Tried; children: React.ReactNode }) {
-  const { game, analysis, state, dispatch } = props;
+  const { dispatch } = props;
   const { verdict } = tried;
   if (!verdict) {
     return (
@@ -336,7 +349,6 @@ function TriedMove({
   }
 
   const { explanation, quality } = verdict;
-  const next = nextKeyMoment(game, analysis, state.ply);
   return (
     <div className="flex flex-col gap-20">
       <div role="status" className="flex flex-col gap-12">
@@ -362,13 +374,6 @@ function TriedMove({
             variant="primary"
             label="Try again"
             onClick={() => dispatch({ type: "try" })}
-          />
-        )}
-        {explanation.found && next && (
-          <Button
-            variant="primary"
-            label="Next key moment"
-            onClick={() => dispatch({ type: "goTo", ply: next })}
           />
         )}
         {children}
