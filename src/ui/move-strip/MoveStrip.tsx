@@ -5,11 +5,19 @@ import { cx } from "../lib/cx";
 export interface MoveStripProps {
   moves: string[];
   ply: number;
+  /** The number of the first move, and who plays it. Left out: 1, White. */
+  startsAt?: { number: number; black: boolean };
   onSelect: (ply: number) => void;
 }
 
 /** The moves in one row under the board, for phones. */
-export function MoveStrip({ moves, ply, onSelect }: MoveStripProps) {
+export function MoveStrip({
+  moves,
+  ply,
+  startsAt = { number: 1, black: false },
+  onSelect,
+}: MoveStripProps) {
+  const skipped = startsAt.black ? 1 : 0;
   const row = useRef<HTMLOListElement>(null);
 
   useEffect(() => {
@@ -53,7 +61,9 @@ export function MoveStrip({ moves, ply, onSelect }: MoveStripProps) {
                 i + 1 === ply ? "bg-ink text-on-ink" : "text-secondary wash"
               )}
             >
-              {i % 2 === 0 && `${i / 2 + 1}. `}
+              {(i + skipped) % 2 === 0
+                ? `${startsAt.number + (i + skipped) / 2}. `
+                : i === 0 && `${startsAt.number}… `}
               {san}
             </button>
           </li>

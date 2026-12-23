@@ -442,7 +442,9 @@ function OpenReview({
   const own = path
     ? path.moves.slice(0, alongPath ? undefined : path.step)
     : [];
+  const startsAt = moveNumber(game, 1);
   const strip = {
+    startsAt,
     moves: [
       ...(path || alongLine ? game.moves.slice(0, here) : game.moves),
       ...own.map(({ san }) => san),
@@ -526,6 +528,7 @@ function OpenReview({
               <Graph
                 analysis={analysis}
                 ply={here}
+                startsAt={startsAt}
                 valueText={position}
                 onSelect={goTo}
               />
@@ -594,6 +597,7 @@ function OpenReview({
                   black={playerName(game, "black")}
                   moves={gridMoves}
                   ply={here}
+                  startsAt={startsAt}
                   onSelect={goTo}
                   sideLines={sideLines}
                   onSelectSide={(index, step) =>
@@ -645,6 +649,7 @@ function Graph({
 }: {
   analysis: GameAnalysis;
   ply: number;
+  startsAt: { number: number; black: boolean };
   valueText: string;
   onSelect: (ply: number) => void;
 }) {

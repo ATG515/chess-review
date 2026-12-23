@@ -27,8 +27,10 @@ export interface MovesGridProps {
   white: string;
   black: string;
   moves: MoveOnGrid[];
-  /** 1 is White's first move, 0 is the start. */
+  /** 1 is the first move, 0 is the start. */
   ply: number;
+  /** The number of the first move, and who plays it. Left out: 1, White. */
+  startsAt?: { number: number; black: boolean };
   onSelect: (ply: number) => void;
   sideLines?: GridSideLine[];
   onSelectSide?: (line: number, step: number) => void;
@@ -36,6 +38,7 @@ export interface MovesGridProps {
 }
 
 const NONE: GridSideLine[] = [];
+const NORMAL_START = { number: 1, black: false };
 
 /** Fills the height it is given and scrolls inside it. */
 export function MovesGrid({
@@ -45,6 +48,7 @@ export function MovesGrid({
   ply,
   onSelect,
   sideLines = NONE,
+  startsAt = NORMAL_START,
   onSelectSide,
   onRemoveSide,
 }: MovesGridProps) {
@@ -77,9 +81,15 @@ export function MovesGrid({
     });
   }, [ply, side, sideStep]);
 
-  const rows = Array.from({ length: Math.ceil(moves.length / 2) }, (_, i) => i);
+  // When Black starts, White's first place stays empty.
+  const skipped = startsAt.black ? 1 : 0;
+  const rows = Array.from(
+    { length: Math.ceil((moves.length + skipped) / 2) },
+    (_, i) => i
+  );
   // A line from the last position has no row of its own.
-  const rowOf = (base: number) => Math.min(base >> 1, rows.length - 1);
+  const rowOf = (base: number) =>
+    Math.min((base + skipped) >> 1, rows.length - 1);
   return (
     <section
       aria-label="All moves"
@@ -102,9 +112,9 @@ export function MovesGrid({
           <li key={i}>
             <div className="flex h-36 border-b border-subtle">
               <span className="flex w-28 shrink-0 items-center justify-center type-mono-notation-s text-tertiary">
-                {i + 1}
+                {startsAt.number + i}
               </span>
-              {[i * 2, i * 2 + 1].map((index) => (
+              {[i * 2 - skipped, i * 2 + 1 - skipped].map((index) => (
                 <span
                   key={index}
                   className="flex min-w-0 flex-1 border-l border-subtle"
@@ -125,6 +135,7 @@ export function MovesGrid({
                 <SideLine
                   key={index}
                   {...line}
+                  startsAt={startsAt}
                   onPress={(step) => onSelectSide?.(index, step)}
                   onRemove={() => onRemoveSide?.(index)}
                 />
@@ -138,12 +149,14 @@ export function MovesGrid({
 }
 
 function SideLine({
+  startsAt,
   base,
   moves,
   step,
   onPress,
   onRemove,
 }: GridSideLine & {
+  startsAt: { number: number; black: boolean };
   onPress: (step: number) => void;
   onRemove: () => void;
 }) {
@@ -155,10 +168,10 @@ function SideLine({
     >
       <ol className="flex min-w-0 flex-1 flex-wrap gap-x-2 gap-y-4 py-6 pl-28">
         {moves.map(({ san, quality }, i) => {
-          const ply = base + i;
+          const ply = base + i + (startsAt.black ? 1 : 0);
           const black = ply % 2 === 1;
           const current = i + 1 === step;
-          const number = `${(ply >> 1) + 1}${black ? "…" : "."} `;
+          const number = `${startsAt.number + (ply >> 1)}${black ? "…" : "."} `;
           const label = !black || i === 0 ? number + san : san;
           return (
             <li key={i}>
