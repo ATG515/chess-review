@@ -1,15 +1,16 @@
-import { Chess, Move, Square } from "chess.js";
+import { Chess, Color, Move, Square } from "chess.js";
 import { APP } from "@/config/app";
 import type { GameRecord, Opening, Side } from "@/core";
 import { getLevel } from "./levels";
 import { NORMAL_START } from "./startPosition";
+import { getTimeControl } from "./timeControls";
 import { ComputerGame, Outcome, PlayedMove, PlaySettings } from "./types";
 
 export const createGame = (
   settings: PlaySettings,
   { random = Math.random, now = new Date() } = {}
 ): ComputerGame => {
-  const { side } = settings;
+  const { side, timeControl } = settings;
 
   return {
     id: `computer:${crypto.randomUUID()}`,
@@ -18,6 +19,9 @@ export const createGame = (
     moves: [],
     resigned: false,
     startedAt: now.toISOString(),
+    ...(timeControl && {
+      clock: { leftMs: getTimeControl(timeControl).start * 1000, paidUpTo: 0 },
+    }),
   };
 };
 
@@ -37,7 +41,11 @@ export const getSideToMove = (chess: Chess): Side => toSide(chess.turn());
 /** Draws by repetition and by the fifty-move rule need no claim. */
 export const getOutcome = (
   chess: Chess,
-  { userSide, resigned }: Pick<ComputerGame, "userSide" | "resigned">
+  {
+    userSide,
+    resigned,
+    timedOut,
+  }: Pick<ComputerGame, "userSide" | "resigned" | "timedOut">
 ): Outcome | undefined => {
   // Checkmate comes first: it counts even on the move that would otherwise
   // reach the fifty-move limit.
@@ -48,6 +56,12 @@ export const getOutcome = (
     };
   }
   if (resigned) return { result: "loss", ending: "resignation" };
+  if (timedOut) {
+    // As the rules have it: a king alone can't win, not even on time.
+    return isKingAlone(chess, userSide === "white" ? "b" : "w")
+      ? { result: "draw", ending: "insufficient-material" }
+      : { result: "loss", ending: "time" };
+  }
   if (chess.isStalemate()) return { result: "draw", ending: "stalemate" };
   if (chess.isInsufficientMaterial()) {
     return { result: "draw", ending: "insufficient-material" };
@@ -60,6 +74,12 @@ export const getOutcome = (
   }
   return undefined;
 };
+
+const isKingAlone = (chess: Chess, color: Color): boolean =>
+  chess
+    .board()
+    .flat()
+    .filter((piece) => piece?.color === color).length === 1;
 
 /**
  * How many moves "Undo" takes back: the player's last move and everything
@@ -123,6 +143,8 @@ export const toGameRecord = (
   const level = getLevel(game.settings.level);
   const { userSide } = game;
   const { startFen } = game.settings;
+  const time =
+    game.settings.timeControl && getTimeControl(game.settings.timeControl);
   const isNormalStart = startFen === NORMAL_START;
   const moves = playedMoves.map((move) => move.san);
 
@@ -156,11 +178,11 @@ export const toGameRecord = (
     BlackType: userSide === "white" ? "program" : "human",
     UTCDate: date,
     UTCTime: game.startedAt.slice(11, 19),
-    TimeControl: "-",
+    TimeControl: time?.id ?? "-",
     Termination:
       winner === "draw"
         ? DRAWS[outcome.ending]
-        : `${(winner === "white" ? white : black).name} won by ${outcome.ending}`,
+        : `${(winner === "white" ? white : black).name} won ${outcome.ending === "time" ? "on" : "by"} ${outcome.ending}`,
     ...(!isNormalStart && { SetUp: 1, FEN: startFen }),
   };
 
@@ -173,8 +195,8 @@ export const toGameRecord = (
     winner,
     ending: outcome.ending,
     endedAt: game.finishedAt ?? new Date().toISOString(),
-    timeClass: "untimed",
-    timeControl: "-",
+    timeClass: time?.timeClass ?? "untimed",
+    timeControl: time?.id ?? "-",
     rated: false,
     ...(isNormalStart ? { opening: findOpening?.(moves) } : { startFen }),
     moves,

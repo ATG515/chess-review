@@ -30,7 +30,15 @@ export const usePlaySession = (
 
   useEffect(() => {
     session.open();
-    return () => session.close();
+    // The last moment a browser promises before the page may be gone.
+    const onHide = () => {
+      if (document.visibilityState === "hidden") session.saveClock();
+    };
+    document.addEventListener("visibilitychange", onHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onHide);
+      session.close();
+    };
   }, [session]);
 
   return { state, session };

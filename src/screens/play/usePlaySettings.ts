@@ -1,10 +1,19 @@
 import { useEffect, useState } from "react";
-import { type LevelId, LEVELS, type SideChoice } from "@/lib/play";
+import {
+  type LevelId,
+  LEVELS,
+  type SideChoice,
+  TIME_CONTROLS,
+  type TimeControlId,
+} from "@/lib/play";
 import { progress } from "@/lib/progress";
+
+export type TimeChoice = TimeControlId | "none";
 
 interface Choices {
   level: LevelId;
   side: SideChoice;
+  time: TimeChoice;
 }
 
 const SETTING = "playComputer";
@@ -18,7 +27,7 @@ export const nearestLevel = (rating: number): LevelId =>
   ).id;
 
 /**
- * The level and side to offer: what was picked now, or else what was played
+ * The level, side and time to offer: what was picked now, or else what was played
  * last, or else the level nearest the player's rating.
  */
 export function usePlaySettings(rating: number | undefined) {
@@ -28,12 +37,13 @@ export function usePlaySettings(rating: number | undefined) {
   useEffect(() => {
     let left = false;
     progress
-      .getSetting<{ level?: string; side?: string }>(SETTING)
+      .getSetting<{ level?: string; side?: string; time?: string }>(SETTING)
       .then((saved) => {
         if (left || !saved) return;
         setLast({
           level: LEVELS.find(({ id }) => id === saved.level)?.id,
           side: SIDES.find((side) => side === saved.side),
+          time: TIME_CONTROLS.find(({ id }) => id === saved.time)?.id,
         });
       })
       .catch(console.error);
@@ -48,13 +58,12 @@ export function usePlaySettings(rating: number | undefined) {
       last.level ??
       (rating === undefined ? "evenMatch" : nearestLevel(rating)),
     side: picked.side ?? last.side ?? "white",
+    time: picked.time ?? last.time ?? "none",
   };
   return {
     ...choices,
     pick: (change: Partial<Choices>) => setPicked({ ...picked, ...change }),
     remember: () =>
-      void progress
-        .saveSetting(SETTING, { level: choices.level, side: choices.side })
-        .catch(console.error),
+      void progress.saveSetting(SETTING, { ...choices }).catch(console.error),
   };
 }

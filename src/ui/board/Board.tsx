@@ -149,6 +149,12 @@ export function Board({
     if (!state.ahead || held?.color !== movable) setSelected(undefined);
   }
 
+  // The game can end on time while a piece is in the hand.
+  if (!legalMoves && (selected || promoting)) {
+    setSelected(undefined);
+    setPromoting(undefined);
+  }
+
   const attacked = attackedKing(fen);
   const attack = attacked?.by;
   const heard = useRef(fen);
