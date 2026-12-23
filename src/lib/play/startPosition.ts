@@ -18,9 +18,9 @@ export type StartPositionResult =
 const MESSAGES: Record<StartPositionProblem, string> = {
   empty: "Paste a position or a game.",
   missingPart: "Part of the position is missing.",
-  unreadable: "This isn't a position or a game we can read.",
+  unreadable: "This isn’t a position or a game we can read.",
   kings: "Each side needs exactly one king.",
-  pawns: "Pawns can't be on the first or last row.",
+  pawns: "Pawns can’t be on the first or last row.",
   tooManyPieces: "One side has too many pieces.",
   wrongSideInCheck: "The side that just moved is still in check.",
   gameOver: "The game is already over in this position.",
