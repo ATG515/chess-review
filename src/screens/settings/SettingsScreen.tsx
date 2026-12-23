@@ -71,7 +71,7 @@ export function SettingsScreen() {
   const words = describe(question, accounts);
   const ranOut = status === "signed-out";
   return (
-    <div className="flex w-full max-w-settings flex-col gap-24 tablet:gap-32">
+    <div className="mx-auto flex w-full max-w-settings flex-col gap-24 tablet:gap-32">
       <header className="flex items-center gap-12">
         <div className="tablet:hidden">
           <IconButton
