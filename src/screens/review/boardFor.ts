@@ -1,4 +1,4 @@
-import type { Square } from "chess.js";
+import { Chess, type PieceSymbol, type Square } from "chess.js";
 import type { GameAnalysis, GameRecord, MoveQuality } from "@/core";
 import type { EngineScore } from "@/core/analysis";
 import type { BoardProps } from "@/ui";
@@ -9,7 +9,7 @@ import type { OwnVerdict } from "./useOwnMoves";
 
 export interface ReviewBoard extends Pick<
   BoardProps,
-  "fen" | "lastMove" | "quality" | "arrows" | "rings"
+  "fen" | "lastMove" | "quality" | "arrows" | "rings" | "missed"
 > {
   /** For the control bar: "19. Qg3". */
   position: string;
@@ -50,6 +50,60 @@ function threatOf({ headline }: MoveComment, reply: string | undefined) {
   };
 }
 
+const ROLE = {
+  p: "pawn",
+  n: "knight",
+  b: "bishop",
+  r: "rook",
+  q: "queen",
+  k: "king",
+} as const satisfies Record<PieceSymbol, string>;
+
+/**
+ * The better move, and what it would have done, drawn on the board after the
+ * one that was played. Pieces that have gone since are left out.
+ */
+function missedOn(
+  fen: string,
+  bestMove: string,
+  line: LineOnBoard | undefined
+): Pick<ReviewBoard, "missed" | "arrows" | "rings"> {
+  const { from, to } = ends(bestMove);
+  // The words come a moment later, and may be about another line.
+  const best = line?.moves[0] === bestMove ? line : undefined;
+  if (!best) return { missed: { from, to } };
+
+  const now = new Chess(fen);
+  const then = new Chess(best.boards[0].fen);
+  const isStill = (square: Square) => {
+    const [a, b] = [now.get(square), then.get(square)];
+    return a?.type === b?.type && a?.color === b?.color;
+  };
+  const piece = then.get(to);
+  const points = best.points.filter(
+    (point) => isStill(point.to) && (point.from === to || isStill(point.from))
+  );
+  return {
+    missed: {
+      from,
+      to,
+      piece:
+        piece && !now.get(to)
+          ? {
+              color: piece.color === "w" ? "white" : "black",
+              type: ROLE[piece.type],
+            }
+          : undefined,
+    },
+    arrows: points.map((point) => ({ ...point, kind: "best" })),
+    rings: points.map(({ to: square }) => {
+      const target = then.get(square);
+      const isAttacked = target && target.color !== piece?.color;
+      return { square, kind: isAttacked ? "danger" : "hint" };
+    }),
+  };
+}
+
 /** The bar stays where it was until the engine has seen the new move. */
 function latestScore(
   path: Path,
@@ -76,6 +130,7 @@ export function boardFor({
   state: { ply, mode },
   fens,
   uciMoves,
+  missed,
 }: {
   game: GameRecord;
   analysis?: GameAnalysis;
@@ -89,6 +144,8 @@ export function boardFor({
   state: ReviewState;
   fens: string[];
   uciMoves: string[];
+  /** The better move than the one at this ply, when it may be shown. */
+  missed?: { bestMove: string; line?: LineOnBoard };
 }): ReviewBoard {
   const line = mode.kind === "line" ? lines?.[mode.index] : undefined;
   if (mode.kind === "line" && line) {
@@ -163,14 +220,22 @@ export function boardFor({
     return { fen: fens[0], position: "Start", ...evaluate(analysis, 0) };
   }
   const quality = analysis?.moves[ply - 1].quality;
+  const better = missed && missedOn(fens[ply], missed.bestMove, missed.line);
+  const threat =
+    comment &&
+    isMistake(quality) &&
+    threatOf(comment, analysis?.positions[ply].lines[0]?.moves[0]);
+  // What the move allowed matters more than what the better one would do, and
+  // both at once is too much to read.
+  const drawn = threat && threat.arrows ? threat : better;
   return {
     fen: fens[ply],
     lastMove: ends(uciMoves[ply - 1]),
     quality,
     position: moveLabel(game, ply, game.moves[ply - 1]),
     ...evaluate(analysis, ply),
-    ...(comment &&
-      isMistake(quality) &&
-      threatOf(comment, analysis?.positions[ply].lines[0]?.moves[0])),
+    missed: better?.missed,
+    arrows: drawn?.arrows,
+    rings: drawn?.rings,
   };
 }

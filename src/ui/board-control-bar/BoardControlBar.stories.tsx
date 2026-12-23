@@ -29,6 +29,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Try: Story = {};
+/** A move that was practised before. */
+export const Again: Story = {
+  args: { action: { label: "Practise again", onSelect: fn(), done: true } },
+};
 export const Note: Story = {
   args: { action: undefined, note: { text: "Book move", quality: "book" } },
 };

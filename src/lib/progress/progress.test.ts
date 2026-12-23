@@ -160,6 +160,29 @@ const empty = {
   sound: undefined,
 };
 
+it("remembers that a move was practised, whatever happens later", async () => {
+  const { progress } = await createDevice();
+  const move = { gameId: "chesscom:1", ply: 7 } as const;
+  await progress.recordPractice({ ...move, wrongTries: 2, outcome: "wrong" });
+  const [first] = await progress.listPractice();
+  expect(first).toMatchObject({ ...move, wrongTries: 2 });
+  expect(first).not.toHaveProperty("solvedAt");
+  expect(first).not.toHaveProperty("shownAt");
+
+  await progress.recordPractice({ ...move, outcome: "shown" });
+  await progress.recordPractice({ ...move, outcome: "found" });
+  await progress.recordPractice({ ...move, outcome: "wrong" });
+  expect(await progress.listPractice()).toEqual([
+    {
+      ...move,
+      wrongTries: 2,
+      lastTriedAt: expect.any(String) as unknown,
+      solvedAt: expect.any(String) as unknown,
+      shownAt: expect.any(String) as unknown,
+    },
+  ]);
+});
+
 it("says so when a sign-in doesn't finish", async () => {
   const phone = await createDevice();
   await phone.failSignIn();

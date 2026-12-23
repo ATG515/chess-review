@@ -17,6 +17,7 @@ import {
   type GameToExplain,
   getHint,
   type KeyMoment,
+  pointsAt,
   summariseGame,
   type TryExplanation,
   wordingKey,
@@ -30,6 +31,8 @@ export interface LineOnBoard extends EngineLine {
   idea: string;
   sans: string[];
   boards: { fen: string; from: Square; to: Square }[];
+  /** What its first move does, as arrows on the board after it. */
+  points: { from: Square; to: Square }[];
 }
 
 /** What there is to say once a move is on the board. */
@@ -115,11 +118,13 @@ export const commentOnMove = (
 ): MoveComment => ({
   headline: ply > 0 ? explainMove(game, ply) : undefined,
   lines: game.analysis.positions[ply].lines
-    .map((line, index) => ({
-      ...playOut(game.fens[ply], line),
-      idea: explainLine(game, ply + 1, index).text,
-    }))
-    .filter((line) => line.moves.length),
+    .filter((line) => line.moves.length)
+    .map((line, index) => {
+      const why = explainLine(game, ply + 1, index);
+      const played = playOut(game.fens[ply], line);
+      const points = pointsAt(played.boards[0].fen, line.moves[0], why);
+      return { ...played, idea: why.text, points };
+    }),
 });
 
 /** Adds the AI's words, by `wordingKey`, to the app's own. */

@@ -25,6 +25,8 @@ export interface PracticeResult {
   lastTriedAt: string;
   /** When they first found the best move. Missing until they do. */
   solvedAt?: string;
+  /** When they were first shown the best move. Missing until they are. */
+  shownAt?: string;
 }
 
 export type ItemKind = "account" | "practice" | "setting";

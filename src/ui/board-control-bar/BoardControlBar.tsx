@@ -14,8 +14,11 @@ export interface BoardControlBarProps {
   onLast: () => void;
   onCopy?: () => void;
   onFlip: () => void;
-  /** The one lime button on the screen: "Try the best move". */
-  action?: { label: string; onSelect: () => void };
+  /**
+   * The one lime button on the screen: "Try the best move". `done` makes it a
+   * quiet one, for something the player has done before.
+   */
+  action?: { label: string; onSelect: () => void; done?: boolean };
   /** Shown when there is no action: "Best move". */
   note?: { text: string; quality?: MoveQuality };
 }
@@ -95,7 +98,7 @@ export function BoardControlBar({
       <span className="ml-auto" />
       {action ? (
         <Button
-          variant="primary"
+          variant={action.done ? "secondary" : "primary"}
           label={action.label}
           onClick={action.onSelect}
         />

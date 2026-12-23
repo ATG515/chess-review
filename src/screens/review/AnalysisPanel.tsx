@@ -41,6 +41,9 @@ export interface AnalysisPanelProps {
   hint?: Explanation;
   state: ReviewState;
   canTry: boolean;
+  /** They have found the best move before, or asked to see it. */
+  isPractised: boolean;
+  onShowBest: () => void;
   orientation: Side;
   dispatch: Dispatch<ReviewAction>;
 }
@@ -106,9 +109,7 @@ export const AnalysisPanel = memo(function AnalysisPanel(
             <Button
               variant="primary"
               label="Show the best move"
-              onClick={() =>
-                dispatch({ type: "openLine", index: 0, base: ply - 1 })
-              }
+              onClick={props.onShowBest}
             />
           </span>
           {backButton}
@@ -150,10 +151,10 @@ export const AnalysisPanel = memo(function AnalysisPanel(
       {canTry && !inLine && (
         <span className="tablet:hidden">
           <Button
-            variant="primary"
+            variant={props.isPractised ? "secondary" : "primary"}
             size="large"
             fullWidth
-            label="Try the best move"
+            label={props.isPractised ? "Practise again" : "Try the best move"}
             onClick={() => dispatch({ type: "try" })}
           />
         </span>

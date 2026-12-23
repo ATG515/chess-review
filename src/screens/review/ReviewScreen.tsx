@@ -41,6 +41,7 @@ import { copyBoardImage } from "./boardImage";
 import {
   clocksAt,
   couldBeBetter,
+  isMistake,
   momentsOf,
   moveNumber,
   nearSide,
@@ -64,6 +65,7 @@ import {
 import { type Review, useGameAnalysis, useMoveJudge } from "./useGameAnalysis";
 import { useAnswer, useCommentary } from "./useCommentary";
 import { ownMoveOn, useOwnMoves } from "./useOwnMoves";
+import { usePractised } from "./usePractised";
 import { boardFor } from "./boardFor";
 import { isHabit } from "../habit";
 
@@ -174,6 +176,20 @@ function OpenReview({
     "hint",
     mode.kind === "try" ? { ply } : undefined
   );
+  const move = analysis?.moves[ply - 1];
+  const bestMove =
+    move?.bestMove !== uciMoves[ply - 1] ? move?.bestMove : undefined;
+  const isYours = game.userSide === null || move?.side === game.userSide;
+  const canTry = Boolean(bestMove) && isYours && couldBeBetter(move?.quality);
+  const { plies, practised } = usePractised(game.id);
+  const isPractised = canTry && plies.has(ply);
+  // Your own better move stays off the board until you have looked for it.
+  const isShown = isYours ? isPractised : isMistake(move?.quality);
+  const missed =
+    bestMove && isShown
+      ? { bestMove, line: comments[ply - 1]?.lines[0] }
+      : undefined;
+
   const board = boardFor({
     game,
     analysis,
@@ -184,6 +200,7 @@ function OpenReview({
     state,
     fens,
     uciMoves,
+    missed,
   });
   const { position, score, whiteWinChance, ...onBoard } = board;
 
@@ -223,6 +240,7 @@ function OpenReview({
       if (!found) return;
       const { after, quality } = found;
       const explanation = await ask("try", { ply, uci: move.uci, after });
+      if (explanation.found) practised(ply, "found");
       dispatch({
         type: "tried",
         tried: { ...move, verdict: { explanation, quality, after } },
@@ -333,11 +351,10 @@ function OpenReview({
     },
   });
 
-  const move = analysis?.moves[ply - 1];
-  const canTry =
-    couldBeBetter(move?.quality) &&
-    move?.bestMove !== uciMoves[ply - 1] &&
-    (game.userSide === null || move?.side === game.userSide);
+  const showBest = () => {
+    practised(ply, "shown");
+    dispatch({ type: "openLine", index: 0, base: ply - 1 });
+  };
 
   const barEnd = ((): Pick<BoardControlBarProps, "action" | "note"> => {
     if (review.phase === "analysing") return { note: { text: "Analysing" } };
@@ -355,8 +372,7 @@ function OpenReview({
         return {
           action: {
             label: "Show the best move",
-            onSelect: () =>
-              dispatch({ type: "openLine", index: 0, base: ply - 1 }),
+            onSelect: showBest,
           },
         };
       }
@@ -372,7 +388,8 @@ function OpenReview({
     if (canTry) {
       return {
         action: {
-          label: "Try the best move",
+          label: isPractised ? "Practise again" : "Try the best move",
+          done: isPractised,
           onSelect: () => dispatch({ type: "try" }),
         },
       };
@@ -478,7 +495,14 @@ function OpenReview({
         <Board
           {...onBoard}
           orientation={orientation}
-          label={`Board, ${position}, ${orientation === "white" ? "White" : "Black"} at the bottom`}
+          label={[
+            `Board, ${position}, ${orientation === "white" ? "White" : "Black"} at the bottom`,
+            onBoard.missed &&
+              missed?.line &&
+              `the best move was ${missed.line.sans[0]}`,
+          ]
+            .filter(Boolean)
+            .join(", ")}
           legalMoves={legalMoves}
           onMove={playMove}
         />
@@ -560,6 +584,8 @@ function OpenReview({
                     hint={hint}
                     state={shown}
                     canTry={canTry}
+                    isPractised={isPractised}
+                    onShowBest={showBest}
                     orientation={orientation}
                     dispatch={dispatch}
                   />
