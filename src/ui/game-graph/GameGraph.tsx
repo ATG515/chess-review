@@ -105,17 +105,19 @@ export function GameGraph({
             <ClassificationBadge quality={moment.quality} />
           </span>
         ))}
+        {/* These boxes start left of the graph and above it, and carry the mark
+            on their far edges, so sliding them never widens the page. */}
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 slide-mark"
+          className="pointer-events-none absolute inset-y-0 right-full w-full slide-mark"
           style={{ transform: `translateX(${at(ply)})` }}
         >
-          <span className="absolute -inset-y-4 left-0 w-4 -translate-x-1/2 rounded-xs border border-strong bg-signal" />
+          <span className="absolute -inset-y-4 right-0 w-4 translate-x-1/2 rounded-xs border border-strong bg-signal" />
           <span
-            className="absolute inset-0 slide-mark"
+            className="absolute inset-x-0 bottom-full h-full slide-mark"
             style={{ transform: `translateY(${inside(chances[ply] ?? 50)}%)` }}
           >
-            <span className="absolute top-0 left-0 -translate-1/2">
+            <span className="absolute right-0 bottom-0 translate-1/2">
               {current ? (
                 <ClassificationBadge quality={current.quality} size="medium" />
               ) : (
