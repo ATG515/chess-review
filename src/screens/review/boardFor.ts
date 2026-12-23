@@ -9,7 +9,7 @@ import type { OwnVerdict } from "./useOwnMoves";
 
 export interface ReviewBoard extends Pick<
   BoardProps,
-  "fen" | "lastMove" | "quality" | "arrows" | "rings" | "check"
+  "fen" | "lastMove" | "quality" | "arrows" | "rings"
 > {
   /** For the control bar: "19. Qg3". */
   position: string;

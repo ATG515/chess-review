@@ -2,7 +2,7 @@ import { Chess } from "chess.js";
 import { describe, expect, it } from "vitest";
 import { NORMAL_START, type PlayedMove, readStartPosition } from "@/lib/play";
 import { findOpening, loadOpenings } from "../openingNames";
-import { boardLabel, checkedKing, positionAt } from "./positions";
+import { boardLabel, positionAt } from "./positions";
 
 /** The moves as the session gives them. */
 function play(...sans: string[]): { moves: PlayedMove[]; fens: string[] } {
@@ -34,15 +34,6 @@ describe("positionAt", () => {
     for (const [i, fen] of fens.entries()) {
       expect(positionAt(NORMAL_START, moves, i + 1)).toBe(fen);
     }
-  });
-});
-
-describe("checkedKing", () => {
-  it("finds the king in check, and only then", () => {
-    const { moves, fens } = play("f3", "e5", "g4", "Qh4#");
-    expect(checkedKing(fens[3], moves[3])).toBe("e1");
-    expect(checkedKing(fens[2], moves[2])).toBeUndefined();
-    expect(checkedKing(NORMAL_START, undefined)).toBeUndefined();
   });
 });
 

@@ -1,6 +1,7 @@
 import {
   memo,
   type PointerEvent as ReactPointerEvent,
+  type ReactNode,
   useEffect,
   useRef,
   useState,
@@ -10,6 +11,7 @@ import { ClassificationBadge } from "../classification-badge/ClassificationBadge
 import { cx } from "../lib/cx";
 import { playMoveSound, soundBetween } from "../lib/moveSound";
 import { Piece, type PieceRole } from "../piece/Piece";
+import { attackedKing } from "./attackedKing";
 import { type ArrowKind, BoardArrows } from "./BoardArrows";
 import { BoardSquares } from "./BoardSquares";
 import {
@@ -36,7 +38,8 @@ export interface BoardMove {
 export interface BoardProps {
   /**
    * The position. When it changes, the pieces slide to their new squares. With a
-   * `lastMove` it also makes the sound of a move.
+   * `lastMove` it also makes the sound of a move. A king in check or checkmate
+   * is found from it.
    */
   fen: string;
   /** The side at the bottom. */
@@ -49,8 +52,6 @@ export interface BoardProps {
   arrows?: { from: Square; to: Square; kind: ArrowKind }[];
   /** Squares to point out: red for a piece in danger, lime for a hint. */
   rings?: { square: Square; kind: "danger" | "hint" }[];
-  /** The king that is in check. */
-  check?: Square;
   showCoordinates?: boolean;
   /** Where each piece may go. Leave it out for a board that is only for looking at. */
   legalMoves?: ReadonlyMap<Square, readonly Square[]>;
@@ -113,7 +114,6 @@ export function Board({
   quality,
   arrows = [],
   rings = [],
-  check,
   showCoordinates = true,
   legalMoves,
   onMove,
@@ -143,13 +143,15 @@ export function Board({
     if (!state.ahead || held?.color !== movable) setSelected(undefined);
   }
 
+  const attacked = attackedKing(fen);
+  const attack = attacked?.by;
   const heard = useRef(fen);
   const isHeard = Boolean(lastMove) && !silent;
   useEffect(() => {
     if (heard.current === fen) return;
-    if (isHeard) playMoveSound(soundBetween(heard.current, fen));
+    if (isHeard) playMoveSound(soundBetween(heard.current, fen), attack);
     heard.current = fen;
-  }, [fen, isHeard]);
+  }, [fen, isHeard, attack]);
 
   const isPromoting = Boolean(promoting);
   const announcePromoting = useRef(onPromoting);
@@ -274,12 +276,16 @@ export function Board({
           />
         </>
       )}
-      {check && (
+      {attacked && (
         <Highlight
-          key={`check-${check}`}
-          square={check}
+          key={`${attacked.by}-${attacked.square}`}
+          square={attacked.square}
           orientation={orientation}
-          className="rounded-round bg-board-highlight-check"
+          className={
+            attacked.by === "checkmate"
+              ? "bg-board-highlight-checkmate"
+              : "glow-check"
+          }
         />
       )}
       {premove &&
@@ -368,17 +374,22 @@ export function Board({
         orientation={orientation}
       />
       {quality && lastMove && (
-        <span
+        <CornerMark
           key={`${fen}-${quality}`}
-          className="pointer-events-none absolute top-0 left-0 size-1/8"
-          style={{ transform: place(lastMove.to, orientation) }}
+          square={lastMove.to}
+          orientation={orientation}
         >
-          <span className="absolute top-0 right-0 translate-x-1/3 -translate-y-1/3">
-            <span className="block land">
-              <ClassificationBadge quality={quality} size="medium" />
-            </span>
-          </span>
-        </span>
+          <ClassificationBadge quality={quality} size="medium" />
+        </CornerMark>
+      )}
+      {attacked?.by === "checkmate" && (
+        <CornerMark
+          key={`checkmate-${attacked.square}`}
+          square={attacked.square}
+          orientation={orientation}
+        >
+          <CheckmateBadge />
+        </CornerMark>
       )}
 
       {interactive && (
@@ -389,6 +400,7 @@ export function Board({
           selected={selected}
           targets={targets}
           movable={movable}
+          attacked={attacked}
           onPress={press}
         />
       )}
@@ -450,6 +462,49 @@ const Highlight = memo(function Highlight({
     />
   );
 });
+
+/** Sits on the corner of a square and arrives after the piece has landed. */
+function CornerMark({
+  square,
+  orientation,
+  children,
+}: {
+  square: Square;
+  orientation: Side;
+  children: ReactNode;
+}) {
+  return (
+    <span
+      className="pointer-events-none absolute top-0 left-0 size-1/8"
+      style={{ transform: place(square, orientation) }}
+    >
+      <span className="absolute top-0 right-0 translate-x-1/3 -translate-y-1/3">
+        <span className="block land">{children}</span>
+      </span>
+    </span>
+  );
+}
+
+/** The sign for checkmate in written moves. */
+const CheckmateBadge = () => (
+  <span
+    aria-hidden
+    data-checkmate
+    className="grid size-24 place-items-center rounded-round border border-surface bg-ink text-on-ink"
+  >
+    <svg viewBox="0 0 16 16" className="size-full">
+      <text
+        x="8"
+        y="11.2"
+        textAnchor="middle"
+        fill="currentColor"
+        className="badge-symbol"
+      >
+        #
+      </text>
+    </svg>
+  </span>
+);
 
 const Coordinates = memo(function Coordinates({
   orientation,

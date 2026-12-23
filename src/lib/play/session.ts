@@ -40,8 +40,6 @@ export interface PlayState {
   moves: PlayedMove[];
   /** Where each of the player's pieces can go. Empty unless it's their turn. */
   legalMoves: ReadonlyMap<Square, Square[]>;
-  /** The square of a king in check. */
-  checkSquare?: Square;
   canUndo: boolean;
   outcome?: Outcome;
   /** The engine stopped answering. "retry" asks it again. */
@@ -358,9 +356,6 @@ export class PlaySession {
       fen: this.chess.fen(),
       moves: this.moves,
       legalMoves: phase === "playerTurn" ? getLegalMoves(this.chess) : NO_MOVES,
-      checkSquare: this.chess.isCheck()
-        ? this.chess.findPiece({ type: "k", color: this.chess.turn() })[0]
-        : undefined,
       canUndo: phase === "playerTurn" && getUndoCount(this.moves) > 0,
       outcome,
       computerFailed: this.computerFailed,
