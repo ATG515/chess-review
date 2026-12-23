@@ -86,6 +86,8 @@ export function buildCss(): string {
       }
     }
   }
+  // For a light card on a dark page.
+  const lightColors = [...light];
   for (const group of [tokens.classification, tokens.avatar]) {
     for (const [name, value] of Object.entries(group)) {
       theme.push(`${themeKey(name)}: ${primitive(value)};`);
@@ -123,6 +125,11 @@ export function buildCss(): string {
     phoneLayout.push(`--l-${name}: ${px(value.phone)};`);
     light.push(`--l-${name}: ${px(value.desktop)};`);
     theme.push(`--spacing-${name}: var(--l-${name});`);
+  }
+  for (const [name, value] of Object.entries(tokens.siteRadius)) {
+    phoneLayout.push(`--l-radius-${name}: ${value.phone}px;`);
+    light.push(`--l-radius-${name}: ${value.desktop}px;`);
+    theme.push(`--radius-${name}: var(--l-radius-${name});`);
   }
   for (const [name, value] of Object.entries(tokens.radius)) {
     theme.push(`--radius-${name}: ${value}px;`);
@@ -164,6 +171,7 @@ export function buildCss(): string {
     block(":root", light),
     `@media (max-width: ${phoneMax}) { :root { ${phoneLayout.join(" ")} } }`,
     block('[data-theme="dark"]', dark),
+    block('[data-theme="light"]', lightColors),
     `:root, ${boards[0]}`,
     ...boards.slice(1),
     block("@theme inline", ["--*: initial;", ...fonts(), ...theme]),

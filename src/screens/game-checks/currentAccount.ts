@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import type { ChessAccount } from "@/core";
 import { type LinkedAccount, progress } from "@/lib/progress";
+import { noteKnownPlayer } from "../knownPlayer";
 
 /** Which chess account the app is about, when someone has linked several. */
 export interface CurrentAccount {
@@ -35,6 +36,7 @@ export const readCurrentAccount = async (): Promise<CurrentAccount> => {
 
   // Reading gives new objects each time. Only a real change redraws.
   const isNewest = number === lastRead;
+  if (isNewest) noteKnownPlayer(account !== undefined);
   if (isNewest && JSON.stringify(next) !== JSON.stringify(current)) {
     current = next;
     listeners.forEach((listener) => listener());

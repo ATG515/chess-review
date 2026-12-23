@@ -6,7 +6,8 @@ import { Spinner } from "./Spinner";
 
 export type ButtonVariant =
   "primary" | "ink" | "secondary" | "ghost" | "danger";
-export type ButtonSize = "large" | "medium" | "small";
+/** "huge" is for the landing page only. */
+export type ButtonSize = "huge" | "large" | "medium" | "small";
 
 export interface ButtonProps {
   /** Verb first, in sentence case: "Import games". */
@@ -37,13 +38,14 @@ const VARIANT: Record<ButtonVariant, string> = {
 };
 
 const SIZE: Record<ButtonSize, string> = {
-  large: "h-control-lg gap-8 px-20 type-label-l",
-  medium: "h-control-md gap-8 px-16 type-label-m",
-  small: "h-control-sm gap-6 px-12 type-label-s",
+  huge: "h-control-xl gap-8 rounded-3xl px-24 type-label-l",
+  large: "h-control-lg gap-8 rounded-md px-20 type-label-l",
+  medium: "h-control-md gap-8 rounded-md px-16 type-label-m",
+  small: "h-control-sm gap-6 rounded-md px-12 type-label-s",
 };
 
 const SHAPE =
-  "hit-area relative inline-flex shrink-0 cursor-pointer items-center justify-center rounded-md whitespace-nowrap select-none focus-ring transition-colors motion-fast";
+  "hit-area relative inline-flex shrink-0 cursor-pointer items-center justify-center whitespace-nowrap select-none focus-ring transition-colors motion-fast";
 
 export function Button({
   label,

@@ -401,6 +401,115 @@
   }
 }
 
+/*
+ * The landing page. Things arrive once, when their part of the page comes into
+ * view (see Reveal). Without JavaScript or with reduced motion they are simply
+ * there. --order staggers what arrives together.
+ */
+@utility sweep {
+  /* The text slides up from behind this box's lower edge. */
+  display: block;
+  overflow-x: visible;
+  overflow-y: clip;
+  /* Room for the tails of letters such as p and y. */
+  padding-block: 0.16em;
+  margin-block: -0.16em;
+  & > span {
+    display: block;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-js] [data-reveal="waiting"] & > span {
+      transform: translateY(140%);
+    }
+    [data-reveal="shown"] & > span {
+      animation: sweep var(--motion-reveal) var(--ease-standard)
+        calc(var(--order, 0) * 90ms) backwards;
+    }
+  }
+}
+@utility settle {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-js] [data-reveal="waiting"] & {
+      opacity: 0;
+    }
+    [data-reveal="shown"] & {
+      animation: settle var(--motion-reveal) var(--ease-standard)
+        calc(var(--order, 0) * 90ms) backwards;
+    }
+  }
+}
+/* An app window coming up from the bottom of its block. */
+@utility come-up {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-js] [data-reveal="waiting"] & {
+      transform: translateY(40%);
+    }
+    [data-reveal="shown"] & {
+      animation: come-up var(--motion-reveal) var(--ease-standard)
+        calc(var(--order, 0) * 90ms) backwards;
+    }
+  }
+}
+@utility pop-in {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-js] [data-reveal="waiting"] & {
+      opacity: 0;
+    }
+    [data-reveal="shown"] & {
+      animation: land var(--motion-panel) var(--ease-standard)
+        calc(300ms + var(--order, 0) * 45ms) backwards;
+    }
+  }
+}
+@keyframes sweep {
+  from {
+    transform: translateY(140%);
+  }
+}
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+@keyframes come-up {
+  from {
+    transform: translateY(40%);
+  }
+}
+/* The plain picture under the dots shows only when nothing can draw them. */
+@utility without-dots {
+  [data-js] & {
+    opacity: 0;
+  }
+}
+@utility dots {
+  image-rendering: pixelated;
+}
+/* The picture below the opening is as tall as it was drawn. */
+@utility site-band {
+  height: var(--spacing-site-band-phone);
+  @variant tablet {
+    height: auto;
+    aspect-ratio: 1440 / 760;
+  }
+}
+/* A quarter of a small board, twice its size. */
+@utility quarter-board {
+  width: 200%;
+}
+/* The browser's own triangle, replaced by a chevron. */
+@utility no-marker {
+  list-style: none;
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+/* Black behind the page too, where the browser lets it bounce. */
+html:has([data-site]) {
+  background-color: #0e0f0c;
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-fast: 0ms;
@@ -408,6 +517,7 @@
     --motion-mark: 0ms;
     --motion-panel: 0ms;
     --motion-count: 0ms;
+    --motion-reveal: 0ms;
   }
   .spin {
     animation-duration: 2400ms;

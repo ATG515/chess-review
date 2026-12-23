@@ -4,8 +4,8 @@ import { cx } from "../lib/cx";
 
 export interface ClassificationBadgeProps {
   quality: MoveQuality;
-  /** Small in lists, medium on the board, large in recaps, chip with its name. */
-  size?: "small" | "medium" | "large" | "chip";
+  /** Small in lists, medium on the board, large in recaps, huge on the landing page, chip with its name. */
+  size?: "small" | "medium" | "large" | "huge" | "chip";
   /** Read its name aloud. Turn it on when the name isn't written beside it. */
   announced?: boolean;
 }
@@ -89,6 +89,7 @@ const SIZE = {
   small: "size-16",
   medium: "size-24 border border-surface",
   large: "size-32 border border-surface",
+  huge: "size-64",
   chip: "size-16",
 };
 
