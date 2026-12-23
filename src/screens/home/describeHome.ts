@@ -1,17 +1,14 @@
 import type { ComponentProps } from "react";
 import {
-  type ChessAccount,
   countsInStatistics,
   type GameId,
   type GameRecord,
   outcomeForUser,
-  type PlayerProfile,
 } from "@/core";
 import {
   GAMES_NEEDED,
   type GameMeasures,
   getHomeStats,
-  getRatingHistories,
   type HomeStats,
 } from "@/lib/stats";
 import type {
@@ -24,6 +21,7 @@ import type {
 } from "@/ui";
 import { routes } from "@/config/routes";
 import type { GameChecksState } from "../game-checks";
+import type { LinkedAccount } from "@/lib/progress";
 import { SITES } from "../sites";
 import {
   describeFlow,
@@ -35,9 +33,8 @@ import { describeRatings } from "./describeRatings";
 import { HEADLINES, type HeadlineWords } from "./headlines";
 
 export interface HomeData {
-  username: string;
-  site: ChessAccount["site"];
-  profileRatings?: PlayerProfile["ratings"];
+  /** Whose games these are. The first one gives the player their name. */
+  accounts: LinkedAccount[];
   /** In any order. */
   games: GameRecord[];
   measures: ReadonlyMap<GameId, GameMeasures>;
@@ -66,8 +63,7 @@ export type HomeView = {
 );
 
 export const describeHome = (data: HomeData): HomeView => {
-  const { username, profileRatings, games, measures, checks, wasReading, now } =
-    data;
+  const { accounts, games, measures, checks, wasReading, now } = data;
   const stats = getHomeStats(games, measures);
   const played = games
     .filter((game) => countsInStatistics(game) && outcomeForUser(game))
@@ -75,15 +71,10 @@ export const describeHome = (data: HomeData): HomeView => {
 
   const base = {
     headline: {
-      title: `Welcome, ${username}.`,
+      title: `Welcome, ${accounts[0].username}.`,
       accent: "Let’s see how you play.",
     },
-    ratings: describeRatings(
-      getRatingHistories(games, profileRatings),
-      stats.timeClass,
-      now
-    ),
-    mainRating: stats.timeClass,
+    ...describeRatings(accounts, games, stats.timeClass, now),
   };
 
   if (isReading(stats, checks, played.length, wasReading)) {
@@ -179,7 +170,7 @@ const describeReading = ({ collected, toCheck, checked }: GameChecksState) =>
         caption: collected === 1 ? "game found" : "games found",
       };
 
-const describeStop = ({ site, checks }: HomeData) => {
+const describeStop = ({ accounts, checks }: HomeData) => {
   if (checks.phase !== "not-answering") {
     return {
       title: "Your games aren’t checked yet.",
@@ -187,7 +178,7 @@ const describeStop = ({ site, checks }: HomeData) => {
     };
   }
   return {
-    title: `${SITES[site].name} isn’t answering.`,
+    title: `${SITES[checks.stoppedSite ?? accounts[0].site].name} isn’t answering.`,
     body: "Try again when you like.",
     retryAt: checks.retryAt,
   };

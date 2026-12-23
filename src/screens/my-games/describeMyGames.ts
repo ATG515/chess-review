@@ -3,13 +3,14 @@ import {
   type GameOutcome,
   type GameRecord,
   outcomeForUser,
-  type PlayerProfile,
   type Side,
   type TimeClass,
 } from "@/core";
 import { routes } from "@/config/routes";
+import type { LinkedAccount } from "@/lib/progress";
 import { getMyGames, type TimeClassTab } from "@/lib/stats";
 import { describeDate, describeDay, describeTime } from "../game-words";
+import { nameAmong } from "../sites";
 import type { Filters } from "./filters";
 
 /** One row, in the words the screen shows. */
@@ -26,6 +27,8 @@ export interface GameView {
   /** False for a game between other people: there is no accuracy to find. */
   canCheck: boolean;
   opening?: string;
+  /** Which account played it, when the list is of several. */
+  account?: string;
   timeControl: string;
   moves: number;
   when: string;
@@ -68,7 +71,8 @@ export interface MyGamesInput {
   games: GameRecord[];
   /** Missing for games that aren't checked. */
   accuracies: ReadonlyMap<GameId, number>;
-  ratings?: PlayerProfile["ratings"];
+  /** Whose games these are. */
+  accounts: LinkedAccount[];
   filters: Filters;
   /** While the engine is going through the newest games. */
   checking?: { checked: number; toCheck: number };
@@ -104,7 +108,7 @@ const DOTS = 10;
 export const describeMyGames = ({
   games,
   accuracies,
-  ratings,
+  accounts,
   filters,
   checking,
   now,
@@ -122,8 +126,11 @@ export const describeMyGames = ({
     month: month === "all" ? undefined : month,
   }).days.flatMap((day) => day.games);
 
-  const toView = (game: GameRecord, when: string) =>
-    describeGame(game, when, accuracies.get(game.id));
+  const toView = (game: GameRecord, when: string) => ({
+    ...describeGame(game, when, accuracies.get(game.id)),
+    ...(accounts.length > 1 &&
+      game.account && { account: nameAmong(game.account, accounts) }),
+  });
   const { opening, count } = found.matches;
 
   const groups: GroupView[] =
@@ -173,7 +180,7 @@ export const describeMyGames = ({
         .flatMap((game) => outcomeForUser(game) ?? [])
         .reverse(),
     },
-    rating: shown.length ? undefined : describeRating(tab, ratings, now),
+    rating: shown.length ? undefined : describeRating(tab, accounts, now),
     groups,
     empty: count
       ? undefined
@@ -214,16 +221,21 @@ const describeGame = (
 
 const describeRating = (
   tab: TimeClassTab,
-  ratings: PlayerProfile["ratings"] | undefined,
+  accounts: LinkedAccount[],
   now: Date
 ): MyGamesView["rating"] => {
-  const found = tab === "all" ? undefined : ratings?.[tab];
-  if (!found) return undefined;
+  if (tab === "all") return undefined;
+  const account = accounts.find(({ profile }) => profile?.ratings[tab]);
+  const found = account?.profile?.ratings[tab];
+  if (!account || !found) return undefined;
   const { rating, lastPlayedAt } = found;
   const year = lastPlayedAt && new Date(lastPlayedAt).getFullYear();
   return {
     value: rating,
-    label: `${tab} rating`,
+    label:
+      accounts.length > 1
+        ? `${tab} rating · ${nameAmong(account, accounts)}`
+        : `${tab} rating`,
     lastPlayed: lastPlayedAt
       ? year === now.getFullYear()
         ? `Last played on ${describeDate(lastPlayedAt, now)}`

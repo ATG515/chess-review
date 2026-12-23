@@ -12,7 +12,7 @@ import { getHomeStats, type HomePatterns } from "./home";
 import { type GameMeasures, measureGame } from "./measureGame";
 import { createGameMeasurer, type StatsWorker } from "./measureGames";
 import { getMyGames } from "./myGames";
-import { getRatingHistories } from "./ratings";
+import { getRatingHistories, getRatingStep } from "./ratings";
 
 const createGame = (
   day: number,
@@ -461,4 +461,14 @@ it("shows how ratings moved, leaving out unrated games", () => {
     lastPlayedAt: "2024",
   });
   expect(others).toEqual([]);
+});
+
+it("compares each game's rating only with the same account's", () => {
+  const games = Array.from({ length: 14 }, (_, i) =>
+    createGame(i, {
+      account: { site: i % 2 ? "lichess" : "chesscom", username: "Ann" },
+      white: { name: "Ann", ratingAfter: (i % 2 ? 1500 : 900) + i * 4 },
+    })
+  );
+  expect(getRatingStep(games)).toBe(8);
 });

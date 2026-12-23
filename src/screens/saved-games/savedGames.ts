@@ -6,6 +6,7 @@ import {
   type GameStore,
 } from "@/core";
 import type { GameMeasures, measureGames } from "@/lib/stats";
+import { isSameAccount } from "../sites";
 
 export interface SavedGames {
   games: GameRecord[];
@@ -25,7 +26,7 @@ type Store = Pick<
 export const watchSavedGames = (
   store: Store,
   measure: typeof measureGames,
-  account: ChessAccount,
+  accounts: ChessAccount[],
   onChange: (saved: SavedGames) => void
 ): (() => void) => {
   let games = new Map<GameId, GameRecord>();
@@ -42,9 +43,11 @@ export const watchSavedGames = (
     changed = new Set();
 
     const found = everything
-      ? await store.listGames({ account })
+      ? await store.listGames({ accounts })
       : ((await Promise.all(ids.map((id) => store.getGame(id)))).filter(
-          (game) => game !== undefined && belongsTo(game, account)
+          (game) =>
+            game !== undefined &&
+            accounts.some((account) => isSameAccount(game.account, account))
         ) as GameRecord[]);
 
     const counted = found.filter(countsInStatistics);
@@ -97,7 +100,3 @@ export const watchSavedGames = (
     unsubscribe();
   };
 };
-
-const belongsTo = (game: GameRecord, { site, username }: ChessAccount) =>
-  game.account?.site === site &&
-  game.account.username.toLowerCase() === username.toLowerCase();

@@ -44,6 +44,7 @@ const describeWith = (change: Partial<MyGamesInput> = {}) =>
   describeMyGames({
     games: GAMES,
     accuracies: new Map<GameId, number>([["chesscom:3", 82]]),
+    accounts: [{ site: "chesscom", username: "Ann" }],
     filters: { tab: "all" },
     now: NOW,
     ...change,
@@ -172,9 +173,19 @@ describe("describeMyGames", () => {
   it("shows the rating of a kind that wasn't played this month", () => {
     const view = describeWith({
       filters: { tab: "bullet" },
-      ratings: {
-        bullet: { rating: 504, lastPlayedAt: "2024-07-26T12:00:00Z" },
-      } as MyGamesInput["ratings"],
+      accounts: [
+        {
+          site: "chesscom",
+          username: "Ann",
+          profile: {
+            site: "chesscom",
+            username: "Ann",
+            ratings: {
+              bullet: { rating: 504, lastPlayedAt: "2024-07-26T12:00:00Z" },
+            },
+          },
+        },
+      ],
     });
     expect(view.rating).toEqual({
       value: 504,
@@ -185,6 +196,32 @@ describe("describeMyGames", () => {
       title: "No bullet games",
       action: { label: "See blitz games", filters: { tab: "blitz" } },
     });
+  });
+});
+
+describe("the games of several accounts", () => {
+  const ann = { site: "chesscom", username: "Ann" } as const;
+  const other = { site: "chesscom", username: "Ann_2" } as const;
+  const lichess = { site: "lichess", username: "ann" } as const;
+  const namesWith = (accounts: MyGamesInput["accounts"]) =>
+    describeWith({
+      accounts,
+      games: [
+        createGame(1, 21, { account: accounts[0] }),
+        createGame(2, 21, { account: accounts[1] }),
+        createGame(3, 21, { source: "computer" }),
+      ],
+    }).groups[0].games.map(({ account }) => account);
+
+  it("say who played them, as short as possible", () => {
+    // Newest first.
+    expect(namesWith([ann, lichess])).toEqual([
+      undefined,
+      "Lichess",
+      "Chess.com",
+    ]);
+    expect(namesWith([ann, other])).toEqual([undefined, "Ann_2", "Ann"]);
+    expect(namesWith([ann])).toEqual([undefined, undefined, undefined]);
   });
 });
 

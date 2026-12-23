@@ -7,6 +7,7 @@ import * as Stories from "./AppSidebar.stories";
 
 <Canvas of={Stories.Default} />
 <Canvas of={Stories.Collapsed} />
+<Canvas of={Stories.AllAccounts} />
 <Canvas of={Stories.SignedOut} />
 
 ## Purpose
@@ -26,7 +27,8 @@ import * as Stories from "./AppSidebar.stories";
 ## Behaviour
 
 - Active follows the route. Collapse is set by the screen, not toggled by the user.
-- The account row opens a menu with switch account and sign out.
+- The account row opens a menu to switch account, add one and sign out.
+- With several accounts together it says “All accounts”, and the circle counts them.
 
 ## Content
 

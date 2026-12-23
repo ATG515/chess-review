@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { GameId, GameRecord } from "@/core";
+import type { GameId, GameRecord, PlayerProfile } from "@/core";
+import type { LinkedAccount } from "@/lib/progress";
 import type { GameMeasures } from "@/lib/stats";
 import type { GameChecksState } from "../game-checks";
 import { describeHome } from "./describeHome";
@@ -52,6 +53,16 @@ const measure = (
   ...change,
 });
 
+const link = (
+  site: LinkedAccount["site"],
+  username: string,
+  ratings: PlayerProfile["ratings"]
+): LinkedAccount => ({
+  site,
+  username,
+  profile: { site, username, ratings },
+});
+
 const describeWith = (
   count: number,
   {
@@ -70,8 +81,7 @@ const describeWith = (
 ) => {
   const games = Array.from({ length: count }, (_, i) => createGame(i, change));
   return describeHome({
-    username: "Player",
-    site: "chesscom",
+    accounts: [{ site: "chesscom", username: "Player" }],
     games,
     measures: new Map(
       games.slice(0, checked).map(({ id }) => [id, measure(id, measured)])
@@ -179,13 +189,13 @@ describe("describeHome", () => {
 
   it("shows up to three ratings, and says when one has no games", () => {
     const view = describeHome({
-      username: "Player",
-      site: "lichess",
-      profileRatings: {
-        bullet: { rating: 504, lastPlayedAt: "2024-07-11T10:00:00Z" },
-        classical: { rating: 1500 },
-        daily: { rating: 900 },
-      },
+      accounts: [
+        link("lichess", "Player", {
+          bullet: { rating: 504, lastPlayedAt: "2024-07-11T10:00:00Z" },
+          classical: { rating: 1500 },
+          daily: { rating: 900 },
+        }),
+      ],
       games: [createGame(1), createGame(2)],
       measures: new Map(),
       checks: DONE,
@@ -201,5 +211,52 @@ describe("describeHome", () => {
     expect(view.ratings[1].empty?.title).toBe(
       "No bullet games since July 2024"
     );
+  });
+
+  it("keeps the ratings of several accounts apart", () => {
+    const accounts = [
+      link("chesscom", "Ann", { rapid: { rating: 900 } }),
+      link("lichess", "ann", {
+        blitz: { rating: 1400 },
+        rapid: { rating: 1500 },
+      }),
+    ];
+    const view = describeHome({
+      accounts,
+      games: Array.from({ length: 12 }, (_, i) =>
+        createGame(i, {
+          account: accounts[i % 2],
+          white: { name: "Ann", ratingAfter: i % 2 ? 1500 + i : 900 + i },
+        })
+      ),
+      measures: new Map(
+        Array.from({ length: 12 }, (_, i) => {
+          const id: GameId = `chesscom:${i}`;
+          return [id, measure(id)];
+        })
+      ),
+      checks: DONE,
+      wasReading: false,
+      now: NOW,
+    });
+
+    // The patterns are about the games of both.
+    if (view.kind !== "patterns") throw new Error(view.kind);
+    expect(view.last.title).toBe("Your last 12 rapid games");
+    // One game is worth 2 points on either, not the 600 between the two.
+    expect(JSON.stringify(view.last)).not.toMatch(/\d{3,} rating points/);
+    expect(view.ratings.map(({ label, points }) => [label, points])).toEqual([
+      ["Rapid · Chess.com", [900, 902, 904, 906, 908, 910]],
+      ["Rapid · Lichess", [1501, 1503, 1505, 1507, 1509, 1511]],
+      ["Blitz · Lichess", []],
+    ]);
+    expect(view.mainRating).toBe(view.ratings[0].id);
+  });
+
+  it("names the site that stopped", () => {
+    const view = describeWith(0, {
+      checks: { ...DONE, phase: "not-answering", stoppedSite: "lichess" },
+    });
+    expect(view).toMatchObject({ title: "Lichess isn’t answering." });
   });
 });

@@ -49,7 +49,7 @@ progress is repeated.
   was signed in clears itself when it next opens within about an hour. After
   that it shows as signed out, and keeps its own copy until someone signs in or
   out there.
-- An account keeps its newest 1,000 games.
+- An account keeps its newest 1,000 games, all chess accounts together.
 - `saveOlderGames()` keeps games in this browser only. The chess site can give
   them again, and room in the accounts is what runs out first. A game moves into
   the account when it is analysed. Another device downloads its own older games.

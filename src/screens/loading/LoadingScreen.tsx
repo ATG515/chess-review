@@ -1,6 +1,7 @@
 import { useRouter } from "next/router";
 import { type ReactNode, useEffect, useState } from "react";
 import { routes } from "@/config/routes";
+import type { ChessAccount } from "@/core";
 import {
   Avatar,
   Button,
@@ -28,7 +29,7 @@ const LAST_LOOK_MS = 600;
 export function LoadingScreen() {
   const router = useRouter();
   const state = useGameChecks();
-  const { phase, account } = state;
+  const { phase, accounts } = state;
   useStart(router);
 
   // From here on the games are saved, so leaving for Google loses nothing.
@@ -48,16 +49,22 @@ export function LoadingScreen() {
     return () => clearTimeout(timer);
   }, [phase, isPopupOpen, router]);
 
-  const site = SITES[account?.site ?? "chesscom"].name;
+  const site = SITES[state.stoppedSite ?? "chesscom"].name;
   return (
     <div className="relative flex min-h-dvh app-surface flex-col overflow-hidden bg-ink">
       <Glow />
       <header className="relative hidden items-center justify-between px-48 pt-40 tablet:flex">
         <Logo on="dark" />
-        {account && (
+        {accounts && (
           <p className="flex items-center gap-8 type-label-m text-on-ink">
-            {account.username}
-            <Avatar name={account.username} />
+            {nameAll(accounts)}
+            <Avatar
+              name={
+                accounts.length === 1
+                  ? accounts[0].username
+                  : String(accounts.length)
+              }
+            />
           </p>
         )}
       </header>
@@ -82,13 +89,16 @@ export function LoadingScreen() {
   );
 }
 
+const nameAll = (accounts: ChessAccount[]) =>
+  accounts.length === 1 ? accounts[0].username : `${accounts.length} accounts`;
+
 /** Someone may open this address directly, or come back from Google to it. */
 function useStart(router: ReturnType<typeof useRouter>) {
   const { ready } = useProgress();
   const current = useCurrentAccount();
   useEffect(() => {
-    if (!ready || !current.ready || gameChecks.getState().account) return;
-    if (current.account) gameChecks.start(current.account);
+    if (!ready || !current.ready || gameChecks.getState().accounts) return;
+    if (current.account) gameChecks.start(current.shown);
     else void router.replace(routes.login);
   }, [ready, current, router]);
 }
@@ -97,18 +107,18 @@ const isCollected = ({ phase }: GameChecksState) =>
   phase === "checking" || phase === "finishing" || phase === "done";
 
 function Working({ state }: { state: GameChecksState }) {
-  const { account, collected, checked, toCheck, phase } = state;
+  const { accounts, collected, checked, toCheck, phase } = state;
   const collecting = !isCollected(state);
   const steps: Step[] = [
     {
-      label: account ? "Found your account" : "Finding your account",
-      state: account ? "done" : "active",
-      value: account?.username,
+      label: accounts ? "Found your account" : "Finding your account",
+      state: accounts ? "done" : "active",
+      value: accounts && nameAll(accounts),
     },
     collecting
       ? {
           label: "Collecting your games",
-          state: account ? "active" : "waiting",
+          state: accounts ? "active" : "waiting",
           value: collected ? `${collected} so far` : undefined,
         }
       : {
@@ -187,13 +197,15 @@ function NotAnswering({
   site: string;
 }) {
   const router = useRouter();
-  const { account, collected, retryAt } = state;
+  const { accounts, collected, retryAt } = state;
+  // With several, there is no telling which name to change.
+  const account = accounts?.length === 1 ? accounts[0] : undefined;
   const wait = useRetryWait(retryAt);
 
-  const changePlayer = async () => {
+  const changePlayer = async (account: ChessAccount) => {
     gameChecks.stop();
-    if (account) await removeAccount(account);
-    await router.push(`${routes.login}?site=${account?.site ?? "chesscom"}`);
+    await removeAccount(account);
+    await router.push(`${routes.login}?site=${account.site}`);
   };
 
   return (
@@ -214,23 +226,36 @@ function NotAnswering({
             label="Try again"
             fullWidth
             disabled={wait !== undefined}
-            onClick={() => account && gameChecks.start(account)}
+            onClick={() => accounts && gameChecks.start(accounts)}
           />
         }
         second={
-          <Button
-            size="large"
-            label="Use another username"
-            fullWidth
-            onClick={() => void changePlayer()}
-          />
+          account ? (
+            <Button
+              size="large"
+              label="Use another username"
+              fullWidth
+              onClick={() => void changePlayer(account)}
+            />
+          ) : (
+            <Button
+              size="large"
+              label="Look around"
+              href={routes.home}
+              fullWidth
+            />
+          )
         }
       />
     </>
   );
 }
 
-function Failed({ state: { account, collected } }: { state: GameChecksState }) {
+function Failed({
+  state: { accounts, collected },
+}: {
+  state: GameChecksState;
+}) {
   return (
     <>
       <div className="flex w-full flex-col gap-36 tablet:w-fit tablet:gap-44">
@@ -248,7 +273,7 @@ function Failed({ state: { account, collected } }: { state: GameChecksState }) {
             size="large"
             label="Try again"
             fullWidth
-            onClick={() => account && gameChecks.start(account)}
+            onClick={() => accounts && gameChecks.start(accounts)}
           />
         }
         second={

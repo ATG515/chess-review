@@ -601,3 +601,30 @@ it("filters games by account and date", async () => {
   });
   expect(games.map((game) => game.id)).toEqual(["chesscom:2"]);
 });
+
+it("lists the games of several chess accounts together", async () => {
+  const { progress } = await createDevice();
+  const ann = { site: "chesscom", username: "Ann" } as const;
+  const bo = { site: "lichess", username: "Bo" } as const;
+  const cy = { site: "lichess", username: "Cy" } as const;
+  await progress.saveGames([
+    { ...makeGame("chesscom:1"), account: ann },
+    { ...makeGame("lichess:2"), account: bo },
+    { ...makeGame("lichess:3"), account: cy },
+  ]);
+  const idsOf = async (filter: Parameters<typeof progress.listGames>[0]) =>
+    (await progress.listGames(filter)).map(({ id }) => id).sort();
+
+  expect(await idsOf({ accounts: [ann, { ...bo, username: "bo" }] })).toEqual([
+    "chesscom:1",
+    "lichess:2",
+  ]);
+  expect(await idsOf({ account: cy })).toEqual(["lichess:3"]);
+  expect(await idsOf({ accounts: [] })).toEqual([]);
+
+  await progress.saveChessAccount(ann);
+  await progress.saveChessAccount(bo);
+  await progress.removeChessAccount(bo);
+  expect(await idsOf({})).toEqual(["chesscom:1", "lichess:3"]);
+  expect(await progress.listChessAccounts()).toEqual([ann]);
+});

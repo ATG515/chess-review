@@ -330,7 +330,7 @@ export class Progress implements GameStore {
   // Games ---------------------------------------------------------------------
 
   async listGames(filter: Parameters<GameStore["listGames"]>[0] = {}) {
-    const { account, from, to } = filter;
+    const { account, accounts, from, to } = filter;
     const games = (await (await this.openLocal()).games()).flatMap(
       ({ game }) => (game ? [game] : [])
     );
@@ -338,6 +338,8 @@ export class Progress implements GameStore {
       .filter(
         (game) =>
           (!account || isAccount(game.account, account)) &&
+          (!accounts ||
+            accounts.some((item) => isAccount(game.account, item))) &&
           (!from || Date.parse(game.endedAt) >= Date.parse(from)) &&
           (!to || Date.parse(game.endedAt) < Date.parse(to))
       )

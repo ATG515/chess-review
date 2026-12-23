@@ -10,6 +10,8 @@ import type { ChessAccount, GameId, GameRecord } from "./game";
 export interface GameStore {
   listGames(filter?: {
     account?: ChessAccount;
+    /** The games of any of these. */
+    accounts?: ChessAccount[];
     /** ISO dates: from is included, to is not. */
     from?: string;
     to?: string;

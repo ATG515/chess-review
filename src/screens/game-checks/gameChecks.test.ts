@@ -8,6 +8,8 @@ import type {
 } from "@/core";
 import type { GamesCursor } from "@/lib/games";
 import { type FoundPlayer, GameChecks } from "./gameChecks";
+import type { Progress } from "@/lib/progress";
+import { isSameAccount } from "../sites";
 import { pickGames } from "./pickGames";
 
 const ACCOUNT: ChessAccount = { site: "chesscom", username: "Ann" };
@@ -42,8 +44,17 @@ const setUp = (engines = 2) => {
     findPlayer: vi.fn(async () => ({ status: "found" as const, ...FOUND })),
     loadGames: vi.fn(),
     progress: {
-      listGames: async () =>
-        [...saved.values()].sort((a, b) => b.endedAt.localeCompare(a.endedAt)),
+      listGames: async ({
+        account,
+        accounts = account && [account],
+      }: Parameters<Progress["listGames"]>[0] = {}) =>
+        [...saved.values()]
+          .filter(
+            (item) =>
+              !accounts || accounts.some((a) => isSameAccount(item.account, a))
+          )
+          .sort((a, b) => b.endedAt.localeCompare(a.endedAt)),
+      listChessAccounts: vi.fn(async () => [ACCOUNT]),
       saveGames: async (list: GameRecord[]) =>
         list.forEach((item) => saved.set(item.id, item)),
       getAnalysis: async (id: GameId) => analyses.get(id),
@@ -100,7 +111,7 @@ const setUp = (engines = 2) => {
 describe("the first load", () => {
   it("collects, checks, measures and saves everything", async () => {
     const { checks, parts, saved, analyses, shutdown, phases, until } = setUp();
-    checks.start(ACCOUNT, { found: FOUND });
+    checks.start([ACCOUNT], { found: FOUND });
     await until("done");
 
     expect(phases).toEqual([
@@ -124,8 +135,8 @@ describe("the first load", () => {
 
   it("does nothing when it is already running", async () => {
     const { checks, parts, until } = setUp();
-    checks.start(ACCOUNT, { found: FOUND });
-    checks.start({ ...ACCOUNT, username: "ann" });
+    checks.start([ACCOUNT], { found: FOUND });
+    checks.start([{ ...ACCOUNT, username: "ann" }]);
     await until("done");
     expect(parts.loadGames).toHaveBeenCalledTimes(1);
   });
@@ -134,7 +145,7 @@ describe("the first load", () => {
     const { checks, parts, until } = setUp();
     vi.spyOn(console, "error").mockImplementation(() => {});
     parts.analyseGame.mockRejectedValueOnce(new Error("bad move"));
-    checks.start(ACCOUNT, { found: FOUND });
+    checks.start([ACCOUNT], { found: FOUND });
     await until("done");
     expect(checks.getState().checked).toBe(3);
   });
@@ -143,7 +154,7 @@ describe("the first load", () => {
     const { checks, parts, until, saved } = setUp();
     vi.spyOn(console, "error").mockImplementation(() => {});
     parts.createEngine.mockRejectedValue(new Error("no engine"));
-    checks.start(ACCOUNT, { found: FOUND });
+    checks.start([ACCOUNT], { found: FOUND });
     await until("failed");
     expect(saved.size).toBe(3);
   });
@@ -159,26 +170,26 @@ describe("when the site stops answering", () => {
       games: games(2),
       next,
     });
-    checks.start(ACCOUNT, { found: FOUND });
+    checks.start([ACCOUNT], { found: FOUND });
     await until("not-answering");
     expect(checks.getState()).toMatchObject({ collected: 2, retryAt: 5 });
     expect(saved.size).toBe(2);
 
-    checks.start(ACCOUNT);
+    checks.start([ACCOUNT]);
     await until("done");
     expect(parts.loadGames.mock.calls[1][1]).toBe(next);
   });
 
   it("doesn't matter if the games are already here", async () => {
     const { checks, parts, clock, phases, until } = setUp();
-    checks.start(ACCOUNT, { found: FOUND });
+    checks.start([ACCOUNT], { found: FOUND });
     await until("done");
     clock.now += 60 * 60 * 1000;
     parts.findPlayer.mockResolvedValueOnce({
       status: "not-answering",
       retryAt: 5,
     } as never);
-    checks.start(ACCOUNT);
+    checks.start([ACCOUNT]);
     await vi.waitFor(() => expect(parts.measureGames).toHaveBeenCalledTimes(2));
     expect(phases.at(-1)).toBe("done");
     expect(phases).not.toContain("not-answering");
@@ -192,7 +203,7 @@ it("asks for every missing game again when an update stops halfway", async () =>
     games: games(35),
     next: null,
   });
-  checks.start(ACCOUNT, { found: FOUND });
+  checks.start([ACCOUNT], { found: FOUND });
   await until("done");
 
   // Of games 36 to 40, only the newest two arrive.
@@ -203,7 +214,7 @@ it("asks for every missing game again when an update stops halfway", async () =>
     games: [game(40), game(39)],
     next: "2026/11" as GamesCursor,
   });
-  checks.start(ACCOUNT);
+  checks.start([ACCOUNT]);
   await vi.waitFor(() => expect(parts.measureGames).toHaveBeenCalledTimes(2));
   expect(checks.getState().lastUpdate?.answered).toBe(false);
 
@@ -213,7 +224,7 @@ it("asks for every missing game again when an update stops halfway", async () =>
     next: null,
   });
   await vi.waitFor(() => {
-    checks.start(ACCOUNT);
+    checks.start([ACCOUNT]);
     expect(parts.loadGames).toHaveBeenCalledTimes(3);
   });
   expect(parts.loadGames.mock.calls[2][1]).toBe(START);
@@ -232,7 +243,7 @@ describe("coming back", () => {
     } as unknown as GameAnalysis);
     settings.set("collected:chesscom:ann", new Date(clock.now).toISOString());
 
-    checks.start(ACCOUNT);
+    checks.start([ACCOUNT]);
     await until("done");
     expect(parts.findPlayer).not.toHaveBeenCalled();
     expect(parts.loadGames).not.toHaveBeenCalled();
@@ -246,7 +257,7 @@ describe("coming back", () => {
       games: games(35),
       next: null,
     });
-    checks.start(ACCOUNT, { found: FOUND });
+    checks.start([ACCOUNT], { found: FOUND });
     await until("done");
     const before = phases.length;
 
@@ -256,7 +267,7 @@ describe("coming back", () => {
       games: [],
       next: null,
     });
-    checks.start(ACCOUNT);
+    checks.start([ACCOUNT]);
     await vi.waitFor(() => expect(parts.measureGames).toHaveBeenCalledTimes(2));
     expect(parts.loadGames.mock.calls[1][2].since).toBe(game(35).endedAt);
     expect(phases).toHaveLength(before);
@@ -265,18 +276,19 @@ describe("coming back", () => {
 
 it("asks again straight away for Get new games", async () => {
   const { checks, parts, until } = setUp();
-  checks.start(ACCOUNT, { found: FOUND });
+  checks.start([ACCOUNT], { found: FOUND });
   await until("done");
   parts.loadGames.mockResolvedValueOnce({
     status: "loaded",
     games: games(5),
     next: null,
   });
-  checks.start(ACCOUNT, { refresh: true });
+  checks.start([ACCOUNT], { refresh: true });
   await vi.waitFor(() =>
     expect(checks.getState().lastUpdate).toEqual({
       newGames: 2,
       answered: true,
+      site: "chesscom",
     })
   );
 });
@@ -301,7 +313,7 @@ describe("the rest of the year", () => {
       .mockResolvedValueOnce(page(games(35), "2026/02"))
       .mockResolvedValueOnce(page([old(50)], "2025/12"))
       .mockResolvedValueOnce(page([old(5), old(-5)], "2025/11"));
-    checks.start(ACCOUNT, { found: FOUND });
+    checks.start([ACCOUNT], { found: FOUND });
     await until("done");
     await vi.waitFor(() => expect(notes.get(NOTE)).toBe("all"));
 
@@ -326,7 +338,7 @@ describe("the rest of the year", () => {
         status: "not-answering",
         retryAt: 5,
       });
-    checks.start(ACCOUNT, { found: FOUND });
+    checks.start([ACCOUNT], { found: FOUND });
     await until("done");
     await vi.waitFor(() => expect(parts.loadGames).toHaveBeenCalledTimes(2));
     expect(notes.get(NOTE)).toBe("2026/03");
@@ -334,7 +346,7 @@ describe("the rest of the year", () => {
 
     parts.loadGames.mockResolvedValueOnce(page([old(80)], null));
     await vi.waitFor(() => {
-      checks.start(ACCOUNT);
+      checks.start([ACCOUNT]);
       expect(notes.get(NOTE)).toBe("all");
     });
     expect(saved.size).toBe(36);
@@ -348,7 +360,7 @@ describe("the rest of the year", () => {
       .mockResolvedValueOnce(page([], null))
       .mockResolvedValueOnce(page(games(35), "2026/04"))
       .mockResolvedValueOnce(page([old(100)], null));
-    checks.start(ACCOUNT);
+    checks.start([ACCOUNT]);
     await vi.waitFor(() => expect(notes.get(NOTE)).toBe("all"));
 
     expect(parts.loadGames.mock.calls[0][2].since).toBe(game(35).endedAt);
@@ -369,7 +381,7 @@ describe("the rest of the year", () => {
           "2026/09"
         )
       );
-    checks.start(ACCOUNT, { found: FOUND });
+    checks.start([ACCOUNT], { found: FOUND });
     await until("done");
     await vi.waitFor(() => expect(notes.get(NOTE)).toBe("all"));
     expect(parts.loadGames).toHaveBeenCalledTimes(2);
@@ -382,11 +394,11 @@ describe("the rest of the year", () => {
       .mockResolvedValueOnce(page(games(35), "2026/02"))
       .mockReturnValueOnce(new Promise(() => {}))
       .mockResolvedValueOnce(page([game(36)], null));
-    checks.start(ACCOUNT, { found: FOUND });
+    checks.start([ACCOUNT], { found: FOUND });
     await until("done");
     await vi.waitFor(() => expect(parts.loadGames).toHaveBeenCalledTimes(2));
     await vi.waitFor(() => {
-      checks.start(ACCOUNT, { refresh: true });
+      checks.start([ACCOUNT], { refresh: true });
       expect(checks.getState().lastUpdate?.newGames).toBe(1);
     });
   });
@@ -397,7 +409,7 @@ describe("the rest of the year", () => {
     parts.loadGames
       .mockResolvedValueOnce(page(games(35), "2026/02"))
       .mockReturnValueOnce(new Promise((resolve) => (finish = resolve)));
-    checks.start(ACCOUNT, { found: FOUND });
+    checks.start([ACCOUNT], { found: FOUND });
     await until("done");
     await vi.waitFor(() => expect(parts.loadGames).toHaveBeenCalledTimes(2));
     checks.stop();
@@ -411,7 +423,7 @@ describe("stopping", () => {
   it("shuts the engines down and forgets the job", async () => {
     const { checks, parts, shutdown, until } = setUp();
     parts.analyseGame.mockImplementation(() => new Promise(() => {}));
-    checks.start(ACCOUNT, { found: FOUND });
+    checks.start([ACCOUNT], { found: FOUND });
     await until("checking");
     await vi.waitFor(() => expect(parts.analyseGame).toHaveBeenCalled());
     checks.stop();
@@ -432,13 +444,123 @@ describe("stopping", () => {
         finish = resolve;
       })
     );
-    checks.start(ACCOUNT, { found: FOUND });
+    checks.start([ACCOUNT], { found: FOUND });
     await until("collecting");
     await vi.waitFor(() => expect(parts.loadGames).toHaveBeenCalled());
     checks.stop();
     finish({ status: "loaded", games: games(3), next: null });
     await new Promise((resolve) => setTimeout(resolve));
     expect(saved.size).toBe(0);
+  });
+});
+
+describe("several accounts", () => {
+  const LICHESS: ChessAccount = { site: "lichess", username: "Ann" };
+  const SECOND: ChessAccount = { site: "chesscom", username: "Bo" };
+  const gameOf = (account: ChessAccount, number: number) => ({
+    ...game(number),
+    id: `${account.site}:${account.username}${number}` as GameId,
+    account,
+  });
+  /** Every account has games, except those whose site isn't answering. */
+  const answer = (
+    parts: ReturnType<typeof setUp>["parts"],
+    silent: ChessAccount["site"][] = [],
+    count = 30
+  ) => {
+    parts.findPlayer.mockImplementation((async (
+      site: ChessAccount["site"],
+      username: string
+    ) =>
+      silent.includes(site)
+        ? { status: "not-answering", retryAt: 5 }
+        : {
+            status: "found",
+            player: { site, username, ratings: {} },
+            start: START,
+          }) as never);
+    parts.loadGames.mockImplementation(async (account: ChessAccount) => ({
+      status: "loaded",
+      games: Array.from({ length: count }, (_, i) => gameOf(account, i + 1)),
+      next: null,
+    }));
+  };
+
+  it("collects each and checks the newest of all together", async () => {
+    const { checks, parts, saved, until } = setUp();
+    answer(parts);
+    checks.start([ACCOUNT, LICHESS]);
+    await until("done");
+    expect(saved.size).toBe(60);
+    expect(checks.getState()).toMatchObject({
+      collected: 60,
+      toCheck: 40,
+      checked: 40,
+      lastUpdate: { newGames: 60, answered: true },
+    });
+    const sites = parts.analyseGame.mock.calls.map(([, { source, account }]) =>
+      account ? account.site : source
+    );
+    expect(sites.filter((site) => site === "lichess")).toHaveLength(20);
+  });
+
+  it("goes on with the others when one site stops", async () => {
+    const { checks, parts, saved, until } = setUp();
+    answer(parts, ["lichess"]);
+    checks.start([ACCOUNT, LICHESS]);
+    await until("done");
+    expect(saved.size).toBe(30);
+    expect(checks.getState().lastUpdate).toMatchObject({
+      newGames: 30,
+      answered: false,
+      site: "lichess",
+    });
+  });
+
+  it("doesn't ask a site again that has just stopped", async () => {
+    const { checks, parts, until } = setUp();
+    answer(parts, ["chesscom"]);
+    checks.start([ACCOUNT, SECOND]);
+    await until("not-answering");
+    expect(parts.findPlayer).toHaveBeenCalledTimes(1);
+    expect(checks.getState()).toMatchObject({
+      stoppedSite: "chesscom",
+      retryAt: 5,
+    });
+  });
+
+  it("starts over when another account is added", async () => {
+    const { checks, parts, until, saved } = setUp();
+    answer(parts, [], 3);
+    checks.start([ACCOUNT]);
+    await until("done");
+    checks.start([ACCOUNT, LICHESS]);
+    expect(checks.getState().phase).toBe("idle");
+    await until("done");
+    expect(saved.size).toBe(6);
+    // The first account's games were only just asked for.
+    expect(parts.loadGames).toHaveBeenCalledTimes(2);
+  });
+
+  it("share the most games that are kept", async () => {
+    const { checks, parts, saved, notes, until } = setUp();
+    parts.progress.listChessAccounts.mockResolvedValue([ACCOUNT, LICHESS]);
+    parts.loadGames
+      .mockResolvedValueOnce({
+        status: "loaded",
+        games: games(30),
+        next: "2026/10" as GamesCursor,
+      })
+      .mockResolvedValueOnce({
+        status: "loaded",
+        games: Array.from({ length: 1480 }, (_, i) => gameOf(ACCOUNT, 100 + i)),
+        next: "2026/09" as GamesCursor,
+      });
+    checks.start([ACCOUNT], { found: FOUND });
+    await until("done");
+    await vi.waitFor(() => expect(notes.get(NOTE)).toBe("all"));
+    expect(saved.size).toBe(1510);
+    expect(parts.loadGames).toHaveBeenCalledTimes(2);
   });
 });
 

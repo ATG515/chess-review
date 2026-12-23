@@ -6,7 +6,7 @@ import { RatingLine } from "./RatingLine";
 
 export interface RatingEntry {
   id: string;
-  /** "Rapid", "Blitz" or "Bullet". */
+  /** "Rapid", or "Rapid · Lichess" when there are several accounts. */
   label: string;
   rating: number;
   /** The rating after each game, oldest first. */
@@ -60,7 +60,9 @@ export function RatingsCard({ ratings, initialOpen }: RatingsCardProps) {
                   !isOpen && "cursor-pointer"
                 )}
               >
-                <span className="flex-1 type-title-m">{item.label}</span>
+                <span className="min-w-0 flex-1 truncate type-title-m">
+                  {item.label}
+                </span>
                 <span
                   className={cx(
                     "origin-right type-numeral-s transition-transform motion-panel",

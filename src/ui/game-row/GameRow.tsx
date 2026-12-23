@@ -23,6 +23,8 @@ export interface GameRowProps {
   /** Adds a small chip drawing after the name. */
   isComputer?: boolean;
   opening?: string;
+  /** Which of the player's accounts, when the list has games of several. */
+  account?: string;
   /** "Blitz", or "No clock". */
   timeControl: string;
   moves: number;
@@ -49,6 +51,7 @@ export const GameRow = memo(function GameRow({
   opponentRating,
   isComputer = false,
   opening,
+  account,
   timeControl,
   moves,
   when,
@@ -65,6 +68,7 @@ export const GameRow = memo(function GameRow({
     timeControl,
     moveCount,
     when,
+    account && `played as ${account}`,
   ]
     .filter(Boolean)
     .join(", ");
@@ -139,8 +143,13 @@ export const GameRow = memo(function GameRow({
             </span>
           )}
         </span>
-        <span className="truncate type-caption text-secondary desktop:flex-1 desktop:type-body-m">
-          {opening ?? "Unusual start"}
+        <span className="flex min-w-0 gap-6 type-caption text-secondary desktop:flex-1 desktop:type-body-m">
+          <span className="truncate">{opening ?? "Unusual start"}</span>
+          {account && (
+            <span className="max-w-1/2 shrink-0 truncate text-tertiary">
+              · {account}
+            </span>
+          )}
         </span>
       </span>
 

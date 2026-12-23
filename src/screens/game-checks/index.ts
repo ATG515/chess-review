@@ -1,10 +1,12 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import { analyseGame } from "@/lib/engine/analyseGame";
 import { isMobileDevice } from "@/lib/engine/shared";
 import { createStockfish } from "@/lib/engine/stockfish";
 import { findPlayer, loadGames } from "@/lib/games";
 import { progress } from "@/lib/progress";
 import { measureGames } from "@/lib/stats";
+import { toAccountsKey } from "../sites";
+import { useCurrentAccount } from "./currentAccount";
 import { GameChecks } from "./gameChecks";
 
 /** Each engine takes one core and about 100 MB. One core stays free. */
@@ -32,10 +34,25 @@ export const useGameChecks = () =>
     gameChecks.getState
   );
 
+/** Gets and checks new games of the accounts shown while a screen is open. */
+export const useStartChecks = () => {
+  const { shown } = useCurrentAccount();
+  // Not the list: it is a new one whenever the player's ratings change.
+  const key = toAccountsKey(shown);
+  const latest = useRef(shown);
+  useEffect(() => {
+    latest.current = shown;
+  });
+  useEffect(() => {
+    if (key) gameChecks.start(latest.current);
+  }, [key]);
+};
+
 export {
+  addAccount,
+  ALL_ACCOUNTS,
   readCurrentAccount,
   removeAccount,
-  saveCurrentAccount,
   switchAccount,
   useCurrentAccount,
 } from "./currentAccount";

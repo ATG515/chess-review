@@ -9,6 +9,7 @@ import type { UciEngine } from "@/lib/engine/uciEngine";
 import type { findPlayer, GamesCursor, loadGames } from "@/lib/games";
 import type { Progress } from "@/lib/progress";
 import type { measureGames } from "@/lib/stats";
+import { toAccountKey, toAccountsKey } from "../sites";
 import { pickGames } from "./pickGames";
 
 export type GameChecksPhase =
@@ -27,21 +28,40 @@ export type GameChecksPhase =
 
 export interface GameChecksState {
   phase: GameChecksPhase;
-  account?: ChessAccount;
-  /** Games this account has so far. */
+  /** Whose games this is about. */
+  accounts?: ChessAccount[];
+  /** Games these accounts have so far. */
   collected: number;
   /** At most 40 games are checked, so this can be less than `collected`. */
   toCheck: number;
   checked: number;
   /** With "not-answering": when asking again can work, since 1970. */
   retryAt?: number;
-  /** How the last question to the site went. A new object each time. */
-  lastUpdate?: {
-    newGames: number;
-    answered: boolean;
-    /** When the site made its list of games, if it says (ISO 8601). */
-    listedAt?: string;
-  };
+  /** With "not-answering": which site. */
+  stoppedSite?: Site;
+  /** How the last question to the sites went. A new object each time. */
+  lastUpdate?: Update;
+}
+
+interface Update {
+  newGames: number;
+  answered: boolean;
+  /** The site that didn't answer, or the one `listedAt` is about. */
+  site: Site;
+  /** When the site made its list of games, if it says (ISO 8601). */
+  listedAt?: string;
+}
+
+type Site = ChessAccount["site"];
+
+/** What came of asking for one account's games. */
+interface Collected {
+  /** False if the site stopped before there was enough to go on. */
+  isReady: boolean;
+  /** Set when the site stopped. */
+  retryAt?: number;
+  /** Missing when there was no need to ask. */
+  update?: Update;
 }
 
 /** What `findPlayer` answers for a player with games. */
@@ -60,6 +80,7 @@ export interface GameChecksParts {
     | "getAnalysis"
     | "saveAnalysis"
     | "saveChessAccount"
+    | "listChessAccounts"
     | "getSetting"
     | "saveSetting"
     | "saveOlderGames"
@@ -84,7 +105,10 @@ const FRESH_MS = 15 * 60 * 1000;
 const ENOUGH_GAMES = 30;
 /** How far back the older games go. */
 const OLDER_GAMES_MS = 365 * 24 * 60 * 60 * 1000;
-/** Some people play thousands a year. More than this makes the app slow. */
+/**
+ * Some people play thousands a year. More than this makes the app slow, so
+ * someone's accounts share it.
+ */
 const MOST_SAVED_GAMES = 3000;
 /** In place of where the older games start, once they are all here. */
 const ALL_LOADED = "all";
@@ -97,8 +121,9 @@ const IDLE: GameChecksState = {
 };
 
 /**
- * Downloads a player's games, saves them and checks them with the engine. It
- * belongs to the app, not to a screen, so it carries on while people look
+ * Downloads a player's games, saves them and checks them with the engine. With
+ * several accounts, it asks for one after the other and checks the newest games
+ * of all of them together. It belongs to the app, not to a screen, so it carries on while people look
  * around. Everything is saved as it comes: closing the page loses one game's
  * check at most.
  */
@@ -108,8 +133,8 @@ export class GameChecks {
   private running?: AbortController;
   /** Getting the older games, once the newest are checked. */
   private loadingOlder?: AbortController;
-  /** Where the site stopped answering. */
-  private unfinished?: FoundPlayer;
+  /** Where the site stopped answering, by account. */
+  private readonly unfinished = new Map<string, FoundPlayer>();
 
   constructor(private readonly parts: GameChecksParts) {}
 
@@ -125,19 +150,17 @@ export class GameChecks {
 
   /**
    * Gets new games and checks what isn't checked yet. Safe to call every time a
-   * screen opens. Pass `found` when the player was only just looked up, to save
+   * screen opens. Pass `found` when a player was only just looked up, to save
    * asking the site again. `refresh` asks however short ago the last time was.
    */
   start(
-    account: ChessAccount,
+    accounts: ChessAccount[],
     { found, refresh = false }: { found?: FoundPlayer; refresh?: boolean } = {}
   ) {
-    const same = isSame(account, this.state.account);
+    const same =
+      toAccountsKey(accounts) === toAccountsKey(this.state.accounts ?? []);
     if (this.running && same) return;
-    if (!same) {
-      this.stop();
-      this.unfinished = undefined;
-    }
+    if (!same) this.stop();
 
     const running = new AbortController();
     this.running = running;
@@ -145,10 +168,12 @@ export class GameChecks {
     const isDone = same && this.state.phase === "done";
     this.setState({
       ...(isDone ? {} : { phase: "idle" }),
-      account,
+      accounts,
       retryAt: undefined,
+      stoppedSite: undefined,
     });
-    void this.run(account, found ?? this.unfinished, refresh, running.signal)
+    if (found) this.unfinished.set(toAccountKey(found.player), found);
+    void this.run(accounts, refresh, running.signal)
       .catch((error: unknown) => {
         if (running.signal.aborted) return;
         console.error(error);
@@ -165,7 +190,7 @@ export class GameChecks {
     this.running = undefined;
     this.loadingOlder?.abort();
     this.loadingOlder = undefined;
-    this.unfinished = undefined;
+    this.unfinished.clear();
     this.state = IDLE;
     this.setState({});
   }
@@ -176,25 +201,24 @@ export class GameChecks {
   }
 
   private async run(
-    account: ChessAccount,
-    found: FoundPlayer | undefined,
+    accounts: ChessAccount[],
     refresh: boolean,
     signal: AbortSignal
   ) {
-    const complete = await this.collect(account, found, refresh, signal);
+    const isReady = await this.collectAll(accounts, refresh, signal);
     signal.throwIfAborted();
-    if (!complete) return;
+    if (!isReady) return;
 
     try {
-      await this.checkAndMeasure(account, signal);
+      await this.checkAndMeasure(accounts, signal);
     } finally {
       // Not part of this job, so that "Get new games" doesn't wait for it.
-      if (!signal.aborted) void this.loadOlder(account).catch(console.error);
+      if (!signal.aborted) void this.loadOlder(accounts).catch(console.error);
     }
   }
 
-  private async checkAndMeasure(account: ChessAccount, signal: AbortSignal) {
-    const games = pickGames(await this.parts.progress.listGames({ account }));
+  private async checkAndMeasure(accounts: ChessAccount[], signal: AbortSignal) {
+    const games = pickGames(await this.parts.progress.listGames({ accounts }));
     const analyses = await this.check(games, signal);
     signal.throwIfAborted();
 
@@ -209,41 +233,20 @@ export class GameChecks {
    * how far it got, so closing the app or a site that stops answering only
    * means that it carries on next time.
    */
-  private async loadOlder(account: ChessAccount) {
+  private async loadOlder(accounts: ChessAccount[]) {
     if (this.loadingOlder) return;
     const loading = new AbortController();
     this.loadingOlder = loading;
     const { signal } = loading;
-    const { progress, loadGames } = this.parts;
-    const note = getOlderNote(account);
+    const stopped = new Set<Site>();
     let isNew = false;
 
     try {
-      let next = (await progress.getNote(note)) as GamesCursor | undefined;
-      if (!next || next === ALL_LOADED) return;
-      const saved = await progress.listGames({ account });
-      const ids = new Set(saved.map(({ id }) => id));
-      const now = (this.parts.now ?? Date.now)();
-      const from = new Date(now - OLDER_GAMES_MS).toISOString();
-
-      while (next !== ALL_LOADED) {
-        signal.throwIfAborted();
-        const result = await loadGames({ ...account, ratings: {} }, next, {
-          minGames: 1,
-          signal,
-        });
-        signal.throwIfAborted();
-        const games = result.games.filter(({ endedAt }) => endedAt >= from);
-        await progress.saveOlderGames(games);
-        signal.throwIfAborted();
-        isNew ||= games.some(({ id }) => !ids.has(id));
-        games.forEach(({ id }) => ids.add(id));
-
-        const isEnough =
-          games.length < result.games.length || ids.size >= MOST_SAVED_GAMES;
-        next = (isEnough ? null : result.next) ?? (ALL_LOADED as GamesCursor);
-        await progress.saveNote(note, next);
-        if (result.status === "not-answering") break;
+      for (const account of accounts) {
+        if (stopped.has(account.site)) continue;
+        const result = await this.loadOlderOf(account, signal);
+        isNew ||= result.isNew;
+        if (!result.answered) stopped.add(account.site);
       }
     } catch (error) {
       if (!signal.aborted) throw error;
@@ -252,27 +255,114 @@ export class GameChecks {
     }
     // With few new games, some of the older ones are among those to check.
     if (isNew && !signal.aborted && this.state.phase === "done") {
-      this.start(account);
+      this.start(accounts);
     }
   }
 
-  /** False if the site stopped answering before there was enough to go on. */
-  private async collect(
-    account: ChessAccount,
-    found: FoundPlayer | undefined,
+  private async loadOlderOf(account: ChessAccount, signal: AbortSignal) {
+    const { progress, loadGames } = this.parts;
+    const note = getOlderNote(account);
+    let isNew = false;
+    let next = (await progress.getNote(note)) as GamesCursor | undefined;
+    if (!next || next === ALL_LOADED) return { isNew, answered: true };
+
+    const saved = await progress.listGames({ account });
+    const ids = new Set(saved.map(({ id }) => id));
+    const linked = (await progress.listChessAccounts()).length;
+    const mostGames = Math.floor(MOST_SAVED_GAMES / Math.max(1, linked));
+    const now = (this.parts.now ?? Date.now)();
+    const from = new Date(now - OLDER_GAMES_MS).toISOString();
+
+    while (next !== ALL_LOADED) {
+      signal.throwIfAborted();
+      const result = await loadGames({ ...account, ratings: {} }, next, {
+        minGames: 1,
+        signal,
+      });
+      signal.throwIfAborted();
+      const games = result.games.filter(({ endedAt }) => endedAt >= from);
+      await progress.saveOlderGames(games);
+      signal.throwIfAborted();
+      isNew ||= games.some(({ id }) => !ids.has(id));
+      games.forEach(({ id }) => ids.add(id));
+
+      const isEnough =
+        games.length < result.games.length || ids.size >= mostGames;
+      next = (isEnough ? null : result.next) ?? (ALL_LOADED as GamesCursor);
+      await progress.saveNote(note, next);
+      if (result.status === "not-answering") return { isNew, answered: false };
+    }
+    return { isNew, answered: true };
+  }
+
+  /**
+   * One account after the other, to go easy on the sites. False if there isn't
+   * enough to go on. An account whose site stops doesn't hold up the others.
+   */
+  private async collectAll(
+    accounts: ChessAccount[],
     refresh: boolean,
     signal: AbortSignal
   ): Promise<boolean> {
+    const counts = new Map<ChessAccount, number>();
+    const stopped = new Map<Site, number>();
+    const updates: Update[] = [];
+    let isReady = false;
+
+    for (const account of accounts) {
+      const result = await this.collect(account, {
+        refresh,
+        stoppedUntil: stopped.get(account.site),
+        onCount: (count) => {
+          counts.set(account, count);
+          const collected = [...counts.values()].reduce((a, b) => a + b, 0);
+          this.setState({ collected });
+        },
+        signal,
+      });
+      signal.throwIfAborted();
+      isReady ||= result.isReady;
+      if (result.retryAt !== undefined) {
+        stopped.set(account.site, result.retryAt);
+      }
+      if (result.update) updates.push(result.update);
+    }
+
+    if (updates.length) this.setState({ lastUpdate: mergeUpdates(updates) });
+    if (!isReady) {
+      const [[stoppedSite, retryAt]] = stopped;
+      this.setState({ phase: "not-answering", stoppedSite, retryAt });
+    }
+    return isReady;
+  }
+
+  private async collect(
+    account: ChessAccount,
+    {
+      refresh,
+      stoppedUntil,
+      onCount,
+      signal,
+    }: {
+      refresh: boolean;
+      /** Set when the site has just stopped answering for another account. */
+      stoppedUntil?: number;
+      onCount: (games: number) => void;
+      signal: AbortSignal;
+    }
+  ): Promise<Collected> {
     const { progress } = this.parts;
+    const { site } = account;
+    const key = toAccountKey(account);
     const now = this.parts.now ?? Date.now;
-    const setting = `collected:${account.site}:${account.username.toLowerCase()}`;
+    const setting = `collected:${key}`;
 
     const saved = await progress.listGames({ account });
     const collectedAt = await progress.getSetting<string>(setting);
     const olderNote = getOlderNote(account);
     const olderStart = await progress.getNote(olderNote);
     signal.throwIfAborted();
-    this.setState({ collected: saved.length });
+    onCount(saved.length);
     if (
       !refresh &&
       olderStart &&
@@ -280,21 +370,23 @@ export class GameChecks {
       saved.length > 0 &&
       now() - Date.parse(collectedAt) < FRESH_MS
     ) {
-      return true;
+      this.unfinished.delete(key);
+      return { isReady: true };
     }
 
     // An update of games that are already here happens quietly.
     const isFirst = !collectedAt || saved.length === 0;
     if (isFirst) this.setState({ phase: "collecting" });
 
-    const stopped = (retryAt: number) => {
-      this.setState({ lastUpdate: { newGames: 0, answered: false } });
+    const stopped = (retryAt: number): Collected => ({
       // An earlier download was complete, so there is enough to carry on.
-      if (!isFirst) return true;
-      this.setState({ phase: "not-answering", retryAt });
-      return false;
-    };
+      isReady: !isFirst,
+      retryAt,
+      update: { newGames: 0, answered: false, site },
+    });
+    if (stoppedUntil !== undefined) return stopped(stoppedUntil);
 
+    let found = this.unfinished.get(key);
     if (!found) {
       const result = await this.parts.findPlayer(
         account.site,
@@ -305,14 +397,15 @@ export class GameChecks {
       if (result.status === "not-answering") return stopped(result.retryAt);
       // The account was closed or has no games: go on with what is saved.
       if (result.status !== "found") {
-        this.setState({ lastUpdate: { newGames: 0, answered: true } });
-        return true;
+        return {
+          isReady: true,
+          update: { newGames: 0, answered: true, site },
+        };
       }
       found = result;
-      const { site, username } = result.player;
       await progress.saveChessAccount({
         site,
-        username,
+        username: result.player.username,
         profile: result.player,
       });
     }
@@ -324,7 +417,7 @@ export class GameChecks {
       since: isUpdate ? saved[0].endedAt : undefined,
       onProgress: (count) => {
         if (!signal.aborted && !isUpdate) {
-          this.setState({ collected: Math.max(saved.length, count) });
+          onCount(Math.max(saved.length, count));
         }
       },
       signal,
@@ -333,28 +426,21 @@ export class GameChecks {
     // The newest games come first. With only those saved, the next update would
     // start after them and never ask for the ones in between.
     if (isUpdate && result.status === "not-answering") {
-      this.unfinished = undefined;
+      this.unfinished.delete(key);
       return stopped(result.retryAt);
     }
     await progress.saveGames(result.games);
     const all = await progress.listGames({ account });
     signal.throwIfAborted();
-    this.setState({ collected: all.length });
+    onCount(all.length);
 
     if (result.status === "not-answering") {
-      this.unfinished = result.next
-        ? { player: found.player, start: result.next }
-        : undefined;
+      if (result.next) {
+        this.unfinished.set(key, { player: found.player, start: result.next });
+      } else this.unfinished.delete(key);
       return stopped(result.retryAt);
     }
-    this.unfinished = undefined;
-    this.setState({
-      lastUpdate: {
-        newGames: all.length - saved.length,
-        answered: true,
-        listedAt: result.listedAt,
-      },
-    });
+    this.unfinished.delete(key);
     // An update stops at the newest saved game, so what is older than that may
     // be missing: before this browser had the note, only 30 games were loaded.
     if (isFirst || !olderStart) {
@@ -362,7 +448,15 @@ export class GameChecks {
       await progress.saveNote(olderNote, start ?? ALL_LOADED);
     }
     await progress.saveSetting(setting, startedAt);
-    return true;
+    return {
+      isReady: true,
+      update: {
+        newGames: all.length - saved.length,
+        answered: true,
+        site,
+        listedAt: result.listedAt,
+      },
+    };
   }
 
   private async check(games: GameRecord[], signal: AbortSignal) {
@@ -432,8 +526,16 @@ export class GameChecks {
   }
 }
 
-const getOlderNote = ({ site, username }: ChessAccount) =>
-  `olderGames:${site}:${username.toLowerCase()}`;
+const getOlderNote = (account: ChessAccount) =>
+  `olderGames:${toAccountKey(account)}`;
 
-const isSame = (a: ChessAccount, b: ChessAccount | undefined) =>
-  a.site === b?.site && a.username.toLowerCase() === b.username.toLowerCase();
+/** The site to name is one that stopped, or else the one with the oldest list. */
+const mergeUpdates = (updates: Update[]): Update => {
+  const [worst] = [...updates].sort(
+    (a, b) =>
+      Number(a.answered) - Number(b.answered) ||
+      (a.listedAt ?? "9").localeCompare(b.listedAt ?? "9")
+  );
+  const newGames = updates.reduce((sum, update) => sum + update.newGames, 0);
+  return { ...worst, newGames };
+};

@@ -3,7 +3,7 @@ import { useEffect, useMemo } from "react";
 import { routes } from "@/config/routes";
 import { getHomeStats, type HabitKind } from "@/lib/stats";
 import { EmptyState } from "@/ui";
-import { gameChecks, useCurrentAccount } from "../game-checks";
+import { useCurrentAccount, useStartChecks } from "../game-checks";
 import { useSavedGames } from "../saved-games";
 import { isHabit } from "./describeHabit";
 import { HabitScreen } from "./HabitScreen";
@@ -23,16 +23,14 @@ export function HabitPage() {
 
 function OneHabit({ habit }: { habit: HabitKind }) {
   const { replace } = useRouter();
-  const { ready, account } = useCurrentAccount();
-  const saved = useSavedGames(account);
+  const { ready, account, shown } = useCurrentAccount();
+  const saved = useSavedGames(shown);
   const isNew = ready && !account;
 
   useEffect(() => {
     if (isNew) void replace(routes.login);
   }, [isNew, replace]);
-  useEffect(() => {
-    if (account) void gameChecks.start(account);
-  }, [account]);
+  useStartChecks();
 
   const finding = useMemo(() => {
     const stats = saved && getHomeStats(saved.games, saved.measures);

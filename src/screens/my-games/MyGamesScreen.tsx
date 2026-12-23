@@ -25,10 +25,13 @@ export interface MyGamesScreenProps {
   view: MyGamesView;
   filters: Filters;
   onChange: (filters: Filters) => void;
-  player: string;
-  /** "Ann on Chess.com" */
-  playerLabel: string;
-  playerItems: MenuEntry[];
+  /** Of every account, to recognise the player in a pasted game. */
+  usernames: string[];
+  /** The name for the avatar. */
+  avatar: string;
+  /** "Ann on Chess.com" or "All accounts". */
+  accountLabel: string;
+  accountItems: MenuEntry[];
   /** Games being checked on request. */
   checking: ReadonlySet<GameId>;
   onCheck: (id: GameId) => void;
@@ -45,9 +48,10 @@ export function MyGamesScreen({
   view,
   filters,
   onChange,
-  player,
-  playerLabel,
-  playerItems,
+  usernames,
+  avatar,
+  accountLabel,
+  accountItems,
   checking,
   onCheck,
 }: MyGamesScreenProps) {
@@ -65,7 +69,7 @@ export function MyGamesScreen({
     <div className="flex flex-col gap-16 desktop:gap-24">
       <header className="flex items-center gap-16">
         <span className="hidden desktop:block">
-          <Avatar name={player} size="lg" />
+          <Avatar name={avatar} size="lg" />
         </span>
         <div className="min-w-0 flex-1 px-4 desktop:px-0">
           <ScreenTitle first="Pick a game" second="to learn from" />
@@ -86,15 +90,17 @@ export function MyGamesScreen({
           />
           <Menu
             align="end"
-            items={playerItems}
-            trigger={<Button label={playerLabel} trailingIcon="chevron-down" />}
+            items={accountItems}
+            trigger={
+              <Button label={accountLabel} trailingIcon="chevron-down" />
+            }
           />
         </span>
       </header>
       <PasteGame
         open={isPasting}
         onClose={() => setPasting(false)}
-        player={player}
+        usernames={usernames}
       />
 
       <div className="flex flex-col gap-12">
