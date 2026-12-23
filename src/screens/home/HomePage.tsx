@@ -1,5 +1,5 @@
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { routes } from "@/config/routes";
 import {
   gameChecks,
@@ -20,7 +20,6 @@ export function HomePage() {
   const { ready, account, shown } = useCurrentAccount();
   const saved = useSavedGames(shown);
   const checks = useGameChecks();
-  const [wasReading, setWasReading] = useState(false);
   const isNew = ready && !account;
 
   useEffect(() => {
@@ -28,21 +27,26 @@ export function HomePage() {
   }, [isNew, replace]);
   useStartChecks();
 
-  if (!account || !saved) return <HomePlaceholder />;
-  const view = describeHome({
-    accounts: shown,
-    ...saved,
-    // Just after switching, the job may still be about the other account.
-    checks:
-      toAccountsKey(checks.accounts ?? []) === toAccountsKey(shown)
-        ? checks
-        : { phase: "idle", collected: 0, toCheck: 0, checked: 0 },
-    wasReading,
-    now: new Date(),
-  });
-  const isReading = view.kind === "reading";
-  if (isReading !== wasReading) setWasReading(isReading);
+  const view =
+    account && saved
+      ? describeHome({
+          accounts: shown,
+          ...saved,
+          // Just after switching, the job may still be about the other account.
+          checks:
+            toAccountsKey(checks.accounts ?? []) === toAccountsKey(shown)
+              ? checks
+              : { phase: "idle", collected: 0, toCheck: 0, checked: 0 },
+          now: new Date(),
+        })
+      : undefined;
+  // The loading page shows how far it is, and comes back here when it's done.
+  const isWaiting = view?.kind === "reading" && !checks.isEarly;
+  useEffect(() => {
+    if (isWaiting) void replace(routes.loading);
+  }, [isWaiting, replace]);
 
+  if (!view || isWaiting) return <HomePlaceholder />;
   return (
     <HomeScreen
       view={view}

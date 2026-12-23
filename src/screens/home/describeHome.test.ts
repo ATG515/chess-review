@@ -68,13 +68,11 @@ const describeWith = (
   {
     checked = count,
     checks = DONE,
-    wasReading = false,
     change = {},
     measured = {},
   }: {
     checked?: number;
     checks?: GameChecksState;
-    wasReading?: boolean;
     change?: Partial<GameRecord>;
     measured?: Partial<GameMeasures>;
   } = {}
@@ -87,7 +85,6 @@ const describeWith = (
       games.slice(0, checked).map(({ id }) => [id, measure(id, measured)])
     ),
     checks,
-    wasReading,
     now: NOW,
   });
 };
@@ -125,11 +122,28 @@ describe("describeHome", () => {
   });
 
   it("doesn't show the patterns before a big check is finished", () => {
-    const almost = { checked: 35, wasReading: true };
-    expect(describeWith(37, { ...almost, checks: checking(35, 37) }).kind).toBe(
+    const half = { checked: 41, checks: checking(41, 219) };
+    expect(describeWith(219, half).kind).toBe("reading");
+    // Also right after opening the app, before anything runs.
+    expect(
+      describeWith(219, { ...half, checks: { ...DONE, phase: "idle" } }).kind
+    ).toBe("reading");
+    expect(
+      describeWith(30, { checks: { ...DONE, phase: "collecting" } }).kind
+    ).toBe("reading");
+    expect(describeWith(219, { checked: 41 }).kind).toBe("patterns");
+  });
+
+  it("shows what there is to someone who looks around early", () => {
+    const early = { ...checking(41, 219), isEarly: true };
+    expect(describeWith(219, { checked: 41, checks: early })).toMatchObject({
+      kind: "patterns",
+      coverage:
+        "From 41 of your 219 rapid games. The rest are still being checked.",
+    });
+    expect(describeWith(219, { checked: 4, checks: early }).kind).toBe(
       "reading"
     );
-    expect(describeWith(37, almost).kind).toBe("patterns");
   });
 
   it("says which games the patterns are from", () => {
@@ -139,13 +153,8 @@ describe("describeHome", () => {
     };
     expect(cover(20)).toBe("From your 20 rapid games, since December 2026.");
     expect(cover(60, { checked: 40 })).toBe("From 40 of your 60 rapid games.");
-    expect(cover(20, { checks: { ...DONE, older: "loading" } })).toBe(
-      "From 20 rapid games so far. Getting your older games now."
-    );
-    expect(
-      cover(600, { checked: 40, checks: { ...DONE, older: "checking" } })
-    ).toBe(
-      "From 40 of your 500 newest rapid games so far. The rest are being checked while the app is open."
+    expect(cover(600, { checked: 40 })).toBe(
+      "From 40 of your 500 newest rapid games."
     );
     expect(cover(600)).toBe(
       "From your newest 500 rapid games, since December 2026."
@@ -219,7 +228,6 @@ describe("describeHome", () => {
       games: [createGame(1), createGame(2)],
       measures: new Map(),
       checks: DONE,
-      wasReading: false,
       now: NOW,
     });
     expect(view.ratings.map(({ label }) => label)).toEqual([
@@ -256,7 +264,6 @@ describe("describeHome", () => {
         })
       ),
       checks: DONE,
-      wasReading: false,
       now: NOW,
     });
 

@@ -76,7 +76,7 @@ function Games() {
     ...all,
     accounts: shown,
     filters: listFilters,
-    loadingOlder: checks.older === "loading",
+    loadingOlder: phase === "collecting",
     checking: phase === "checking" ? { checked, toCheck } : undefined,
     now: new Date(),
   });
