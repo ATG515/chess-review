@@ -1,6 +1,7 @@
 import { type KeyboardEvent, useState } from "react";
 import type { Side } from "@/core";
 import { cx } from "../lib/cx";
+import type { AttackedKing } from "./attackedKing";
 import { type BoardPiece, fromXY, type Square, toXY } from "./position";
 
 const ROWS = [0, 1, 2, 3, 4, 5, 6, 7];
@@ -22,6 +23,7 @@ export function BoardSquares({
   selected,
   targets,
   movable,
+  attacked,
   onPress,
 }: {
   label: string;
@@ -30,6 +32,7 @@ export function BoardSquares({
   selected?: Square;
   targets: readonly Square[];
   movable: Side;
+  attacked?: AttackedKing;
   onPress: (square: Square) => void;
 }) {
   const [current, setCurrent] = useState<Square>(
@@ -79,6 +82,7 @@ export function BoardSquares({
                 aria-label={[
                   square,
                   piece && `${piece.color} ${piece.type}`,
+                  square === attacked?.square && `in ${attacked.by}`,
                   canMoveHere && "can move here",
                 ]
                   .filter(Boolean)

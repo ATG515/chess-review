@@ -161,19 +161,6 @@ describe("taking turns", () => {
       promotion: "n",
     });
   });
-
-  it("marks the king in check", async () => {
-    const { session, move, reply } = setUp(["a7a6"]);
-    session.start(WHITE);
-    move("e2e4");
-    await reply();
-    expect(session.getState().checkSquare).toBeUndefined();
-    session.start({ ...WHITE, startFen: "k7/8/8/8/8/8/7P/K6R w - - 0 1" });
-    move("h1g1");
-    session.start({ ...WHITE, startFen: "k7/8/8/8/8/8/8/K5R1 w - - 0 1" });
-    move("g1g8");
-    expect(session.getState().checkSquare).toBe("a8");
-  });
 });
 
 describe("undo", () => {
@@ -240,7 +227,6 @@ describe("the end of a game", () => {
       outcome: { result: "loss", ending: "checkmate" },
       canUndo: false,
       saved: "yes",
-      checkSquare: "e1",
     });
     expect(test.saveGames).toHaveBeenCalledExactlyOnceWith([
       expect.objectContaining({

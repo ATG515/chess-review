@@ -27,12 +27,7 @@ import {
 import { AfterGame, ComputerStopped, GamePanel } from "./GamePanel";
 import { GameStatus } from "./GameStatus";
 import { findOpening, loadOpenings } from "../openingNames";
-import {
-  boardLabel,
-  checkedKing,
-  positionAt,
-  rememberPosition,
-} from "./positions";
+import { boardLabel, positionAt, rememberPosition } from "./positions";
 import { SetUp, type StartFrom } from "./SetUp";
 import { useGlide } from "./useGlide";
 import { useIsDesktop } from "./useIsDesktop";
@@ -288,7 +283,6 @@ export function PlayScreen() {
         orientation={bottom}
         label={boardLabel(shown, bottom)}
         lastMove={shown && { from: shown.from, to: shown.to }}
-        check={live && !settingUp ? state.checkSquare : checkedKing(fen, shown)}
         legalMoves={
           settingUp || over || !live
             ? undefined

@@ -5,6 +5,8 @@
  */
 
 type Knock = "move" | "capture";
+/** What the move does to the other king. */
+type Attack = "check" | "checkmate";
 
 interface Hit {
   /** Seconds after the start. */
@@ -35,12 +37,42 @@ const HITS: Record<Knock, Hit[]> = {
     { at: 0.045, loudness: 1, pitch: 0.92 },
   ],
 };
-const LENGTH = 0.22;
+
+/** A small chime over the knock. */
+interface Note {
+  at: number;
+  loudness: number;
+  /** In hertz. */
+  tone: number;
+  fade: number;
+}
+
+/** Softer than the knock's own start, so that it rings and doesn't hit. */
+const CHIME_RISE = 0.004;
+const CHIMES: Record<Attack, Note[]> = {
+  // Two quick notes up: look at your king.
+  check: [
+    { at: 0.03, loudness: 0.5, tone: 784, fade: 0.07 },
+    { at: 0.11, loudness: 0.6, tone: 1175, fade: 0.1 },
+  ],
+  // Three notes down to a low one that rings on: the game is over.
+  checkmate: [
+    { at: 0.04, loudness: 0.5, tone: 784, fade: 0.12 },
+    { at: 0.17, loudness: 0.5, tone: 587, fade: 0.14 },
+    { at: 0.32, loudness: 0.7, tone: 392, fade: 0.28 },
+    { at: 0.32, loudness: 0.35, tone: 196, fade: 0.32 },
+  ],
+};
+const LENGTH = { quiet: 0.22, check: 0.8, checkmate: 2 };
 const PEAK = 0.8;
 
 /** The sound as numbers from -1 to 1, `rate` of them a second. */
-export function knock(kind: Knock, rate: number): Float32Array<ArrayBuffer> {
-  const sound = new Float32Array(Math.ceil(LENGTH * rate));
+export function knock(
+  kind: Knock,
+  rate: number,
+  attack?: Attack
+): Float32Array<ArrayBuffer> {
+  const sound = new Float32Array(Math.ceil(LENGTH[attack ?? "quiet"] * rate));
   // The same scrape every time, so that the sound never varies by accident.
   let seed = 7;
   const noise = () => {
@@ -60,6 +92,18 @@ export function knock(kind: Knock, rate: number): Float32Array<ArrayBuffer> {
       sound[i] += loudness * value * Math.min(1, Math.max(0, t / RISE));
     }
   }
+  for (const { at, loudness, tone, fade } of attack ? CHIMES[attack] : []) {
+    for (let i = Math.ceil(at * rate); i < sound.length; i++) {
+      const t = i / rate - at;
+      const ring =
+        Math.sin(2 * Math.PI * tone * t) * Math.exp(-t / fade) +
+        // The bar of a chime also rings about four times higher, for a moment.
+        0.25 *
+          Math.sin(2 * Math.PI * tone * 3.9 * t) *
+          Math.exp((-t * 4) / fade);
+      sound[i] += loudness * ring * Math.min(1, t / CHIME_RISE);
+    }
+  }
   const loudest = sound.reduce((max, v) => Math.max(max, Math.abs(v)), 0);
   return sound.map((v) => (v / loudest) * PEAK);
 }
@@ -67,30 +111,31 @@ export function knock(kind: Knock, rate: number): Float32Array<ArrayBuffer> {
 const VOLUME = 0.5;
 let isOn = true;
 let context: AudioContext | undefined;
-const buffers = new Map<Knock, AudioBuffer>();
+const buffers = new Map<string, AudioBuffer>();
 
 export const setMoveSounds = (on: boolean) => {
   isOn = on;
 };
 
-export function playMoveSound(kind: Knock) {
+export function playMoveSound(kind: Knock, attack?: Attack) {
   // Browsers stay silent until the first press. Without this check, the sounds
   // from before it would all come at once.
   if (!isOn || navigator.userActivation?.hasBeenActive === false) return;
   try {
     context ??= new AudioContext({ latencyHint: "interactive" });
     if (context.state !== "running") void context.resume().catch(() => {});
-    let buffer = buffers.get(kind);
+    const name = `${kind} ${attack}`;
+    let buffer = buffers.get(name);
     if (!buffer) {
-      const samples = knock(kind, context.sampleRate);
+      const samples = knock(kind, context.sampleRate, attack);
       buffer = context.createBuffer(1, samples.length, context.sampleRate);
       buffer.copyToChannel(samples, 0);
-      buffers.set(kind, buffer);
+      buffers.set(name, buffer);
     }
     const source = context.createBufferSource();
     source.buffer = buffer;
-    // No two knocks on a real board are quite the same.
-    source.playbackRate.value = 0.97 + Math.random() * 0.06;
+    // No two knocks on a real board are quite the same. Notes stay in tune.
+    if (!attack) source.playbackRate.value = 0.97 + Math.random() * 0.06;
     const volume = context.createGain();
     volume.gain.value = VOLUME;
     source.connect(volume).connect(context.destination);

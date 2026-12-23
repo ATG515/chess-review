@@ -235,6 +235,15 @@
 @utility appear {
   animation: appear var(--motion-mark) var(--ease-standard) both;
 }
+/* A king in check. Checkmate fills the whole square. */
+@utility glow-check {
+  background-image: radial-gradient(
+    circle,
+    var(--c-board-highlight-checkmate) 0 30%,
+    var(--c-board-highlight-check) 55%,
+    transparent 72%
+  );
+}
 @utility hint-move {
   background-image: radial-gradient(
     circle,

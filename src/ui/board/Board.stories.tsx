@@ -123,6 +123,33 @@ const press = (element: Element) =>
     coords: middleOf(element),
   });
 
+export const Check: Story = {
+  args: {
+    fen: "rnbqk1nr/pppp1ppp/8/4p3/1b1PP3/8/PPP2PPP/RNBQKBNR w KQkq - 1 3",
+    label: "Your board",
+    lastMove: { from: "f8", to: "b4" },
+    legalMoves: new Map<Square, Square[]>([["c2", ["c3"]]]),
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("gridcell", { name: "e1, white king, in check" })
+    ).toBeInTheDocument();
+  },
+};
+
+export const Checkmate: Story = {
+  args: {
+    ...POSITIONS[33],
+    quality: "best",
+    label: "Board after 17. Rd8#, White at the bottom",
+  },
+  play: async ({ canvasElement }) => {
+    await expect(
+      canvasElement.querySelectorAll("[data-checkmate]")
+    ).toHaveLength(1);
+  },
+};
+
 /** Drag a piece, press two squares, or use the arrow keys and Enter. */
 export const Playable: Story = {
   args: { onMove: fn(), label: "Your board" },
