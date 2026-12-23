@@ -72,7 +72,8 @@ export function PrivacyScreen() {
           <p>
             We only use what Google gives us for logging in. We don’t use it for
             ads or to train AI, and we share it with nobody except Supabase,
-            which stores the accounts for us.
+            which stores the accounts for us, and Google, which holds our
+            backups.
           </p>
         </Section>
 
@@ -87,6 +88,11 @@ export function PrivacyScreen() {
             <li>
               <strong>Supabase</strong> runs our login and stores accounts, in
               Mumbai, India.
+            </li>
+            <li>
+              <strong>Google Drive</strong> holds our private backups. Every
+              night we copy all accounts and their saved progress there, in case
+              something goes wrong. We delete each copy after about 30 days.
             </li>
             <li>
               <strong>Vercel</strong> runs this website. Like any web host, it
@@ -117,8 +123,9 @@ export function PrivacyScreen() {
             Open <TextLink href={routes.settings}>Settings</TextLink> and choose
             Delete my data. While you are logged in, that deletes your account
             and everything in it, and clears this browser. It can’t be undone.
-            Otherwise it clears this browser only. Technical logs disappear on
-            their own after a short time.
+            Otherwise it clears this browser only. Our backups still hold your
+            data until they are deleted, about 30 days later. Technical logs
+            disappear on their own after a short time.
           </p>
           <p>
             We keep your account, with up to 1,000 of your newest games, until

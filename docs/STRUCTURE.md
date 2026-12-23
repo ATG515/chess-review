@@ -15,7 +15,7 @@ shared, and what each part is for.
 | `src/lib/games`                                                | Downloading games from Chess.com and Lichess and turning them, and pasted ones, into `GameRecord`s |
 | `src/lib/stats`                                                | The numbers on Home and My games                                                                   |
 | `src/lib/progress`                                             | `GameStore` in the browser and in the account, sign-in, saved progress, deletion                   |
-| `supabase`                                                     | Database changes, as numbered SQL files, and their tests                                           |
+| `supabase`                                                     | Database changes, as numbered SQL files, their tests and the nightly backup                        |
 | `src/lib/explain`                                              | Sentences about moves, and the AI's wording                                                        |
 | `src/lib/play`                                                 | Playing the computer: levels, the game in progress, resigning, resuming                            |
 | `src/lib/chess.ts`, `src/lib/math.ts`, `src/types`, `src/data` | Small parts from Chesskit that the engine uses                                                     |

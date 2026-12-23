@@ -9,7 +9,20 @@ const SUPABASE = `
   create role anon nologin;
   create role authenticated nologin;
   create schema auth;
-  create table auth.users (id uuid primary key, email text);
+  create table auth.users (
+    instance_id uuid, id uuid primary key, aud text, role text, email text,
+    email_confirmed_at timestamptz, created_at timestamptz default now(),
+    updated_at timestamptz, raw_app_meta_data jsonb, raw_user_meta_data jsonb,
+    confirmation_token text, recovery_token text, email_change text,
+    email_change_token_new text, email_change_token_current text,
+    reauthentication_token text
+  );
+  create table auth.identities (
+    provider text, provider_id text, identity_data jsonb,
+    user_id uuid references auth.users (id) on delete cascade,
+    created_at timestamptz, updated_at timestamptz,
+    unique (provider_id, provider)
+  );
   create function auth.uid() returns uuid language sql stable as $$
     select nullif(current_setting('request.player', true), '')::uuid
   $$;
@@ -46,6 +59,8 @@ export const createDatabase = async () => {
     /** With full rights, for checking what is really stored. */
     admin: async <T>(sql: string, params?: unknown[]) =>
       (await db.query<T>(sql, params)).rows,
+    /** Runs a file of several statements with full rights. */
+    run: (sql: string) => db.exec(sql),
     visitor: as("anon"),
     player: (id: string) => as("authenticated", id),
     addPlayer: async () => {

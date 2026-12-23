@@ -2,8 +2,8 @@
 
 Chess Review is based on [Chesskit](https://github.com/GuillaumeSD/Chesskit) by
 GuillaumeSD and its contributors, and has been modified since 22 December 2026.
-The full history of both is in this repository. The licence below applies to
-the whole project.
+The history of both is in this repository, without the sounds and piece sets
+that weren't free to share. The licence below applies to the whole project.
 
 Any file in this project that does not state otherwise and is not listed as an
 exception below is part of Chess Review.
