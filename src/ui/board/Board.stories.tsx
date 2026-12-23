@@ -33,6 +33,37 @@ export const Review: Story = {
   },
 };
 
+/** Taking on d7 with the rook, in the opera game. */
+export const Brilliant: Story = {
+  args: {
+    fen: "3rkb1r/p2Rqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2K4R b k - 0 13",
+    label: "Board after 13. Rxd7, White at the bottom",
+    lastMove: { from: "d1", to: "d7" },
+    quality: "brilliant",
+  },
+  play: async ({ canvasElement }) => {
+    const bursts = canvasElement.querySelectorAll('[data-burst="brilliant"]');
+    await expect(bursts).toHaveLength(2);
+  },
+};
+
+export const Great: Story = {
+  args: {
+    fen: "rn2kb1r/p3qppp/2p2n2/1N2p1B1/2B1P3/1Q6/PPP2PPP/R3K2R b KQkq - 0 10",
+    label: "Board after 10. Nxb5, White at the bottom",
+    lastMove: { from: "c3", to: "b5" },
+    quality: "great",
+  },
+};
+
+/** Other moves keep their plain mark. */
+export const NoBurst: Story = {
+  args: { lastMove: { from: "e1", to: "g3" }, quality: "mistake" },
+  play: async ({ canvasElement }) => {
+    await expect(canvasElement.querySelector("[data-burst]")).toBeNull();
+  },
+};
+
 /** The better move, and the two pieces it would have attacked at once. */
 export const MissedMove: Story = {
   args: {
