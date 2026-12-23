@@ -141,11 +141,7 @@ export function PrivacyScreen() {
             If you are under 13, or under the age your country sets for online
             accounts, ask a parent before logging in.
           </p>
-          <p>
-            If this policy changes, we update this page and its date. The app’s
-            code is public, so{" "}
-            <TextLink href={APP.sourceUrl}>anyone can check it</TextLink>.
-          </p>
+          <p>If this policy changes, we update this page and its date.</p>
         </Section>
       </main>
     </div>
