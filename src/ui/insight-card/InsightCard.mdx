@@ -6,7 +6,8 @@ import * as Stories from "./InsightCard.stories";
 # Insight card
 
 <Canvas of={Stories.Default} />
-<Canvas of={Stories.WithoutExample} />
+<Canvas of={Stories.OneCase} />
+<Canvas of={Stories.WithoutBetterMove} />
 
 ## Purpose
 
@@ -15,15 +16,16 @@ import * as Stories from "./InsightCard.stories";
 
 ## Anatomy
 
-- Big count, what it counts, the habit in one sentence, and one example with a small board and a button, and a button to all the others.
+- Big count, what it counts, the habit in one sentence, and one case at a time: a small board, both moves, “See the move”, and chevrons to the other cases. The chevron in the corner opens the full list.
 
 ## States
 
-- Default · Without an example
+- Default · First and last case · Only one case · Without a better move
 
 ## Behaviour
 
-- The count counts up once, when it is first seen. “See the move” opens the game at the move. The button below opens the list of every case.
+- The count counts up once, when it is first seen. “See the move” opens the game at the move.
+- The chevrons beside it go through the cases in place. The next board and its text fade in, and nothing around them moves.
 
 ## Content
 
@@ -34,6 +36,7 @@ import * as Stories from "./InsightCard.stories";
 ## Accessibility
 
 - The board is hidden from screen readers, because both moves are named beside it.
+- The new case is read out when it changes.
 
 ## Tokens
 
@@ -54,7 +57,11 @@ import * as Stories from "./InsightCard.stories";
   count={20}
   countLabel="of 54 chances missed"
   title="Your opponents slip, and you often let them off."
-  example={example}
+  example={cases[index]}
+  number={index + 1}
+  of={cases.length}
+  onPrevious={() => setIndex(index - 1)}
+  onNext={() => setIndex(index + 1)}
   all={{ label: "See all 20 missed chances", href }}
 />
 ```

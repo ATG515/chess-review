@@ -3,7 +3,6 @@ import {
   GameFlowCard,
   GamesSoFarCard,
   Headline,
-  InsightCard,
   LastGamesCard,
   RatingsCard,
   RatingsSummary,
@@ -13,6 +12,7 @@ import {
   StageList,
 } from "@/ui";
 import type { HomeView } from "./describeHome";
+import { Insight } from "./Insight";
 import { StoppedCard } from "./StoppedCard";
 
 export interface HomeScreenProps {
@@ -64,8 +64,8 @@ export function HomeScreen({ view, onRetry, notice }: HomeScreenProps) {
                     : "grid gap-16 desktop:grid-cols-3"
                 }
               >
-                {view.insights.map(({ id, ...insight }) => (
-                  <InsightCard key={id} {...insight} />
+                {view.insights.map((insight) => (
+                  <Insight key={insight.id} insight={insight} />
                 ))}
               </div>
             </section>

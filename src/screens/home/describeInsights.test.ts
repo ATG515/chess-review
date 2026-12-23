@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { GameRecord } from "@/core";
 import type { Finding, MoveInGame } from "@/lib/stats";
-import { describeFinding } from "./describeInsights";
+import { describeExample, describeFinding } from "./describeInsights";
 
 const game = {
   id: "chesscom:7",
@@ -20,42 +20,23 @@ const example = {
 } as MoveInGame;
 
 describe("describeFinding", () => {
-  it("shows the better move and links to the one played", () => {
-    expect(
-      describeFinding({
-        kind: "missed-chances",
-        count: 20,
-        of: 54,
-        moves: [],
-        example,
-      })
-    ).toMatchObject({
+  it("starts with the example, then goes through the others", () => {
+    const costlier = { ...example, ply: 4 };
+    const view = describeFinding({
+      kind: "missed-chances",
+      count: 2,
+      of: 54,
+      moves: [costlier, { ...example }],
+      example,
+    });
+    expect(view).toMatchObject({
       countLabel: "of 54 chances missed",
-      example: {
-        side: "black",
-        played: "h5",
-        better: { move: "e5", from: "e7", to: "e5" },
-        source: "Against Anna, move 1",
-        href: "/games/chesscom%3A7?move=2",
-      },
       all: {
-        label: "See all 20 missed chances",
+        label: "See all 2 missed chances",
         href: "/home/habits/missed-chances",
       },
     });
-  });
-
-  it("leaves out an example without a usable better move", () => {
-    const broken = { ...example, bestMove: "a1a8" };
-    expect(
-      describeFinding({
-        kind: "while-ahead",
-        count: 6,
-        of: 10,
-        moves: [],
-        example: broken,
-      }).example
-    ).toBeUndefined();
+    expect(view.moves.map(({ ply }) => ply)).toEqual([2, 4]);
   });
 
   it.each([
@@ -73,5 +54,23 @@ describe("describeFinding", () => {
       moves: [],
     };
     expect(describeFinding(finding).title).toBe(title);
+  });
+});
+
+describe("describeExample", () => {
+  it("shows the better move and links to the one played", () => {
+    expect(describeExample(example)).toMatchObject({
+      side: "black",
+      played: "h5",
+      better: { move: "e5", from: "e7", to: "e5" },
+      opponent: "Anna",
+      moveNumber: 1,
+      href: "/games/chesscom%3A7?move=2",
+    });
+  });
+
+  it("leaves out a better move that doesn't fit the board", () => {
+    const broken = { ...example, bestMove: "a1a8" };
+    expect(describeExample(broken).better).toBeUndefined();
   });
 });
