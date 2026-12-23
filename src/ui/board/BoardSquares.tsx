@@ -1,5 +1,6 @@
 import { type KeyboardEvent, useState } from "react";
 import type { Side } from "@/core";
+import { cx } from "../lib/cx";
 import { type BoardPiece, fromXY, type Square, toXY } from "./position";
 
 const ROWS = [0, 1, 2, 3, 4, 5, 6, 7];
@@ -20,6 +21,7 @@ export function BoardSquares({
   pieces,
   selected,
   targets,
+  movable,
   onPress,
 }: {
   label: string;
@@ -27,6 +29,7 @@ export function BoardSquares({
   pieces: BoardPiece[];
   selected?: Square;
   targets: readonly Square[];
+  movable: Side;
   onPress: (square: Square) => void;
 }) {
   const [current, setCurrent] = useState<Square>(
@@ -80,9 +83,15 @@ export function BoardSquares({
                 ]
                   .filter(Boolean)
                   .join(", ")}
-                onClick={() => onPress(square)}
+                // The board handles the pointer. This is a screen reader's press.
+                onClick={({ detail }) => detail === 0 && onPress(square)}
                 onFocus={() => setCurrent(square)}
-                className="focus-ring-inset"
+                className={cx(
+                  "focus-ring-inset",
+                  canMoveHere
+                    ? "cursor-pointer"
+                    : piece?.color === movable && "cursor-grab"
+                )}
               />
             );
           })}

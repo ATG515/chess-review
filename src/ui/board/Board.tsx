@@ -1,7 +1,6 @@
 import {
   memo,
   type PointerEvent as ReactPointerEvent,
-  useCallback,
   useEffect,
   useRef,
   useState,
@@ -21,6 +20,8 @@ import {
   toXY,
 } from "./position";
 import { PromotionPicker } from "./PromotionPicker";
+import { type MarkColor, useMarks } from "./useMarks";
+import { useDrag } from "./useDrag";
 
 export type { Square } from "./position";
 
@@ -54,12 +55,23 @@ export interface BoardProps {
   /** Where each piece may go. Leave it out for a board that is only for looking at. */
   legalMoves?: ReadonlyMap<Square, readonly Square[]>;
   onMove?: (move: BoardMove) => void;
+  /**
+   * Whose pieces can be picked up. It is the side to move, unless a player
+   * lines up a move during the opponent's turn.
+   */
+  movable?: Side;
+  /** A move that is lined up. Its piece already stands on the new square. */
+  premove?: { from: Square; to: Square };
+  /** A press beside the pieces, which calls it off. */
+  onCancelPremove?: () => void;
   /** While the player picks what a pawn becomes. */
   onPromoting?: (open: boolean) => void;
 }
 
 interface Pieces {
   fen: string;
+  /** The player could only line up a move, not make one. */
+  ahead: boolean;
   pieces: BoardPiece[];
   taken: BoardPiece[];
 }
@@ -71,6 +83,20 @@ const place = (square: Square, orientation: Side) => {
   const [x, y] = toXY(square, orientation);
   return `translate(${x * 100}%, ${y * 100}%)`;
 };
+
+const sideToMove = (fen: string): Side =>
+  fen.split(" ")[1] === "b" ? "black" : "white";
+
+const MARK: Record<MarkColor, string> = {
+  amber: "bg-board-mark-amber",
+  green: "bg-board-mark-green",
+  coral: "bg-board-mark-coral",
+  blue: "bg-board-mark-blue",
+};
+
+/** Dropping the king on its own rook castles too. */
+const castleTo = (from: Square, to: Square) =>
+  `${to[0] > from[0] ? "g" : "c"}${from[1]}` as Square;
 
 /**
  * Pieces are moved by the browser's own transitions, not by a script on each
@@ -89,20 +115,29 @@ export function Board({
   showCoordinates = true,
   legalMoves,
   onMove,
+  movable = sideToMove(fen),
+  premove,
+  onCancelPremove,
   onPromoting,
 }: BoardProps) {
   const root = useRef<HTMLDivElement>(null);
+  const dropSquare = useRef<HTMLSpanElement>(null);
+  const ahead = movable !== sideToMove(fen);
   const [state, setState] = useState<Pieces>(() => ({
     fen,
+    ahead,
     ...nextPieces([], fen, newId),
   }));
   const [selected, setSelected] = useState<Square>();
   const [promoting, setPromoting] = useState<{ from: Square; to: Square }>();
 
   if (state.fen !== fen) {
-    setState({ fen, ...nextPieces(state.pieces, fen, newId) });
-    setSelected(undefined);
+    const next = nextPieces(state.pieces, fen, newId);
+    setState({ fen, ahead, ...next });
     setPromoting(undefined);
+    // A piece picked up during the opponent's turn stays in the hand.
+    const held = next.pieces.find(({ square }) => square === selected);
+    if (!state.ahead || held?.color !== movable) setSelected(undefined);
   }
 
   const heard = useRef(fen);
@@ -127,44 +162,94 @@ export function Board({
   const targets = selected ? (legalMoves?.get(selected) ?? []) : [];
   const interactive = Boolean(legalMoves);
 
+  const pieceOn = (square: Square) =>
+    state.pieces.find((piece) => piece.square === square);
+  const canPickUp = (square: Square) =>
+    interactive && pieceOn(square)?.color === movable;
+
   const tryMove = (from: Square, to: Square): boolean => {
     if (!legalMoves?.get(from)?.includes(to)) return false;
-    const piece = state.pieces.find((p) => p.square === from);
     setSelected(undefined);
-    if (piece?.type === "pawn" && /[18]$/.test(to)) {
-      setPromoting({ from, to });
-    } else {
+    if (pieceOn(from)?.type !== "pawn" || !/[18]$/.test(to)) {
       onMove?.({ from, to });
+    } else if (ahead) {
+      onMove?.({ from, to, promotion: "queen" });
+    } else {
+      setPromoting({ from, to });
     }
     return true;
   };
 
-  /** A press on a square, by finger, mouse, keyboard or screen reader. */
+  /** A press on a square by keyboard or screen reader. */
   const press = (square: Square) => {
     if (selected && tryMove(selected, square)) return;
-    setSelected(
-      square !== selected && legalMoves?.get(square)?.length
-        ? square
-        : undefined
+    setSelected(square !== selected && canPickUp(square) ? square : undefined);
+  };
+
+  const squareAt = (x: number, y: number) => {
+    const box = root.current?.getBoundingClientRect();
+    if (!box) return undefined;
+    const size = box.width / 8;
+    return fromXY(
+      Math.floor((x - box.left) / size),
+      Math.floor((y - box.top) / size),
+      orientation
     );
   };
 
-  const drag = useDrag({
+  const wasSelected = useRef(false);
+  const startDrag = useDrag({
     root,
+    dropSquare,
     orientation,
-    canDrag: (square) => Boolean(legalMoves?.get(square)?.length),
-    onPickUp: setSelected,
+    squareAt,
     onDrop: (from, to) => {
-      if (!tryMove(from, to)) setSelected(undefined);
+      if (tryMove(from, to)) return;
+      if (pieceOn(from)?.type === "king" && pieceOn(to)?.color === movable) {
+        tryMove(from, castleTo(from, to));
+      }
+    },
+    onClick: (square) => {
+      if (selected && selected !== square && tryMove(selected, square)) return;
+      if (wasSelected.current || !canPickUp(square)) setSelected(undefined);
     },
   });
+  const {
+    marks,
+    start: startMark,
+    clear: clearMarks,
+  } = useMarks(fen, squareAt);
+
+  const onPointerDown = (event: ReactPointerEvent) => {
+    if (!event.isPrimary) return;
+    if (event.button === 2 || (event.button === 0 && event.ctrlKey)) {
+      setSelected(undefined);
+      onCancelPremove?.();
+      startMark(event);
+      return;
+    }
+    if (event.button !== 0) return;
+    clearMarks();
+    if (!interactive) return;
+    const square = squareAt(event.clientX, event.clientY);
+    if (!square) return;
+
+    const isTarget = targets.includes(square);
+    const pickUp = !isTarget && canPickUp(square);
+    wasSelected.current = selected === square;
+    // Selected on the way down, like picking up a real piece.
+    if (pickUp) setSelected(square);
+    if (!isTarget) onCancelPremove?.();
+    startDrag(event, square, pickUp);
+  };
 
   return (
     <div
       ref={root}
       role={interactive ? undefined : "img"}
       aria-label={interactive ? undefined : label}
-      onPointerDown={interactive ? drag.onPointerDown : undefined}
+      onPointerDown={onPointerDown}
+      onContextMenu={(event) => event.preventDefault()}
       className={cx(
         "board-squares relative aspect-square w-full rounded-sm select-none",
         interactive && "touch-none"
@@ -194,6 +279,25 @@ export function Board({
           className="rounded-round bg-board-highlight-check"
         />
       )}
+      {premove &&
+        [premove.from, premove.to].map((square) => (
+          <Highlight
+            key={`premove-${square}`}
+            square={square}
+            orientation={orientation}
+            className="bg-board-highlight-premove"
+          />
+        ))}
+      {marks
+        .filter(({ from, to }) => from === to)
+        .map(({ to, color }) => (
+          <Highlight
+            key={`mark-${to}`}
+            square={to}
+            orientation={orientation}
+            className={MARK[color]}
+          />
+        ))}
       {selected && (
         <Highlight
           key={`selected-${selected}`}
@@ -221,15 +325,21 @@ export function Board({
           taken
         />
       ))}
-      {state.pieces.map((piece) => (
-        <PieceOnBoard
-          key={piece.id}
-          square={piece.square}
-          color={piece.color}
-          type={piece.type}
-          transform={place(piece.square, orientation)}
-        />
-      ))}
+      {state.pieces
+        .filter(({ square }) => square !== premove?.to)
+        .map((piece) => (
+          <PieceOnBoard
+            key={piece.id}
+            square={piece.square}
+            color={piece.color}
+            type={piece.type}
+            // A piece with a move lined up waits where it is going.
+            transform={place(
+              premove?.from === piece.square ? premove.to : piece.square,
+              orientation
+            )}
+          />
+        ))}
 
       {targets.map((square) => (
         <span
@@ -237,14 +347,23 @@ export function Board({
           aria-hidden
           className={cx(
             "pointer-events-none absolute top-0 left-0 size-1/8",
-            state.pieces.some((piece) => piece.square === square)
-              ? "hint-capture"
-              : "hint-move"
+            pieceOn(square) ? "hint-capture" : "hint-move"
           )}
           style={{ transform: place(square, orientation) }}
         />
       ))}
+      <span
+        ref={dropSquare}
+        aria-hidden
+        className="pointer-events-none absolute top-0 left-0 size-1/8 ring-drop opacity-0"
+      />
       <BoardArrows arrows={arrows} orientation={orientation} />
+      <BoardArrows
+        arrows={marks
+          .filter(({ from, to }) => from !== to)
+          .map(({ from, to, color }) => ({ from, to, kind: color }))}
+        orientation={orientation}
+      />
       {quality && lastMove && (
         <span
           key={`${fen}-${quality}`}
@@ -266,6 +385,7 @@ export function Board({
           pieces={state.pieces}
           selected={selected}
           targets={targets}
+          movable={movable}
           onPress={press}
         />
       )}
@@ -366,89 +486,3 @@ const Coordinates = memo(function Coordinates({
     );
   });
 });
-
-/**
- * Dragging moves the piece's element directly, without drawing the board again
- * for each pixel. Letting go puts its own place back, and the transition takes
- * it there from wherever the finger left it.
- */
-function useDrag({
-  root,
-  orientation,
-  canDrag,
-  onPickUp,
-  onDrop,
-}: {
-  root: React.RefObject<HTMLDivElement | null>;
-  orientation: Side;
-  canDrag: (square: Square) => boolean;
-  onPickUp: (square: Square) => void;
-  onDrop: (from: Square, to: Square) => void;
-}) {
-  const latest = useRef({ canDrag, onPickUp, onDrop });
-  const stop = useRef<() => void>(undefined);
-  useEffect(() => {
-    latest.current = { canDrag, onPickUp, onDrop };
-  });
-  useEffect(() => () => stop.current?.(), []);
-
-  const onPointerDown = useCallback(
-    (event: ReactPointerEvent) => {
-      const board = root.current;
-      if (!board || event.button !== 0 || !event.isPrimary) return;
-      const box = board.getBoundingClientRect();
-      const size = box.width / 8;
-      const squareAt = (x: number, y: number) =>
-        fromXY(
-          Math.floor((x - box.left) / size),
-          Math.floor((y - box.top) / size),
-          orientation
-        );
-      const from = squareAt(event.clientX, event.clientY);
-      if (!from) return;
-      const piece = board.querySelector<HTMLElement>(`[data-piece="${from}"]`);
-      const draggable = piece && latest.current.canDrag(from);
-      const start = { x: event.clientX, y: event.clientY };
-      const resting = piece?.style.transform ?? "";
-      let dragging = false;
-
-      const move = (e: PointerEvent) => {
-        if (e.pointerId !== event.pointerId || !draggable) return;
-        if (!dragging) {
-          if (Math.hypot(e.clientX - start.x, e.clientY - start.y) < 4) return;
-          dragging = true;
-          piece.dataset.dragging = "";
-          latest.current.onPickUp(from);
-        }
-        piece.style.transform = `translate(${e.clientX - box.left - size / 2}px, ${
-          e.clientY - box.top - size / 2
-        }px) scale(1.1)`;
-      };
-      const finish = () => {
-        window.removeEventListener("pointermove", move);
-        window.removeEventListener("pointerup", up);
-        window.removeEventListener("pointercancel", cancel);
-        if (piece && dragging) {
-          delete piece.dataset.dragging;
-          piece.style.transform = resting;
-        }
-        stop.current = undefined;
-      };
-      const up = (e: PointerEvent) => {
-        if (e.pointerId !== event.pointerId) return;
-        const to = squareAt(e.clientX, e.clientY);
-        const wasDragging = dragging;
-        finish();
-        if (wasDragging && to && to !== from) latest.current.onDrop(from, to);
-      };
-      const cancel = () => finish();
-      window.addEventListener("pointermove", move);
-      window.addEventListener("pointerup", up);
-      window.addEventListener("pointercancel", cancel);
-      stop.current = finish;
-    },
-    [orientation, root]
-  );
-
-  return { onPointerDown };
-}

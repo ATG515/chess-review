@@ -250,6 +250,10 @@
   box-shadow: inset 0 0 0 4px var(--c-bg-signal);
   border-radius: var(--radius-sm);
 }
+/* The square under a piece that is being dragged. */
+@utility ring-drop {
+  box-shadow: inset 0 0 0 4px var(--c-board-frame);
+}
 @utility badge-symbol {
   font-family: var(--font-sans);
   font-size: 9px;

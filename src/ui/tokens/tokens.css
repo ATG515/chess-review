@@ -169,6 +169,10 @@
   --c-board-arrow-best: #c6f432e6;
   --c-board-arrow-alt: #3b6cf6cc;
   --c-board-arrow-threat: #ff6b5bd9;
+  --c-board-mark-amber: #f0962ecc;
+  --c-board-mark-green: #3dbb5acc;
+  --c-board-mark-coral: #ff6b5bcc;
+  --c-board-mark-blue: #3b6cf6cc;
   --c-board-frame: #ffffff;
 }
 
@@ -186,6 +190,10 @@
   --c-board-arrow-best: #c6f432e6;
   --c-board-arrow-alt: #3b6cf6cc;
   --c-board-arrow-threat: #ff6b5bd9;
+  --c-board-mark-amber: #f0962ecc;
+  --c-board-mark-green: #3dbb5acc;
+  --c-board-mark-coral: #ff6b5bcc;
+  --c-board-mark-blue: #3b6cf6cc;
   --c-board-frame: #ffffff;
 }
 
@@ -203,6 +211,10 @@
   --c-board-arrow-best: #c6f432e6;
   --c-board-arrow-alt: #3b6cf6cc;
   --c-board-arrow-threat: #ff6b5bd9;
+  --c-board-mark-amber: #f0962ecc;
+  --c-board-mark-green: #3dbb5acc;
+  --c-board-mark-coral: #ff6b5bcc;
+  --c-board-mark-blue: #3b6cf6cc;
   --c-board-frame: #ffffff;
 }
 
@@ -220,6 +232,10 @@
   --c-board-arrow-best: #c6f432e6;
   --c-board-arrow-alt: #3b6cf6cc;
   --c-board-arrow-threat: #ff6b5bd9;
+  --c-board-mark-amber: #f0962ecc;
+  --c-board-mark-green: #3dbb5acc;
+  --c-board-mark-coral: #ff6b5bcc;
+  --c-board-mark-blue: #3b6cf6cc;
   --c-board-frame: #1f201d;
 }
 
@@ -348,6 +364,10 @@
   --color-board-arrow-best: var(--c-board-arrow-best);
   --color-board-arrow-alt: var(--c-board-arrow-alt);
   --color-board-arrow-threat: var(--c-board-arrow-threat);
+  --color-board-mark-amber: var(--c-board-mark-amber);
+  --color-board-mark-green: var(--c-board-mark-green);
+  --color-board-mark-coral: var(--c-board-mark-coral);
+  --color-board-mark-blue: var(--c-board-mark-blue);
   --color-board-frame: var(--c-board-frame);
   --spacing-1: 0.0625rem;
   --spacing-28: 1.75rem;

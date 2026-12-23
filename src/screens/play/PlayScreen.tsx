@@ -8,6 +8,7 @@ import {
   type PromotionPiece,
   readStartPosition,
 } from "@/lib/play";
+import { getPremoves } from "@/lib/play/premoves";
 import { usePlaySession } from "@/lib/play/react";
 import { progress } from "@/lib/progress";
 import { useFrame } from "@/screens/frame";
@@ -44,6 +45,8 @@ const PROMOTION: Record<NonNullable<BoardMove["promotion"]>, PromotionPiece> = {
   bishop: "b",
   knight: "n",
 };
+
+const PREMOVE_PAUSE = 220;
 
 /** Setting up, the game and its result. The board stays, the rest changes. */
 export function PlayScreen() {
@@ -93,6 +96,38 @@ export function PlayScreen() {
       ...now,
       ply: Math.max(0, Math.min(now.count, to)),
     }));
+  // A move lined up while the computer thinks. It counts for one turn only.
+  const [planned, setPlanned] = useState<{
+    game: string | undefined;
+    count: number;
+    move: BoardMove;
+  }>();
+  const premove =
+    planned &&
+    planned.game === state.gameId &&
+    (planned.count === moves.length || planned.count + 1 === moves.length)
+      ? planned.move
+      : undefined;
+  const premoves = useMemo(
+    () =>
+      phase === "computerTurn" && state.fen && state.userSide
+        ? getPremoves(state.fen, state.userSide === "white" ? "w" : "b")
+        : undefined,
+    [phase, state.fen, state.userSide]
+  );
+  const play = ({ from, to, promotion }: BoardMove) =>
+    session.move(from, to, promotion && PROMOTION[promotion]);
+  useEffect(() => {
+    if (phase !== "playerTurn" || !premove) return;
+    // Long enough to see what the computer played.
+    const timer = setTimeout(() => {
+      const { from, to, promotion } = premove;
+      session.move(from, to, promotion && PROMOTION[promotion]);
+      setPlanned(undefined);
+    }, PREMOVE_PAUSE);
+    return () => clearTimeout(timer);
+  }, [phase, premove, session]);
+
   const flip = () => setView((now) => ({ ...now, flipped: !now.flipped }));
 
   useEffect(() => {
@@ -254,10 +289,18 @@ export function PlayScreen() {
         label={boardLabel(shown, bottom)}
         lastMove={shown && { from: shown.from, to: shown.to }}
         check={live && !settingUp ? state.checkSquare : checkedKing(fen, shown)}
-        legalMoves={settingUp || over || !live ? undefined : state.legalMoves}
-        onMove={({ from, to, promotion }) =>
-          session.move(from, to, promotion && PROMOTION[promotion])
+        legalMoves={
+          settingUp || over || !live
+            ? undefined
+            : (premoves ?? state.legalMoves)
         }
+        movable={premoves && live ? userSide : undefined}
+        premove={live ? premove : undefined}
+        onMove={(move) => {
+          if (phase === "playerTurn") play(move);
+          else setPlanned({ game: state.gameId, count: moves.length, move });
+        }}
+        onCancelPremove={() => setPlanned(undefined)}
         onPromoting={(promoting) => setView((now) => ({ ...now, promoting }))}
       />
       {rows[bottom]}

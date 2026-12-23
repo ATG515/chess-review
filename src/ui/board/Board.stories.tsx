@@ -107,6 +107,22 @@ const legalMovesOf = (chess: Chess) => {
   return moves;
 };
 
+const middleOf = (element: Element) => {
+  const box = element.getBoundingClientRect();
+  return {
+    clientX: box.left + box.width / 2,
+    clientY: box.top + box.height / 2,
+  };
+};
+
+/** The board looks at where a press lands, so it needs the real place. */
+const press = (element: Element) =>
+  userEvent.pointer({
+    keys: "[MouseLeft]",
+    target: element,
+    coords: middleOf(element),
+  });
+
 /** Drag a piece, press two squares, or use the arrow keys and Enter. */
 export const Playable: Story = {
   args: { onMove: fn(), label: "Your board" },
@@ -131,12 +147,8 @@ export const Playable: Story = {
   },
   play: async ({ args, canvas }) => {
     // By pressing two squares.
-    await userEvent.click(
-      canvas.getByRole("gridcell", { name: "e2, white pawn" })
-    );
-    await userEvent.click(
-      canvas.getByRole("gridcell", { name: "e4, can move here" })
-    );
+    await press(canvas.getByRole("gridcell", { name: "e2, white pawn" }));
+    await press(canvas.getByRole("gridcell", { name: "e4, can move here" }));
     await expect(args.onMove).toHaveBeenLastCalledWith({
       from: "e2",
       to: "e4",
@@ -153,22 +165,106 @@ export const Playable: Story = {
     // By dragging.
     const from = canvas.getByRole("gridcell", { name: "g1, white knight" });
     const to = canvas.getByRole("gridcell", { name: "f3" });
-    const middle = (element: HTMLElement) => {
-      const box = element.getBoundingClientRect();
-      return {
-        clientX: box.left + box.width / 2,
-        clientY: box.top + box.height / 2,
-      };
-    };
     await userEvent.pointer([
-      { keys: "[MouseLeft>]", target: from, coords: middle(from) },
-      { target: to, coords: middle(to) },
-      { keys: "[/MouseLeft]", target: to, coords: middle(to) },
+      { keys: "[MouseLeft>]", target: from, coords: middleOf(from) },
+      { target: to, coords: middleOf(to) },
+      { keys: "[/MouseLeft]", target: to, coords: middleOf(to) },
     ]);
     await expect(args.onMove).toHaveBeenLastCalledWith({
       from: "g1",
       to: "f3",
     });
+  },
+};
+
+/** Press a piece to see its moves. The right mouse button draws. */
+export const ArrowsAndMarks: Story = {
+  args: {
+    label: "Your board",
+    legalMoves: legalMovesOf(
+      new Chess("r5k1/ppp2pp1/3p1q1p/P2P4/6b1/3B1NQ1/P1P3PP/R5K1 b - - 1 19")
+    ),
+    onMove: fn(),
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const cell = (square: string) =>
+      canvasElement.querySelector(`[data-square="${square}"]`)!;
+    const draw = (from: string, to: string) =>
+      userEvent.pointer([
+        {
+          keys: "[MouseRight>]",
+          target: cell(from),
+          coords: middleOf(cell(from)),
+        },
+        { target: cell(to), coords: middleOf(cell(to)) },
+        { keys: "[/MouseRight]", target: cell(to), coords: middleOf(cell(to)) },
+      ]);
+    const arrows = () => canvasElement.querySelectorAll("polygon").length;
+
+    // A piece stays selected after the press, and a second press puts it down.
+    const queen = canvas.getByRole("gridcell", { name: "f6, black queen" });
+    await press(queen);
+    await expect(queen).toHaveAttribute("aria-selected", "true");
+    const rook = canvas.getByRole("gridcell", { name: "a8, black rook" });
+    await press(rook);
+    await expect(rook).toHaveAttribute("aria-selected", "true");
+    await press(rook);
+    await expect(rook).toHaveAttribute("aria-selected", "false");
+
+    await draw("f3", "g5");
+    await draw("f6", "a1");
+    await expect(arrows()).toBe(2);
+    await draw("f6", "a1");
+    await expect(arrows()).toBe(1);
+    await press(canvas.getByRole("gridcell", { name: "e5" }));
+    await expect(arrows()).toBe(0);
+
+    await draw("f3", "g5");
+    await draw("f6", "a1");
+    await draw("a1", "a1");
+  },
+};
+
+/** While the opponent thinks, a move can wait its turn. */
+export const LineUpAMove: Story = {
+  args: {
+    label: "Your board",
+    movable: "white",
+    legalMoves: new Map<Square, Square[]>([["g3", ["g4", "g5"]]]),
+    onMove: fn(),
+    onCancelPremove: fn(),
+  },
+  render: function Example({ onMove, onCancelPremove, ...args }) {
+    const [premove, setPremove] = useState<BoardMove>();
+    return (
+      <Board
+        {...args}
+        premove={premove}
+        onMove={(move) => {
+          onMove?.(move);
+          setPremove(move);
+        }}
+        onCancelPremove={() => {
+          onCancelPremove?.();
+          setPremove(undefined);
+        }}
+      />
+    );
+  },
+  play: async ({ args, canvas }) => {
+    const queen = () =>
+      canvas.getByRole("gridcell", { name: "g3, white queen" });
+    await press(queen());
+    await press(
+      canvas.getByRole("gridcell", { name: "g4, black bishop, can move here" })
+    );
+    await expect(args.onMove).toHaveBeenCalledWith({ from: "g3", to: "g4" });
+    await press(canvas.getByRole("gridcell", { name: "e5" }));
+    await expect(args.onCancelPremove).toHaveBeenCalled();
+    await press(queen());
+    await press(
+      canvas.getByRole("gridcell", { name: "g4, black bishop, can move here" })
+    );
   },
 };
 
@@ -180,12 +276,8 @@ export const Promotion: Story = {
     onMove: fn(),
   },
   play: async ({ args, canvas }) => {
-    await userEvent.click(
-      canvas.getByRole("gridcell", { name: "a7, white pawn" })
-    );
-    await userEvent.click(
-      canvas.getByRole("gridcell", { name: "a8, can move here" })
-    );
+    await press(canvas.getByRole("gridcell", { name: "a7, white pawn" }));
+    await press(canvas.getByRole("gridcell", { name: "a8, can move here" }));
     await userEvent.click(canvas.getByRole("button", { name: "Knight" }));
     await expect(args.onMove).toHaveBeenCalledWith({
       from: "a7",
