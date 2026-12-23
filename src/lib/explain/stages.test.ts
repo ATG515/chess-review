@@ -27,10 +27,10 @@ describe("a stage of the game", () => {
   });
 
   it("names a costly move only from that stage", () => {
-    const { worstPly, text } = reviewStage(game, 21, plies);
-    expect(worstPly).toBeGreaterThan(20);
-    expect(text).toContain("Your costliest move was ");
-    expect(game.analysis.moves[worstPly! - 1].side).toBe(game.userSide);
+    const { text } = reviewStage(game, 21, plies);
+    const [, number, dots] = /costliest move was (\d+)(\.|…) /.exec(text)!;
+    expect(Number(number)).toBeGreaterThan(10);
+    expect(dots).toBe(game.userSide === "white" ? "." : "…");
   });
 
   it("says where the game left known moves", () => {

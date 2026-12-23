@@ -1,4 +1,3 @@
-import { Icon } from "../icon/Icon";
 import { Tag, type TagProps } from "../tag/Tag";
 
 export interface GameStage {
@@ -13,8 +12,6 @@ export interface GameStage {
   verdict?: "perfect" | "well" | "slips" | "costly";
   /** How it went, in one to three sentences. */
   text: string;
-  /** Goes to the move that mattered most in it. */
-  onOpen?: () => void;
 }
 
 export interface GameStagesProps {
@@ -31,28 +28,15 @@ const VERDICT: Record<
   costly: { label: "Costly", tone: "coral" },
 };
 
-/** How one game went in its opening, middlegame and endgame. */
+/** How one game went in its opening, middlegame and endgame. Only to read. */
 export function GameStages({ stages }: GameStagesProps) {
   return (
     <section className="flex flex-col gap-8">
       <h3 className="type-title-m text-primary">Stage by stage</h3>
       <ul className="flex flex-col gap-8">
-        {stages.map(({ id, onOpen, ...stage }) => (
+        {stages.map(({ id, ...stage }) => (
           <li key={id}>
-            {onOpen ? (
-              <button
-                type="button"
-                onClick={onOpen}
-                className="flex w-full cursor-pointer items-center gap-12 rounded-md bg-inset px-12 py-12 text-left focus-ring wash"
-              >
-                <StageText {...stage} />
-                <Icon name="chevron-right" size={16} />
-              </button>
-            ) : (
-              <div className="flex rounded-md bg-inset px-12 py-12">
-                <StageText {...stage} />
-              </div>
-            )}
+            <GameStageCard {...stage} />
           </li>
         ))}
       </ul>
@@ -60,16 +44,17 @@ export function GameStages({ stages }: GameStagesProps) {
   );
 }
 
-function StageText({
+/** One stage on its own, beside the moves that belong to it. */
+export function GameStageCard({
   title,
   name,
   moves,
   verdict,
   text,
-}: Omit<GameStage, "id" | "onOpen">) {
+}: Omit<GameStage, "id">) {
   return (
-    <span className="flex min-w-0 flex-1 flex-col gap-4">
-      <span className="flex min-h-24 flex-wrap items-center gap-8">
+    <div className="flex flex-col gap-4 rounded-md bg-inset px-12 py-12">
+      <div className="flex min-h-24 flex-wrap items-center gap-8">
         <span className="type-label-m text-primary">{title}</span>
         {moves && <span className="type-caption text-secondary">{moves}</span>}
         {verdict && (
@@ -77,9 +62,9 @@ function StageText({
             <Tag {...VERDICT[verdict]} />
           </span>
         )}
-      </span>
-      {name && <span className="type-title-m text-primary">{name}</span>}
-      <span className="type-body-s text-secondary">{text}</span>
-    </span>
+      </div>
+      {name && <p className="type-title-m text-primary">{name}</p>}
+      <p className="type-body-s text-secondary">{text}</p>
+    </div>
   );
 }

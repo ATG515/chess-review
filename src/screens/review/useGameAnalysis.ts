@@ -33,6 +33,19 @@ const countWorkers = () =>
   );
 
 /**
+ * Games that were analysed before 23 December 2026 can list the same first move
+ * twice. The first of the two is the newer one.
+ */
+const withoutRepeats = (analysis: GameAnalysis): GameAnalysis => ({
+  ...analysis,
+  positions: analysis.positions.map(({ lines }) => ({
+    lines: lines.filter(
+      ({ moves }, i) => lines.findIndex((l) => l.moves[0] === moves[0]) === i
+    ),
+  })),
+});
+
+/**
  * Opens a game and its full analysis. A game that hasn't been fully analysed
  * is analysed now, in web workers, and saved.
  */
@@ -58,7 +71,10 @@ export function useGameAnalysis(id: GameId | undefined) {
 
       const saved = await progress.getAnalysis(id, "standard");
       if (closed) return;
-      if (saved) return setReview({ phase: "ready", game, analysis: saved });
+      if (saved) {
+        const analysis = withoutRepeats(saved);
+        return setReview({ phase: "ready", game, analysis });
+      }
 
       const early = (await progress.getAnalysis(id, "quick"))?.moves.map(
         ({ quality }) => quality

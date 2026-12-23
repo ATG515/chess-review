@@ -1,30 +1,23 @@
-import { useMemo } from "react";
 import type { GameAnalysis, GameRecord } from "@/core";
-import type { GameSummary, GameToExplain } from "@/lib/explain";
+import type { GameSummary } from "@/lib/explain";
 import { GameStages, GameStory, QualityTable, ScoreCard } from "@/ui";
 import { countQualities, nearSide, otherSide, playerName } from "./describe";
-import { stagesOf } from "./stages";
+import type { StageOfGame } from "./stages";
 
 export function OverviewPanel({
   game,
   analysis,
-  toExplain,
+  stages,
   summary,
-  onGoTo,
 }: {
   game: GameRecord;
   analysis: GameAnalysis;
-  toExplain?: GameToExplain;
+  stages: StageOfGame[];
   /** Missing for the moment it takes to write it. */
   summary?: GameSummary;
-  onGoTo: (ply: number) => void;
 }) {
   const near = nearSide(game);
   const far = otherSide(near);
-  const stages = useMemo(
-    () => (toExplain ? stagesOf(game, toExplain) : []),
-    [game, toExplain]
-  );
   return (
     <div className="flex flex-col gap-20">
       {summary && (
@@ -46,14 +39,7 @@ export function OverviewPanel({
         players={[playerName(game, near), playerName(game, far)]}
         counts={[countQualities(analysis, near), countQualities(analysis, far)]}
       />
-      {stages.length > 0 && (
-        <GameStages
-          stages={stages.map(({ goTo, ...stage }) => ({
-            ...stage,
-            onOpen: goTo ? () => onGoTo(goTo) : undefined,
-          }))}
-        />
-      )}
+      {stages.length > 0 && <GameStages stages={stages} />}
     </div>
   );
 }

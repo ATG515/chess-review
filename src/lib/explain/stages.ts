@@ -9,8 +9,6 @@ export interface StageReview {
   verdict?: StageVerdict;
   /** One to three sentences. */
   text: string;
-  /** The player's move that cost the most, if one cost enough to matter. */
-  worstPly?: number;
 }
 
 /** Win chance given away, in points, before a move is worth naming. */
@@ -81,5 +79,5 @@ export const reviewStage = (
   } else if (worstPly) {
     sentences.push(`Your costliest move was ${nameMove(game, worstPly)}.`);
   }
-  return { verdict, text: sentences.join(" "), worstPly };
+  return { verdict, text: sentences.join(" ") };
 };
