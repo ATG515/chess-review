@@ -65,6 +65,11 @@ export const BesideABoard: Story = {
     await expect(analysis).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     await expect(analysis).toHaveAttribute("aria-selected", "true");
+    // The panel never takes the focus, by mouse or by key.
+    const panel = canvas.getByRole("tabpanel");
+    await userEvent.click(panel);
+    await expect(panel).not.toHaveFocus();
+    await expect(panel).not.toHaveAttribute("tabindex");
   },
 };
 
