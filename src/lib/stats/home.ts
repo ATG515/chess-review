@@ -17,6 +17,7 @@ import {
   type PlayedMove,
   type Stage,
 } from "./measureGame";
+import { getShortName } from "./openingTree";
 import type { SolvedMoments } from "./pickMoments";
 import { getRatingStep } from "./ratings";
 
@@ -372,10 +373,6 @@ export const getBlunderRate = (stage: {
   blunders: number;
   moves: number;
 }): number => (stage.moves ? (100 * stage.blunders) / stage.moves : 0);
-
-/** "Caro-Kann Defense" → "Caro-Kann": the card has little room. */
-const getShortName = (family: string): string =>
-  family.replace(/ (Defense|Opening|Attack|Game)$/, "");
 
 /**
  * With many games, two wins out of two say nothing: an opening has to be one in

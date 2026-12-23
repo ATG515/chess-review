@@ -55,19 +55,16 @@ const middlegame: StageDetails = {
     {
       group: "better",
       filter: "left-something-to-take",
-      isBad: true,
       move: moves[0],
     },
     {
       group: "better",
       filter: "weakened-position",
-      isBad: true,
       move: moves[1],
     },
     {
       group: "level",
       filter: "left-something-to-take",
-      isBad: true,
       move: moves[2],
     },
   ],
@@ -82,13 +79,7 @@ describe("describeStage", () => {
       second: "when you were ahead.",
     });
     expect(view.chart?.selected).toBe("better");
-    expect(
-      view.chart?.bars.map(({ value, amount }) => [value, amount])
-    ).toEqual([
-      ["2", 2],
-      ["1", 1],
-      ["0", 0],
-    ]);
+    expect(view.chart?.bars.map(({ value }) => value)).toEqual([2, 1, 0]);
     expect(view.mistake).toMatchObject({
       title: "You were ahead",
       number: 1,
@@ -133,33 +124,6 @@ describe("describeStage", () => {
         href: "/practice?stage=middlegame&task=moved-into-attack",
       },
     ]);
-  });
-
-  it("colours only the openings that went wrong", () => {
-    const opening: StageDetails = {
-      stage: "opening",
-      groups: [{ id: "black d5" }, { id: "white e4" }],
-      items: [
-        { group: "black d5", filter: "black", isBad: true, move: moves[0] },
-        { group: "black d5", filter: "black", isBad: false },
-        { group: "white e4", filter: "white", isBad: false },
-      ],
-      tasks: [],
-    };
-    const view = describeStage(opening, {});
-    expect(view.headline).toEqual({
-      first: "Your only bad start came",
-      second: "from 1…d5.",
-    });
-    expect(view.mistake?.title).toBe("Behind after 1…d5");
-    const [first, second] = view.chart!.bars;
-    expect(first.value).toBe("1/2");
-    expect(first).toMatchObject({ amount: 1, of: 2 });
-    expect(second).toMatchObject({ amount: 0, disabled: true });
-
-    const asWhite = describeStage(opening, { filter: "white" });
-    expect(asWhite.mistake).toBeUndefined();
-    expect(asWhite.empty).toBe("You were never behind as White.");
   });
 
   it("has words for a stage without blunders, or without moves", () => {

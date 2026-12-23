@@ -15,6 +15,11 @@ export type {
 export { getStages } from "./measureGame";
 export { measureGames } from "./measureGames";
 export * from "./myGames";
+export {
+  findOpening,
+  type OpeningLevel,
+  type OpeningNode,
+} from "./openingTree";
 export { getMomentId, type SolvedMoments } from "./pickMoments";
 export * from "./ratings";
 export * from "./stageDetails";

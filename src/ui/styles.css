@@ -600,16 +600,45 @@ html:has([data-site]) {
  * gap gives way first, so that a hundred blocks still read as a bar.
  */
 @utility chart-bar {
-  display: flex;
-  align-items: flex-end;
-  height: calc(13.5rem * var(--height));
+  height: calc(13.5rem * var(--share));
   min-height: 0.25rem;
   @media (width >= 48rem) {
-    height: calc(17rem * var(--height));
+    height: calc(17rem * var(--share));
   }
+}
+
+/* Lying down on phones, where names need the width, and upright elsewhere. */
+@utility split-bar {
+  display: flex;
+  gap: 0.125rem;
+  width: calc(100% * var(--share));
+  height: 2rem;
   & > span {
-    width: 100%;
-    height: calc(100% * var(--filled));
+    flex: var(--part) 1 0;
+    min-width: 0.25rem;
     min-height: 0.25rem;
+  }
+  @media (width >= 48rem) {
+    flex-direction: column;
+    width: 100%;
+    height: calc(17rem * var(--share));
+  }
+}
+
+/* The name and the number share a line on phones. */
+@utility split-chart-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  @media (width >= 48rem) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+  }
+}
+
+@utility split-chart {
+  display: grid;
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(var(--bars), minmax(0, 1fr));
+    grid-template-rows: 1fr auto;
   }
 }

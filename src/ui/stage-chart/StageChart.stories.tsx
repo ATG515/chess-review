@@ -12,24 +12,21 @@ const meta = {
     bars: [
       {
         id: "better",
-        value: "164",
+        value: 164,
         label: "You were ahead",
         shortLabel: "Ahead",
-        amount: 164,
       },
       {
         id: "level",
-        value: "70",
+        value: 70,
         label: "It was level",
         shortLabel: "Level",
-        amount: 70,
       },
       {
         id: "worse",
-        value: "31",
+        value: 31,
         label: "You were behind",
         shortLabel: "Behind",
-        amount: 31,
       },
     ],
   },
@@ -67,37 +64,16 @@ export const Default: Story = {
   },
 };
 
-/** The bar is every game. The coral part went wrong. */
-export const Games: Story = {
-  args: {
-    selected: "d5",
-    bars: [
-      { id: "d5", value: "30/61", label: "1…d5", amount: 30, of: 61 },
-      { id: "g6", value: "12/60", label: "1…g6", amount: 12, of: 60 },
-      {
-        id: "other",
-        value: "0/98",
-        label: "Other openings",
-        shortLabel: "Other",
-        amount: 0,
-        of: 98,
-        disabled: true,
-      },
-    ],
-  },
-};
-
 /** A few blunders stay low. */
 export const Few: Story = {
   args: {
     bars: [
-      { id: "better", value: "2", label: "You were ahead", amount: 2 },
-      { id: "level", value: "1", label: "It was level", amount: 1 },
+      { id: "better", value: 2, label: "You were ahead" },
+      { id: "level", value: 1, label: "It was level" },
       {
         id: "worse",
-        value: "0",
+        value: 0,
         label: "You were behind",
-        amount: 0,
         disabled: true,
       },
     ],

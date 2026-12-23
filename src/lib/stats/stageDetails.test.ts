@@ -196,6 +196,7 @@ describe("getStageDetails", () => {
       { moves: [blunder(50), createMove({ winChanceBefore: 80 })] },
       { moves: [blunder(80, { stage: "endgame" })] },
     ]);
+    if (details.stage !== "middlegame") throw new Error("Another stage");
     expect(details.items.map(({ group }) => group)).toEqual([
       "better",
       "better",
@@ -220,7 +221,7 @@ describe("getStageDetails", () => {
       "middlegame",
       boards.map((move) => ({ moves: [move] }))
     );
-    expect(details.items).toHaveLength(30);
+    expect(details).toHaveProperty("items.length", 30);
     expect(pickSet(details, { group: "better" })).toHaveLength(20);
     expect(details.tasks[0].moves).toHaveLength(30);
     expect(details.tasks[0].picked).toHaveLength(10);
@@ -247,7 +248,7 @@ describe("getStageDetails", () => {
     const details = read("middlegame", [
       { moves: [blunder(70, { bestMove: undefined }), blunder(70)] },
     ]);
-    expect(details.items).toHaveLength(2);
+    expect(details).toHaveProperty("items.length", 2);
     expect(pickSet(details, { group: "better" })).toHaveLength(1);
     expect(details.tasks).toEqual([]);
   });
@@ -260,39 +261,31 @@ describe("getStageDetails", () => {
       winChanceAfter: 38,
       fault: { cause: "weakened-position" },
     });
-    const bad: Case = {
+    const bad = (): Case => ({
       side: "black",
       afterMove10: "worse",
-      moves: [slip],
-    };
+      moves: [{ ...slip, fen: `4k3/8/8/8/8/8/8/R3K3 w - ${++boards}` }],
+    });
     const details = read("opening", [
-      { ...bad, played: ["d4", "d5"] },
+      { ...bad(), played: ["d4", "d5"] },
       // The same setup in another order.
-      {
-        ...bad,
-        played: ["Nf3", "d5", "d4"],
-        moves: [{ ...slip, fen: "4k3/8/8/8/8/8/8/R3K2R w - - 0 7" }],
-      },
+      { ...bad(), played: ["Nf3", "d5", "d4"] },
       { side: "black", played: ["e4", "d5"] },
       { afterMove10: "over-early" },
     ]);
-    expect(details.items).toHaveLength(9);
-    expect(details.groups).toEqual([{ id: "black d5" }, { id: "white b3" }]);
-    expect(details.items.filter(({ isBad }) => isBad)).toHaveLength(2);
+    if (details.stage !== "opening") throw new Error("Another stage");
+    expect(details.sides).toMatchObject({
+      white: { games: 6, standings: { level: 6 } },
+      black: { games: 3, standings: { better: 0, level: 1, worse: 2 } },
+    });
     expect(details.tasks).toMatchObject([
       { kind: "first-moves", own: "d5", theirs: "d4", of: 2 },
     ]);
     expect(pickSet(details, { task: "first-moves" })).toHaveLength(2);
-  });
-
-  it("puts rare openings together", () => {
-    const { groups, items } = read(
-      "opening",
-      ["a3", "b3", "c4", "d4", "e4"].map((move) => ({ played: [move, "e5"] }))
+    expect(pickSet(details, { filter: "black", group: "1…d5" })).toHaveLength(
+      2
     );
-    expect(groups).toHaveLength(4);
-    expect(groups[3]).toEqual({ id: "other" });
-    expect(items.filter(({ group }) => group === "other")).toHaveLength(2);
+    expect(pickSet(details, { filter: "white" })).toEqual([]);
   });
 
   it("groups endgame blunders by the pieces left", () => {
@@ -316,7 +309,7 @@ describe("getStageDetails", () => {
       { moves: [check], won: false },
       { moves: [check] },
     ]);
-    expect(details.groups).toEqual([{ id: "rooks", moves: 3 }]);
+    expect(details).toHaveProperty("groups", [{ id: "rooks", moves: 3 }]);
     expect(details.tasks).toMatchObject([
       { kind: "allowed-check", byRooks: true, of: 3, moves: { length: 3 } },
       { kind: "lost-from-ahead", of: 2, moves: { length: 2 } },

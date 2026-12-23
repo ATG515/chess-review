@@ -6,7 +6,6 @@ import {
   getMomentId,
   getTaskId,
   type MoveInGame,
-  type OpeningKind,
   pickSet,
   type SolvedMoments,
   type StageDetails,
@@ -14,15 +13,24 @@ import {
   type StageSet,
   type Standing,
 } from "@/lib/stats";
-import type { ChartBar, MistakeCardProps, Square } from "@/ui";
+import type {
+  ChartBar,
+  MistakeCardProps,
+  OpeningChartProps,
+  Square,
+} from "@/ui";
 import { routes } from "@/config/routes";
 import { describePractise } from "../game-words";
+import { describeOpenings, nameOpeningSet } from "./describeOpenings";
 import { describeTasks, nameTask, type TaskView } from "./describeTasks";
 import { STAGES } from "./stages";
 
 /** Everything here only puts numbers from `src/lib/stats` into words. */
 
-/** What the player has open. Nothing chosen yet means the biggest bar. */
+/**
+ * What the player has open. Nothing chosen yet means the biggest bar. In the
+ * opening, the filter is the side and the group is the way down.
+ */
 export interface StageChoice {
   filter?: string;
   group?: string;
@@ -34,12 +42,12 @@ export interface StageView {
   title: string;
   headline: { first: string; second: string };
   filters: { value: string; label: string }[];
+  /** The one that is on. */
+  filter: string;
   /** Missing when there is nothing to count yet. */
-  chart?: {
-    bars: ChartBar[];
-    selected?: string;
-    hint?: string;
-  };
+  chart?: { bars: ChartBar[]; selected?: string };
+  /** In the opening, in place of the other chart. */
+  openings?: Pick<OpeningChartProps, "trail" | "bars" | "selected">;
   mistake?: Omit<MistakeCardProps, "onPrevious" | "onNext">;
   /** The moves before and after the open one. */
   previous?: string;
@@ -57,44 +65,30 @@ export const describeStage = (
   solved?: SolvedMoments
 ): StageView => {
   const { stage } = details;
-  const items: StageItem[] = details.items;
-  const bad = items.filter(({ isBad }) => isBad);
-  const biggest = getBiggest(details, bad);
-  // With a filter on, all bars are gone through unless one is chosen.
-  const group = choice.group ?? (choice.filter ? undefined : biggest);
-  const set: StageSet = { group, filter: choice.filter };
+  const chart =
+    details.stage === "opening"
+      ? describeOpenings(details, choice)
+      : describeBlunders(details, choice);
+  const { set, outOf, ...view } = chart;
 
   const open = pickSet(details, set, solved).map((move) => ({
     move,
     id: getMomentId(move),
   }));
-  const outOf = bad.filter(
-    (item) =>
-      (!group || item.group === group) &&
-      (!choice.filter || item.filter === choice.filter)
-  ).length;
   const index = Math.max(
     0,
     open.findIndex(({ id }) => id === choice.move)
   );
   const current = open.at(index);
-  const selected =
-    group ?? bad.find(({ move }) => move && move === current?.move)?.group;
 
   return {
+    ...view,
     title: STAGES.find(({ id }) => id === stage)?.title ?? "",
-    headline: describeHeadline(details, bad, biggest),
-    filters: describeFilters(details),
-    chart: items.length
-      ? {
-          bars: describeBars(details, choice.filter),
-          selected,
-          hint:
-            stage === "opening"
-              ? "Bars count your games. Red ones left you behind after move 10."
-              : undefined,
-        }
-      : undefined,
+    // With only a filter on, the open blunder says which bar it is from.
+    chart: view.chart && {
+      ...view.chart,
+      selected: view.chart.selected ?? findGroup(details, current?.move),
+    },
     mistake: current && {
       ...describeMistake(current.move),
       title: nameSet(details, set),
@@ -108,7 +102,6 @@ export const describeStage = (
     },
     previous: open[index - 1]?.id,
     next: open[index + 1]?.id,
-    empty: describeEmpty(details, set),
     tasks: describeTasks(details),
   };
 };
@@ -119,45 +112,66 @@ export const describeSet = (details: StageDetails, set: StageSet): string => {
   return task ? nameTask(task) : nameSet(details, set);
 };
 
-const getBiggest = ({ groups }: StageDetails, bad: StageItem[]) => {
-  const count = (id: string) => bad.filter(({ group }) => group === id).length;
-  const [first] = [...groups]
+/** The part of a stage's screen that depends on what its chart counts. */
+export type ChartView = Pick<
+  StageView,
+  "headline" | "filters" | "filter" | "chart" | "openings" | "empty"
+> & {
+  /** What is open beside the chart. */
+  set: StageSet;
+  /** How many it holds, before the best are picked. */
+  outOf: number;
+};
+
+type BlunderDetails = Exclude<StageDetails, { stage: "opening" }>;
+
+const describeBlunders = (
+  details: BlunderDetails,
+  choice: StageChoice
+): ChartView => {
+  const items: StageItem[] = details.items;
+  const biggest = getBiggest(details);
+  // With a filter on, all bars are gone through unless one is chosen.
+  const group = choice.group ?? (choice.filter ? undefined : biggest);
+  return {
+    headline: describeHeadline(details, biggest),
+    filters: describeFilters(details),
+    filter: choice.filter ?? ALL,
+    chart: items.length
+      ? { bars: describeBars(details, choice.filter), selected: group }
+      : undefined,
+    empty: "No blunders to go through.",
+    set: { group, filter: choice.filter },
+    outOf: items.filter(
+      (item) =>
+        (!group || item.group === group) &&
+        (!choice.filter || item.filter === choice.filter)
+    ).length,
+  };
+};
+
+const findGroup = (details: StageDetails, move: MoveInGame | undefined) =>
+  details.stage === "opening" || !move
+    ? undefined
+    : (details.items as StageItem[]).find((item) => item.move === move)?.group;
+
+const getBiggest = ({ groups, items }: BlunderDetails) => {
+  const count = (id: string) =>
+    (items as StageItem[]).filter(({ group }) => group === id).length;
+  const [first] = groups
     .map(({ id }) => ({ id, count: count(id) }))
     .sort((a, b) => b.count - a.count);
   return first?.count ? (first.id as string) : undefined;
 };
 
 const describeHeadline = (
-  details: StageDetails,
-  bad: StageItem[],
+  details: BlunderDetails,
   biggest: string | undefined
 ): StageView["headline"] => {
-  const all = bad.length;
+  const items: StageItem[] = details.items;
+  const all = items.length;
   const inGroups = (...ids: (string | undefined)[]) =>
-    bad.filter(({ group }) => ids.includes(group)).length;
-
-  if (details.stage === "opening") {
-    if (!details.items.length) {
-      return { first: "No openings to show", second: "just yet." };
-    }
-    if (!biggest) {
-      return { first: "You start level or better", second: "in every game." };
-    }
-    const top = inGroups(biggest);
-    if (top === 1 && all > 1) {
-      return {
-        first: `Your ${all} bad starts came`,
-        second: "from different openings.",
-      };
-    }
-    return {
-      first: countOf(top, all, "bad start", "of your"),
-      second:
-        biggest === "other"
-          ? "from other openings."
-          : `from ${nameOpening(biggest as OpeningKind)}.`,
-    };
-  }
+    items.filter(({ group }) => ids.includes(group)).length;
 
   if (!biggest) {
     return details.groups.some(({ moves }) => moves)
@@ -187,7 +201,12 @@ const describeHeadline = (
 };
 
 /** "17 of 25 blunders came" */
-const countOf = (count: number, all: number, what: string, of: string) => {
+export const countOf = (
+  count: number,
+  all: number,
+  what: string,
+  of: string
+) => {
   if (all === 1) return `Your only ${what} came`;
   return count === all
     ? `All ${all} ${what}s came`
@@ -222,67 +241,40 @@ const ENDGAMES: Record<EndgameKind, { full: string; short: string }> = {
   queens: { full: "Queens still on", short: "Queens on" },
 };
 
-/** "1 e4" or "1…d5" */
-const nameOpening = (kind: OpeningKind): string => {
-  const [side, move] = kind.split(" ");
-  return side === "white" ? `1 ${move}` : `1…${move}`;
-};
+const nameGroup = (stage: BlunderDetails["stage"], id: string) =>
+  stage === "middlegame"
+    ? STANDINGS[id as Standing]
+    : ENDGAMES[id as EndgameKind];
 
-const nameGroup = (
-  stage: StageDetails["stage"],
-  id: string
-): { full: string; short: string } => {
-  if (stage === "middlegame") return STANDINGS[id as Standing];
-  if (stage === "endgame") return ENDGAMES[id as EndgameKind];
-  if (id === "other") return { full: "Other openings", short: "Other" };
-  const name = nameOpening(id as OpeningKind);
-  return { full: name, short: name };
-};
-
-const nameFilter = (
-  stage: StageDetails["stage"],
-  id: string
-): { full: string; short: string } => {
-  if (stage === "middlegame") return CAUSES[id as BlunderCause];
-  if (stage === "endgame") {
-    const { full } = STANDINGS[id as Standing];
-    return { full, short: full };
-  }
-  return id === "white"
-    ? { full: "Behind as White", short: "White" }
-    : { full: "Behind as Black", short: "Black" };
-};
+const nameFilter = (stage: BlunderDetails["stage"], id: string) =>
+  stage === "middlegame"
+    ? CAUSES[id as BlunderCause]
+    : // Short enough as it is.
+      { ...STANDINGS[id as Standing], short: STANDINGS[id as Standing]?.full };
 
 const nameSet = (
-  { stage, groups }: StageDetails,
+  details: StageDetails,
   { group, filter }: StageSet
 ): string => {
-  // An address can hold anything.
-  const known = groups.some(({ id }) => id === group);
-  if (group && known) {
-    const { full } = nameGroup(stage, group);
-    if (stage !== "opening") return full;
-    return group === "other"
-      ? "Behind in other openings"
-      : `Behind after ${full}`;
+  if (details.stage === "opening") {
+    return nameOpeningSet(details, { group, filter });
   }
-  return (filter && nameFilter(stage, filter)?.full) || "Moves to practise";
+  // An address can hold anything.
+  const known = details.groups.some(({ id }) => id === group);
+  if (group && known) return nameGroup(details.stage, group).full;
+  return (
+    (filter && nameFilter(details.stage, filter)?.full) || "Moves to practise"
+  );
 };
 
 /** Not worth showing for one kind only. */
-const describeFilters = ({ stage, items }: StageDetails) => {
+const describeFilters = ({ stage, items }: BlunderDetails) => {
   const counts = new Map<string, number>();
   for (const { filter } of items) {
     counts.set(filter, (counts.get(filter) ?? 0) + 1);
   }
   if (counts.size < 2) return [];
-  const order = Object.keys(
-    stage === "opening"
-      ? { white: 0, black: 0 }
-      : stage === "endgame"
-        ? STANDINGS
-        : CAUSES
-  );
+  const order = Object.keys(stage === "endgame" ? STANDINGS : CAUSES);
   const found = [...counts].sort(([a, countA], [b, countB]) =>
     stage === "middlegame"
       ? countB - countA || order.indexOf(a) - order.indexOf(b)
@@ -298,39 +290,22 @@ const describeFilters = ({ stage, items }: StageDetails) => {
 };
 
 const describeBars = (
-  details: StageDetails,
+  { stage, groups, items }: BlunderDetails,
   filter: string | undefined
-): ChartBar[] => {
-  const { stage } = details;
-  return details.groups.flatMap(({ id }): ChartBar[] => {
-    const shown = (details.items as StageItem[]).filter(
+): ChartBar[] =>
+  groups.map(({ id }) => {
+    const shown = (items as StageItem[]).filter(
       (item) => item.group === id && (!filter || item.filter === filter)
     );
-    const bad = shown.filter(({ isBad }) => isBad).length;
     const { full, short } = nameGroup(stage, id);
-    const base = {
+    return {
       id,
+      value: shown.length,
       label: full,
       shortLabel: short,
-      amount: bad,
       disabled: !shown.some(({ move }) => move),
     };
-    if (stage !== "opening") return [{ ...base, value: String(bad) }];
-    if (!shown.length) return [];
-    const of = shown.length;
-    return [{ ...base, of, value: `${bad}/${of}` }];
   });
-};
-
-const describeEmpty = (
-  { stage }: StageDetails,
-  { filter }: StageSet
-): string => {
-  if (stage !== "opening") return "No blunders to go through.";
-  return filter
-    ? `You were never behind as ${filter === "white" ? "White" : "Black"}.`
-    : "You were never behind after move 10.";
-};
 
 const describeMistake = (
   move: MoveInGame

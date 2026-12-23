@@ -73,6 +73,8 @@ your own branch and say so in the commit message. Don't rename or remove one.
   account keeps its own ratings.
 - `/home/opening`, `/home/middlegame` and `/home/endgame` show one stage up
   close. `/practice?stage=middlegame&group=better` practises a set from there.
+  In the opening, the filter is the side and the group is the way down, such as
+  `1…d5/Scandinavian`.
 - `/home/habits/missed-chances` lists every move behind one card of "What costs
   you games", and `/practice?habit=missed-chances` practises the best of them.
 - Statistics count every checked game. Anything to practise or step through is

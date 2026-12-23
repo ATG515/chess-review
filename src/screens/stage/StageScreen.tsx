@@ -9,6 +9,7 @@ import {
   IconButton,
   Menu,
   MistakeCard,
+  OpeningChart,
   StageChart,
   TaskCard,
 } from "@/ui";
@@ -25,14 +26,14 @@ export interface StageScreenProps {
 export function StageScreen({ details, solved }: StageScreenProps) {
   const [choice, setChoice] = useState<StageChoice>({});
   const view = describeStage(details, choice, solved);
-  const { headline, filters, chart, mistake, tasks } = view;
+  const { headline, filters, chart, openings, mistake, tasks } = view;
 
   return (
     <div className="flex flex-col gap-16 desktop:gap-32">
       <StageHeader title={view.title} current={details.stage} />
       <Headline size="screen" first={headline.first} second={headline.second} />
 
-      {chart && (
+      {(chart ?? openings) && (
         <div className="grid gap-16 desktop:grid-cols-3">
           <section
             aria-label={view.title}
@@ -42,23 +43,28 @@ export function StageScreen({ details, solved }: StageScreenProps) {
               <FilterChips
                 label="Show"
                 chips={filters}
-                value={choice.filter ?? ALL}
+                value={view.filter}
                 onChange={(value) =>
                   setChoice({ filter: value === ALL ? undefined : value })
                 }
               />
             )}
-            <div className="mt-auto">
-              <StageChart
-                bars={chart.bars}
-                selected={chart.selected}
-                onSelect={(group) =>
-                  setChoice({ filter: choice.filter, group })
-                }
+            {openings && (
+              <OpeningChart
+                {...openings}
+                onSelect={(group) => setChoice({ filter: view.filter, group })}
               />
-            </div>
-            {chart.hint && (
-              <p className="type-body-s text-secondary">{chart.hint}</p>
+            )}
+            {chart && (
+              <div className="mt-auto">
+                <StageChart
+                  bars={chart.bars}
+                  selected={chart.selected}
+                  onSelect={(group) =>
+                    setChoice({ filter: choice.filter, group })
+                  }
+                />
+              </div>
             )}
           </section>
           {mistake ? (
