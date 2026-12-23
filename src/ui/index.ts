@@ -75,6 +75,10 @@ export { type RatingEntry, RatingsCard } from "./ratings-card/RatingsCard";
 export { RatingsSummary } from "./ratings-card/RatingsSummary";
 export { ReadingCard } from "./reading-card/ReadingCard";
 export { MoveCard, type MoveCardProps } from "./move-card/MoveCard";
+export {
+  AllClearCard,
+  type AllClearCardProps,
+} from "./all-clear-card/AllClearCard";
 export { MistakeCard, type MistakeCardProps } from "./mistake-card/MistakeCard";
 export {
   OpeningChart,

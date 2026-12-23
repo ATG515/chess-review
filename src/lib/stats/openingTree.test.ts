@@ -17,6 +17,7 @@ const createStart = (
   side: "black",
   standing: "level",
   game: {
+    id: "chesscom:1",
     moves: moves.split(" "),
     opening: name ? { name, family: name.split(":")[0] } : undefined,
   },
@@ -135,5 +136,44 @@ describe("findOpening", () => {
     expect(pathTo("1…c6/Advance")).toEqual(["black", "1…c6", "Advance"]);
     expect(pathTo("1…c6/gone/Advance")).toEqual(["black", "1…c6"]);
     expect(pathTo(undefined)).toEqual(["black"]);
+  });
+});
+
+describe("the moves most of its games share", () => {
+  const build = (...games: string[]) =>
+    buildOpeningTree(
+      games.map((moves) => createStart(moves)),
+      "black"
+    );
+
+  it("stops where the games part", () => {
+    const tree = build("e4 d5 exd5 Qxd5", "e4 d5 exd5 Nf6");
+    expect(tree.line).toEqual(["e4", "d5", "exd5"]);
+    expect(tree.onlyGame).toBeUndefined();
+  });
+
+  it("follows the larger half", () => {
+    const tree = build("e4 g6 d4", "e4 g6 d4", "d4 g6 c4");
+    expect(tree.line).toEqual(["e4", "g6", "d4"]);
+  });
+
+  it("always has the first move of each side", () => {
+    expect(build("e4 g6 d4", "d4 g6 c4").line).toEqual(["e4", "g6"]);
+  });
+
+  it("stops where the shorter game ends", () => {
+    expect(build("e4 d5 exd5", "e4 d5").line).toEqual(["e4", "d5"]);
+  });
+
+  it("follows a single game to move 10", () => {
+    const tree = build(repeat(30, () => "e4").join(" "));
+    expect(tree.line).toHaveLength(20);
+    expect(tree.onlyGame).toBe("chesscom:1");
+  });
+
+  it("is unknown for a game from another position", () => {
+    const start = createStart("e4 d5");
+    start.game = { ...start.game, startFen: "4k3/8/8/8/8/8/8/4K3 w - - 0 1" };
+    expect(buildOpeningTree([start], "black").line).toBeUndefined();
   });
 });

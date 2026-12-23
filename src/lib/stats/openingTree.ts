@@ -1,11 +1,11 @@
-import type { GameRecord, Side } from "@/core";
+import type { GameId, GameRecord, Side } from "@/core";
 import type { MoveInGame } from "./findings";
 import type { Standing } from "./measureGame";
 
 /** One game's opening, as far as a statistic needs it. */
 export interface OpeningStart {
   side: Side;
-  game: Pick<GameRecord, "moves" | "opening">;
+  game: Pick<GameRecord, "id" | "moves" | "opening" | "startFen">;
   /** After move 10. */
   standing: Standing;
   /** What to practise when the player was left behind. */
@@ -29,6 +29,13 @@ export interface OpeningNode {
   name: string;
   games: number;
   standings: Record<Standing, number>;
+  /**
+   * The moves most of its games share, up to move 10. Missing when one of them
+   * didn't start from the usual position.
+   */
+  line?: string[];
+  /** Set when there is just one. */
+  onlyGame?: GameId;
   /** From the games that left the player behind. */
   moves: MoveInGame[];
   /** Most played first, others last. Empty when there is nothing to split. */
@@ -36,6 +43,8 @@ export interface OpeningNode {
 }
 
 const LEVELS: OpeningLevel[] = ["first-move", "opening", "variation"];
+/** Move 10, which is where the opening is judged. */
+const LAST_PLY = 20;
 const MOST_SHOWN = 6;
 /** Fewer games than this say nothing when they are split again. */
 const GAMES_TO_SPLIT = 5;
@@ -73,8 +82,29 @@ const createNode = (
       level: count("level"),
       worse: count("worse"),
     },
+    line: findLine(starts),
+    onlyGame: starts.length === 1 ? starts[0].game.id : undefined,
     moves: starts.flatMap(({ move }) => move ?? []),
   };
+};
+
+const findLine = (starts: OpeningStart[]): string[] | undefined => {
+  if (starts.some(({ game }) => game.startFen)) return undefined;
+  const line: string[] = [];
+  let left = starts.map(({ game }) => game.moves);
+  while (line.length < LAST_PLY) {
+    const ply = line.length;
+    const counts = new Map<string, number>();
+    for (const { [ply]: move } of left) {
+      if (move) counts.set(move, (counts.get(move) ?? 0) + 1);
+    }
+    const [next] = [...counts].sort(([, a], [, b]) => b - a);
+    // The first move of each side is what the opening is known by.
+    if (!next || (ply >= 2 && next[1] * 2 <= starts.length)) break;
+    line.push(next[0]);
+    left = left.filter((moves) => moves[ply] === next[0]);
+  }
+  return line;
 };
 
 const split = (starts: OpeningStart[], depth: number): OpeningNode[] => {

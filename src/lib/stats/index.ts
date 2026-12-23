@@ -20,6 +20,6 @@ export {
   type OpeningLevel,
   type OpeningNode,
 } from "./openingTree";
-export { getMomentId, type SolvedMoments } from "./pickMoments";
+export { canPractise, getMomentId, type SolvedMoments } from "./pickMoments";
 export * from "./ratings";
 export * from "./stageDetails";

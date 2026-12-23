@@ -2,6 +2,7 @@ import { Chess } from "chess.js";
 import type { GameRecord } from "@/core";
 import {
   type BlunderCause,
+  canPractise,
   type EndgameKind,
   getMomentId,
   getTaskId,
@@ -14,6 +15,7 @@ import {
   type Standing,
 } from "@/lib/stats";
 import type {
+  AllClearCardProps,
   ChartBar,
   MistakeCardProps,
   OpeningChartProps,
@@ -53,9 +55,14 @@ export interface StageView {
   previous?: string;
   next?: string;
   /** In place of a mistake. */
-  empty: string;
+  empty: EmptyView;
   tasks: { title: string; cards: TaskView[] };
 }
+
+export type EmptyView = Omit<AllClearCardProps, "next"> & {
+  /** Where there is something to practise. */
+  next?: { label: string; choice: StageChoice };
+};
 
 export const ALL = "all";
 
@@ -140,13 +147,42 @@ const describeBlunders = (
     chart: items.length
       ? { bars: describeBars(details, choice.filter), selected: group }
       : undefined,
-    empty: "No blunders to go through.",
+    empty: describeEmpty(details, group, choice.filter),
     set: { group, filter: choice.filter },
     outOf: items.filter(
       (item) =>
         (!group || item.group === group) &&
         (!choice.filter || item.filter === choice.filter)
     ).length,
+  };
+};
+
+/** There are blunders, but the better move is not known for any of them. */
+const describeEmpty = (
+  details: BlunderDetails,
+  group: string | undefined,
+  filter: string | undefined
+): EmptyView => {
+  const items: StageItem[] = details.items;
+  const count = items.filter(
+    (item) =>
+      (!group || item.group === group) && (!filter || item.filter === filter)
+  ).length;
+  const other = items.find(({ move }) => move && canPractise(move));
+  return {
+    title: nameSet(details, { group, filter }),
+    note: count === 1 ? "1 blunder" : `${count} blunders`,
+    isGood: !count,
+    headline: count
+      ? { first: "Nothing to practise", second: "from here." }
+      : { first: "No blunders", second: "here." },
+    text: count
+      ? "No better move is known for these positions."
+      : "You kept your head in these positions.",
+    next: other && {
+      label: "See other blunders",
+      choice: { group: other.group },
+    },
   };
 };
 

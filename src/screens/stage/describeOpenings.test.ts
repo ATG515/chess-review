@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { OpeningNode, StageDetails } from "@/lib/stats";
+import type { MoveInGame, OpeningNode, StageDetails } from "@/lib/stats";
 import { describeSet, describeStage } from "./describeStage";
 
 const createNode = (
@@ -108,7 +108,6 @@ describe("the opening's screen", () => {
     const view = describeStage(opening, { filter: "black", group: "1…g6" });
     expect(view.openings?.bars).toHaveLength(2);
     expect(view.openings?.selected).toBe("1…g6");
-    expect(view.empty).toBe("You were never behind after 1…g6.");
   });
 
   it("names what is being practised", () => {
@@ -122,5 +121,97 @@ describe("the opening's screen", () => {
       "Behind in Caro-Kann, Exchange"
     );
     expect(describeSet(opening, {})).toBe("Moves to practise");
+  });
+});
+
+describe("when there is no bad start to show", () => {
+  const toPractise = { bestMove: "e2e4", fault: {} } as MoveInGame;
+  const line = ["e4", "d5"];
+  const describeOnly = (
+    standings: [number, number, number],
+    change: Partial<OpeningNode> = {}
+  ) =>
+    describeStage(
+      {
+        stage: "opening",
+        tasks: [],
+        sides: {
+          white: createNode("white", [0, 0, 0], { kind: "side" }),
+          black: createNode("black", standings, {
+            kind: "side",
+            children: [createNode("1…d5", standings, { line, ...change })],
+          }),
+        },
+      },
+      { filter: "black", group: "1…d5" }
+    ).empty;
+
+  it("shows the only game as good news", () => {
+    expect(describeOnly([1, 0, 0], { onlyGame: "chesscom:1" })).toMatchObject({
+      title: "1…d5",
+      note: "1 game",
+      isGood: true,
+      board: { side: "black", played: { from: "d7", to: "d5" } },
+      headline: { first: "You were ahead", second: "after move 10." },
+      gameHref: "/games/chesscom%3A1?move=2",
+      next: undefined,
+    });
+  });
+
+  it("counts several games", () => {
+    const empty = describeOnly([3, 2, 0]);
+    expect(empty.headline.first).toBe("Never behind");
+    expect(empty.text).toBe("You were ahead in 3 games and level in 2.");
+    expect(empty.gameHref).toBeUndefined();
+    expect(describeOnly([3, 0, 0]).headline.first).toBe("Always ahead");
+    expect(describeOnly([0, 3, 0]).headline.first).toBe("Always level");
+  });
+
+  it("doesn't call a bad start good news", () => {
+    const empty = describeOnly([1, 0, 1]);
+    expect(empty.isGood).toBe(false);
+    expect(empty.headline.first).toBe("Nothing to practise");
+  });
+
+  it("leads to the nearest bad start, then up, then to the other side", () => {
+    const bad = { moves: [toPractise] };
+    const good = createNode("2 Nf3", [1, 0, 0]);
+    const nextFrom = (siblings: OpeningNode[], aunts: OpeningNode[]) =>
+      describeStage(
+        {
+          stage: "opening",
+          tasks: [],
+          sides: {
+            white: createNode("white", [0, 0, 2], {
+              kind: "side",
+              children: [createNode("1 e4", [0, 0, 2], bad)],
+            }),
+            black: createNode("black", [1, 0, 0], {
+              kind: "side",
+              children: [
+                createNode("1…d5", [1, 0, 0], {
+                  children: [good, ...siblings],
+                }),
+                ...aunts,
+              ],
+            }),
+          },
+        },
+        { filter: "black", group: "1…d5/2 Nf3" }
+      ).empty.next;
+    const sibling = createNode("2 d4", [0, 0, 1], bad);
+    const aunt = createNode("1…c6", [0, 0, 3], bad);
+    expect(nextFrom([sibling], [aunt])).toEqual({
+      label: "See a bad start",
+      choice: { filter: "black", group: "1…d5/2 d4" },
+    });
+    expect(nextFrom([], [aunt])).toEqual({
+      label: "See bad starts",
+      choice: { filter: "black", group: "1…c6" },
+    });
+    expect(nextFrom([], [])?.choice).toEqual({
+      filter: "white",
+      group: "1 e4",
+    });
   });
 });
