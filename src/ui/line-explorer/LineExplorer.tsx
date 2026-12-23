@@ -18,7 +18,7 @@ export interface LineExplorerProps {
   startsAt: { number: number; black: boolean };
   open: boolean;
   onToggle: () => void;
-  /** The plan in plain words. */
+  /** The plan in plain words. Closed, it is cut to two lines. */
   idea?: string;
   /** The move on the board, from 0. */
   step?: number;
@@ -174,9 +174,16 @@ export function LineExplorer({
             </div>
           </div>
         ) : (
-          <p className="pt-4 type-mono-notation text-primary">
-            {numberMoves(moves, startsAt)}
-          </p>
+          <>
+            <p className="pt-4 type-mono-notation text-primary">
+              {numberMoves(moves, startsAt)}
+            </p>
+            {idea && (
+              <p className="line-clamp-2 pt-4 type-body-s text-secondary">
+                {idea}
+              </p>
+            )}
+          </>
         )}
       </div>
     </div>

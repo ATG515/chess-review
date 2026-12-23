@@ -1,12 +1,17 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import type { GameToExplain } from "@/lib/explain";
-import type { MoveComment, Questions } from "./commentary";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type GameToExplain, loadWording } from "@/lib/explain";
+import { addWording, type MoveComment, type Questions } from "./commentary";
 import type { WorkerReply, WorkerRequest } from "./commentary.worker";
 
 export type Ask = <K extends keyof Questions>(
   kind: K,
   ask: Questions[K]["ask"]
 ) => Promise<Questions[K]["answer"]>;
+
+interface Waiting {
+  request: WorkerRequest;
+  resolve: (answer: unknown) => void;
+}
 
 /**
  * The words about each move, written in a worker. Working out one move can take
@@ -15,7 +20,8 @@ export type Ask = <K extends keyof Questions>(
 export function useCommentary(game: GameToExplain | undefined) {
   const [comments, setComments] = useState<Record<number, MoveComment>>({});
   const worker = useRef<Worker>(undefined);
-  const waiting = useRef(new Map<number, (answer: unknown) => void>());
+  const waiting = useRef(new Map<number, Waiting>());
+  const [texts, setTexts] = useState<Record<string, string>>({});
 
   useEffect(() => {
     if (!game) return;
@@ -31,7 +37,7 @@ export function useCommentary(game: GameToExplain | undefined) {
           ...Object.fromEntries(data.comments),
         }));
       } else {
-        questions.get(data.id)?.(data.answer);
+        questions.get(data.id)?.resolve(data.answer);
         questions.delete(data.id);
       }
     };
@@ -39,31 +45,40 @@ export function useCommentary(game: GameToExplain | undefined) {
       type: "game",
       game,
     } satisfies WorkerRequest);
+    // Asked before the worker was there, or of one that has stopped.
+    for (const { request } of questions.values()) started.postMessage(request);
     return () => {
       started.terminate();
-      questions.clear();
       worker.current = undefined;
     };
+  }, [game]);
+
+  useEffect(() => {
+    if (!game) return;
+    const stopped = new AbortController();
+    void loadWording(game, stopped.signal).then((written) => {
+      if (!stopped.signal.aborted) setTexts(written);
+    });
+    return () => stopped.abort();
   }, [game]);
 
   const lastId = useRef(0);
   const ask = useCallback<Ask>(
     (kind, question) =>
-      new Promise((resolve, reject) => {
-        if (!worker.current) return reject(new Error("No game yet"));
+      new Promise((resolve) => {
         const id = ++lastId.current;
-        waiting.current.set(id, resolve as (answer: unknown) => void);
-        worker.current.postMessage({
-          type: "ask",
-          id,
-          kind,
-          ask: question,
-        } satisfies WorkerRequest);
+        const request: WorkerRequest = { type: "ask", id, kind, ask: question };
+        waiting.current.set(id, {
+          request,
+          resolve: resolve as Waiting["resolve"],
+        });
+        worker.current?.postMessage(request);
       }),
     []
   );
 
-  return { comments, ask };
+  const worded = useMemo(() => addWording(comments, texts), [comments, texts]);
+  return { comments: worded, ask };
 }
 
 /** Asks when `question` changes. Undefined until the answer is there. */
@@ -80,9 +95,8 @@ export function useAnswer<K extends keyof Questions>(
   useEffect(() => {
     if (!key) return;
     let current = true;
-    ask(kind, JSON.parse(key) as Questions[K]["ask"]).then(
-      (value) => current && setAnswer({ key, value }),
-      () => {}
+    void ask(kind, JSON.parse(key) as Questions[K]["ask"]).then(
+      (value) => current && setAnswer({ key, value })
     );
     return () => {
       current = false;

@@ -15,9 +15,11 @@ import {
   materialWonInLine,
   other,
   pieceAt,
+  kingSquare,
   piecesOf,
   pinBy,
   play,
+  reachOf,
   valueOf,
   winnableTargets,
 } from "./position";
@@ -216,6 +218,71 @@ const findQuietPurpose = (move: Move): Reason | undefined => {
     return { kind: "takesOpenFile" };
   }
   return undefined;
+};
+
+/**
+ * The small thing a quiet move does, for when there is nothing bigger to say.
+ * Always finds something: at the least, where the piece went.
+ */
+export const findSmallPurpose = (move: Move): Reason => {
+  const piece = pieceAt(move.after, move.to)!;
+  const enemy = other(move.color);
+  const isSafe = !gainFromTaking(move.after, move.to, enemy);
+  const goesTo: Reason = { kind: "goesTo", piece };
+  if (!isSafe) return goesTo;
+
+  const pawn = winnableTargets(move.after, move.to).find(
+    ({ type, square }) =>
+      type === "p" && !attacks(move.before, move.from, square)
+  );
+  if (pawn && piece.type !== "k") return { kind: "attacksPawn", piece: pawn };
+
+  const king = kingSquare(move.after, move.color);
+  if (piece.type === "p") {
+    const blocked = piecesOf(move.before, move.color).filter(
+      ({ type }) => type === "b" || type === "q"
+    );
+    const freed = blocked.find(
+      ({ square }) =>
+        reachOf(move.before, square) === 0 && reachOf(move.after, square) > 0
+    );
+    if (freed) return { kind: "opensPath", piece: freed };
+    const hadNoRoom = reachOf(move.before, king) === 0;
+    if (hadNoRoom && reachOf(move.after, king) > 0) {
+      return { kind: "givesKingRoom" };
+    }
+  }
+
+  // Only what is worth protecting: something the enemy looks at.
+  const backed = piecesOf(move.after, move.color)
+    .filter(({ type, square }) => type !== "k" && square !== move.to)
+    .sort((a, b) => valueOf(b.type) - valueOf(a.type))
+    .find(
+      ({ square }) =>
+        attackers(move.after, square, enemy).length > 0 &&
+        attacks(move.after, move.to, square) &&
+        !attacks(move.before, move.from, square)
+    );
+  if (backed) return { kind: "backsUp", guard: piece, piece: backed };
+
+  if (piece.type === "k") {
+    const toCentre = (square: Square) =>
+      Math.abs(square.charCodeAt(0) - 100.5) +
+      Math.abs(Number(square[1]) - 4.5);
+    const queens = [move.color, enemy].some((color) =>
+      piecesOf(move.after, color).some(({ type }) => type === "q")
+    );
+    return !queens && toCentre(move.to) < toCentre(move.from)
+      ? { kind: "movesKingUp" }
+      : goesTo;
+  }
+  if (piece.type === "p") {
+    const rank = Number(move.to[1]);
+    const pastMiddle = move.color === "w" ? rank >= 5 : rank <= 4;
+    return pastMiddle ? { kind: "gainsSpace" } : goesTo;
+  }
+  const gained = reachOf(move.after, move.to) - reachOf(move.before, move.from);
+  return gained >= 3 ? { kind: "gainsReach", piece } : goesTo;
 };
 
 /** The piece a move leaves in place that the played move had pulled away. */

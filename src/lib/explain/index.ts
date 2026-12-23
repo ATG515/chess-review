@@ -1,6 +1,7 @@
 /**
  * Explains moves in one short sentence each, worked out from the position and
- * the engine's lines. Nothing here calls the engine or a server.
+ * the engine's lines. Only `loadWording` calls a
+ * server, and nothing waits for it.
  *
  * Explain a move when it is shown, not a whole game at once.
  */
@@ -14,19 +15,28 @@ import {
   winChanceLost,
 } from "./context";
 import { findMistake, themeOf } from "./mistakes";
-import { materialWonInLine, play, playLine, turnOf } from "./position";
-import { findKeptGuard, findPurpose } from "./purposes";
-import { toSentence } from "./sentences";
+import {
+  balanceOfLine,
+  materialWonInLine,
+  play,
+  playLine,
+  turnOf,
+} from "./position";
+import { findKeptGuard, findPurpose, findSmallPurpose } from "./purposes";
+import { toOutcomeSentence, toSentence } from "./sentences";
 import type {
   Explanation,
   GameToExplain,
   MoveToExplain,
+  Outcome,
   PracticeMove,
   Reason,
   TryExplanation,
   Voice,
 } from "./types";
 
+export { loadWording } from "./ai/load";
+export { keyOf as wordingKey } from "./ai/request";
 export type {
   Explanation,
   GameToExplain,
@@ -89,13 +99,14 @@ const plainPraise = (
         : { kind: "solid" };
     }
     default:
-      return { kind: "solid" };
+      return findSmallPurpose(move);
   }
 };
 
 /**
- * The idea behind one of the top lines shown for a move. `lineIndex` 0 is the
- * best line.
+ * The idea behind one of the top lines on the board before this ply: what its
+ * first move does, and where the line leads. `lineIndex` 0 is the best line.
+ * One ply past the end of the game asks about the last board.
  */
 export const explainLine = (
   game: GameToExplain,
@@ -103,17 +114,17 @@ export const explainLine = (
   lineIndex: number,
   wording: Wording = {}
 ): Explanation => {
-  const played = getMove(game, ply);
+  const start = getStart(game, ply);
   const voice = { ...wording, ...voiceOf(game) };
-  const line = played.before.lines[lineIndex];
+  const line = start.before?.lines[lineIndex];
   return line
-    ? explainIdea(played, line, voice)
-    : say({ kind: "solid" }, turnOf(played.fen), voice);
+    ? explainIdea(start, line, voice)
+    : say({ kind: "solid" }, turnOf(start.fen), voice);
 };
 
 /**
  * The note for one move while a line is played through. `step` 0 is the
- * line's first move. The last note says how the line leaves the game.
+ * line's first move. The last note also says how the line leaves the game.
  */
 export const explainLineStep = (
   game: GameToExplain,
@@ -122,40 +133,39 @@ export const explainLineStep = (
   step: number,
   wording: Wording = {}
 ): Explanation => {
-  const played = getMove(game, ply);
+  const start = getStart(game, ply);
   const voice = { ...wording, ...voiceOf(game) };
-  const mover = turnOf(played.fen);
-  const line = played.before.lines[lineIndex];
-  const moves = line ? playLine(played.fen, line.moves) : [];
+  const mover = turnOf(start.fen);
+  const line = start.before?.lines[lineIndex];
+  const moves = line ? playLine(start.fen, line.moves) : [];
   const move = moves[step];
-  if (!move) return say({ kind: "solid" }, mover, voice);
+  if (!line || !move) return say({ kind: "solid" }, mover, voice);
 
+  const reason =
+    findPurpose({
+      move,
+      mover: move.color,
+      reply: line.moves.slice(step + 1),
+      previous: moves[step - 1] ?? previousOf(start),
+    }) ?? findSmallPurpose(move);
+  const note = say(reason, move.color, voice, move);
   const isLast = step > 0 && step === moves.length - 1;
-  if (isLast && !move.san.endsWith("#")) {
-    const standing = standingFor(line, mover);
-    return say({ kind: "outcome", standing }, mover, voice, move);
-  }
-  const reason = findPurpose({
-    move,
-    mover: move.color,
-    reply: line.moves.slice(step + 1),
-    previous: moves[step - 1] ?? getContext(played)?.previous,
-  });
-  return say(reason ?? { kind: "solid" }, move.color, voice, move);
+  if (!isLast || move.san.endsWith("#")) return note;
+  const { standing, mate } = outcomeOf(start.fen, line, mover);
+  return addOutcome(note, { standing, mate, isOver: true }, mover, voice);
 };
 
 const explainIdea = (
-  played: MoveToExplain,
+  start: LineStart,
   line: EngineLine,
   voice: Voice
 ): Explanation => {
-  const mover = turnOf(played.fen);
-  const move = play(played.fen, line.moves[0]);
-  const calm: Reason = { kind: "calm", standing: standingFor(line, mover) };
-  if (!move) return say(calm, mover, voice);
+  const mover = turnOf(start.fen);
+  const move = play(start.fen, line.moves[0]);
+  if (!move) return say({ kind: "solid" }, mover, voice);
 
-  const context = getContext(played);
-  const isMistake = MISTAKES.includes(played.quality);
+  const context = start.played && getContext(start.played);
+  const isMistake = MISTAKES.includes(start.played?.quality);
   const mate = mateFor(line, mover);
   const reason =
     (context && isMistake
@@ -167,12 +177,32 @@ const explainIdea = (
       reply: line.moves.slice(1),
       // The line's count includes its first move.
       mateAfter: mate !== undefined && mate > 1 ? mate - 1 : undefined,
-      previous: context?.previous,
+      previous: previousOf(start),
     }) ??
-    findGain(played.fen, line, mover) ??
-    calm;
-  return say(reason, mover, voice, move);
+    findSmallPurpose(move);
+  const idea = say(reason, mover, voice, move);
+  if (reason.kind === "checkmate" || reason.kind === "forcesMate") return idea;
+  const outcome = outcomeOf(start.fen, line, mover);
+  // Taking back only evens things out, so it isn't a gain.
+  if (reason.kind === "takesBack") delete outcome.wins;
+  return addOutcome(idea, outcome, mover, voice);
 };
+
+const outcomeOf = (fen: string, line: EngineLine, mover: Color): Outcome => ({
+  standing: standingFor(line, mover),
+  mate: mateFor(line, mover),
+  ...balanceOfLine(fen, line.moves, mover),
+});
+
+const addOutcome = (
+  explanation: Explanation,
+  outcome: Outcome,
+  mover: Color,
+  voice: Voice
+): Explanation => ({
+  ...explanation,
+  text: `${explanation.text} ${toOutcomeSentence(outcome, mover, voice)}`,
+});
 
 const findGain = (
   fen: string,
@@ -389,25 +419,58 @@ const toPracticeMove = (
     winChanceLost: lost,
     hint: hintFor(mistake, voice),
     whyBad: explainPlayed(mistake, voice),
-    whyBest: explainIdea(mistake, line, voice),
+    whyBest: explainIdea(
+      {
+        fen,
+        before: played.before,
+        played: mistake,
+        previous: played.previous,
+      },
+      line,
+      voice
+    ),
   };
 };
 
 const voiceOf = ({ userSide }: GameToExplain): Voice =>
   userSide ? { player: userSide === "white" ? "w" : "b" } : {};
 
-const getMove = (
-  { fens, uciMoves, analysis }: GameToExplain,
-  ply: number
-): MoveToExplain => ({
-  fen: fens[ply - 1],
-  move: uciMoves[ply - 1],
-  before: analysis.positions[ply - 1],
-  after: analysis.positions[ply],
-  quality: analysis.moves[ply - 1]?.quality,
-  previous:
-    ply > 1 ? { fen: fens[ply - 2], move: uciMoves[ply - 2] } : undefined,
+/** A board that lines start from, and the move played there if there was one. */
+interface LineStart {
+  fen: string;
+  before?: AnalysedPosition;
+  played?: MoveToExplain;
+  previous?: MoveToExplain["previous"];
+}
+
+const getStart = (game: GameToExplain, ply: number): LineStart => ({
+  fen: game.fens[ply - 1],
+  before: game.analysis.positions[ply - 1],
+  // The board after the last move has lines, but no move was played there.
+  played:
+    game.uciMoves[ply - 1] && game.analysis.positions[ply]
+      ? getMove(game, ply)
+      : undefined,
+  previous: getPrevious(game, ply),
 });
+
+const previousOf = ({ previous }: LineStart): Move | undefined =>
+  previous && play(previous.fen, previous.move);
+
+const getPrevious = ({ fens, uciMoves }: GameToExplain, ply: number) =>
+  ply > 1 ? { fen: fens[ply - 2], move: uciMoves[ply - 2] } : undefined;
+
+const getMove = (game: GameToExplain, ply: number): MoveToExplain => {
+  const { fens, uciMoves, analysis } = game;
+  return {
+    fen: fens[ply - 1],
+    move: uciMoves[ply - 1],
+    before: analysis.positions[ply - 1],
+    after: analysis.positions[ply],
+    quality: analysis.moves[ply - 1]?.quality,
+    previous: getPrevious(game, ply),
+  };
+};
 
 const say = (
   reason: Reason,

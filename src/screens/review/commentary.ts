@@ -14,12 +14,15 @@ import {
   type GameToExplain,
   getHint,
   type TryExplanation,
+  wordingKey,
 } from "@/lib/explain";
 
 /** The moves of a line that are shown and played through. */
 const LINE_LENGTH = 8;
 
 export interface LineOnBoard extends EngineLine {
+  /** What the line is for and where it leads. */
+  idea: string;
   sans: string[];
   boards: { fen: string; from: Square; to: Square }[];
 }
@@ -28,6 +31,8 @@ export interface LineOnBoard extends EngineLine {
 export interface MoveComment {
   /** About the move just played. Missing at the start of the game. */
   headline?: Explanation;
+  /** More about a big mistake, from the AI. Often missing. */
+  detail?: string;
   /** The best lines from here, for whoever moves next. */
   lines: LineOnBoard[];
 }
@@ -47,7 +52,7 @@ export interface LineComment {
   notes: string[];
 }
 
-function playOut(fen: string, line: EngineLine): LineOnBoard {
+function playOut(fen: string, line: EngineLine) {
   const chess = new Chess(fen);
   const sans: string[] = [];
   const boards: LineOnBoard["boards"] = [];
@@ -72,16 +77,6 @@ const shorten = (analysis: GameAnalysis, base: number): GameAnalysis => ({
         }
       : position
   ),
-});
-
-/** No move was played from the last board, but there are lines to explain. */
-const withEnd = (game: GameToExplain): GameToExplain => ({
-  ...game,
-  uciMoves: [...game.uciMoves, ""],
-  analysis: {
-    ...game.analysis,
-    positions: [...game.analysis.positions, { lines: [] }],
-  },
 });
 
 /** An own move, as a game of one move. */
@@ -113,9 +108,30 @@ export const commentOnMove = (
 ): MoveComment => ({
   headline: ply > 0 ? explainMove(game, ply) : undefined,
   lines: game.analysis.positions[ply].lines
-    .filter((line) => line.moves.length)
-    .map((line) => playOut(game.fens[ply], line)),
+    .map((line, index) => ({
+      ...playOut(game.fens[ply], line),
+      idea: explainLine(game, ply + 1, index).text,
+    }))
+    .filter((line) => line.moves.length),
 });
+
+/** Puts the AI's words, by `wordingKey`, over the app's own. */
+export function addWording(
+  comments: Record<number, MoveComment>,
+  texts: Record<string, string>
+): Record<number, MoveComment> {
+  return Object.fromEntries(
+    Object.entries(comments).map(([key, comment]) => {
+      const ply = Number(key);
+      const idea = texts[wordingKey({ kind: "line", ply: ply + 1 })];
+      const lines = idea
+        ? comment.lines.map((line, i) => (i === 0 ? { ...line, idea } : line))
+        : comment.lines;
+      const detail = texts[wordingKey({ kind: "move", ply })];
+      return [ply, { ...comment, detail, lines }];
+    })
+  );
+}
 
 /** `base` is the number of moves played before the line starts. */
 export function commentOnLine(
@@ -123,11 +139,10 @@ export function commentOnLine(
   base: number,
   index: number
 ): LineComment {
-  const whole = withEnd(game);
-  const short = { ...whole, analysis: shorten(whole.analysis, base) };
+  const short = { ...game, analysis: shorten(game.analysis, base) };
   const { moves } = short.analysis.positions[base].lines[index];
   return {
-    idea: explainLine(whole, base + 1, index),
+    idea: explainLine(game, base + 1, index),
     notes: moves.map(
       (_, step) => explainLineStep(short, base + 1, index, step).text
     ),

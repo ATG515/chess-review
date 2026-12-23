@@ -17,12 +17,12 @@ the same time.
 | `src/lib/stats`                                                          | The numbers on Home and My games                                                                      | Game loading and stats |
 | `src/lib/progress`                                                       | `GameStore` in the browser and in the account, sign-in, saved progress, deletion                      | Accounts               |
 | `supabase`                                                               | Database changes, as numbered SQL files, and their tests                                              | Accounts               |
-| `src/lib/explain`                                                        | Sentences about moves                                                                                 | Move explanations      |
+| `src/lib/explain`                                                        | Sentences about moves, and the AI's wording                                                           | Move explanations      |
 | `src/lib/play`                                                           | Playing the computer: levels, the game in progress, resigning, resuming                               | Playing the computer   |
 | `src/sections`, `src/components`, `src/hooks`, single files in `src/lib` | Old Chesskit code. Read it and copy from it, but don't build on it: it is deleted as new screens land | Nobody                 |
 
 Server routes belong to the part that needs them: `src/pages/api/auth/*` to
-accounts, `src/pages/api/explain/*` to move explanations.
+accounts, `src/pages/api/explain` to move explanations.
 
 ## Rules between folders
 
@@ -34,7 +34,8 @@ accounts, `src/pages/api/explain/*` to move explanations.
 - Each part has an `index.ts` that exports what screens may use. Nothing
   outside the part imports deeper than that.
 - Logic is plain TypeScript. React hooks, if a part offers any, live in that
-  part's `react.ts`, so the logic can be tested without a page.
+  part's `react.ts`, so the logic can be tested without a page. What a part
+  offers to server routes lives in its `server.ts`.
 - `src/ui` components take plain values and callbacks. They never download,
   store or analyse anything.
 

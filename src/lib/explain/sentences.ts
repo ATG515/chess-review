@@ -1,7 +1,7 @@
 import { Color, PieceSymbol } from "chess.js";
-import { PieceOn, Reason, Voice } from "./types";
+import { Outcome, PieceOn, Reason, Standing, Voice } from "./types";
 
-const NAMES: Record<PieceSymbol, string> = {
+export const NAMES: Record<PieceSymbol, string> = {
   p: "pawn",
   n: "knight",
   b: "bishop",
@@ -23,7 +23,7 @@ interface Side {
   verb: (plural: string, singular: string) => string;
 }
 
-const sideFor = (color: Color, voice: Voice): Side => {
+export const sideFor = (color: Color, voice: Voice): Side => {
   const plural = (many: string) => many;
   if (voice.player === color) {
     return {
@@ -71,6 +71,49 @@ const pair = ([a, b]: [PieceOn, PieceOn]) =>
 const inMoves = (count: number) => {
   if (count === 1) return " in one move";
   return count <= 5 ? ` in ${count} moves` : "";
+};
+
+/** "you are well ahead", without a capital or a full stop. */
+export const toStandingClause = (standing: Standing, me: Side): string => {
+  const are = `${midSentence(me)} ${me.verb("are", "is")}`;
+  switch (standing) {
+    case "winning":
+      return `${are} well ahead`;
+    case "ahead":
+      return `${are} a little ahead`;
+    case "level":
+      return "the game is even";
+    case "behind":
+      return `${are} a little behind`;
+    case "losing":
+      return `${are} well behind`;
+  }
+};
+
+/** Where a line leads, said after the sentence about its first move. */
+export const toOutcomeSentence = (
+  { standing, wins, loses, mate, isOver }: Outcome,
+  mover: Color,
+  voice: Voice
+): string => {
+  const me = sideFor(mover, voice);
+  const them = sideFor(mover === "w" ? "b" : "w", voice);
+  const some = (piece: PieceSymbol | "material") =>
+    piece === "material" ? piece : `a ${NAMES[piece]}`;
+  const stands = toStandingClause(standing, me);
+
+  if (mate !== undefined) {
+    const winner = mate > 0 ? me : them;
+    return `${winner.name} can force checkmate${inMoves(Math.abs(mate))}.`;
+  }
+  const behind = standing === "behind" || standing === "losing";
+  if (wins) {
+    return `This line wins ${some(wins)}, ${behind ? "but" : "and"} ${stands}.`;
+  }
+  if (loses) {
+    return `This line gives up ${some(loses)}, ${behind ? "and" : "but"} ${stands}.`;
+  }
+  return isOver ? `${capital(stands)}.` : `After this line, ${stands}.`;
 };
 
 /**
@@ -216,30 +259,22 @@ export const toSentence = (
       return "A solid move.";
     case "bookMove":
       return "A well-known opening move.";
-    case "calm":
-      switch (reason.standing) {
-        case "winning":
-        case "ahead":
-          return `A calm move that keeps ${me.object} ahead.`;
-        case "level":
-          return "A calm move that keeps the game even.";
-        default:
-          return `A calm move, but ${midSentence(me)} ${me.verb("are", "is")} still behind.`;
-      }
-    case "outcome":
-      switch (reason.standing) {
-        case "winning":
-          return `${Me} ${me.verb("are", "is")} well ahead.`;
-        case "ahead":
-          return `${Me} ${me.verb("are", "is")} a little ahead.`;
-        case "level":
-          return "The game is even.";
-        case "behind":
-          return `${Me} ${me.verb("are", "is")} a little behind.`;
-        case "losing":
-          return `${Me} ${me.verb("are", "is")} well behind.`;
-      }
-    // falls through is impossible: every standing returns.
+    case "attacksPawn":
+      return `${Me} ${me.verb("attack", "attacks")} the ${what(reason.piece)}.`;
+    case "backsUp":
+      return `${My} ${NAMES[reason.guard.type]} backs up the ${what(reason.piece)}.`;
+    case "opensPath":
+      return `${Me} ${me.verb("open", "opens")} a path for ${me.my} ${NAMES[reason.piece.type]}.`;
+    case "givesKingRoom":
+      return `${My} king gets an escape square.`;
+    case "movesKingUp":
+      return `${My} king walks towards the centre.`;
+    case "gainsReach":
+      return `${My} ${NAMES[reason.piece.type]} reaches more squares from ${reason.piece.square}.`;
+    case "gainsSpace":
+      return `${My} pawn takes more space.`;
+    case "goesTo":
+      return `${My} ${NAMES[reason.piece.type]} goes to ${reason.piece.square}.`;
 
     // Said while the answer is still hidden
     case "somethingBetter":

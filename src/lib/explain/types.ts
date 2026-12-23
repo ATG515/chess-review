@@ -73,8 +73,15 @@ export type Reason =
   | { kind: "strongest" }
   | { kind: "solid" }
   | { kind: "bookMove" }
-  | { kind: "calm"; standing: Standing }
-  | { kind: "outcome"; standing: Standing }
+  // The small things a quiet move does
+  | { kind: "attacksPawn"; piece: PieceOn }
+  | { kind: "backsUp"; guard: PieceOn; piece: PieceOn }
+  | { kind: "opensPath"; piece: PieceOn }
+  | { kind: "givesKingRoom" }
+  | { kind: "movesKingUp" }
+  | { kind: "gainsReach"; piece: PieceOn }
+  | { kind: "gainsSpace" }
+  | { kind: "goesTo"; piece: PieceOn }
   // Said while the answer is still hidden
   | { kind: "somethingBetter" }
   | { kind: "hintGuard"; square: Square }
@@ -85,6 +92,18 @@ export type Reason =
   | { kind: "hintUnderAttack" }
   | { kind: "hintCheck" }
   | { kind: "hintPiece"; piece: PieceSymbol };
+
+/** Where a line leads for the side that starts it. */
+export interface Outcome {
+  standing: Standing;
+  /** What the line wins or loses on balance: one piece, or a mix. */
+  wins?: PieceSymbol | "material";
+  loses?: PieceSymbol | "material";
+  /** Moves until this side gives checkmate. Negative if they get mated. */
+  mate?: number;
+  /** Said at the end of the line, where "this line" would be odd. */
+  isOver?: boolean;
+}
 
 /** How the game stands for one side, from winning to losing. */
 export type Standing = "winning" | "ahead" | "level" | "behind" | "losing";

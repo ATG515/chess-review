@@ -141,6 +141,7 @@ export const AnalysisPanel = memo(function AnalysisPanel(
             size="panel"
             {...splitHeadline(comment?.headline?.text ?? "")}
           />
+          <Detail text={comment?.detail} />
         </div>
       )}
       {canTry && !inLine && (
@@ -158,6 +159,12 @@ export const AnalysisPanel = memo(function AnalysisPanel(
     </div>
   );
 });
+
+/** Comes in after the headline, or not at all. */
+function Detail({ text }: { text?: string }) {
+  if (!text) return null;
+  return <p className="type-body-m text-secondary appear">{text}</p>;
+}
 
 /** What the engine thinks of a move you played on the board yourself. */
 function OwnMoves({
@@ -292,7 +299,7 @@ function TopLines({
                   : { type: "openLine", index, base, path }
               )
             }
-            idea={open ? lineComment?.idea.text : undefined}
+            idea={line.idea}
             step={step}
             stepNote={open ? lineComment?.notes[step] : undefined}
             onStep={(next) => dispatch({ type: "lineStep", step: next })}

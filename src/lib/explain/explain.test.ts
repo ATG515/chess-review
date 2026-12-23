@@ -233,7 +233,7 @@ describe("why a move was bad", () => {
 describe("the top lines", () => {
   it("says what the best line keeps safe", () => {
     expect(explainLine(game, QG3, 0).text).toBe(
-      "Your queen stays and protects the rook."
+      "Your queen stays and protects the rook. This line gives up material, but you are well ahead."
     );
   });
 
@@ -247,7 +247,38 @@ describe("the top lines", () => {
   it("ends a line by saying how the game stands", () => {
     const { moves } = game.analysis.positions[QG3 - 1].lines[0];
     expect(explainLineStep(game, QG3, 0, moves.length - 1).text).toBe(
-      "You are well ahead."
+      "Black attacks the bishop. You are well ahead."
+    );
+  });
+
+  it("covers the lines on the board after the last move", () => {
+    const short: GameToExplain = {
+      ...game,
+      fens: game.fens.slice(0, QG3),
+      uciMoves: game.uciMoves.slice(0, QG3 - 1),
+    };
+    expect(explainLine(short, QG3, 1).text).toMatch(
+      /^Your knight gets out of danger\. /
+    );
+    expect(explainLineStep(short, QG3, 1, 0).text).toBe(
+      "Your knight gets out of danger."
+    );
+  });
+
+  it("explains one move without the rest of its game", () => {
+    const alone = {
+      fens: game.fens.slice(QG3 - 1, QG3 + 1),
+      uciMoves: [game.uciMoves[QG3 - 1]],
+      userSide: game.userSide,
+      analysis: {
+        ...game.analysis,
+        positions: game.analysis.positions.slice(QG3 - 1, QG3 + 1),
+        moves: [game.analysis.moves[QG3 - 1]],
+      },
+    };
+    expect(explainMove(alone, 1).text).toBe(explainMove(game, QG3).text);
+    expect(explainLine(alone, 2, 0).text).toBe(
+      explainLine(game, QG3 + 1, 0).text
     );
   });
 
@@ -262,7 +293,8 @@ describe("the top lines", () => {
           ),
         ];
         for (const { text } of notes) {
-          expect(text).toMatch(/^[A-Za-h][^.?]*[.?]$/);
+          expect(text).toMatch(/^[A-Za-h][^.?]*[.?]( [A-Z][^.?]*\.)?$/);
+          expect(text).not.toContain("solid move");
         }
       });
     });

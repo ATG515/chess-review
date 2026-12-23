@@ -170,6 +170,46 @@ export const materialWonInLine = (
   return settled;
 };
 
+/**
+ * What a side has won or lost once a line is over: the name of the piece when
+ * that is all that changed hands, or "material" for a mix.
+ */
+export const balanceOfLine = (
+  fen: string,
+  uciMoves: string[],
+  color: Color
+): { wins?: PieceSymbol | "material"; loses?: PieceSymbol | "material" } => {
+  const won = materialWonInLine(fen, uciMoves, color);
+  if (Math.abs(won) < 2) return {};
+  const side = won > 0 ? color : other(color);
+
+  const taken: PieceSymbol[] = [];
+  for (const move of playLine(fen, uciMoves).slice(0, LINE_HORIZON)) {
+    if (move.promotion)
+      return won > 0 ? { wins: "material" } : { loses: "material" };
+    if (!move.captured) continue;
+    if (move.color === side) taken.push(move.captured);
+    else {
+      // Equal pieces cancel out.
+      const same = taken.indexOf(move.captured);
+      if (same >= 0) taken.splice(same, 1);
+      else return won > 0 ? { wins: "material" } : { loses: "material" };
+    }
+  }
+  const [piece] = taken;
+  const what =
+    taken.length === 1 && VALUES[piece] === Math.abs(won) ? piece : "material";
+  return won > 0 ? { wins: what } : { loses: what };
+};
+
+/** How many squares the piece here could go to if it were its turn. */
+export const reachOf = (fen: string, square: Square): number => {
+  const piece = pieceAt(fen, square);
+  const position = piece && withTurn(fen, piece.color);
+  if (!position) return 0;
+  return read(position).moves({ square, verbose: true }).length;
+};
+
 /** Enemy pieces that the piece on this square attacks and can win. */
 export const winnableTargets = (fen: string, from: Square): PieceOn[] => {
   const piece = pieceAt(fen, from);
