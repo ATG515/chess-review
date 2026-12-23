@@ -19,13 +19,6 @@ const STANDINGS = {
   "no-endgame": { label: "No endgame", tone: "none" },
 } as const;
 
-export const describeStanding = (
-  standing: GameMeasures["afterMove10"] | GameMeasures["intoEndgame"]
-) => {
-  const { label, tone } = STANDINGS[standing];
-  return { label, tone };
-};
-
 export const describeLastGames = (
   {
     lastGames,

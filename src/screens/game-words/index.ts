@@ -1,6 +1,1 @@
-export {
-  describeDate,
-  describeDay,
-  describeEnding,
-  describeTime,
-} from "./gameWords";
+export { describeDate, describeDay, describeTime } from "./gameWords";

@@ -69,7 +69,6 @@ export { PlayerForm } from "./player-form/PlayerForm";
 export { type RatingEntry, RatingsCard } from "./ratings-card/RatingsCard";
 export { RatingsSummary } from "./ratings-card/RatingsSummary";
 export { ReadingCard } from "./reading-card/ReadingCard";
-export { type RecentGame, RecentGames } from "./recent-games/RecentGames";
 export { MoveCard, type MoveCardProps } from "./move-card/MoveCard";
 export { MistakeCard, type MistakeCardProps } from "./mistake-card/MistakeCard";
 export { type Stage, StageCard } from "./stage-card/StageCard";

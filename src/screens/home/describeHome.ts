@@ -20,21 +20,18 @@ import type {
   LastGamesCard,
   RatingEntry,
   ReadingCard,
-  RecentGame,
   Stage,
 } from "@/ui";
 import { routes } from "@/config/routes";
 import type { GameChecksState } from "../game-checks";
-import { describeDay, describeEnding, describeTime } from "../game-words";
 import { SITES } from "../sites";
 import {
   describeFlow,
   describeLastGames,
   describeStages,
-  describeStanding,
 } from "./describePatterns";
 import { describeFinding, type InsightView } from "./describeInsights";
-import { capitalise, describeRatings } from "./describeRatings";
+import { describeRatings } from "./describeRatings";
 import { HEADLINES, type HeadlineWords } from "./headlines";
 
 export interface HomeData {
@@ -55,7 +52,6 @@ export type HomeView = {
   headline: HeadlineWords;
   ratings: RatingEntry[];
   mainRating: string;
-  recent: { title: string; games: RecentGame[] };
 } & (
   | { kind: "reading"; card: ComponentProps<typeof ReadingCard> }
   | { kind: "stopped"; title: string; body: string; retryAt?: number }
@@ -68,8 +64,6 @@ export type HomeView = {
       stages: Stage[];
     }
 );
-
-const RECENT_GAMES = 4;
 
 export const describeHome = (data: HomeData): HomeView => {
   const { username, profileRatings, games, measures, checks, wasReading, now } =
@@ -90,12 +84,6 @@ export const describeHome = (data: HomeData): HomeView => {
       now
     ),
     mainRating: stats.timeClass,
-    recent: {
-      title: "Recent games",
-      games: played
-        .slice(0, RECENT_GAMES)
-        .map((game) => describeRecentGame(game, now)),
-    },
   };
 
   if (isReading(stats, checks, played.length, wasReading)) {
@@ -115,7 +103,6 @@ export const describeHome = (data: HomeData): HomeView => {
             accent: "A good start.",
           }
         : base.headline,
-      recent: { ...base.recent, title: "Your games" },
       card: {
         headline: `Play ${stats.gamesToGo} more ${stats.timeClass} ${
           stats.gamesToGo === 1 ? "game" : "games"
@@ -137,16 +124,6 @@ export const describeHome = (data: HomeData): HomeView => {
     insights: stats.findings.map(describeFinding),
     flow: describeFlow(stats.flow),
     stages: describeStages(stats),
-    recent: {
-      title: "Recent games",
-      games: stats.recentGames.map(({ game, measures: found }) => ({
-        ...describeRecentGame(game, now),
-        stages: {
-          afterMove10: describeStanding(found.afterMove10),
-          intoEndgame: describeStanding(found.intoEndgame),
-        },
-      })),
-    },
   };
 };
 
@@ -213,21 +190,5 @@ const describeStop = ({ site, checks }: HomeData) => {
     title: `${SITES[site].name} isn’t answering.`,
     body: "Try again when you like.",
     retryAt: checks.retryAt,
-  };
-};
-
-const describeRecentGame = (game: GameRecord, now: Date): RecentGame => {
-  const opponent = game.userSide === "white" ? game.black : game.white;
-  return {
-    id: game.id,
-    href: routes.game(game.id),
-    result: outcomeForUser(game) ?? "draw",
-    opponent: opponent.name,
-    rating: opponent.rating,
-    ending: describeEnding(game),
-    played: {
-      day: `${capitalise(game.timeClass)}, ${describeDay(game.endedAt, now)}`,
-      time: describeTime(game.endedAt),
-    },
   };
 };
