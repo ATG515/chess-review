@@ -87,6 +87,19 @@ describe("watchSavedGames", () => {
     expect(seen[1].measures.size).toBe(0);
   });
 
+  it("reads everything again after a read that failed", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const store = createStore();
+    store.save(1);
+    store.listGames.mockRejectedValueOnce(new Error("no answer"));
+    const { seen } = watch(store);
+    await vi.waitFor(() => expect(console.error).toHaveBeenCalled());
+
+    store.tell([store.save(2)]);
+    await vi.waitFor(() => expect(seen).toHaveLength(1));
+    expect(seen[0].games).toHaveLength(2);
+  });
+
   it("says nothing after it is stopped", async () => {
     const store = createStore();
     const { seen, stop } = watch(store);
