@@ -6,13 +6,12 @@ import * as Stories from "./StageChart.stories";
 # Stage chart
 
 <Canvas of={Stories.Default} />
-<Canvas of={Stories.Games} />
 <Canvas of={Stories.Few} />
 
 ## Purpose
 
-- **Use when:** Comparing two to four groups of blunders or games, each with something to open.
-- **Use instead:** Stage card for counts that don’t open anything.
+- **Use when:** Comparing two to four groups of blunders, each with something to open.
+- **Use instead:** Opening chart for games that can be split again. Stage card for counts that don’t open anything.
 
 ## Anatomy
 
@@ -20,8 +19,7 @@ import * as Stories from "./StageChart.stories";
 
 ## States
 
-- **Selected bar:** Its number is darker, and its coral is stronger.
-- **Part of a whole:** With `of`, the bar is every game and the coral part went wrong.
+- **Selected bar:** Its number is darker, and its bar is coral.
 - **Nothing to open:** The bar is not a button.
 
 ## Behaviour
