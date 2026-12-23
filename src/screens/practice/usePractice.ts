@@ -37,8 +37,8 @@ export function usePractice(moves: PracticeMove[], startAt: number) {
   const move = moves[index];
   const attempt = attempts[index];
 
-  const set = (next: Attempt, at = index) =>
-    setAttempts((known) => known.map((a, i) => (i === at ? next : a)));
+  const set = (next: Attempt) =>
+    setAttempts((known) => known.map((a, i) => (i === index ? next : a)));
 
   const tryMove = async (tried: BoardMove) => {
     if (attempt.phase !== "ask") return;
@@ -63,30 +63,16 @@ export function usePractice(moves: PracticeMove[], startAt: number) {
     }
   };
 
-  const goTo = (next: number) => {
-    turn.current++;
-    const { phase, wrongTries } = attempts[index];
-    // Leaving in the middle of a try puts that move back to its question.
-    if (phase === "thinking" || phase === "wrong") {
-      set({ phase: "ask", wrongTries });
-    }
-    // A move that was skipped or shown can be tried after all.
-    const target = attempts[next];
-    if (target.phase === "skipped" || target.phase === "shown") {
-      set({ phase: "ask", wrongTries: target.wrongTries }, next);
-    }
-    setIndex(next);
-  };
-
   const nextOpen = (from: Attempt[]) =>
     moves
       .map((_, i) => (index + 1 + i) % moves.length)
       .find((i) => i !== index && !isOver(from[i]));
 
   const next = () => {
+    turn.current++;
     const open = nextOpen(attempts);
     if (open === undefined) setDone(true);
-    else goTo(open);
+    else setIndex(open);
   };
 
   return {
@@ -97,7 +83,6 @@ export function usePractice(moves: PracticeMove[], startAt: number) {
     isDone,
     isLast: nextOpen(attempts) === undefined,
     tryMove,
-    goTo,
     next,
     showHint: () =>
       set({ phase: "ask", hint: true, wrongTries: attempt.wrongTries }),

@@ -11,7 +11,6 @@ import {
   Headline,
   IconButton,
   PlayerRow,
-  PracticePicker,
   StepBar,
 } from "@/ui";
 import { useFrame } from "../frame";
@@ -19,6 +18,8 @@ import { describeTask } from "./describePractice";
 import { PracticeDone } from "./PracticeDone";
 import { hintFor, type PracticeMove, squaresOf } from "./practiceMove";
 import { type Attempt, usePractice } from "./usePractice";
+
+const SET_NAME = "Moves to practise";
 
 export interface PracticeScreenProps {
   moves: PracticeMove[];
@@ -47,7 +48,7 @@ function Practising({
 }) {
   useFrame({ title: "Practise", collapsed: true, tabBar: false });
   const router = useRouter();
-  const { move, index, attempt, attempts, tryMove, goTo } = practice;
+  const { move, index, attempt, attempts, tryMove } = practice;
   const board = describeBoard(move, attempt);
 
   return (
@@ -103,35 +104,33 @@ function Practising({
         </div>
       }
       panel={
-        <div className="flex h-full flex-col gap-12 desktop:rounded-2xl desktop:bg-surface desktop:p-28 desktop:shadow-elevation-1">
-          <div className="flex flex-col gap-20 rounded-2xl bg-surface p-20 shadow-elevation-1 desktop:gap-32 desktop:bg-transparent desktop:p-0 desktop:shadow-none">
-            <StepBar
-              label="Moves to practise"
-              steps={attempts.map(({ phase }, i) =>
-                phase === "found" || phase === "shown"
-                  ? "done"
-                  : i === index
-                    ? "current"
-                    : "waiting"
-              )}
-            />
+        // Clear of the header and the opponent's row, so it starts where the
+        // board does.
+        <div className="desktop:pt-76">
+          <div className="flex flex-col gap-20 rounded-2xl bg-surface p-20 shadow-elevation-1 desktop:mt-40 desktop:gap-28 desktop:p-28">
+            <div className="flex flex-col gap-12">
+              {/* The step bar says the same aloud. Phones have it on top. */}
+              <div
+                aria-hidden
+                className="hidden items-center justify-between gap-8 tablet:flex"
+              >
+                <p className="type-title-m text-primary">{SET_NAME}</p>
+                <p className="type-body-s text-secondary">
+                  {index + 1} of {moves.length}
+                </p>
+              </div>
+              <StepBar
+                label={SET_NAME}
+                steps={attempts.map(({ phase }, i) =>
+                  phase === "found" || phase === "shown"
+                    ? "done"
+                    : i === index
+                      ? "current"
+                      : "waiting"
+                )}
+              />
+            </div>
             <Task practice={practice} />
-          </div>
-          <div className="desktop:mt-auto">
-            <PracticePicker
-              moves={moves.map(({ id, fen, side, opponent }, i) => ({
-                id,
-                fen,
-                side,
-                opponent: opponent.name,
-                found: attempts[i].phase === "found",
-              }))}
-              current={move.id}
-              onPick={(id) => {
-                const picked = moves.findIndex((other) => other.id === id);
-                if (picked !== index) goTo(picked);
-              }}
-            />
           </div>
         </div>
       }
@@ -186,14 +185,26 @@ function Actions({ practice }: { practice: ReturnType<typeof usePractice> }) {
           ) : (
             <Button key="hint" label="Show a hint" onClick={showHint} />
           )}
-          <Button key="skip" label="Skip" variant="ghost" onClick={skip} />
+          <Button
+            key="skip"
+            label="Skip"
+            variant="ghost"
+            trailingIcon="arrow-right"
+            onClick={skip}
+          />
         </>
       );
     case "thinking":
       return (
         <>
           <Button key="show" label="Show the move" onClick={show} />
-          <Button key="skip" label="Skip" variant="ghost" onClick={skip} />
+          <Button
+            key="skip"
+            label="Skip"
+            variant="ghost"
+            trailingIcon="arrow-right"
+            onClick={skip}
+          />
         </>
       );
     case "wrong":

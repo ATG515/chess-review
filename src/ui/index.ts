@@ -47,7 +47,6 @@ export { Piece, type PieceRole } from "./piece/Piece";
 export { ResultChip } from "./result-chip/ResultChip";
 export { GameRow, GameRowHeadings } from "./game-row/GameRow";
 export { OpeningBoards } from "./opening-boards/OpeningBoards";
-export { PracticePicker } from "./practice-picker/PracticePicker";
 export {
   PracticeResult,
   type PracticeResultProps,
