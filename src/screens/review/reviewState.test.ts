@@ -125,3 +125,16 @@ it("keeps your own lines, and adds to the one you are in", () => {
     mode: { kind: "game" },
   });
 });
+
+it("puts a key moment on the board and stays with the list", () => {
+  const list: ReviewAction = { type: "tab", tab: "moments" };
+  const opened = run(list, { type: "try" }, list, { type: "moment", ply: 12 });
+  expect(opened).toMatchObject({
+    tab: "moments",
+    moment: 12,
+    ply: 12,
+    mode: { kind: "game" },
+  });
+  const closed = reviewReducer(opened, { type: "moment" });
+  expect(closed).toMatchObject({ tab: "moments", moment: undefined, ply: 12 });
+});

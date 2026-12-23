@@ -110,12 +110,16 @@ export interface ReviewState {
   /** The move being looked at. 0 is the start of the game. */
   ply: number;
   mode: Mode;
-  tab: "overview" | "analysis";
+  tab: "overview" | "moments" | "analysis";
+  /** The ply of the key moment that is open. */
+  moment?: number;
   sideLines: SideLine[];
 }
 
 export type ReviewAction =
   | { type: "goTo"; ply: number }
+  /** Opens a key moment and puts it on the board. None closes the open one. */
+  | { type: "moment"; ply?: number }
   | { type: "tab"; tab: ReviewState["tab"] }
   | {
       type: "openLine";
@@ -156,6 +160,15 @@ export function reviewReducer(
         mode: { kind: "game" },
         tab: "analysis",
       };
+    case "moment":
+      return action.ply === undefined
+        ? { ...state, moment: undefined }
+        : {
+            ...state,
+            moment: action.ply,
+            ply: action.ply,
+            mode: { kind: "game" },
+          };
     case "tab":
       return { ...state, tab: action.tab };
     case "openLine":

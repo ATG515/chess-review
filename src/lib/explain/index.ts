@@ -37,13 +37,9 @@ import type {
 
 export { loadWording } from "./ai/load";
 export { STORY_KEY, wordingKey } from "./ai/request";
+export { findKeyMoments, type KeyMoment } from "./moments";
 export { type StageReview, type StageVerdict, reviewStage } from "./stages";
-export {
-  type AboutGame,
-  type GameSummary,
-  type Lesson,
-  summariseGame,
-} from "./summary";
+export { type AboutGame, type GameSummary, summariseGame } from "./summary";
 export type {
   Explanation,
   GameToExplain,

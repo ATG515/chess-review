@@ -12,9 +12,11 @@ import {
   explainLineStep,
   explainMove,
   explainTry,
+  findKeyMoments,
   type GameSummary,
   type GameToExplain,
   getHint,
+  type KeyMoment,
   summariseGame,
   type TryExplanation,
   wordingKey,
@@ -161,6 +163,7 @@ export interface Questions {
   };
   own: { ask: OwnMove; answer: MoveComment };
   summary: { ask: AboutGame; answer: GameSummary };
+  moments: { ask: AboutGame; answer: KeyMoment[] };
   hint: { ask: { ply: number }; answer: Explanation };
   try: {
     ask: { ply: number; uci: string; after: AnalysedPosition };
@@ -180,6 +183,7 @@ export const ANSWERS: {
       : commentOnLine(game, ask.base, ask.index),
   own: (game, move) => commentOnMove(asGame(move, game), 1),
   summary: (game, about) => summariseGame(game, about),
+  moments: (game, about) => findKeyMoments(game, about),
   hint: (game, { ply }) => getHint(game, ply),
   try: (game, { ply, uci, after }) => explainTry(game, ply, uci, after),
 };

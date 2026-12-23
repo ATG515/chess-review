@@ -1,0 +1,56 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./KeyMoments.stories";
+
+<Meta of={Stories} />
+
+# Key moments
+
+<Canvas of={Stories.Closed} />
+<Canvas of={Stories.Open} />
+
+## Purpose
+
+- **Use when:** Showing the few moves that mattered in a game, and what to learn from each.
+- **Use instead:** Game story for the game as a whole. Moves grid for every move.
+
+## Anatomy
+
+- Move badge, move with its number, and one sentence on what was missed or done well. Open adds the explanation in parts, and a button to the better move.
+
+## States
+
+- Closed · Open
+
+## Behaviour
+
+- Press anywhere on the heading to open or close it. One is open at a time, and the others glide to their new place.
+- The open card stays in view when one above it closes.
+
+## Content
+
+- In the order the moves were played.
+- Good moves belong here too, not only mistakes.
+- The explanation says what happened, what was better, then what to do next time.
+
+## Accessibility
+
+- Each heading is a button with aria-expanded, named by its move, quality and sentence.
+
+## Tokens
+
+- **Colour & size:** `bg/inset`, `bg/surface`, `border/strong`, `radius/md`, `text/primary`, `text/secondary`
+- **Text:** Label/M, Label/S, Body/M, Body/S
+- **Effects:** Elevation/2
+
+## Do and don’t
+
+- **Do:** Name the move in the heading
+- **Don’t:** List every small slip
+
+## Code
+
+```tsx
+<KeyMoments moments={moments} open={open} onOpen={setOpen} />
+```
+
+<Controls />

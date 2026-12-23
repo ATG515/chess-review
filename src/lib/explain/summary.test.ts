@@ -1,11 +1,6 @@
 import { describe, expect, it } from "vitest";
 import sampleGame from "./fixtures/sampleGame.json";
-import {
-  type AboutGame,
-  costlyMoves,
-  findTurningPoint,
-  summariseGame,
-} from "./summary";
+import { type AboutGame, findTurningPoint, summariseGame } from "./summary";
 import type { GameToExplain } from "./types";
 
 const game = sampleGame as unknown as GameToExplain;
@@ -43,36 +38,8 @@ describe("the summary of a game", () => {
     expect(story).not.toMatch(/won|drawn/);
   });
 
-  it("points each lesson at one of the player's costly moves", () => {
-    const { lessons } = summariseGame(game, lost);
-    const costly = costlyMoves(game, lost).map(({ ply }) => ply);
-    expect(costly.length).toBeGreaterThan(0);
-    expect(lessons.length).toBeGreaterThan(0);
-    expect(lessons.length).toBeLessThanOrEqual(2);
-    for (const { ply, text } of lessons) {
-      expect(costly).toContain(ply);
-      expect(text).not.toMatch(/undefined|NaN/);
-    }
-  });
-
-  it("notices moves played in a hurry", () => {
-    const about = {
-      ...lost,
-      // One second for every move.
-      clocks: game.uciMoves.map((_, i) => 599 - Math.floor(i / 2)),
-    };
-    const costly = costlyMoves(game, about);
-    expect(costly.every(({ spent }) => spent === 1)).toBe(true);
-    if (costly.length > 1) {
-      expect(
-        summariseGame(game, about).lessons.map(({ title }) => title)
-      ).toContain("Slow down when it matters");
-    }
-  });
-
-  it("has no lessons for a game between other people", () => {
-    const { lessons, story } = summariseGame({ ...game, userSide: null }, lost);
-    expect(lessons).toEqual([]);
+  it("doesn't call anyone you in a game between other people", () => {
+    const { story } = summariseGame({ ...game, userSide: null }, lost);
     expect(story).not.toMatch(/\byou\b/i);
   });
 

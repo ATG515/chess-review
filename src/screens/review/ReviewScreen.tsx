@@ -50,6 +50,7 @@ import {
   subtitleOf,
   titleOf,
 } from "./describe";
+import { MomentsPanel } from "./MomentsPanel";
 import { OverviewPanel } from "./OverviewPanel";
 import {
   addToPath,
@@ -137,7 +138,7 @@ function OpenReview({
     }),
     [game]
   );
-  const { comments, summary, ask } = useCommentary(toExplain, about);
+  const { comments, summary, moments, ask } = useCommentary(toExplain, about);
   const comment = comments[ply];
   const { warmUp, judge } = useMoveJudge();
   const path = pathOf(mode);
@@ -517,6 +518,7 @@ function OpenReview({
                 keepArrowKeys={false}
                 tabs={[
                   { value: "overview", label: "Overview" },
+                  { value: "moments", label: "Key moments" },
                   { value: "analysis", label: "Analysis" },
                 ]}
                 value={shown.tab}
@@ -531,6 +533,15 @@ function OpenReview({
                     toExplain={toExplain}
                     summary={summary}
                     onGoTo={(to) => dispatch({ type: "goTo", ply: to })}
+                  />
+                ) : shown.tab === "moments" ? (
+                  <MomentsPanel
+                    game={game}
+                    moments={moments}
+                    comments={comments}
+                    // Not the late one, so that the cards glide as they open.
+                    open={state.moment}
+                    dispatch={dispatch}
                   />
                 ) : (
                   <AnalysisPanel

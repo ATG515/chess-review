@@ -6,49 +6,47 @@ import * as Stories from "./GameStory.stories";
 # Game story
 
 <Canvas of={Stories.Default} />
-<Canvas of={Stories.NothingToWorkOn} />
+<Canvas of={Stories.OneLineHeadline} />
 
 ## Purpose
 
-- **Use when:** Opening a checked game: how it went, and what to take from it.
-- **Use instead:** Headline and text for a single move.
+- **Use when:** Opening a checked game: how it went, as a whole.
+- **Use instead:** Key moments for single moves and what to learn from them.
 
 ## Anatomy
 
-- Headline, story, and up to two lessons with their move.
+- Headline and story.
 
 ## States
 
-- With lessons · Without lessons
+- Headline on two lines · On one line
 
 ## Behaviour
 
-- A lesson goes to the move that shows it.
 - When the story changes, the new one fades in.
 
 ## Content
 
 - Two to four sentences: how it began, what decided it, how it ended.
-- A lesson says what happened in this game, then what to do about it.
 
 ## Accessibility
 
-- Each lesson is a button named by its title and its move.
+- The headline is a heading, so it can be jumped to.
 
 ## Tokens
 
-- **Colour & size:** `bg/inset`, `radius/md`, `text/accent`, `text/primary`, `text/secondary`
-- **Text:** H3, Accent/Quote, Title/M, Label/M, Body/M, Body/S
+- **Colour & size:** `text/accent`, `text/primary`, `text/secondary`
+- **Text:** H3, Accent/Quote, Body/M
 
 ## Do and don’t
 
-- **Do:** Lead with the lesson that cost the most
-- **Don’t:** Show more than two lessons
+- **Do:** Say what decided the game
+- **Don’t:** Give advice here
 
 ## Code
 
 ```tsx
-<GameStory headline={headline} story={story} lessons={lessons} />
+<GameStory headline={headline} story={story} />
 ```
 
 <Controls />
