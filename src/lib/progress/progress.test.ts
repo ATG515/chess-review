@@ -291,6 +291,20 @@ it("tells screens which games arrived", async () => {
   expect(seen).toEqual(["chesscom:7"]);
 });
 
+it("doesn't count the same game downloaded again as a change", async () => {
+  const phone = await createDevice();
+  const laptop = await createDevice();
+  await phone.signIn();
+  await phone.progress.saveGames([makeGame("chesscom:7")]);
+  await phone.progress.syncNow();
+  await laptop.signIn();
+
+  const seen: string[] = [];
+  laptop.progress.subscribe((ids) => seen.push(...ids));
+  await laptop.progress.saveGames([makeGame("chesscom:7")]);
+  expect(seen).toEqual([]);
+});
+
 it("carries on offline and catches up later", async () => {
   const phone = await createDevice();
   await phone.signIn();
