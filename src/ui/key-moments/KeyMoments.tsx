@@ -19,8 +19,10 @@ export interface Moment {
   title: string;
   /** A chip beside the move, only when it stands out: "Turning point". */
   note?: string;
-  /** The whole explanation, in the order it is read. */
-  parts: { heading: string; text: string }[];
+  /** Why it mattered. */
+  text: string;
+  /** What to play instead, and why: "Better was Rh5". */
+  better?: { title: string; text: string };
   /** Goes on from here, such as to the better move. */
   action?: { label: string; onSelect: () => void };
 }
@@ -59,7 +61,8 @@ function MomentCard({
   quality,
   title,
   note,
-  parts,
+  text,
+  better,
   action,
   isOpen,
   onToggle,
@@ -104,7 +107,9 @@ function MomentCard({
               <span className="sr-only">{qualityName(quality)}.</span>
               {note && <Tag label={note} tone="ink" />}
             </span>
-            <span className="type-body-s text-secondary">{title}</span>
+            {!isOpen && (
+              <span className="type-body-s text-secondary">{title}</span>
+            )}
           </span>
           <span
             className={cx(
@@ -119,17 +124,18 @@ function MomentCard({
       {isOpen && (
         <div
           id={body}
-          className="flex flex-col gap-16 px-12 pt-4 pb-16 transition-opacity motion-panel starting:opacity-0"
+          className="flex flex-col gap-24 px-12 pt-4 pb-16 transition-opacity motion-panel starting:opacity-0"
         >
-          {parts.map(({ heading, text }) => (
-            <div key={heading} className="flex flex-col gap-4">
-              <h4 className="type-label-s text-primary">{heading}</h4>
-              {/* Better words fade in where the first ones were. */}
-              <p key={text} className="type-body-m text-secondary appear">
-                {text}
-              </p>
+          <div className="flex flex-col gap-8">
+            <h4 className="type-h2 text-primary">{title}</h4>
+            <Explanation text={text} />
+          </div>
+          {better && (
+            <div className="flex flex-col gap-4">
+              <h4 className="type-h3 text-primary">{better.title}</h4>
+              <Explanation text={better.text} />
             </div>
-          ))}
+          )}
           {action && (
             <div>
               <Button
@@ -143,5 +149,14 @@ function MomentCard({
         </div>
       )}
     </li>
+  );
+}
+
+/** Better words fade in where the first ones were. */
+function Explanation({ text }: { text: string }) {
+  return (
+    <p key={text} className="type-body-m text-secondary appear">
+      {text}
+    </p>
   );
 }
