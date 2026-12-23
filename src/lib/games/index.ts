@@ -12,6 +12,12 @@ import {
   NotAnswering,
 } from "./types";
 
+export {
+  type PastedGame,
+  type PastedGameResult,
+  readPastedGame,
+  readPastedNames,
+} from "./pastedGame";
 export type * from "./types";
 
 type GameSite = ChessAccount["site"];

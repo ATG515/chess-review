@@ -95,7 +95,7 @@ export function outcomeForUser(
   return game.winner === game.userSide ? "win" : "loss";
 }
 
-/** Games against the computer stay out of Home's numbers. */
+/** Games against the computer and pasted games stay out of Home's numbers. */
 export function countsInStatistics(game: Pick<GameRecord, "source">): boolean {
   return game.source === "chesscom" || game.source === "lichess";
 }

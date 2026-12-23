@@ -19,6 +19,7 @@ import {
 } from "@/ui";
 import type { GameView, GroupView, MyGamesView } from "./describeMyGames";
 import type { Filters } from "./filters";
+import { PasteGame } from "./PasteGame";
 
 export interface MyGamesScreenProps {
   view: MyGamesView;
@@ -51,6 +52,7 @@ export function MyGamesScreen({
   onCheck,
 }: MyGamesScreenProps) {
   const router = useRouter();
+  const [isPasting, setPasting] = useState(false);
   const { tabs, empty, groups } = view;
   const changeTab = (tab: Filters["tab"]) => onChange({ ...filters, tab });
   const months: MenuEntry[] = view.months.map(({ value, label }) => ({
@@ -68,7 +70,20 @@ export function MyGamesScreen({
         <div className="min-w-0 flex-1 px-4 desktop:px-0">
           <ScreenTitle first="Pick a game" second="to learn from" />
         </div>
-        <span className="hidden desktop:block">
+        <span className="desktop:hidden">
+          <IconButton
+            icon="plus"
+            label="Paste a game"
+            variant="secondary"
+            onClick={() => setPasting(true)}
+          />
+        </span>
+        <span className="hidden items-center gap-8 desktop:flex">
+          <Button
+            label="Paste a game"
+            leadingIcon="plus"
+            onClick={() => setPasting(true)}
+          />
           <Menu
             align="end"
             items={playerItems}
@@ -76,6 +91,11 @@ export function MyGamesScreen({
           />
         </span>
       </header>
+      <PasteGame
+        open={isPasting}
+        onClose={() => setPasting(false)}
+        player={player}
+      />
 
       <div className="flex flex-col gap-12">
         <div className="hidden desktop:block">
@@ -308,7 +328,7 @@ const takeRows = (groups: GroupView[], limit: number): GroupView[] => {
 };
 
 function Row({
-  game: { id, ...game },
+  game: { id, canCheck, ...game },
   checking,
   onCheck,
 }: {
@@ -319,7 +339,11 @@ function Row({
   return (
     <li className="group/item transition-opacity motion-panel starting:opacity-0">
       <div className="mx-16 h-1 bg-border-subtle group-first/item:hidden desktop:mx-20" />
-      <GameRow {...game} checking={checking} onCheck={() => onCheck(id)} />
+      <GameRow
+        {...game}
+        checking={checking}
+        onCheck={canCheck ? () => onCheck(id) : undefined}
+      />
     </li>
   );
 }

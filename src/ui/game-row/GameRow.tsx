@@ -13,9 +13,11 @@ export interface GameRowProps {
   fen: string;
   /** The side the player had. The board is seen from there. */
   side: Side;
-  result: GameOutcome;
+  /** Leave it out when the player wasn't in the game, or it has no result. */
+  result?: GameOutcome;
   /** 0 to 100. Leave it out while the game isn't checked. */
   accuracy?: number;
+  /** Or both names, for a game between other people: "Ann vs. Bo". */
   opponent: string;
   opponentRating?: number;
   /** Adds a small chip drawing after the name. */
@@ -57,8 +59,8 @@ export const GameRow = memo(function GameRow({
   const percent = checked ? Math.round(accuracy) : undefined;
   const moveCount = `${moves} ${moves === 1 ? "move" : "moves"}`;
   const label = [
-    `${RESULT[result]} against ${opponent}`,
-    checked ? `${percent}% accuracy` : "not checked",
+    result ? `${RESULT[result]} against ${opponent}` : opponent,
+    checked ? `${percent}% accuracy` : onCheck && "not checked",
     opening,
     timeControl,
     moveCount,
@@ -82,7 +84,11 @@ export const GameRow = memo(function GameRow({
         aria-hidden
         className="pointer-events-none order-last desktop:order-none"
       >
-        <ResultChip result={result} />
+        {result ? (
+          <ResultChip result={result} />
+        ) : (
+          <span className="block w-28" />
+        )}
       </span>
 
       <span
@@ -102,7 +108,9 @@ export const GameRow = memo(function GameRow({
             </span>
           </>
         ) : (
-          <span className="type-body-s text-tertiary">Not checked</span>
+          onCheck && (
+            <span className="type-body-s text-tertiary">Not checked</span>
+          )
         )}
       </span>
 

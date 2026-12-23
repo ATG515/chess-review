@@ -16,6 +16,8 @@ export interface TextFieldProps {
   /** Replaces the helper. Say how to fix it. Show it on leaving the field or on sending, not while typing. */
   error?: string;
   leadingIcon?: IconName;
+  /** More than one makes room for longer text, such as a pasted game. */
+  rows?: number;
   disabled?: boolean;
   name?: string;
   autoComplete?: string;
@@ -32,6 +34,7 @@ export function TextField({
   helper,
   error,
   leadingIcon,
+  rows = 1,
   disabled = false,
   name,
   autoComplete = "off",
@@ -55,7 +58,8 @@ export function TextField({
       </Field.Label>
       <div
         className={cx(
-          "flex h-control-md items-center gap-8 rounded-md border px-12 focus-ring-within transition-colors motion-fast",
+          "flex gap-8 rounded-md border px-12 focus-ring-within transition-colors motion-fast",
+          rows > 1 ? "items-start py-8" : "h-control-md items-center",
           disabled ? "bg-disabled text-disabled" : "bg-surface text-primary",
           error
             ? "border-status-danger"
@@ -74,7 +78,8 @@ export function TextField({
           autoComplete={autoComplete}
           autoCapitalize="none"
           spellCheck={false}
-          className="w-full min-w-0 flex-1 bg-transparent type-input outline-none placeholder:text-tertiary disabled:text-disabled"
+          render={rows > 1 ? <textarea rows={rows} /> : undefined}
+          className="w-full resize-none min-w-0 flex-1 bg-transparent type-input outline-none placeholder:text-tertiary disabled:text-disabled"
         />
         {error && (
           <span className="text-status-danger">

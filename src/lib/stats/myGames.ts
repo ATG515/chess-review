@@ -27,13 +27,17 @@ export interface MyGames {
   /** Newest day first, and newest game first within a day. */
   days: { date: string; games: GameRecord[] }[];
   matches: {
+    count: number;
     totals: Record<GameOutcome, number>;
     /** Set when a search matched games of one opening only. */
     opening?: string;
   };
 }
 
-/** Everything on My games. Games the user didn't play in are left out. */
+/**
+ * Everything on My games. Games the user didn't play in are left out, unless
+ * they pasted them.
+ */
 export const getMyGames = (
   games: GameRecord[],
   { tab, month, outcome, search = "" }: MyGamesFilters
@@ -74,6 +78,7 @@ export const getMyGames = (
     totals: countOutcomes(inTab),
     days: [...days].map(([date, dayGames]) => ({ date, games: dayGames })),
     matches: {
+      count: matches.length,
       totals: countOutcomes(matches),
       opening:
         words.length && openings.size === 1 ? [...openings][0] : undefined,
@@ -83,7 +88,8 @@ export const getMyGames = (
 
 interface Entry {
   game: GameRecord;
-  outcome: GameOutcome;
+  /** Missing for a pasted game that others played, or that has no result. */
+  outcome?: GameOutcome;
   /** "2026-12-21", on the device's calendar. */
   date: string;
   /** What a search looks in. */
@@ -97,15 +103,18 @@ const getEntry = (game: GameRecord): Entry | undefined => {
   const known = entries.get(game);
   if (known) return known;
 
-  const outcome = outcomeForUser(game);
-  if (!outcome) return undefined;
+  const outcome = outcomeForUser(game) ?? undefined;
+  if (!outcome && game.source !== "pgn") return undefined;
 
-  const opponent = game.userSide === "white" ? game.black : game.white;
+  const opponents = [
+    game.userSide !== "white" && game.white.name,
+    game.userSide !== "black" && game.black.name,
+  ].filter(Boolean);
   const entry = {
     game,
     outcome,
     date: toLocalDate(game.endedAt),
-    text: simplify(`${opponent.name} ${game.opening?.family ?? ""}`),
+    text: simplify(`${opponents.join(" ")} ${game.opening?.family ?? ""}`),
   };
   entries.set(game, entry);
   return entry;

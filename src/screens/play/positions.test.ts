@@ -1,7 +1,7 @@
 import { Chess } from "chess.js";
 import { describe, expect, it } from "vitest";
 import { NORMAL_START, type PlayedMove, readStartPosition } from "@/lib/play";
-import { findOpening, loadOpenings } from "./openings";
+import { findOpening, loadOpenings } from "../openingNames";
 import { boardLabel, checkedKing, positionAt } from "./positions";
 
 /** The moves as the session gives them. */

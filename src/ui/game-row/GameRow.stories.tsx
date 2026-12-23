@@ -48,6 +48,21 @@ export const NotChecked: Story = {
   },
 };
 
+/** A pasted game that the player only looks at. */
+export const BetweenOthers: Story = {
+  args: {
+    result: undefined,
+    accuracy: undefined,
+    opponent: "Carlsen vs. Caruana",
+    opponentRating: undefined,
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("link", { name: /^Carlsen vs. Caruana, Philidor/ })
+    ).toBeVisible();
+  },
+};
+
 export const Checking: Story = {
   args: {
     accuracy: undefined,

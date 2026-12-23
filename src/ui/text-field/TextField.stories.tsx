@@ -56,6 +56,22 @@ export const Error: Story = {
 
 export const Disabled: Story = { args: { disabled: true } };
 
+/** Room for a pasted game. */
+export const LongText: Story = {
+  args: {
+    label: "Moves",
+    placeholder: "1. e4 e5 2. Nf3 Nc6",
+    helper: undefined,
+    leadingIcon: undefined,
+    rows: 6,
+  },
+  play: async ({ canvas }) => {
+    const input = canvas.getByRole("textbox", { name: "Moves" });
+    await userEvent.type(input, "1. e4 e5{enter}2. Nf3");
+    await expect(input).toHaveValue("1. e4 e5\n2. Nf3");
+  },
+};
+
 /** Only where the page already says what to type. */
 export const HiddenLabel: Story = {
   args: { showLabel: false, helper: undefined },

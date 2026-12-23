@@ -9,11 +9,12 @@ import * as Stories from "./TextField.stories";
 <Canvas of={Stories.Filled} />
 <Canvas of={Stories.Error} />
 <Canvas of={Stories.Disabled} />
+<Canvas of={Stories.LongText} />
 <Canvas of={Stories.HiddenLabel} />
 
 ## Purpose
 
-- **Use when:** Typing a single line of text: username, PGN link.
+- **Use when:** Typing a line of text, such as a username, or pasting a longer one, such as a game (`rows`).
 - **Use instead:** Search field for searching; Select for picking from a list.
 
 ## Anatomy
@@ -22,10 +23,11 @@ import * as Stories from "./TextField.stories";
 
 ## States
 
-- Default · Hover · Focus · Filled · Error · Disabled
+- Default · Hover · Focus · Filled · Error · Disabled · Long text
 
 ## Behaviour
 
+- Long text scrolls inside the field, which never changes size.
 - Error shows on blur or submit, not while typing.
 - On touch screens the text is 16 px, because iPhones zoom the page in for anything smaller.
 

@@ -26,7 +26,7 @@ import {
 } from "@/ui";
 import { AfterGame, ComputerStopped, GamePanel } from "./GamePanel";
 import { GameStatus } from "./GameStatus";
-import { findOpening, loadOpenings } from "./openings";
+import { findOpening, loadOpenings } from "../openingNames";
 import {
   boardLabel,
   checkedKing,

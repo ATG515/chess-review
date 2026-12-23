@@ -15,7 +15,7 @@ import { type Filters, readFilters, toQuery } from "./filters";
 import { MyGamesPlaceholder } from "./MyGamesPlaceholder";
 import { MyGamesScreen } from "./MyGamesScreen";
 import { useCheckGame } from "./useCheckGame";
-import { useComputerGames } from "./useComputerGames";
+import { useOtherGames } from "./useOtherGames";
 
 /** My games with the player's own games. Sends new players to sign in. */
 export function MyGamesPage() {
@@ -41,7 +41,7 @@ function Games() {
   const router = useRouter();
   const { account, accounts } = useCurrentAccount();
   const saved = useSavedGames(account);
-  const computer = useComputerGames();
+  const others = useOtherGames();
   const checks = useGameChecks();
   const { checking, check } = useCheckGame();
   const [filters, setFilters] = useState(() => readFilters(router.query));
@@ -49,13 +49,13 @@ function Games() {
   const listFilters = useDeferredValue(filters);
 
   const all = useMemo(() => {
-    if (!saved || !computer) return undefined;
-    const accuracies = new Map<GameId, number>(computer.accuracies);
+    if (!saved || !others) return undefined;
+    const accuracies = new Map<GameId, number>(others.accuracies);
     for (const [id, { accuracy }] of saved.measures) {
       accuracies.set(id, accuracy);
     }
-    return { games: [...saved.games, ...computer.games], accuracies };
-  }, [saved, computer]);
+    return { games: [...saved.games, ...others.games], accuracies };
+  }, [saved, others]);
 
   const change = (next: Filters) => {
     setFilters(next);

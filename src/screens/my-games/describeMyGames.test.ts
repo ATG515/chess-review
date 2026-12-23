@@ -66,6 +66,27 @@ describe("describeMyGames", () => {
     expect(view.empty).toBeUndefined();
   });
 
+  it("lists a pasted game that others played", () => {
+    const pasted = createGame(9, 22, {
+      id: "pgn:abc",
+      source: "pgn",
+      userSide: null,
+      white: { name: "Carlsen" },
+      black: { name: "Caruana" },
+    });
+    const { groups } = describeWith({ games: [pasted] });
+    expect(groups[0].games[0]).toMatchObject({
+      opponent: "Carlsen vs. Caruana",
+      result: undefined,
+      canCheck: false,
+    });
+    const found = describeWith({
+      games: [...GAMES, pasted],
+      filters: { tab: "all", search: "caruana" },
+    });
+    expect(found.groups.flatMap(({ games }) => games)).toHaveLength(1);
+  });
+
   it("tells each game from the player's side", () => {
     const [, { games }] = describeWith().groups;
     expect(games).toMatchObject([

@@ -423,6 +423,7 @@ describe("My games", () => {
       getMyGames(games, { tab: "all", search: text });
 
     expect(search("queens gambit").matches).toEqual({
+      count: 1,
       totals: { win: 0, draw: 1, loss: 0 },
       opening: "Queen’s Gambit Accepted",
     });

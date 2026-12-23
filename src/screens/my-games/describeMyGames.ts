@@ -18,11 +18,13 @@ export interface GameView {
   href: string;
   fen: string;
   side: Side;
-  result: GameOutcome;
+  result?: GameOutcome;
   accuracy?: number;
   opponent: string;
   opponentRating?: number;
   isComputer: boolean;
+  /** False for a game between other people: there is no accuracy to find. */
+  canCheck: boolean;
   opening?: string;
   timeControl: string;
   moves: number;
@@ -122,8 +124,7 @@ export const describeMyGames = ({
 
   const toView = (game: GameRecord, when: string) =>
     describeGame(game, when, accuracies.get(game.id));
-  const { opening, totals } = found.matches;
-  const count = totals.win + totals.draw + totals.loss;
+  const { opening, count } = found.matches;
 
   const groups: GroupView[] =
     opening && count
@@ -192,11 +193,18 @@ const describeGame = (
     href: routes.game(game.id),
     fen: game.finalFen,
     side,
-    result: outcomeForUser(game) ?? "draw",
+    result: outcomeForUser(game) ?? undefined,
     accuracy,
-    opponent: game.computer ? "Computer" : opponent.name,
-    opponentRating: game.computer?.approximateRating ?? opponent.rating,
+    opponent: game.computer
+      ? "Computer"
+      : game.userSide
+        ? opponent.name
+        : `${game.white.name} vs. ${game.black.name}`,
+    opponentRating: game.userSide
+      ? (game.computer?.approximateRating ?? opponent.rating)
+      : undefined,
     isComputer: game.source === "computer",
+    canCheck: game.userSide !== null,
     opening: game.opening?.family,
     timeControl: TIME_CLASSES[game.timeClass],
     moves: Math.ceil(game.moves.length / 2),
@@ -274,7 +282,7 @@ const describeEmpty = (
   return {
     title: "No games",
     accent: when,
-    body: "Play one here, or on your chess site, and it will show up.",
+    body: "Play one here or on your chess site, or paste one.",
     action: { label: "Play the computer", href: routes.play },
   };
 };
