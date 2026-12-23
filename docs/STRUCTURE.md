@@ -65,6 +65,9 @@ your own branch and say so in the commit message. Don't rename or remove one.
 ## Pages and frames
 
 - Addresses come from `src/config/routes.ts`.
+- `/` is the landing page and Home is `/home`. People with a chess account in
+  the app go from `/` straight to Home. Open `/?welcome` to see the landing page
+  anyway.
 - A page is typed `AppPage` (from `@/screens/frame`) and says which frame it
   wants: `Page.frame = { title: "My games", active: "games" }`. Add
   `collapsed: true` when it has a board. `Page.frame = false` fills the window.

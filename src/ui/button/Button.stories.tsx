@@ -21,7 +21,7 @@ export const Default: Story = {
 };
 
 const VARIANTS = ["primary", "ink", "secondary", "ghost", "danger"] as const;
-const SIZES = ["large", "medium", "small"] as const;
+const SIZES = ["huge", "large", "medium", "small"] as const;
 
 /** Every variant and size. A real page has one Primary. */
 export const All: Story = {

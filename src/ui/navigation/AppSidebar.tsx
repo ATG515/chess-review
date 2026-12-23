@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { APP } from "@/config/app";
+import { routes } from "@/config/routes";
 import { cx } from "../lib/cx";
 import { Logo } from "../logo/Logo";
 import type { MenuEntry } from "../menu/Menu";
@@ -35,7 +36,7 @@ export function AppSidebar({
       )}
     >
       <Link
-        href="/"
+        href={routes.home}
         aria-label={`${APP.name}, home`}
         className={cx(
           "w-fit rounded-md focus-ring",

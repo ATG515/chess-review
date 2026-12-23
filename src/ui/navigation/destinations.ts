@@ -1,3 +1,4 @@
+import { routes } from "@/config/routes";
 import type { IconName } from "../icon/Icon";
 
 export type Destination = "home" | "games" | "openings" | "play";
@@ -10,26 +11,32 @@ export const DESTINATIONS: {
   icon: IconName;
   href: string;
 }[] = [
-  { id: "home", label: "Home", shortLabel: "Home", icon: "home", href: "/" },
+  {
+    id: "home",
+    label: "Home",
+    shortLabel: "Home",
+    icon: "home",
+    href: routes.home,
+  },
   {
     id: "games",
     label: "My games",
     shortLabel: "My games",
     icon: "swords",
-    href: "/games",
+    href: routes.games,
   },
   {
     id: "openings",
     label: "Openings",
     shortLabel: "Openings",
     icon: "book",
-    href: "/openings",
+    href: routes.openings,
   },
   {
     id: "play",
     label: "Play the computer",
     shortLabel: "Play",
     icon: "engine",
-    href: "/play",
+    href: routes.play,
   },
 ];

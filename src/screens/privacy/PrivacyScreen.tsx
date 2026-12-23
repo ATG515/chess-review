@@ -15,7 +15,10 @@ export function PrivacyScreen() {
   return (
     <div className="min-h-dvh app-surface">
       <main className="mx-auto flex w-full max-w-settings flex-col gap-32 px-20 pt-20 pb-64 tablet:px-32 tablet:pt-40">
-        <Link href={routes.home} className="self-start rounded-md focus-ring">
+        <Link
+          href={routes.landing}
+          className="self-start rounded-md focus-ring"
+        >
           <Logo />
         </Link>
 
