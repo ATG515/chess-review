@@ -17,9 +17,8 @@ const meta = {
   title: "Chess/Line explorer",
   component: LineExplorer,
   args: {
-    rank: "Best line",
     score: { cp: 440 },
-    winChance: 83,
+    tone: "good",
     moves: MOVES,
     boards: BOARDS,
     startsAt: { number: 19, black: false },
@@ -45,9 +44,9 @@ export const Closed: Story = {};
 export const Open: Story = { args: { open: true } };
 export const LowChance: Story = {
   args: {
-    rank: "You played this",
+    note: "You played this",
     score: { mate: -1 },
-    winChance: 0,
+    tone: "bad",
     moves: ["Kh1", "Rxf1#"],
     boards: undefined,
     startsAt: { number: 26, black: false },
@@ -68,7 +67,7 @@ export const OpenAndStep: Story = {
     );
   },
   play: async ({ canvas }) => {
-    await userEvent.click(canvas.getByRole("button", { name: /Best line/ }));
+    await userEvent.click(canvas.getByRole("button", { name: "Line 19. Nd2" }));
     await userEvent.click(
       canvas.getByRole("button", { name: "Next move in this line" })
     );

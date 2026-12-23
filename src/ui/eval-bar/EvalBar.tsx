@@ -17,7 +17,8 @@ export function formatScore({ cp = 0, mate }: EngineScore): string {
   return cp > 0 ? `+${pawns}` : pawns.replace("-", "−");
 }
 
-const describe = ({ cp = 0, mate }: EngineScore) => {
+/** "White is ahead by 0.8". */
+export const describeScore = ({ cp = 0, mate }: EngineScore) => {
   const side = (mate ?? cp) >= 0 ? "White" : "Black";
   if (mate !== undefined) return `${side} mates in ${Math.abs(mate)}`;
   if (Math.abs(cp) < 5) return "Even";
@@ -35,7 +36,7 @@ export function EvalBar({
   return (
     <div
       role="img"
-      aria-label={describe(score)}
+      aria-label={describeScore(score)}
       className="relative h-full w-20 shrink-0 overflow-hidden rounded-xs border border-default bg-eval-black"
     >
       <span

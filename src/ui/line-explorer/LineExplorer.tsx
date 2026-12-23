@@ -1,17 +1,18 @@
 import { useId } from "react";
 import type { EngineScore, Side } from "@/core";
-import { formatScore } from "../eval-bar/EvalBar";
+import { describeScore, formatScore } from "../eval-bar/EvalBar";
 import { Icon } from "../icon/Icon";
 import { IconButton } from "../icon-button/IconButton";
 import { cx } from "../lib/cx";
 import { type LineBoard, useLinePreview } from "../line-preview/LinePreview";
 
 export interface LineExplorerProps {
-  /** "Best line", or "Third line, you played this". */
-  rank: string;
+  /** From White's side, as everywhere. */
   score: EngineScore;
-  /** Your chance of winning, 0 to 100. */
-  winChance: number;
+  /** Whether that score is good news for the player. */
+  tone: "good" | "even" | "bad";
+  /** Only when there is something to add: "You played this". */
+  note?: string;
   /** The moves in standard notation. */
   moves: string[];
   /** The board after each move, for the small one that opens on hover. */
@@ -33,6 +34,12 @@ export interface LineExplorerProps {
   onPlay?: () => void;
 }
 
+const TONE: Record<LineExplorerProps["tone"], string> = {
+  good: "bg-status-success-bg text-status-success",
+  even: "bg-inset-strong text-primary",
+  bad: "bg-status-danger-bg text-status-danger",
+};
+
 /** "19. Nd2", or "19… Qxa1+" for Black. */
 function numberMoves(
   moves: string[],
@@ -45,9 +52,9 @@ function numberMoves(
 }
 
 export function LineExplorer({
-  rank,
   score,
-  winChance,
+  tone,
+  note,
   moves,
   boards,
   orientation,
@@ -77,39 +84,59 @@ export function LineExplorer({
           : "bg-inset px-12 py-12 wash"
       )}
     >
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={body}
-        onClick={onToggle}
-        className={cx(
-          "flex w-full cursor-pointer items-center gap-8 rounded-sm text-left focus-ring",
-          // The whole closed card opens it.
-          !open && "cover-parent"
-        )}
-      >
-        <span className="flex-1 type-caption text-secondary">{rank}</span>
-        <span className="rounded-xs bg-inset-strong px-6 py-2 type-mono-notation-s text-secondary">
-          {formatScore(score)}
-        </span>
+      <div className="flex items-start gap-12">
         <span
           className={cx(
-            "type-title-m",
-            winChance >= 50 ? "text-status-success" : "text-status-danger"
+            "min-w-52 shrink-0 rounded-sm px-8 py-2 text-center type-title-m",
+            TONE[tone]
           )}
         >
-          <span className="sr-only">Chance of winning </span>
-          {Math.round(winChance)}%
+          <span aria-hidden>{formatScore(score)}</span>
+          <span className="sr-only">{describeScore(score)}</span>
         </span>
-        <span
+        <div className="min-w-0 flex-1">
+          {!open && (
+            <p data-line className="pt-2 type-mono-notation text-primary">
+              {moves.map((san, i) => (
+                // A shortcut for the mouse. With the keyboard, open the card.
+                <button
+                  key={i}
+                  type="button"
+                  tabIndex={-1}
+                  onClick={() => onStep?.(i)}
+                  {...hover(i)}
+                  className="relative cursor-pointer rounded-xs pr-8 wash"
+                >
+                  {/* Black's moves only need a number at the start. */}
+                  {i === 0 || !numbered[i].includes("…") ? numbered[i] : san}
+                </button>
+              ))}
+            </p>
+          )}
+          {note && <p className="pt-4 type-caption text-secondary">{note}</p>}
+        </div>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={body}
+          aria-label={`Line ${numbered[0]}`}
+          onClick={onToggle}
           className={cx(
-            "transition-transform motion-fast",
-            open && "rotate-180"
+            "flex size-28 shrink-0 cursor-pointer items-center justify-center rounded-sm focus-ring",
+            // The whole closed card opens it.
+            !open && "cover-parent"
           )}
         >
-          <Icon name="chevron-down" size={16} />
-        </span>
-      </button>
+          <span
+            className={cx(
+              "transition-transform motion-fast",
+              open && "rotate-180"
+            )}
+          >
+            <Icon name="chevron-down" size={16} />
+          </span>
+        </button>
+      </div>
       <div id={body}>
         {open ? (
           <div className="flex flex-col gap-12 pt-12 appear">
@@ -177,22 +204,6 @@ export function LineExplorer({
           </div>
         ) : (
           <>
-            <p data-line className="pt-4 type-mono-notation text-primary">
-              {moves.map((san, i) => (
-                // A shortcut for the mouse. With the keyboard, open the card.
-                <button
-                  key={i}
-                  type="button"
-                  tabIndex={-1}
-                  onClick={() => onStep?.(i)}
-                  {...hover(i)}
-                  className="relative cursor-pointer rounded-xs pr-8 wash"
-                >
-                  {/* Black's moves only need a number at the start. */}
-                  {i === 0 || !numbered[i].includes("…") ? numbered[i] : san}
-                </button>
-              ))}
-            </p>
             {idea && (
               <p className="line-clamp-2 pt-4 type-body-s text-secondary">
                 {idea}
