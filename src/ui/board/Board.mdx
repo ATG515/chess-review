@@ -38,7 +38,7 @@ import * as Stories from "./Board.stories";
 - Pieces slide with `motion/piece`. A new move starts from wherever the piece is, so stepping fast never waits.
 - A move knocks like wood, and taking a piece knocks twice. Check adds two quick notes up, and checkmate three slow notes down. Going back to the start is silent. The player can turn it off in Settings.
 - A piece is selected as soon as it is pressed. Press a square to move there, another piece to switch, or the same piece to put it down. Dragging works too, with an outline around the square under the piece.
-- The right mouse button draws on every board: drag for an arrow, press for a marked square. The same again takes it away. Shift, Ctrl and Alt give other colours. A left press or a new position clears them.
+- The right mouse button draws on every board: drag for an arrow, press for a marked square. Nothing shows until the button is released. The same again takes it away. Shift, Ctrl and Alt give other colours. A left press or a new position clears them.
 - `missed` draws a better move that wasn’t played: its arrow, a faint piece where it would stand and the best move’s mark. Add arrows and rings for what it would have done. Never pass it before the player has had their try.
 - A knight’s arrow goes round the corner.
 - A dropped piece settles into its square. A move that isn’t allowed slides back.

@@ -246,17 +246,19 @@ export const ArrowsAndMarks: Story = {
   play: async ({ canvas, canvasElement }) => {
     const cell = (square: string) =>
       canvasElement.querySelector(`[data-square="${square}"]`)!;
-    const draw = (from: string, to: string) =>
-      userEvent.pointer([
-        {
-          keys: "[MouseRight>]",
-          target: cell(from),
-          coords: middleOf(cell(from)),
-        },
-        { target: cell(to), coords: middleOf(cell(to)) },
-        { keys: "[/MouseRight]", target: cell(to), coords: middleOf(cell(to)) },
-      ]);
     const arrows = () => canvasElement.querySelectorAll("polygon").length;
+    const mouse = userEvent.setup();
+    const draw = async (from: string, to: string) => {
+      const before = arrows();
+      const at = (square: string) => ({
+        target: cell(square),
+        coords: middleOf(cell(square)),
+      });
+      await mouse.pointer([{ keys: "[MouseRight>]", ...at(from) }, at(to)]);
+      // Nothing shows until the button is released.
+      await expect(arrows()).toBe(before);
+      await mouse.pointer({ keys: "[/MouseRight]", ...at(to) });
+    };
 
     // A piece stays selected after the press, and a second press puts it down.
     const queen = canvas.getByRole("gridcell", { name: "f6, black queen" });

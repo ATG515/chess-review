@@ -29,8 +29,8 @@ const colorFor = ({ shiftKey, ctrlKey, altKey }: Keys): MarkColor =>
   shiftKey ? "green" : ctrlKey ? "coral" : altKey ? "blue" : "amber";
 
 /**
- * Arrows and marked squares, drawn with the right mouse button. They belong to
- * the position they were drawn on.
+ * Arrows and marked squares, drawn with the right mouse button. Nothing shows
+ * until the button is released. They belong to the position they were drawn on.
  */
 export function useMarks(
   fen: string,
@@ -40,7 +40,6 @@ export function useMarks(
     fen,
     marks: [],
   });
-  const [drawing, setDrawing] = useState<Mark>();
   const stop = useRef<() => void>(undefined);
   useEffect(() => () => stop.current?.(), []);
 
@@ -56,26 +55,16 @@ export function useMarks(
     stop.current?.();
     // Ctrl with the main button is how a Mac without a second button does it.
     const color = event.button === 2 ? colorFor(event) : "amber";
-    let to: Square | undefined = from;
-    setDrawing({ from, to, color });
 
-    const move = (e: PointerEvent) => {
-      if (e.pointerId !== event.pointerId) return;
-      const next = squareAt(e.clientX, e.clientY);
-      if (next === to) return;
-      to = next;
-      setDrawing(next && { from, to: next, color });
-    };
     const finish = () => {
-      window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", finish);
       stop.current = undefined;
-      setDrawing(undefined);
     };
     const up = (e: PointerEvent) => {
       if (e.pointerId !== event.pointerId) return;
       finish();
+      const to = squareAt(e.clientX, e.clientY);
       if (!to) return;
       const mark = { from, to, color };
       setDrawn((now) => ({
@@ -83,19 +72,10 @@ export function useMarks(
         marks: toggleMark(now.fen === fen ? now.marks : [], mark),
       }));
     };
-    window.addEventListener("pointermove", move);
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", finish);
     stop.current = finish;
   };
 
-  const shown = drawing
-    ? [
-        ...marks.filter(
-          ({ from, to }) => from !== drawing.from || to !== drawing.to
-        ),
-        drawing,
-      ]
-    : marks;
-  return { marks: shown, start, clear };
+  return { marks, start, clear };
 }
