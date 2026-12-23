@@ -1,11 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { GameRecord } from "@/core";
 import type { Finding, MoveInGame } from "@/lib/stats";
-import {
-  describeConditions,
-  describeFinding,
-  describeForm,
-} from "./describeInsights";
+import { describeFinding } from "./describeInsights";
 
 const game = {
   id: "chesscom:7",
@@ -65,73 +61,5 @@ describe("describeFinding", () => {
       otherRate: 1,
     };
     expect(describeFinding(finding).title).toBe(title);
-  });
-});
-
-describe("describeForm", () => {
-  const describeTrend = (
-    now: { accuracy: number; blunders: number },
-    before: { accuracy: number; blunders: number }
-  ) => describeForm({ games: [], trend: { now, before } }, new Map());
-
-  it("says whether the player got better", () => {
-    expect(
-      describeTrend(
-        { accuracy: 79, blunders: 1.5 },
-        { accuracy: 76, blunders: 2.3 }
-      )
-    ).toMatchObject({
-      headline: "You blunder less than you did.",
-      body: "1.5 blunders a game in your last 10, and 2.3 in the 10 before.",
-    });
-    expect(
-      describeTrend(
-        { accuracy: 74, blunders: 2 },
-        { accuracy: 78, blunders: 2 }
-      ).headline
-    ).toBe("You play less accurately than you did.");
-    expect(
-      describeTrend(
-        { accuracy: 78, blunders: 2 },
-        { accuracy: 77, blunders: 2 }
-      ).headline
-    ).toBe("You play about as well as you did.");
-  });
-
-  it("names each game", () => {
-    const { games, averages } = describeForm(
-      { games: [{ id: game.id, accuracy: 82.6, outcome: "loss" }] },
-      new Map([[game.id, game]])
-    );
-    expect(games[0].label).toBe("83%, lost against Anna");
-    expect(averages).toBeUndefined();
-  });
-});
-
-describe("describeConditions", () => {
-  const colour = {
-    id: "colour",
-    first: { won: 7, games: 15 },
-    second: { won: 8, games: 16 },
-  } as const;
-
-  it("is about the clearest difference", () => {
-    const view = describeConditions([
-      colour,
-      {
-        id: "time-of-day",
-        first: { won: 9, games: 14 },
-        second: { won: 6, games: 17 },
-      },
-    ]);
-    expect(view?.headline).toBe("You win more before 9 pm.");
-    expect(view?.pairs.map(({ isClear }) => isClear)).toEqual([false, true]);
-  });
-
-  it("says so when there is none, and is left out without games", () => {
-    expect(describeConditions([colour])?.headline).toBe(
-      "You win about as often in any setting."
-    );
-    expect(describeConditions([])).toBeUndefined();
   });
 });

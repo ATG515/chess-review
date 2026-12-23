@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
 import { routes } from "@/config/routes";
 import {
-  ConditionsCard,
-  FormCard,
   GameFlowCard,
   GamesSoFarCard,
   Headline,
@@ -56,8 +54,10 @@ export function HomeScreen({ view, onRetry, notice }: HomeScreenProps) {
 
       {view.kind === "patterns" && (
         <div className="flex flex-col gap-16 transition-opacity motion-panel desktop:gap-32 starting:opacity-0">
+          <GameFlowCard {...view.flow} />
+          <Stages stages={view.stages} />
           {view.insights.length > 0 && (
-            <section className="flex flex-col gap-12 desktop:gap-16">
+            <section data-slide className="flex flex-col gap-12 desktop:gap-16">
               <h2 className="type-h3 text-primary">What costs you games</h2>
               <div
                 className={
@@ -72,21 +72,6 @@ export function HomeScreen({ view, onRetry, notice }: HomeScreenProps) {
               </div>
             </section>
           )}
-          <section className="flex flex-col gap-12 desktop:gap-16">
-            <h2 className="type-h3 text-primary">How you’re playing</h2>
-            <div className="grid gap-16 desktop:grid-cols-3">
-              <div
-                className={
-                  view.conditions ? "desktop:col-span-2" : "desktop:col-span-3"
-                }
-              >
-                <FormCard {...view.form} />
-              </div>
-              {view.conditions && <ConditionsCard {...view.conditions} />}
-            </div>
-          </section>
-          <GameFlowCard {...view.flow} />
-          <Stages stages={view.stages} />
         </div>
       )}
 
