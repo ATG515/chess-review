@@ -17,7 +17,8 @@ import * as Stories from "./GameStages.stories";
 
 ## Anatomy
 
-- One card per stage: its name, its moves, a Tag with the verdict, and how it went. The opening also has its own name.
+- One card per stage: one heading, a Tag with the verdict, and how it went. The opening’s own name is part of its heading: “Opening: Italian Game”.
+- A Tooltip on the heading with its moves: “Moves 1–10”.
 
 ## States
 
@@ -25,25 +26,27 @@ import * as Stories from "./GameStages.stories";
 
 ## Behaviour
 
-- Only to read: nothing to press, and no change on hover.
+- Only to read: nothing to press. Hovering the heading shows its moves.
 - A stage the game never reached stays in the list.
 - On its own, the card fades to the next one when the moves cross into another stage.
 
 ## Content
 
 - Perfect: the engine had nothing better on any move. Played well: at most one inaccuracy. Some slips: a mistake, or several inaccuracies. Costly: a blunder.
+- One heading per card. A long opening name goes onto a second line, with commas instead of more colons.
 - One to three sentences: where the player stood, and the costliest move.
 - No verdict for a game between other people.
 
 ## Accessibility
 
 - A list of three. Plain text, so the Tab key passes it by.
+- Screen readers get the moves after the heading, because the tooltip is only for hover.
 - The verdict is in words, never in colour alone.
 
 ## Tokens
 
 - **Colour & size:** `bg/inset`, `radius/md`, `text/primary`, `text/secondary`
-- **Text:** Title/M, Label/M, Body/S, Caption
+- **Text:** Title/M, Label/M, Body/S
 
 ## Do and don’t
 

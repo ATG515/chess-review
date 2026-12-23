@@ -1,12 +1,13 @@
 import { Tag, type TagProps } from "../tag/Tag";
+import { Tooltip } from "../tooltip/Tooltip";
 
 export interface GameStage {
   id: string;
   /** "Opening", "Middlegame" or "Endgame". */
   title: string;
-  /** The opening's own name. */
+  /** The opening's own name. It joins the title: "Opening: Italian Game". */
   name?: string;
-  /** "Moves 1–10". Missing when the game never got here. */
+  /** "Moves 1–10", on hover. Missing when the game never got here. */
   moves?: string;
   /** How well the player played it. */
   verdict?: "perfect" | "well" | "slips" | "costly";
@@ -52,18 +53,21 @@ export function GameStageCard({
   verdict,
   text,
 }: Omit<GameStage, "id">) {
+  // One colon is enough: "Opening: Sicilian Defense, Najdorf Variation".
+  const heading = (
+    <span className="cursor-default">
+      {name ? `${title}: ${name.replaceAll(": ", ", ")}` : title}
+      {moves && <span className="sr-only">, {moves}</span>}
+    </span>
+  );
   return (
     <div className="flex flex-col gap-4 rounded-md bg-inset px-12 py-12">
-      <div className="flex min-h-24 flex-wrap items-center gap-8">
-        <span className="type-label-m text-primary">{title}</span>
-        {moves && <span className="type-caption text-secondary">{moves}</span>}
-        {verdict && (
-          <span className="ml-auto flex">
-            <Tag {...VERDICT[verdict]} />
-          </span>
-        )}
+      <div className="flex min-h-24 items-start gap-8">
+        <p className="min-w-0 flex-1 type-label-m text-primary">
+          {moves ? <Tooltip label={moves}>{heading}</Tooltip> : heading}
+        </p>
+        {verdict && <Tag {...VERDICT[verdict]} />}
       </div>
-      {name && <p className="type-title-m text-primary">{name}</p>}
       <p className="type-body-s text-secondary">{text}</p>
     </div>
   );
