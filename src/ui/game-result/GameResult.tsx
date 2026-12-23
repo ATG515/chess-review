@@ -55,7 +55,9 @@ export function GameResult({
     >
       <h2 className="flex flex-wrap items-baseline gap-x-8">
         <span className="type-h2 text-on-ink">{OUTCOME[outcome]}</span>{" "}
-        <span className="type-accent-s text-signal">{ENDING[ending]}</span>
+        <span className="type-accent-m text-signal tablet:type-accent-s">
+          {ENDING[ending]}
+        </span>
       </h2>
       {problem && (
         <p role="alert" className="type-body-m text-on-ink">

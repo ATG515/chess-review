@@ -16,11 +16,22 @@ export interface HeadlineProps {
   on?: "light" | "signal" | "ink";
 }
 
+/**
+ * The serif is narrow and light, so it is set a quarter larger than the
+ * words beside it. Each accent style is made for one heading: L for Display,
+ * M for H1, S for H2, Quote for H3 and XS for H4. M also fits H2 on phones.
+ */
 const SIZE = {
   page: { first: "type-display-l", second: "type-accent-l" },
-  screen: { first: "type-h2 tablet:type-h1", second: "type-accent-m" },
+  screen: {
+    first: "type-h2 tablet:type-h1",
+    second: "type-accent-m",
+  },
   // The same size on phones, where the usual H2 is smaller.
-  popup: { first: "type-h2 max-tablet:type-h1", second: "type-accent-s" },
+  popup: {
+    first: "type-h2 max-tablet:type-h1",
+    second: "type-accent-s",
+  },
   panel: { first: "type-h3", second: "type-accent-quote" },
 };
 

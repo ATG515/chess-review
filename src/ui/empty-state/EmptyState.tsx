@@ -47,7 +47,7 @@ export function EmptyState({
       >
         {title}
         {accent && (
-          <span className={page ? "type-accent-s" : "type-accent-quote"}>
+          <span className={page ? "type-accent-quote" : "type-accent-xs"}>
             {accent}
           </span>
         )}

@@ -17,18 +17,28 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* Keyboard focus. The transparent outline shows in high-contrast mode. */
+/*
+ * Keyboard focus. The transparent outline shows in high-contrast mode.
+ * "data-pressing" is on the page while the mouse is in use: see useFocusRings.
+ */
+@layer base {
+  [data-pressing] :focus-visible:not(input, textarea) {
+    outline-color: transparent;
+  }
+}
 @utility focus-ring {
   &:focus-visible {
     outline: 2px solid transparent;
     outline-offset: 2px;
+  }
+  &:focus-visible:not([data-pressing] *) {
     box-shadow: var(--shadow-focus-ring);
   }
 }
 
 /* Focus drawn inside, for cells that sit edge to edge. */
 @utility focus-ring-inset {
-  &:focus-visible {
+  &:focus-visible:not([data-pressing] *) {
     outline: 2px solid var(--c-border-focus);
     outline-offset: -2px;
   }
