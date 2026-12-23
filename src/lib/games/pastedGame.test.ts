@@ -45,6 +45,20 @@ describe("a pasted game", () => {
     });
   });
 
+  it("knows a daily game from Chess.com by the id it is saved under", () => {
+    const daily = CHESS_COM.replace("/live/", "/daily/")
+      .replace("188513616022", "42")
+      .replace("180+2", "1/86400");
+    const { game, siteId } = readGame(daily);
+    expect(siteId).toBe("chesscom:daily-42");
+    expect(game.timeClass).toBe("daily");
+  });
+
+  it("doesn't take a tournament's time control for a daily game", () => {
+    const long = CHESS_COM.replace("180+2", "40/7200:3600");
+    expect(readGame(long).game.timeClass).toBe("classical");
+  });
+
   it("reads bare moves, however they are written", () => {
     const { game, siteId } = readGame("1.e4 e5 2.Nf3! Nc6 3 . Bc4 Bc5 4. 0-0");
     expect(game.moves).toEqual("e4 e5 Nf3 Nc6 Bc4 Bc5 O-O".split(" "));
