@@ -1,7 +1,7 @@
 import { useRouter } from "next/router";
-import { useLayoutEffect, useRef, useState } from "react";
+import { startTransition, useLayoutEffect, useRef, useState } from "react";
 import { routes } from "@/config/routes";
-import type { Finding } from "@/lib/stats";
+import type { Finding, HabitKind, MoveInGame } from "@/lib/stats";
 import { Button, Headline, IconButton, MoveCard } from "@/ui";
 import { describeHabit, describeMove, getMoveId } from "./describeHabit";
 
@@ -65,12 +65,7 @@ export function HabitScreen({ finding }: { finding: Finding }) {
             ref={index === cameFrom ? place : undefined}
             className="min-w-0 transition-opacity motion-panel starting:opacity-0"
           >
-            <MoveCard
-              {...describeMove(move, kind, now)}
-              onOpen={() => {
-                lastOpened = getMoveId(move);
-              }}
-            />
+            <OneMove move={move} habit={kind} now={now} />
           </li>
         ))}
       </ul>
@@ -79,10 +74,33 @@ export function HabitScreen({ finding }: { finding: Finding }) {
         <div className="flex justify-center">
           <Button
             label={`Show ${Math.min(left, SHOWN_AT_ONCE)} more`}
-            onClick={() => setShown(shown + SHOWN_AT_ONCE)}
+            // In small pieces, so that nothing on the page waits for the boards.
+            onClick={() =>
+              startTransition(() => setShown(shown + SHOWN_AT_ONCE))
+            }
           />
         </div>
       )}
     </div>
+  );
+}
+
+/** On its own, so that the page can take a breath between two of them. */
+function OneMove({
+  move,
+  habit,
+  now,
+}: {
+  move: MoveInGame;
+  habit: HabitKind;
+  now: Date;
+}) {
+  return (
+    <MoveCard
+      {...describeMove(move, habit, now)}
+      onOpen={() => {
+        lastOpened = getMoveId(move);
+      }}
+    />
   );
 }
