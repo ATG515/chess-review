@@ -65,7 +65,7 @@ export const SideLines: Story = {
     ],
   },
   play: async ({ args, canvas }) => {
-    const move = canvas.getByRole("button", { name: "exd5" });
+    const move = canvas.getByRole("button", { name: "5. exd5" });
     await expect(move).toHaveAttribute("aria-current", "step");
     await userEvent.click(canvas.getByRole("button", { name: "Nxd5" }));
     await expect(args.onSelectSide).toHaveBeenCalledWith(1, 3);
