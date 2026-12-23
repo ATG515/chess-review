@@ -466,7 +466,7 @@ const QUESTIONS = [
   {
     question: "Can I see the code?",
     answer:
-      "Yes. Chess Review is open source, so anyone can read the code and suggest changes. The link is at the bottom of this page.",
+      "Yes. Chess Review is open source, so anyone can read the code. The link is at the bottom of this page.",
   },
 ];
 
