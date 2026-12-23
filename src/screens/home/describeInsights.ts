@@ -1,8 +1,7 @@
-import { Chess } from "chess.js";
 import { routes } from "@/config/routes";
-import type { GameRecord } from "@/core";
-import { type Finding, type MoveInGame } from "@/lib/stats";
-import type { InsightCardProps, Square } from "@/ui";
+import type { Finding, MoveInGame } from "@/lib/stats";
+import type { InsightCardProps } from "@/ui";
+import { nameMistakes, readBetterMove, readSource } from "../habit";
 
 /** Everything here only puts numbers from `src/lib/stats` into words. */
 
@@ -13,6 +12,10 @@ export const describeFinding = (finding: Finding): InsightView => ({
   count: finding.count,
   ...describeHabit(finding),
   example: finding.example && describeExample(finding.example),
+  all: {
+    label: `See all ${nameMistakes(finding)}`,
+    href: routes.habit(finding.kind),
+  },
 });
 
 const describeHabit = (
@@ -75,34 +78,16 @@ const describeTimes = (ratio: number): string => {
   return `${Math.round(ratio * 10) / 10} times as often`;
 };
 
-const describeExample = ({
-  game,
-  ply,
-  moveNumber,
-  fen,
-  move,
-  bestMove,
-}: MoveInGame): InsightCardProps["example"] => {
-  const better = bestMove && readMove(fen, bestMove);
+const describeExample = (example: MoveInGame): InsightCardProps["example"] => {
+  const { game, ply, fen, move } = example;
+  const better = readBetterMove(example);
   if (!better) return undefined;
   return {
     fen,
     side: game.userSide ?? "white",
     better,
     played: move,
-    source: `Against ${opponentOf(game).name}, move ${moveNumber}`,
+    source: readSource(example),
     href: routes.game(game.id, ply),
   };
 };
-
-const readMove = (fen: string, uci: string) => {
-  try {
-    const { san, from, to } = new Chess(fen).move(uci);
-    return { move: san, from: from as Square, to: to as Square };
-  } catch {
-    return undefined;
-  }
-};
-
-const opponentOf = (game: GameRecord) =>
-  game.userSide === "black" ? game.white : game.black;

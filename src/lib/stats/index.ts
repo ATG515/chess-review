@@ -1,6 +1,6 @@
 export type { BlunderCause } from "./blunderCause";
 export type { Fault } from "./fault";
-export type { Finding, MoveInGame } from "./findings";
+export type { Finding, HabitKind, MoveInGame } from "./findings";
 export type { Headline, HeadlineFacts, HeadlinePattern } from "./headline";
 export * from "./home";
 export type {

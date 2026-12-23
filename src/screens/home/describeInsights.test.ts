@@ -22,7 +22,13 @@ const example = {
 describe("describeFinding", () => {
   it("shows the better move and links to the one played", () => {
     expect(
-      describeFinding({ kind: "missed-chances", count: 20, of: 54, example })
+      describeFinding({
+        kind: "missed-chances",
+        count: 20,
+        of: 54,
+        moves: [],
+        example,
+      })
     ).toMatchObject({
       countLabel: "of 54 chances missed",
       example: {
@@ -31,6 +37,10 @@ describe("describeFinding", () => {
         better: { move: "e5", from: "e7", to: "e5" },
         source: "Against Anna, move 1",
         href: "/games/chesscom%3A7?move=2",
+      },
+      all: {
+        label: "See all 20 missed chances",
+        href: "/home/habits/missed-chances",
       },
     });
   });
@@ -42,6 +52,7 @@ describe("describeFinding", () => {
         kind: "while-ahead",
         count: 6,
         of: 10,
+        moves: [],
         example: broken,
       }).example
     ).toBeUndefined();
@@ -59,6 +70,7 @@ describe("describeFinding", () => {
       of: 58,
       rate,
       otherRate: 1,
+      moves: [],
     };
     expect(describeFinding(finding).title).toBe(title);
   });

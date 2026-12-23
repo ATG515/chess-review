@@ -19,6 +19,10 @@ const meta = {
       source: "Against Anna, move 4",
       href: "/games/chesscom%3A1?move=7",
     },
+    all: {
+      label: "See all 20 missed chances",
+      href: "/home/habits/missed-chances",
+    },
   },
   decorators: [
     (Story) => (
@@ -39,6 +43,9 @@ export const Default: Story = {
     await expect(
       canvas.getByRole("link", { name: "See the move" })
     ).toHaveAttribute("href", "/games/chesscom%3A1?move=7");
+    await expect(
+      canvas.getByRole("link", { name: "See all 20 missed chances" })
+    ).toHaveAttribute("href", "/home/habits/missed-chances");
   },
 };
 

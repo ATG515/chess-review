@@ -15,6 +15,8 @@ export interface MoveInGame extends MeasuredMove {
 export type Finding = {
   count: number;
   of: number;
+  /** All `count` of them, the costliest first. */
+  moves: MoveInGame[];
   /** The clearest case, from a different game than the other findings'. */
   example?: MoveInGame;
 } & (
@@ -35,8 +37,9 @@ export type Finding = {
 type Found = Finding & {
   /** How far past its cut-off it is. 1 is only just worth saying. */
   strength: number;
-  examples: MoveInGame[];
 };
+
+export type HabitKind = Finding["kind"];
 
 const FINDINGS_SHOWN = 3;
 const BLUNDERS_NEEDED = 10;
@@ -79,15 +82,13 @@ export const getFindings = (checked: CheckedGame[]): Finding[] => {
     .slice(0, FINDINGS_SHOWN);
 
   const used = new Set<string>();
-  return found.map((item) => {
-    const { examples, ...finding } = item;
-    const costliest = examples
-      .filter(({ bestMove }) => bestMove)
-      .sort((a, b) => getDrop(b) - getDrop(a));
+  return found.map((finding) => {
+    const moves = [...finding.moves].sort((a, b) => getDrop(b) - getDrop(a));
+    const costliest = moves.filter(({ bestMove }) => bestMove);
     const example =
       costliest.find(({ game }) => !used.has(game.id)) ?? costliest[0];
     if (example) used.add(example.game.id);
-    return { ...finding, example };
+    return { ...finding, moves, example };
   });
 };
 
@@ -107,7 +108,7 @@ const findMissedChances = (moves: MoveInGame[]): Found | undefined => {
     count: missed.length,
     of: chances.length,
     strength: missed.length / chances.length / 0.25,
-    examples: missed,
+    moves: missed,
   };
 };
 
@@ -133,7 +134,7 @@ const findRushed = (blunders: MoveInGame[]): Found | undefined => {
     count: rushed.length,
     of: same.length,
     strength: rushed.length / same.length / 0.3,
-    examples: rushed,
+    moves: rushed,
   };
 };
 
@@ -146,7 +147,7 @@ const findWhileAhead = (blunders: MoveInGame[]): Found => {
     count: ahead.length,
     of: blunders.length,
     strength: ahead.length / blunders.length / 0.5,
-    examples: ahead,
+    moves: ahead,
   };
 };
 
@@ -167,7 +168,7 @@ const findPiece = (moves: MoveInGame[]): Found | undefined => {
         count: blunders.length,
         of: all,
         strength: rate / otherRate / 1.6,
-        examples: blunders,
+        moves: blunders,
       },
     ];
   }).sort((a, b) => b.strength - a.strength)[0];
@@ -188,7 +189,7 @@ const findOneAfterAnother = (checked: CheckedGame[]): Found => {
     count: followers.length,
     of: all,
     strength: followers.length / all / 0.28,
-    examples: followers,
+    moves: followers,
   };
 };
 
@@ -205,7 +206,7 @@ const findShortOfTime = (moves: MoveInGame[]): Found | undefined => {
     count: blunders.length,
     of: timed.filter(isBlunder).length,
     strength: otherRate ? getRate(short) / otherRate / 1.6 : 2,
-    examples: blunders,
+    moves: blunders,
   };
 };
 
