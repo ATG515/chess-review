@@ -183,7 +183,7 @@ function Features() {
             width={864}
             height={488}
             phone={{ width: 290, height: 520 }}
-            alt="A reviewed game. The board marks a queen move as a blunder, and the panel says: You left your rook unguarded."
+            alt="A reviewed game. The board marks a queen move as a blunder, and an arrow shows the rook it left unguarded."
           />
         </Reveal>
         <Reveal className="grid gap-8 tablet:grid-cols-3">
