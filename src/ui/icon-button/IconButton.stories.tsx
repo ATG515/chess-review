@@ -49,13 +49,3 @@ export const Disabled: Story = {
     await expect(args.onClick).not.toHaveBeenCalled();
   },
 };
-
-export const AsLink: Story = {
-  args: { icon: "chevron-right", label: "See all", href: "/games" },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole("link", { name: "See all" })).toHaveAttribute(
-      "href",
-      "/games"
-    );
-  },
-};

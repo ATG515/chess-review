@@ -1,6 +1,8 @@
+import Link from "next/link";
 import type { Side } from "@/core";
 import type { Square } from "../board/position";
 import { Button } from "../button/Button";
+import { Icon } from "../icon/Icon";
 import { IconButton } from "../icon-button/IconButton";
 import { CountUp } from "../lib/CountUp";
 import { PlayedAndBetter } from "../lib/PlayedAndBetter";
@@ -31,11 +33,11 @@ export interface InsightCardProps {
   of: number;
   onPrevious: () => void;
   onNext: () => void;
-  /** The chevron in the corner: "See all 20 missed chances". */
+  /** Where the whole card leads: "See all 20 missed chances". */
   all: { label: string; href: string };
 }
 
-/** One habit that costs the player games, with a few cases of it. */
+/** One habit that costs the player games, with a few cases of it. The whole card opens the full list. */
 export function InsightCard({
   count,
   countLabel,
@@ -48,23 +50,29 @@ export function InsightCard({
   all,
 }: InsightCardProps) {
   return (
-    <section className="flex h-full flex-col rounded-2xl bg-surface p-8 text-primary shadow-elevation-1">
+    <section className="group relative isolate flex h-full flex-col rounded-2xl bg-surface p-8 text-primary shadow-elevation-1">
       <div className="flex flex-1 flex-col gap-16 px-16 pt-16 pb-24">
-        <div className="flex items-start justify-between gap-8">
+        <div className="flex items-center justify-between gap-8">
           <p className="flex items-center gap-12 type-body-s text-secondary">
             <span className="type-numeral-m text-primary">
               <CountUp value={count} />
             </span>{" "}
             {countLabel}
           </p>
-          <IconButton
-            icon="chevron-right"
-            label={all.label}
-            size="small"
-            href={all.href}
-          />
+          <span className="transition-transform motion-fast group-hover:translate-x-2">
+            <Icon name="chevron-right" size={16} />
+          </span>
         </div>
-        <h3 className="type-h4">{title}</h3>
+        <h3 className="type-h4">
+          {/* The link's own area covers the card, the board too. */}
+          <Link
+            href={all.href}
+            className="rounded-sm focus-ring after:absolute after:inset-0 after:z-1 after:rounded-2xl"
+          >
+            {title}
+            <span className="sr-only"> {all.label}</span>
+          </Link>
+        </h3>
       </div>
       {example && (
         <div className="flex flex-col gap-16 rounded-lg bg-inset p-16">
@@ -92,9 +100,12 @@ export function InsightCard({
             </div>
           </div>
           <div className="flex items-center justify-between gap-8">
-            <Button label="See the move" size="small" href={example.href} />
+            {/* These lie on top of the card's link. */}
+            <span className="relative z-2">
+              <Button label="See the move" size="small" href={example.href} />
+            </span>
             {of > 1 && (
-              <div className="flex items-center gap-8">
+              <div className="relative z-2 flex items-center gap-8">
                 <IconButton
                   icon="chevron-left"
                   label="Previous"
