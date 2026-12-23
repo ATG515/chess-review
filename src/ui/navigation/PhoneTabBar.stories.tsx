@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
-import { fn } from "storybook/test";
+import { expect, fn } from "storybook/test";
 import { PhoneTabBar } from "./PhoneTabBar";
 
 const meta = {
@@ -24,3 +24,19 @@ type Story = StoryObj<typeof meta>;
 export const Home: Story = {};
 export const Games: Story = { args: { active: "games" } };
 export const Play: Story = { args: { active: "play" } };
+
+/** The longest name on a phone of 360 px. Nothing sticks out of the bar. */
+export const Narrow: Story = {
+  args: { active: "games" },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 328 }}>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas }) => {
+    const bar = canvas.getByRole("navigation");
+    await expect(bar.scrollWidth).toBeLessThanOrEqual(bar.clientWidth);
+  },
+};
