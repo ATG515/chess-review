@@ -22,6 +22,11 @@ const INACCURACY = 6;
 /** Below this, a slip is a miss only if it loses two pawns or more. */
 const MISTAKE = 10;
 const BLUNDER = 20;
+/**
+ * Losing this much is a blunder even when nothing concrete was overlooked, or
+ * a miss if it only wastes a chance. A blunder loses about this on average.
+ */
+const CATASTROPHE = 40;
 /** A move this close to the best one, in win chance, is as good as it. */
 const NEARLY_BEST = 2;
 /**
@@ -61,8 +66,10 @@ const ABOUT_THE_SAME = 15;
 /** A blunder loses at least this much, in pawns, or allows checkmate. */
 const REAL_LOSS = 2;
 const A_PAWN = 1;
-/** From this win chance, about two pawns up, the game is there to be won. */
-const WINNING = 70;
+/** Material is overlooked if it goes this soon: by their second move. */
+const SOON = 3;
+/** From this win chance, about a pawn up, there is an advantage to keep. */
+const ADVANTAGE = 60;
 /** Losing this much is a blunder even when it only wastes a chance. */
 const HEAVY_LOSS = 4;
 /** Letting a checkmate in this many moves slip is a mistake, even if winning. */
@@ -246,6 +253,11 @@ const classify = (played: PlayedMove): MoveClassification => {
         return MoveClassification.Blunder;
       }
     }
+    if (lost >= CATASTROPHE) {
+      return wastesChance(played)
+        ? MoveClassification.Mistake
+        : MoveClassification.Blunder;
+    }
     return overlooked || isMiss(played, costs)
       ? MoveClassification.Mistake
       : MoveClassification.Inaccuracy;
@@ -262,20 +274,25 @@ const classify = (played: PlayedMove): MoveClassification => {
 };
 
 /**
- * Something was there to see: material that goes, a tactic that would have won
- * some, or a chance that the other side had just given. A move that is only
- * bad is an inaccuracy, however much it costs.
+ * Something was there to see: material that goes soon, a tactic that would have
+ * won some, or an advantage that the other side had just given. A move that is
+ * only bad is an inaccuracy, short of a catastrophe. So is one that costs a
+ * pawn far down the line, which nobody overlooks.
  */
 const isMiss = (played: PlayedMove, costs: number): boolean => {
   const { fen, move, bestLine, answer, before, after } = played;
-  if (costs >= REAL_LOSS) return true;
-  if (before - after <= MISTAKE) return false;
+  const isBig = before - after > MISTAKE;
+  if (costs >= REAL_LOSS && isBig) return true;
+  if (costs >= (isBig ? A_PAWN : REAL_LOSS)) {
+    const soon = getCost({ ...played, answer: answer.slice(0, SOON) });
+    if (soon >= A_PAWN) return true;
+  }
   return (
-    costs >= A_PAWN ||
-    (before >= WINNING && wastesChance(played)) ||
-    (played.mateBefore ?? 0) > 0 ||
-    getMaterialWon(fen, bestLine) - getMaterialWon(fen, [move, ...answer]) >=
-      REAL_LOSS
+    isBig &&
+    ((before >= ADVANTAGE && wastesChance(played)) ||
+      (played.mateBefore ?? 0) > 0 ||
+      getMaterialWon(fen, bestLine) - getMaterialWon(fen, [move, ...answer]) >=
+        REAL_LOSS)
   );
 };
 
