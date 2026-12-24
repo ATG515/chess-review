@@ -8,6 +8,7 @@ import type {
 } from "@/core";
 import { MoveClassification } from "@/types/enums";
 import type { GameEval, PositionEval } from "@/types/eval";
+import { getLevels } from "./helpers/findChance";
 import { getLineWinPercentage } from "./helpers/winPercentage";
 import type { AnalysisPreset } from "./presets";
 import type { UciEngine } from "./uciEngine";
@@ -98,6 +99,7 @@ export async function analyseGame(
     ...replay(game),
     ...rest,
     playersRatings: { white: game.white.rating, black: game.black.rating },
+    levels: getLevels(game),
     setEvaluationProgress: onProgress,
   });
   return toGameAnalysis(game, result);

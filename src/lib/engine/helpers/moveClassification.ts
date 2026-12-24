@@ -11,6 +11,7 @@ import {
   isTrade,
 } from "./sacrifice";
 import { getMaterialLost, getMaterialWon } from "./material";
+import { getFindChance, type Levels } from "./findChance";
 
 /**
  * Win chance lost, for each name after "best". Chess.com publishes 2, 5, 10 and
@@ -78,6 +79,18 @@ const TIED = 20;
 /** Out of check with this few moves to choose from is no find. */
 const FEW_MOVES = 3;
 
+/**
+ * A player's rating can move a name one step, and never makes a plain move
+ * special. These are chances that a player of that level finds the move. A
+ * great one that few find, and that wins at least a piece in the end, is
+ * brilliant for them. A sacrifice that most find is great, and a great move
+ * that nearly anyone finds is only the best one.
+ */
+const RARELY_FOUND = 0.3;
+const WINS_A_PIECE = 3;
+const OFTEN_FOUND = 0.6;
+const OBVIOUS = 0.7;
+
 const bookPositions = new Map(openings.map(({ fen, name }) => [fen, name]));
 
 /** Everything the rules look at. Win chances are the mover's own. */
@@ -104,6 +117,8 @@ interface PlayedMove {
   /** Moves to checkmate: above 0 when the mover gives it. */
   mateBefore?: number;
   mateAfter?: number;
+  /** How strong the mover is, if that is known. */
+  level?: number;
   isRecapture: boolean;
   isBest: boolean;
 }
@@ -115,7 +130,8 @@ interface PlayedMove {
 export const getMovesClassification = (
   rawPositions: PositionEval[],
   uciMoves: string[],
-  fens: string[]
+  fens: string[],
+  levels: Levels = {}
 ): PositionEval[] => {
   let currentOpening: string | undefined = undefined;
   // The moves on the way to a named opening are theory too.
@@ -170,6 +186,7 @@ export const getMovesClassification = (
           : undefined,
       mateBefore: mate(previous.lines[0]),
       mateAfter: mate(rawPosition.lines[0]),
+      level: sign === 1 ? levels.white : levels.black,
       isRecapture:
         index > 1 &&
         isSimplePieceRecapture(fens[index - 2], [uciMoves[index - 2], move]),
@@ -202,8 +219,18 @@ const isOnlyMove = (fen: string, { lines }: PositionEval) =>
   lines.length === 1 && getLegalMovesNb(fen) === 1;
 
 const classify = (played: PlayedMove): MoveClassification => {
-  if (isSplendid(played)) return MoveClassification.Splendid;
-  if (isPerfect(played)) return MoveClassification.Perfect;
+  if (isSplendid(played)) {
+    return findChanceOf(played) >= OFTEN_FOUND
+      ? MoveClassification.Perfect
+      : MoveClassification.Splendid;
+  }
+  if (isPerfect(played)) {
+    const found = findChanceOf(played);
+    if (found >= OBVIOUS) return MoveClassification.Best;
+    return found <= RARELY_FOUND && isWinningPiece(played)
+      ? MoveClassification.Splendid
+      : MoveClassification.Perfect;
+  }
   if (played.isBest || played.isTied || isFastestMate(played)) {
     return MoveClassification.Best;
   }
@@ -250,6 +277,20 @@ const isMiss = (played: PlayedMove, costs: number): boolean => {
     getMaterialWon(fen, bestLine) - getMaterialWon(fen, [move, ...answer]) >=
       REAL_LOSS
   );
+};
+
+/** Not by taking it at once, which is no find, but some moves later. */
+const isWinningPiece = ({ fen, move, answer, mateAfter = 0 }: PlayedMove) =>
+  !new Chess(fen).get(squareTo(move)) &&
+  (mateAfter > 0 || getMaterialWon(fen, [move, ...answer]) >= WINS_A_PIECE);
+
+/** Not a number without a rating, so that no comparison holds. */
+const findChanceOf = (played: PlayedMove): number => {
+  const { fen, move, level, before, after, alternative, earlierChance } =
+    played;
+  if (level === undefined || alternative === undefined) return NaN;
+  const slip = earlierChance === undefined ? 0 : before - earlierChance;
+  return getFindChance(fen, move, level, after - alternative, slip);
 };
 
 /** The other side slipped, and this lets them get away with it. */

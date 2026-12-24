@@ -1,3 +1,4 @@
+import type { Levels } from "@/lib/engine/helpers/findChance";
 import { EngineName, MoveClassification } from "./enums";
 import { AnalysisPreset } from "@/lib/engine/presets";
 
@@ -46,6 +47,8 @@ export interface EvaluateGameParams {
   preset?: AnalysisPreset;
   setEvaluationProgress?: (value: number) => void;
   playersRatings?: { white?: number; black?: number };
+  /** The ratings on one scale, for naming the moves. See `getLevels`. */
+  levels?: Levels;
   workersNb?: number;
   /**
    * Positions already read, by FEN. New ones are added as they finish, so

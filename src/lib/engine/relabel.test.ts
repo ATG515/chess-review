@@ -7,7 +7,12 @@ const position = (move: string, cp: number): AnalysedPosition => ({
 });
 
 // 1. e4 d5 2. h3, after which Black simply takes a pawn.
-const GAME = { moves: ["e4", "d5", "h3", "dxe4"] };
+const PLAYERS = {
+  source: "chesscom",
+  white: { name: "Ann" },
+  black: { name: "Bo" },
+} as const;
+const GAME = { ...PLAYERS, moves: ["e4", "d5", "h3", "dxe4"] };
 const ANALYSIS: GameAnalysis = {
   gameId: "pgn:1",
   preset: "standard",
@@ -50,8 +55,8 @@ it("names the moves again and leaves everything else alone", () => {
 });
 
 it("gives back an analysis that doesn't fit the game", () => {
-  expect(relabel({ moves: ["e4"] }, ANALYSIS)).toBe(ANALYSIS);
-  expect(relabel({ moves: ["e4", "d5", "h3", "Qh8"] }, ANALYSIS)).toBe(
-    ANALYSIS
-  );
+  expect(relabel({ ...PLAYERS, moves: ["e4"] }, ANALYSIS)).toBe(ANALYSIS);
+  expect(
+    relabel({ ...PLAYERS, moves: ["e4", "d5", "h3", "Qh8"] }, ANALYSIS)
+  ).toBe(ANALYSIS);
 });

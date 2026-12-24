@@ -228,6 +228,7 @@ export class UciEngine {
     preset = "standard",
     setEvaluationProgress,
     playersRatings,
+    levels,
     workersNb = 1,
     finished,
     onPosition,
@@ -295,7 +296,8 @@ export class UciEngine {
     const positionsWithClassification = getMovesClassification(
       positions,
       uciMoves,
-      fens
+      fens,
+      levels
     );
     const blackStarts = fens[0].split(" ")[1] === "b";
     const accuracy = computeAccuracy(positions, blackStarts);

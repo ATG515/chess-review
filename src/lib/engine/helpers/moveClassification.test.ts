@@ -20,7 +20,8 @@ const nameMove = (
   move: string,
   lines: Record<string, Score>,
   after: Score,
-  previous?: { fen: string; move: string }
+  previous?: { fen: string; move: string },
+  level?: number
 ) => {
   const board = new Chess(fen);
   board.move(move);
@@ -38,7 +39,8 @@ const nameMove = (
     fens.unshift(previous.fen);
     moves.unshift(previous.move);
   }
-  return getMovesClassification(positions, moves, fens).at(-1)!
+  const levels = { white: level, black: level };
+  return getMovesClassification(positions, moves, fens, levels).at(-1)!
     .moveClassification;
 };
 
@@ -358,4 +360,67 @@ it("counts the moves on the way to a named opening as theory", () => {
     )[1].moveClassification;
   expect(nameFirst([first, second, third])).toBe(MoveClassification.Opening);
   expect(nameFirst([first, second, second])).toBe(MoveClassification.Excellent);
+});
+
+describe("with the players' ratings", () => {
+  const nameAt = (
+    level: number | undefined,
+    [fen, move, lines, after]: [string, string, Record<string, Score>, Score]
+  ) => nameMove(fen, move, lines, after, undefined, level);
+
+  /** The bishop pins the queen to the king, and is safe on e6. */
+  const nameTactic = (level: number | undefined, answer: string[]) => {
+    const fen =
+      "2kr3r/1p1q4/p1np1np1/P1p1p1pp/2BNP1P1/2PP3P/1P2QP2/R4RK1 w - - 0 23";
+    const move = "c4e6";
+    const board = new Chess(fen);
+    board.move(move);
+    const after = { ...toLine(answer[0], { cp: 330 }, 0), pv: answer };
+    return getMovesClassification(
+      [
+        {
+          bestMove: move,
+          lines: [toLine(move, { cp: 330 }, 0), toLine("g1h1", { cp: 160 }, 1)],
+        },
+        { lines: [after] },
+      ],
+      [move],
+      [fen, board.fen()],
+      { white: level }
+    )[1].moveClassification;
+  };
+
+  it("makes a tactic that few would find brilliant for a new player", () => {
+    const line = ["h5g4", "e6d7"];
+    expect(nameTactic(900, line)).toBe(MoveClassification.Splendid);
+    expect(nameTactic(2200, line)).toBe(MoveClassification.Perfect);
+    expect(nameTactic(undefined, line)).toBe(MoveClassification.Perfect);
+  });
+
+  it("never makes a quiet move that wins nothing brilliant", () => {
+    expect(nameTactic(900, ["c8b8"])).toBe(MoveClassification.Perfect);
+  });
+
+  it("doesn't praise what nearly anyone at that level finds", () => {
+    // Taking a rook for a rook, where every other move loses.
+    const trade: Parameters<typeof nameAt>[1] = [
+      "3r2k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+      "d1d8",
+      { d1d8: { cp: 0 }, g1f1: { cp: -900 } },
+      { cp: 0 },
+    ];
+    expect(nameAt(2300, trade)).toBe(MoveClassification.Best);
+  });
+
+  it("makes a sacrifice that a strong player sees at once great", () => {
+    // Taking on f3 with check, where every other move loses.
+    const sacrifice: Parameters<typeof nameAt>[1] = [
+      ROOK_SACRIFICE,
+      "f8f3",
+      { f8f3: { cp: -450 }, e7d7: { cp: 600 } },
+      { cp: -500 },
+    ];
+    expect(nameAt(2500, sacrifice)).toBe(MoveClassification.Perfect);
+    expect(nameAt(1200, sacrifice)).toBe(MoveClassification.Splendid);
+  });
 });
