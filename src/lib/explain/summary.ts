@@ -8,7 +8,7 @@ import type { GameToExplain, MistakeTheme } from "./types";
 /** How a game went, in the player's own terms. */
 export interface GameSummary {
   headline: { first: string; second?: string };
-  /** Two to four sentences. */
+  /** Two to four short sentences, 35 words at most. */
   story: string;
 }
 

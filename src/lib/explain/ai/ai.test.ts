@@ -92,7 +92,7 @@ describe("the facts", () => {
 });
 
 const FACTS = `A good line of moves:
-- Qxd5: Your queen on d1 takes Black’s knight on d5.
+- 1. Qxd5: Your queen on d1 takes Black’s knight on d5.
 - Nc6: Black’s knight on b8 goes to c6. Black’s knight joins the game.
 Summary: You win a knight. This line wins a knight, and you are well ahead.`;
 
@@ -101,6 +101,7 @@ describe("holding a text against the facts", () => {
     "Your queen takes Black’s knight on d5, which leaves you well ahead.",
     "You win a knight for free with Qxd5.",
     "Qxd5 takes Black’s knight on d5 and leaves you well ahead.",
+    "1. Qxd5 wins a knight for free and leaves you well ahead.",
     "After Qxd5, Black can only bring the other knight out with Nc6.",
   ])("keeps %s", (text) => expect(isFaithful(text, FACTS)).toBe(true));
 
@@ -151,6 +152,28 @@ describe("asking the model", () => {
     expect(texts[STORY_KEY]).toMatch(/resignation/);
     expect(Object.values(texts)).toContain(good);
     expect(JSON.stringify(texts)).not.toContain("Qa9");
+  });
+
+  it("asks for a shorter summary when the first is too long", async () => {
+    const long = `White won by resignation${" and the game was over".repeat(8)}.`;
+    const short = "White won by resignation.";
+    const answers = [long, short];
+    const send = vi.fn(async (_: unknown, init?: RequestInit) => {
+      const isStory = String(init?.body).includes("whole game");
+      const story = isStory ? answers.shift() : undefined;
+      return Response.json({ result: { response: { story } } });
+    });
+    const texts = await writeWording(request, KEYS, send as typeof fetch);
+    expect(texts[STORY_KEY]).toBe(short);
+    expect(answers).toEqual([]);
+    const asked = send.mock.calls.map(([, init]) => String(init?.body));
+    expect(asked.some((body) => body.includes("It has 44 words"))).toBe(true);
+  });
+
+  it("drops a summary that stays too long", async () => {
+    const story = `White won by resignation${" and the game was over".repeat(8)}.`;
+    const texts = await writeWording(request, KEYS, answerWith({ story }));
+    expect(texts[STORY_KEY]).toBeUndefined();
   });
 
   it("keeps the other answers when one question fails", async () => {

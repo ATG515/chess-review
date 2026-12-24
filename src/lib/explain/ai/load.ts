@@ -4,7 +4,7 @@ import { toWordingRequest, type WordingResponse } from "./request";
 
 const ADDRESS = "/api/explain";
 /** Goes up when the wording changes enough to write old games again. */
-const VERSION = 2;
+const VERSION = 3;
 const STORAGE_KEY = "chess-review:wording";
 const MAX_GAMES = 100;
 
