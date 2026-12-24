@@ -223,7 +223,7 @@ describe("after the other side's mistake", () => {
     ).at(-1)!.moveClassification;
   };
 
-  it("is a mistake to let them get away with it", () => {
+  it("is a miss to let them get away with it", () => {
     expect(nameReply("g2g3", { cp: 0 }, ["e5c6"])).toBe(
       MoveClassification.Mistake
     );
@@ -236,13 +236,54 @@ describe("after the other side's mistake", () => {
   });
 });
 
+describe("a smaller drop", () => {
+  /** The pawn can take the knight. */
+  const KNIGHT = "6k1/5ppp/8/8/8/2n5/1P3PPP/R5K1 w - - 0 1";
+  /** The knight can take a pawn. */
+  const PAWN = "6k1/5ppp/8/8/8/2n5/4PPPP/R5K1 w - - 0 1";
+  const nameWith = (best: string[], answer: string[], fen = KNIGHT) => {
+    const board = new Chess(fen);
+    board.move("h2h3");
+    const line = (moves: string[], cp: number) => ({
+      ...toLine(moves[0], { cp }, 0),
+      pv: moves,
+    });
+    return getMovesClassification(
+      [
+        { bestMove: best[0], lines: [line(best, 150)] },
+        { lines: [line(answer, 0)] },
+      ],
+      ["h2h3"],
+      [fen, board.fen()]
+    )[1].moveClassification;
+  };
+
+  it("is a miss when it overlooks winning a piece", () => {
+    expect(nameWith(["b2c3", "g7g6"], ["c3d5"])).toBe(
+      MoveClassification.Mistake
+    );
+  });
+
+  it("is a miss when it leaves a pawn to be taken", () => {
+    expect(nameWith(["a1a3", "g7g6"], ["c3e2", "g1h1"], PAWN)).toBe(
+      MoveClassification.Mistake
+    );
+  });
+
+  it("is an inaccuracy when it only makes the position worse", () => {
+    expect(nameWith(["g2g3", "g7g6"], ["g7g6"])).toBe(
+      MoveClassification.Inaccuracy
+    );
+  });
+});
+
 describe("a big drop without a chance missed", () => {
   const FEN = "6k1/5ppp/8/8/8/8/3r1PPP/R5K1 w - - 0 1";
   const lines = { a1a8: { cp: 0 } };
 
-  it("is a mistake when nothing is lost on the board", () => {
+  it("is an inaccuracy when nothing was there to see", () => {
     expect(nameMove(FEN, "h2h3", lines, { cp: -400 })).toBe(
-      MoveClassification.Mistake
+      MoveClassification.Inaccuracy
     );
   });
 
@@ -258,7 +299,7 @@ describe("with checkmate in sight", () => {
   const nameWith = (mate: number, after: Score) =>
     nameMove(FEN, "g1g2", { a1a7: { mate }, g1g2: { cp: 1500 } }, after);
 
-  it("is a mistake to miss a short one, however much is left", () => {
+  it("is a miss to overlook a short one, however much is left", () => {
     expect(nameWith(2, { cp: 1500 })).toBe(MoveClassification.Mistake);
   });
 
