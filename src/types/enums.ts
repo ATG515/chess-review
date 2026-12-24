@@ -4,6 +4,7 @@ export enum EngineName {
 
 export enum MoveClassification {
   Blunder = "blunder",
+  Miss = "miss",
   Mistake = "mistake",
   Inaccuracy = "inaccuracy",
   Okay = "okay",

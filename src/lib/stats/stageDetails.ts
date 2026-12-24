@@ -67,7 +67,7 @@ type TaskKind =
   | { kind: "moved-into-attack" }
   /** The one or two pieces that could take most of what was left. */
   | { kind: "takers"; pieces: MovedPiece[] }
-  /** The opponent blundered, and the answer was a mistake or a blunder. */
+  /** The opponent blundered, and the answer was a miss, a mistake or a blunder. */
   | { kind: "missed-chances" }
   /** Games with the same first moves that left the player behind. */
   | { kind: "first-moves"; side: Side; own: string; theirs: string }
@@ -276,7 +276,8 @@ const getMissedChances = (moves: MoveInGame[]): FoundTask => {
   return {
     kind: "missed-chances",
     moves: chances.filter(
-      ({ quality }) => quality === "mistake" || quality === "blunder"
+      ({ quality }) =>
+        quality === "mistake" || quality === "miss" || quality === "blunder"
     ),
     of: chances.length,
   };

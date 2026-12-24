@@ -61,7 +61,7 @@ export const reviewStage = (
     mine.filter(({ quality }) => kinds.includes(quality)).length;
   const verdict: StageVerdict = count("blunder")
     ? "costly"
-    : count("mistake") || count("inaccuracy") > 1
+    : count("mistake", "miss") || count("inaccuracy") > 1
       ? "slips"
       : count("inaccuracy", "good", "excellent")
         ? "well"

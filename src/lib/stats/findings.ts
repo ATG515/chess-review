@@ -21,7 +21,7 @@ export type Finding = {
   /** The few that teach the most, from other games than the other findings'. */
   picked: MoveInGame[];
 } & (
-  | /** The opponent blundered, and the reply was a mistake or a blunder. */
+  | /** The opponent blundered, and the reply was a miss, a mistake or a blunder. */
     { kind: "missed-chances" }
     /** Blunders played quickly, with more than half the time left. */
   | { kind: "rushed"; seconds: number }
@@ -107,7 +107,8 @@ const findMissedChances = (moves: MoveInGame[]): Found | undefined => {
   const chances = moves.filter(({ isAfterBlunder }) => isAfterBlunder);
   if (chances.length < CHANCES_NEEDED) return undefined;
   const missed = chances.filter(
-    ({ quality }) => quality === "blunder" || quality === "mistake"
+    ({ quality }) =>
+      quality === "blunder" || quality === "mistake" || quality === "miss"
   );
   return {
     kind: "missed-chances",

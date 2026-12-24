@@ -21,6 +21,7 @@ export const QUALITY: Record<MoveClassification, MoveQuality> = {
   [MoveClassification.Okay]: "good",
   [MoveClassification.Inaccuracy]: "inaccuracy",
   [MoveClassification.Mistake]: "mistake",
+  [MoveClassification.Miss]: "miss",
   [MoveClassification.Blunder]: "blunder",
   [MoveClassification.Forced]: "forced",
   [MoveClassification.Opening]: "book",

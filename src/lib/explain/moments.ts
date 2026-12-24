@@ -35,7 +35,7 @@ const ENOUGH_MISTAKES = 3;
 /** Below this win chance, a small slip changed nothing. */
 const HOPELESS = 15;
 
-const BIG: MoveQuality[] = ["mistake", "blunder"];
+const BIG: MoveQuality[] = ["mistake", "miss", "blunder"];
 const FINDS: MoveQuality[] = ["brilliant", "great"];
 
 /**

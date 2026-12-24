@@ -84,6 +84,7 @@ const QUALITY_NOTE = {
   good: "Good move",
   inaccuracy: "Inaccuracy",
   mistake: "Mistake",
+  miss: "Missed chance",
   blunder: "Blunder",
   forced: "Only move",
   book: "Book move",

@@ -10,11 +10,18 @@ import {
   isPlainRescue,
   isTrade,
 } from "./sacrifice";
+import { getMaterialLost } from "./material";
 
+/**
+ * Win chance lost, for each name after "best". Chess.com publishes 2, 5, 10 and
+ * 20, and in its reviews the smaller two are a bit wider by our engine.
+ */
+const EXCELLENT = 3.5;
+const INACCURACY = 6;
+const MISTAKE = 10;
+const BLUNDER = 20;
 /** A move this close to the best one, in win chance, is as good as it. */
 const NEARLY_BEST = 2;
-/** Below this, a move was no find: the mover still stands badly. */
-const STANDS_BADLY = 45;
 /**
  * A sacrifice may cost a bit more and leave the mover a bit worse. These come
  * from comparing with the moves that Chess.com calls brilliant.
@@ -24,15 +31,33 @@ const SACRIFICE = { nearlyBest: 5, standsBadly: 40 };
 const WINS_ANYWAY = 90;
 /** The same for a sacrifice that forces checkmate, which is always a find. */
 const WINS_ANYWAY_BEFORE_MATE = 97;
-/** How far behind the next best move is when there is only one good one. */
-const ONLY_GOOD_MOVE = 10;
-/** Winning a pawn explains a gap up to this. */
-const WORTH_A_PAWN = 20;
+/**
+ * What a great move is, in win chance. It is critical to the game: the only
+ * good one by far, or the only right answer to a mistake. These numbers come
+ * from comparing with Chess.com's own game reviews.
+ */
+const GREAT = {
+  standsBadly: 40,
+  winsAnyway: 80,
+  onlyGoodMove: 20,
+  rightAnswer: 6,
+  theirMistake: 15,
+};
 /**
  * Named gambits give something up, and are still theory. A move that loses
  * more than this is judged like any other.
  */
 const BAD_THEORY = 20;
+/**
+ * Win chance the other side just gave away, for a bad reply to be a miss. The
+ * mover then stands about where they stood before that, or a bit worse.
+ */
+const A_CHANCE = 12;
+const ABOUT_THE_SAME = 15;
+/** A blunder loses at least this much, in pawns, or allows checkmate. */
+const REAL_LOSS = 2;
+/** Losing this much is a blunder even when it only wastes a chance. */
+const HEAVY_LOSS = 4;
 /** Letting a checkmate in this many moves slip is never a good move. */
 const SHORT_MATE = 5;
 /**
@@ -57,6 +82,11 @@ interface PlayedMove {
   otherMoves: string[];
   /** What the move cost, in hundredths of a pawn, with no checkmate in sight. */
   pawnsLost: number;
+  /** What the engine would have played, and how it goes on after the move. */
+  bestLine: string[];
+  answer: string[];
+  /** The win chance before the other side's last move. */
+  earlierChance?: number;
   /** The mover's move before this one. */
   earlier?: { fen: string; move: string };
   /** Moves to checkmate: above 0 when the mover gives it. */
@@ -107,6 +137,10 @@ export const getMovesClassification = (
         cpBefore === undefined || cpAfter === undefined
           ? 0
           : (cpBefore - cpAfter) * sign,
+      bestLine: previous.lines[0].pv,
+      answer: rawPosition.lines[0].pv,
+      earlierChance:
+        index > 1 ? chance(rawPositions[index - 2].lines[0]) : undefined,
       earlier:
         index > 2
           ? { fen: fens[index - 3], move: uciMoves[index - 3] }
@@ -145,14 +179,32 @@ const classify = (played: PlayedMove): MoveClassification => {
   if (played.isBest) return MoveClassification.Best;
 
   const lost = played.before - played.after;
-  if (lost > 20) return MoveClassification.Blunder;
-  if (lost > 10) return MoveClassification.Mistake;
-  if (lost > 5 || isMateMissed(played)) {
-    return MoveClassification.Inaccuracy;
+  if (lost > MISTAKE) {
+    const costs = lost > BLUNDER ? getCost(played) : 0;
+    if (costs >= HEAVY_LOSS) return MoveClassification.Blunder;
+    if (isMiss(played)) return MoveClassification.Miss;
+    return costs >= REAL_LOSS
+      ? MoveClassification.Blunder
+      : MoveClassification.Mistake;
   }
-  if (lost > 2 || played.pawnsLost >= A_PIECE) return MoveClassification.Okay;
+  if (isMateMissed(played)) return MoveClassification.Miss;
+  if (lost > INACCURACY) return MoveClassification.Inaccuracy;
+  if (lost > EXCELLENT || played.pawnsLost >= A_PIECE)
+    return MoveClassification.Okay;
   return MoveClassification.Excellent;
 };
+
+/** The other side slipped, and this lets them get away with it. */
+const isMiss = ({ before, after, earlierChance }: PlayedMove): boolean =>
+  earlierChance !== undefined &&
+  before - earlierChance >= A_CHANCE &&
+  after >= earlierChance - ABOUT_THE_SAME;
+
+/** What it loses on the board, in pawns, and not only in win chance. */
+const getCost = (played: PlayedMove): number =>
+  played.mateAfter !== undefined && played.mateAfter < 0
+    ? Infinity
+    : getMaterialLost({ ...played, earlier: played.earlier?.fen });
 
 /** A good piece sacrifice that the game was still open enough to need. */
 const isSplendid = (played: PlayedMove): boolean => {
@@ -181,18 +233,28 @@ const isNewSacrifice = (
   );
 };
 
-/** The only good move, when it wasn't one that anyone would play. */
+/** The move the game hung on, when it wasn't one that anyone would play. */
 const isPerfect = (played: PlayedMove): boolean => {
-  const { fen, move, after, alternative, otherMoves, isRecapture } = played;
-  if (alternative === undefined || !isFind(played, WINS_ANYWAY)) return false;
-  const gap = after - alternative;
-  if (gap <= ONLY_GOOD_MOVE || isRecapture || isLeavingCheck(fen)) {
-    return false;
-  }
-  if (isTrade(fen, move) || isPlainRescue(fen, move, otherMoves)) return false;
-
-  const free = getFreeMaterial(fen, move);
-  return free === 0 || (free === 1 && gap > WORTH_A_PAWN);
+  const { fen, move, before, after, alternative, earlierChance } = played;
+  const isCritical =
+    alternative !== undefined &&
+    isFind(played, GREAT.winsAnyway, {
+      nearlyBest: NEARLY_BEST,
+      standsBadly: GREAT.standsBadly,
+    }) &&
+    (after - alternative >= GREAT.onlyGoodMove ||
+      (after - alternative >= GREAT.rightAnswer &&
+        earlierChance !== undefined &&
+        before - earlierChance >= GREAT.theirMistake));
+  return (
+    isCritical &&
+    played.mateBefore !== 1 &&
+    !played.isRecapture &&
+    !isLeavingCheck(fen) &&
+    !isTrade(fen, move) &&
+    !isPlainRescue(fen, move, played.otherMoves) &&
+    getFreeMaterial(fen, move) <= 1
+  );
 };
 
 const isLeavingCheck = (fen: string): boolean => {
@@ -208,10 +270,7 @@ const isLeavingCheck = (fen: string): boolean => {
 const isFind = (
   { before, after, alternative, isBest }: PlayedMove,
   winsAnyway: number,
-  { nearlyBest, standsBadly } = {
-    nearlyBest: NEARLY_BEST,
-    standsBadly: STANDS_BADLY,
-  }
+  { nearlyBest, standsBadly }: { nearlyBest: number; standsBadly: number }
 ): boolean =>
   alternative !== undefined &&
   alternative <= winsAnyway &&

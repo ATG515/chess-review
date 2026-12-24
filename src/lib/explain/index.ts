@@ -55,6 +55,7 @@ type Wording = Pick<Voice, "opponentAsThey">;
 const MISTAKES: (MoveQuality | undefined)[] = [
   "inaccuracy",
   "mistake",
+  "miss",
   "blunder",
 ];
 
