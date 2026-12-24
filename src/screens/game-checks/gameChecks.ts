@@ -51,6 +51,8 @@ export interface GameChecksState {
   stoppedSite?: Site;
   /** How the last question to the sites went. A new object each time. */
   lastUpdate?: Update;
+  /** Asking during the checks went wrong on this device. New each time. */
+  updateFailed?: object;
 }
 
 interface Update {
@@ -60,6 +62,8 @@ interface Update {
   site: Site;
   /** When the site made its list of games, if it says (ISO 8601). */
   listedAt?: string;
+  /** With `answered` false: when asking again can work, since 1970. */
+  retryAt?: number;
 }
 
 type Site = ChessAccount["site"];
@@ -119,6 +123,11 @@ export interface GameChecksParts {
 
 /** Opening Home again within this time doesn't download anything. */
 const FRESH_MS = 15 * 60 * 1000;
+/**
+ * An update asks for this much again. The site's lists aren't equally new, so a
+ * game can turn up after one that was played later.
+ */
+const OVERLAP_MS = 2 * 24 * 60 * 60 * 1000;
 /** With fewer games than this, look further back than the newest one. */
 const ENOUGH_GAMES = 30;
 /**
@@ -153,6 +162,10 @@ export class GameChecks {
   private running?: AbortController;
   /** Checking a few games of other kinds, after everything Home needs. */
   private background?: AbortController;
+  /** Asking for new games while others are being checked. */
+  private isAsking = false;
+  /** How far the job is with asking for new games. */
+  private asking?: "quietly" | "on-request" | "done";
   /** Where the site stopped answering, by account. */
   private readonly unfinished = new Map<string, FoundPlayer>();
   /**
@@ -185,19 +198,31 @@ export class GameChecks {
   /**
    * Gets new games and checks what isn't checked yet. Safe to call every time a
    * screen opens. Pass `found` when a player was only just looked up, to save
-   * asking the site again. `refresh` asks however short ago the last time was.
+   * asking the site again. `refresh` asks however short ago the last time was,
+   * and `lastUpdate` then says how it went. False if it can't, because the games
+   * are only just being downloaded for the first time.
    */
   start(
     accounts: ChessAccount[],
     { found, refresh = false }: { found?: FoundPlayer; refresh?: boolean } = {}
-  ) {
+  ): boolean {
     const same =
       toAccountsKey(accounts) === toAccountsKey(this.state.accounts ?? []);
-    if (this.running && same) return;
+    if (this.running && same) {
+      if (!refresh || this.asking === "on-request") return true;
+      if (this.asking === "done") {
+        this.collectWhileChecking(accounts, this.running);
+        return true;
+      }
+      if (this.state.phase === "collecting") return false;
+      // A quiet update asks for less, or finds that it needn't ask at all.
+      this.running.abort();
+    }
     if (!same) this.stop();
 
     const running = new AbortController();
     this.running = running;
+    this.asking = refresh ? "on-request" : "quietly";
     // "done" stays until there is something new, so that Home doesn't flicker.
     const isDone = same && this.state.phase === "done";
     this.setState({
@@ -215,6 +240,46 @@ export class GameChecks {
       })
       .finally(() => {
         if (this.running === running) this.running = undefined;
+      });
+    return true;
+  }
+
+  /**
+   * Checking can take long, and nobody should have to wait for it to see the
+   * game they just played. With a new game it starts again, newest first. What
+   * is checked is saved, so it goes on where it was.
+   */
+  private collectWhileChecking(
+    accounts: ChessAccount[],
+    running: AbortController
+  ) {
+    const { phase, lastUpdate } = this.state;
+    if (this.isAsking) return;
+    this.isAsking = true;
+    void this.collectAll(accounts, true, running.signal)
+      .then(() => {
+        if (this.running !== running) {
+          // The checks ended in the meantime, without the new games.
+          if (!this.running && !running.signal.aborted) this.start(accounts);
+          return;
+        }
+        // Asking says so for an account that has no games yet.
+        if (["collecting", "not-answering"].includes(this.state.phase)) {
+          this.setState({ phase, retryAt: undefined, stoppedSite: undefined });
+        }
+        const update = this.state.lastUpdate;
+        if (update === lastUpdate || !update?.newGames) return;
+        running.abort();
+        this.running = undefined;
+        this.start(accounts);
+      })
+      .catch((error: unknown) => {
+        if (running.signal.aborted) return;
+        console.error(error);
+        this.setState({ updateFailed: {} });
+      })
+      .finally(() => {
+        this.isAsking = false;
       });
   }
 
@@ -274,6 +339,7 @@ export class GameChecks {
     const isReady = await this.collectAll(accounts, refresh, signal);
     signal.throwIfAborted();
     if (!isReady) return;
+    this.asking = "done";
 
     const from = await this.parts.getPeriodStart();
     signal.throwIfAborted();
@@ -490,7 +556,7 @@ export class GameChecks {
       // An earlier download was complete, so there is enough to carry on.
       isReady: !isFirst,
       retryAt,
-      update: { newGames: 0, answered: false, site },
+      update: { newGames: 0, answered: false, site, retryAt },
     });
     if (stoppedUntil !== undefined) return stopped(stoppedUntil);
 
@@ -526,7 +592,17 @@ export class GameChecks {
     const result = loaded
       ? { status: "loaded" as const, ...loaded, listedAt: undefined }
       : await this.parts.loadGames(found.player, found.start, {
-          since: isUpdate ? saved[0].endedAt : undefined,
+          ...(isUpdate && {
+            since: new Date(
+              Date.parse(saved[0].endedAt) - OVERLAP_MS
+            ).toISOString(),
+            lookFurther: {
+              known: new Set(saved.map(({ endedAt }) => endedAt)),
+              timeControls: refresh
+                ? [...new Set(saved.map(({ timeControl }) => timeControl))]
+                : [],
+            },
+          }),
           onProgress: (count) => {
             if (!signal.aborted && !isUpdate) {
               onCount(Math.max(saved.length, count));

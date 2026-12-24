@@ -1,14 +1,14 @@
 import { useRouter } from "next/router";
 import { routes } from "@/config/routes";
 import type { LinkedAccount } from "@/lib/progress";
-import { type MenuEntry, showToast } from "@/ui";
+import { type MenuEntry, showProgress, showToast } from "@/ui";
+import { gameChecks, useCurrentAccount } from "../game-checks";
+import { toAccountsKey } from "../sites";
 import {
-  gameChecks,
-  type GameChecksState,
-  useCurrentAccount,
-} from "../game-checks";
-import { SITES } from "../sites";
-import { describeNoNewGames } from "./describeNoNewGames";
+  describeAsking,
+  describeUpdate,
+  UPDATE_FAILED,
+} from "./describeUpdate";
 import { useAccountChoices } from "./useAccountChoices";
 
 /** What the account button in the sidebar and the tab bar opens. */
@@ -24,7 +24,13 @@ export function useAccountMenu(onLogOut: () => void) {
     {
       label: "Get new games",
       icon: "refresh",
-      onSelect: () => getNewGames(shown),
+      onSelect: () =>
+        getNewGames(
+          shown,
+          router.pathname === routes.games
+            ? undefined
+            : () => void router.push(routes.games)
+        ),
     },
     {
       label: "Settings",
@@ -37,51 +43,39 @@ export function useAccountMenu(onLogOut: () => void) {
   return { account: label, accountItems: items };
 }
 
-/** Stays on the page, and says what came of it. */
-const getNewGames = (accounts: LinkedAccount[]) => {
-  const { phase: now, lastUpdate: before } = gameChecks.getState();
-  if (now === "collecting") {
-    showToast({ message: "Still getting your games" });
-    return;
-  }
-  if (now === "checking" || now === "finishing") {
-    showToast({ message: "Still checking the games you have" });
-    return;
-  }
-  gameChecks.start(accounts, { refresh: true });
+let isAsking = false;
 
+/** Stays on the page, and says what it is doing and what came of it. */
+const getNewGames = (accounts: LinkedAccount[], onSee?: () => void) => {
+  // The message of the first press is still there.
+  if (isAsking) return;
+  const before = gameChecks.getState();
+  if (!gameChecks.start(accounts, { refresh: true })) {
+    showToast({
+      message:
+        "Your games are still being downloaded. New ones come with them.",
+    });
+    return;
+  }
+
+  isAsking = true;
+  const progress = showProgress(describeAsking(accounts));
   const stop = gameChecks.watch(() => {
-    const { phase, lastUpdate } = gameChecks.getState();
-    if (phase === "failed" || phase === "idle") {
-      if (phase === "failed" || !gameChecks.getState().accounts) stop();
-      return;
-    }
-    if (!lastUpdate || lastUpdate === before) return;
-    stop();
-    showToast(describeUpdate(lastUpdate));
-  });
-};
+    const state = gameChecks.getState();
+    const isElsewhere =
+      toAccountsKey(state.accounts ?? []) !== toAccountsKey(accounts);
+    const isUpdated =
+      state.lastUpdate && state.lastUpdate !== before.lastUpdate;
+    const hasFailed =
+      state.phase === "failed" || state.updateFailed !== before.updateFailed;
+    if (!isElsewhere && !isUpdated && !hasFailed) return;
 
-const describeUpdate = ({
-  newGames,
-  answered,
-  site,
-  listedAt,
-}: NonNullable<GameChecksState["lastUpdate"]>): Parameters<
-  typeof showToast
->[0] => {
-  const { name } = SITES[site];
-  const found = `${newGames} new ${newGames === 1 ? "game" : "games"}`;
-  if (!answered) {
-    const problem = `${name} isn’t answering. Try again later.`;
-    // Another account's site may have answered.
-    return {
-      message: newGames ? `${found}. ${problem}` : problem,
-      tone: "error",
-    };
-  }
-  return {
-    message: newGames ? found : describeNoNewGames(name, listedAt),
-    tone: "success",
-  };
+    stop();
+    isAsking = false;
+    // Logged out, or looking at another account.
+    if (isElsewhere) progress.close();
+    else if (isUpdated) {
+      progress.finish(describeUpdate(state.lastUpdate!, { onSee }));
+    } else progress.finish(UPDATE_FAILED);
+  });
 };

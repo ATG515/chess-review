@@ -3,16 +3,20 @@ import { readChessComOpening } from "./openingName";
 import { readHeader, readPgn } from "./pgn";
 import { NOT_FOUND, SiteClient, SiteNotAnsweringError } from "./siteClient";
 import { mapInPieces } from "./smooth";
-import { GamesCursor, GameSiteApi } from "./types";
+import { GamesCursor, GameSiteApi, LookFurther } from "./types";
 
 const API = "https://api.chess.com/pub/player";
 
 /**
- * Chess.com says its lists are good for 5 seconds, but can hand out the same
- * copy for much longer. One older than this may miss the latest games.
+ * Chess.com makes each list anew only once or twice a day, whatever its headers
+ * say. One older than this may miss the latest games.
  */
 const OLD_LIST_MS = 60 * 1000;
-/** One request for each, so this stays low. The next update gets the others. */
+/** "600" or "300+3", in seconds. Daily games have another form. */
+const LIVE_TIME_CONTROL = /^(\d+)(?:\+(\d+))?$/;
+/** The time controls to ask for, one request each. */
+const MOST_TIME_CONTROLS = 3;
+/** One request for each, so this stays low. */
 const MOST_OPPONENTS = 5;
 
 /**
@@ -28,14 +32,13 @@ export const createChessComApi = (
     client.get<T>(`${API}/${path}`, { read: (res) => res.json(), signal });
 
   /**
-   * Games that ended after `since` and aren't in the player's own list yet. The
-   * same month as text is a separate copy, often a newer one. It has no game
-   * numbers, so each game itself comes from the opponent's list.
+   * The same month as text, which is a list of its own. It has no game numbers,
+   * so each missing game itself comes from the opponent's list.
    */
-  const findMissing = async (
+  const readMonthAsText = async (
     player: PlayerProfile,
     month: string,
-    since: string,
+    isWanted: (endedAt: string) => boolean,
     signal?: AbortSignal
   ): Promise<{ games: GameRecord[]; listedAt?: string }> => {
     const name = player.username.toLowerCase();
@@ -49,11 +52,9 @@ export const createChessComApi = (
     });
     if (list === NOT_FOUND) return { games: [] };
 
-    // Oldest first, and none after one that can't be found: the next update
-    // starts at the newest saved game and would never look before it.
-    const missing = readEndings(list.text, name)
-      .filter(({ endedAt }) => endedAt > since)
-      .sort((a, b) => a.endedAt.localeCompare(b.endedAt));
+    const missing = readEndings(list.text, name).filter(({ endedAt }) =>
+      isWanted(endedAt)
+    );
     const months = new Map<string, ApiGame[]>();
     const games: GameRecord[] = [];
     for (const { opponent, endedAt } of missing) {
@@ -72,13 +73,65 @@ export const createChessComApi = (
             [white, black].some((p) => p.username.toLowerCase() === name) &&
             toIsoDate(end_time) === endedAt
         );
-      if (!found) break;
-      const game = toGameRecord(found, player.username);
-      if (game) games.unshift(game);
+      const game = found && toGameRecord(found, player.username);
+      if (game) games.push(game);
     }
     const isComplete = games.length === missing.length;
     return { games, listedAt: isComplete ? list.listedAt : undefined };
   };
+
+  /** Every game with one time control, such as "300+3", in a list of its own. */
+  const readTimeControl = async (
+    player: PlayerProfile,
+    timeControl: string,
+    isWanted: (endedAt: string) => boolean,
+    signal?: AbortSignal
+  ): Promise<GameRecord[]> => {
+    const [, base, extra = "0"] = LIVE_TIME_CONTROL.exec(timeControl) ?? [];
+    if (!base) return [];
+    const name = player.username.toLowerCase();
+    const list = await getJson<{ games?: ApiGame[] }>(
+      `${name}/games/live/${base}/${extra}`,
+      signal
+    );
+    return (list === NOT_FOUND ? [] : (list.games ?? []))
+      .filter(({ end_time }) => end_time && isWanted(toIsoDate(end_time)))
+      .flatMap((game) => toGameRecord(game, player.username) ?? []);
+  };
+
+  /** Looks for games that the month's own list doesn't have yet. */
+  const findMissing = async (
+    player: PlayerProfile,
+    month: string,
+    { timeControls }: LookFurther,
+    isWanted: (endedAt: string) => boolean,
+    signal?: AbortSignal
+  ): Promise<{ games: GameRecord[]; listedAt?: string }> => {
+    const games: GameRecord[] = [];
+    try {
+      const text = await readMonthAsText(player, month, isWanted, signal);
+      games.push(...text.games);
+      if (text.listedAt && !isOld(text.listedAt)) return text;
+
+      // One that has just given a game spares the others for next time.
+      for (const timeControl of timeControls
+        .filter((name) => LIVE_TIME_CONTROL.test(name))
+        .slice(0, MOST_TIME_CONTROLS)) {
+        if (games.length) break;
+        games.push(
+          ...(await readTimeControl(player, timeControl, isWanted, signal))
+        );
+      }
+      return { games, listedAt: text.listedAt };
+    } catch (error) {
+      // The month's own list did arrive, so that is still an answer.
+      if (!(error instanceof SiteNotAnsweringError)) throw error;
+      return { games };
+    }
+  };
+
+  const isOld = (listedAt: string) =>
+    now() - Date.parse(listedAt) > OLD_LIST_MS;
 
   return {
     findPlayer: async (username, signal) => {
@@ -110,7 +163,11 @@ export const createChessComApi = (
         : { status: "no-games", player };
     },
 
-    loadPage: async (player, cursor, { onProgress, since, signal }) => {
+    loadPage: async (
+      player,
+      cursor,
+      { onProgress, since, lookFurther, signal }
+    ) => {
       const [month, ...olderMonths] = cursor.split(",");
       const page = await client.get(
         `${API}/${player.username.toLowerCase()}/games/${month}`,
@@ -129,24 +186,22 @@ export const createChessComApi = (
         received.sort((a, b) => b.end_time - a.end_time),
         (game) => toGameRecord(game, player.username)
       );
-      if (since && listedAt && now() - Date.parse(listedAt) > OLD_LIST_MS) {
-        const newest = received.length
-          ? toIsoDate(received[0].end_time)
-          : since;
-        try {
-          const missing = await findMissing(
-            player,
-            month,
-            newest > since ? newest : since,
-            signal
-          );
-          games.unshift(...missing.games);
-          if (missing.listedAt && missing.listedAt > listedAt) {
-            listedAt = missing.listedAt;
-          }
-        } catch (error) {
-          // The player's own list did arrive, so that is still an answer.
-          if (!(error instanceof SiteNotAnsweringError)) throw error;
+      if (since && lookFurther && listedAt && isOld(listedAt)) {
+        const listed = new Set(games.map(({ endedAt }) => endedAt));
+        const missing = await findMissing(
+          player,
+          month,
+          lookFurther,
+          (endedAt) =>
+            endedAt > since &&
+            !listed.has(endedAt) &&
+            !lookFurther.known.has(endedAt),
+          signal
+        );
+        games.unshift(...missing.games);
+        games.sort((a, b) => b.endedAt.localeCompare(a.endedAt));
+        if (missing.listedAt && missing.listedAt > listedAt) {
+          listedAt = missing.listedAt;
         }
       }
       onProgress?.(games.length);
