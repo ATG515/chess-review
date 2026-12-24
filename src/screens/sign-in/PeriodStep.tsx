@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { isMobileDevice } from "@/lib/engine/shared";
 import { Button, ChoiceList, Headline, showToast } from "@/ui";
 import { getMsPerGame } from "../game-checks";
 import {
@@ -27,7 +28,9 @@ export function PeriodStep({
 
   // When the site stops, what is here is all there is to count.
   const counts = countGames(first.games, first.isDone);
-  const period = chosen ?? (isAdding && saved ? saved : suggestPeriod(counts));
+  const period =
+    chosen ??
+    (isAdding && saved ? saved : suggestPeriod(counts, isMobileDevice()));
 
   const confirm = async () => {
     setIsBusy(true);
