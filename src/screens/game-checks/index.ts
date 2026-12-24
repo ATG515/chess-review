@@ -24,10 +24,13 @@ const getMostEngines = () => {
   return deviceMemory < 8 ? 4 : 6;
 };
 
-/** Measured on a laptop: what one engine needs for a game of 35 moves. */
-const MS_PER_GAME = 5500;
-/** A phone's cores are slower, and get slower still when they are warm. */
-const PHONE_FACTOR = 2.5;
+/**
+ * What one engine needs for a game, on a slow computer (2.1 GHz). It belongs to
+ * the "quick" preset, so measure it again when that changes.
+ */
+const MS_PER_GAME = 22_000;
+/** Not measured. A phone's cores get slower when they are warm. */
+const PHONE_FACTOR = 1.5;
 
 /** A guess before anything is checked on this device. In a browser only. */
 export const getMsPerGame = () =>
