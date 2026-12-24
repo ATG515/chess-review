@@ -562,7 +562,7 @@ function OpenReview({
                 onSelect={goTo}
               />
             ) : (
-              <div className="h-128">
+              <div className="h-104">
                 <Skeleton shape="block" />
               </div>
             )}
