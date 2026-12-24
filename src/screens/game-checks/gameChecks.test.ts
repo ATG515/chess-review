@@ -603,6 +603,14 @@ describe("Get new games while others are being checked", () => {
     return { ...all, read };
   };
 
+  const setUpDone = async () => {
+    const all = setUp();
+    all.checks.start([ACCOUNT], { found: FOUND });
+    await all.until("done");
+    all.clock.now += 60 * 60 * 1000;
+    return all;
+  };
+
   it("checks a new one first, and keeps what is checked", async () => {
     const { checks, parts, saved, analyses, read, until } =
       await startChecking();
@@ -634,6 +642,44 @@ describe("Get new games while others are being checked", () => {
     expect(checks.getState()).toMatchObject({ phase: "checking", checked: 2 });
     expect(shutdown).not.toHaveBeenCalled();
     expect(parts.createEngine).toHaveBeenCalledTimes(2);
+  });
+
+  it("takes the place of a quiet update", async () => {
+    const { checks, parts, until } = await setUpDone();
+    let quiet: AbortSignal | undefined;
+    parts.findPlayer.mockImplementationOnce(((...args: unknown[]) => {
+      quiet = args[2] as AbortSignal;
+      return new Promise(() => {});
+    }) as never);
+    checks.start([ACCOUNT]);
+    await vi.waitFor(() => expect(quiet).toBeDefined());
+
+    const before = checks.getState().lastUpdate;
+    expect(checks.start([ACCOUNT], { refresh: true })).toBe(true);
+    expect(quiet?.aborted).toBe(true);
+    await vi.waitFor(() =>
+      expect(checks.getState().lastUpdate).not.toBe(before)
+    );
+    await until("done");
+  });
+
+  it("says that it can't during the first download", async () => {
+    const { checks, parts, until } = setUp();
+    parts.loadGames.mockReturnValueOnce(new Promise(() => {}));
+    checks.start([ACCOUNT], { found: FOUND });
+    await until("collecting");
+    expect(checks.start([ACCOUNT], { refresh: true })).toBe(false);
+  });
+
+  it("tells when something breaks while asking", async () => {
+    const { checks, parts } = await startChecking();
+    vi.spyOn(console, "error").mockImplementationOnce(() => {});
+    parts.loadGames.mockRejectedValueOnce(new Error("Broken"));
+    checks.start([ACCOUNT], { refresh: true });
+    await vi.waitFor(() =>
+      expect(checks.getState().updateFailed).toBeDefined()
+    );
+    expect(checks.getState().phase).toBe("checking");
   });
 
   it("names the time controls only when someone asks", async () => {

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, screen, userEvent } from "storybook/test";
 import { Button } from "../button/Button";
-import { showToast, ToastProvider } from "./Toast";
+import { showProgress, showToast, ToastProvider } from "./Toast";
 
 const meta = {
   title: "Basics/Toast",
@@ -49,5 +49,40 @@ export const Default: Story = {
     await expect(
       screen.getByRole("button", { name: "View" })
     ).toBeInTheDocument();
+  },
+};
+
+/** The same message says what is happening, and then what came of it. */
+export const Progress: Story = {
+  render: () => {
+    let finish = () => {};
+    return (
+      <ToastProvider>
+        <div className="flex gap-8">
+          <Button
+            label="Get new games"
+            onClick={() => {
+              const progress = showProgress("Asking Chess.com for new games…");
+              finish = () =>
+                progress.finish({ message: "1 new game", tone: "success" });
+            }}
+          />
+          <Button label="Finish" onClick={() => finish()} />
+        </div>
+      </ToastProvider>
+    );
+  },
+  play: async ({ canvas }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Get new games" })
+    );
+    await expect(
+      await screen.findByText("Asking Chess.com for new games…")
+    ).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Finish" }));
+    await expect(await screen.findByText("1 new game")).toBeInTheDocument();
+    await expect(
+      screen.queryByText("Asking Chess.com for new games…")
+    ).not.toBeInTheDocument();
   },
 };

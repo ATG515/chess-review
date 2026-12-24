@@ -28,7 +28,12 @@ export { type Step, StepList } from "./step-list/StepList";
 export { Tabs } from "./tabs/Tabs";
 export { Tag } from "./tag/Tag";
 export { TextField } from "./text-field/TextField";
-export { showToast, ToastProvider } from "./toast/Toast";
+export {
+  showProgress,
+  showToast,
+  type ToastOptions,
+  ToastProvider,
+} from "./toast/Toast";
 export { Tooltip, TooltipProvider } from "./tooltip/Tooltip";
 export { AppShell } from "./app-shell/AppShell";
 export {
