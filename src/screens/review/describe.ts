@@ -103,7 +103,12 @@ export const notable = (quality: MoveQuality | undefined) =>
   quality && NOTABLE.includes(quality) ? quality : undefined;
 
 /** Marks on the graph: only the few that stand out, so it stays readable. */
-const GRAPH_MOMENTS: MoveQuality[] = ["brilliant", "great", "blunder"];
+const GRAPH_MOMENTS: MoveQuality[] = [
+  "brilliant",
+  "great",
+  "mistake",
+  "blunder",
+];
 
 export const momentsOf = (analysis: GameAnalysis) =>
   analysis.moves.filter(({ quality }) => GRAPH_MOMENTS.includes(quality));
