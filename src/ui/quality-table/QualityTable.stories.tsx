@@ -21,11 +21,10 @@ const meta = {
       },
       {
         best: [8, 12, 14, 18, 22, 26, 30, 36, 40, 44],
-        excellent: [10, 16, 20, 28, 42],
+        excellent: [10, 16, 20, 28, 34, 42],
         good: [24, 32, 38, 46],
         book: [2, 4, 6],
         inaccuracy: [48],
-        miss: [34],
         mistake: [50],
         blunder: [52],
       },
