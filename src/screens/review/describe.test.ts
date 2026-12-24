@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { clocksAt, moveLabel, splitHeadline } from "./describe";
+import { type GameAnalysis, MOVE_QUALITIES } from "@/core";
+import {
+  clocksAt,
+  couldBeBetter,
+  momentsOf,
+  moveLabel,
+  splitHeadline,
+} from "./describe";
 
 describe("splitHeadline", () => {
   it.each([
@@ -29,4 +36,23 @@ it("finds what each clock said at a move", () => {
   expect(clocksAt(game, 1)).toEqual({ white: 598, black: 600 });
   expect(clocksAt(game, 3)).toEqual({ white: 590, black: 595 });
   expect(clocksAt({ timeControl: "600" }, 1)).toEqual({});
+});
+
+it("offers another try only where a clearly better move was missed", () => {
+  expect(MOVE_QUALITIES.filter(couldBeBetter).sort()).toEqual([
+    "blunder",
+    "good",
+    "inaccuracy",
+    "mistake",
+  ]);
+});
+
+it("marks only brilliant moves, great moves and blunders on the graph", () => {
+  const moves = MOVE_QUALITIES.map((quality) => ({ quality }));
+  const marked = momentsOf({ moves } as GameAnalysis);
+  expect(marked.map(({ quality }) => quality).sort()).toEqual([
+    "blunder",
+    "brilliant",
+    "great",
+  ]);
 });

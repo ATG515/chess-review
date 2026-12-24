@@ -12,7 +12,7 @@ const meta = {
     ply: 37,
     valueText: "19. Qg3, blunder",
     onSelect: fn(),
-    moments: [22, 24, 25, 29, 37].map((ply) => ({
+    moments: [24, 25, 29, 37].map((ply) => ({
       ply,
       quality: SAMPLE_QUALITY[ply],
     })),

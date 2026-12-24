@@ -86,9 +86,9 @@ export function clocksAt(
 export const isMistake = (quality: MoveQuality | undefined) =>
   quality === "inaccuracy" || quality === "mistake" || quality === "blunder";
 
-/** The engine had a better move, even if this one was fine. */
+/** Worth trying again. An excellent move is close enough to the best one. */
 export const couldBeBetter = (quality: MoveQuality | undefined) =>
-  isMistake(quality) || quality === "good" || quality === "excellent";
+  isMistake(quality) || quality === "good";
 
 /** Marks in the move list: only what is worth a look. */
 const NOTABLE: MoveQuality[] = [
@@ -102,12 +102,8 @@ const NOTABLE: MoveQuality[] = [
 export const notable = (quality: MoveQuality | undefined) =>
   quality && NOTABLE.includes(quality) ? quality : undefined;
 
-const GRAPH_MOMENTS: MoveQuality[] = [
-  "brilliant",
-  "great",
-  "mistake",
-  "blunder",
-];
+/** Marks on the graph: only the few that stand out, so it stays readable. */
+const GRAPH_MOMENTS: MoveQuality[] = ["brilliant", "great", "blunder"];
 
 export const momentsOf = (analysis: GameAnalysis) =>
   analysis.moves.filter(({ quality }) => GRAPH_MOMENTS.includes(quality));
