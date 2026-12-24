@@ -30,6 +30,7 @@ const ORDER: MoveQuality[] = [
   "forced",
   "inaccuracy",
   "mistake",
+  "miss",
   "blunder",
 ];
 

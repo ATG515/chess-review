@@ -55,6 +55,7 @@ const NAMED: MoveQuality[] = [
   "great",
   "inaccuracy",
   "mistake",
+  "miss",
   "blunder",
 ];
 

@@ -182,11 +182,65 @@ describe("great", () => {
   });
 });
 
-it("calls missing a short checkmate an inaccuracy, however much is left", () => {
+describe("after the other side's mistake", () => {
+  // Black has just left the knight on e5 for the rook on e1.
+  const EARLIER = "6k1/5ppp/2n5/8/8/8/5PPP/4R1K1 b - - 0 1";
+  const FEN = "6k1/5ppp/8/4n3/8/8/5PPP/4R1K1 w - - 1 2";
+
+  const nameReply = (move: string, after: Score, answer: string[]) => {
+    const board = new Chess(FEN);
+    board.move(move);
+    const line = (moves: string[], score: Score) => ({
+      ...toLine(moves[0], score, 0),
+      pv: moves,
+    });
+    const positions: PositionEval[] = [
+      { bestMove: "c6d4", lines: [line(["c6d4"], { cp: 0 })] },
+      { bestMove: "e1e5", lines: [line(["e1e5"], { cp: 500 })] },
+      { lines: [line(answer, after)] },
+    ];
+    return getMovesClassification(
+      positions,
+      ["c6e5", move],
+      [EARLIER, FEN, board.fen()]
+    ).at(-1)!.moveClassification;
+  };
+
+  it("is a miss to let them get away with it", () => {
+    expect(nameReply("g2g3", { cp: 0 }, ["e5c6"])).toBe(
+      MoveClassification.Miss
+    );
+  });
+
+  it("is a blunder to lose a rook instead", () => {
+    expect(nameReply("g2g3", { cp: -300 }, ["e5f3", "g1g2", "f3e1"])).toBe(
+      MoveClassification.Blunder
+    );
+  });
+});
+
+describe("a big drop without a chance missed", () => {
+  const FEN = "6k1/5ppp/8/8/8/8/3r1PPP/R5K1 w - - 0 1";
+  const lines = { a1a8: { cp: 0 } };
+
+  it("is a mistake when nothing is lost on the board", () => {
+    expect(nameMove(FEN, "h2h3", lines, { cp: -400 })).toBe(
+      MoveClassification.Mistake
+    );
+  });
+
+  it("is a blunder when it allows checkmate", () => {
+    expect(nameMove(FEN, "h2h3", lines, { mate: -3 })).toBe(
+      MoveClassification.Blunder
+    );
+  });
+});
+
+it("calls missing a short checkmate a miss, however much is left", () => {
   const fen = "7k/8/8/8/8/8/4PP2/QR4K1 w - - 0 1";
   const lines = { a1a7: { mate: 2 }, g1g2: { cp: 1500 } };
   expect(nameMove(fen, "g1g2", lines, { cp: 1500 })).toBe(
-    MoveClassification.Inaccuracy
+    MoveClassification.Miss
   );
   expect(nameMove(fen, "g1g2", lines, { mate: 4 })).toBe(
     MoveClassification.Excellent

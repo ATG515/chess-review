@@ -21,6 +21,8 @@ export const MOVE_QUALITIES = [
   "blunder",
   "forced",
   "book",
+  // Saved games hold a move's place in this list, so new kinds go last.
+  "miss",
 ] as const;
 
 export type MoveQuality = (typeof MOVE_QUALITIES)[number];
