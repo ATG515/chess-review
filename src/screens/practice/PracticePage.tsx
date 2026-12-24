@@ -1,6 +1,7 @@
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { routes } from "@/config/routes";
+import type { TimeClass } from "@/core";
 import { relabel } from "@/lib/engine/relabel";
 import { progress } from "@/lib/progress";
 import {
@@ -15,6 +16,7 @@ import { useCurrentAccount, useStartChecks } from "../game-checks";
 import { type SavedGames, useSavedGames, useSolved } from "../saved-games";
 import { isHabit, nameMistakes } from "../habit";
 import { describeSet, isStage, STAGES } from "../stage";
+import { useTimeClass } from "../time-class";
 import { type PracticeMove, toPracticeMove } from "./practiceMove";
 import { type PracticeSet, PracticeScreen } from "./PracticeScreen";
 
@@ -24,6 +26,7 @@ export function PracticePage() {
   const { ready, account, shown } = useCurrentAccount();
   const saved = useSavedGames(shown);
   const solved = useSolved();
+  const timeClass = useTimeClass();
   // Kept from the first look. More games may be checked meanwhile, and the
   // moves must not change under the player's hands.
   const [found, setFound] = useState<{ set: PracticeSet; key: string }>();
@@ -42,8 +45,14 @@ export function PracticePage() {
   const isEmpty = !set?.moves.length;
   useEffect(() => {
     if (!isReady || !saved || !solved || !isEmpty) return;
+    if (timeClass === undefined) return;
     let isGone = false;
-    const { moves: wanted, ...about } = findSet(saved, solved, query);
+    const { moves: wanted, ...about } = findSet(
+      saved,
+      solved,
+      timeClass,
+      query
+    );
     void readMoves(wanted, () => isGone).then((moves) => {
       if (!isGone) setFound({ key, set: { ...about, moves } });
     });
@@ -52,7 +61,7 @@ export function PracticePage() {
     };
     // The query is a new object on each page, and the key says the same.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isReady, saved, solved, isEmpty, key]);
+  }, [isReady, saved, solved, timeClass, isEmpty, key]);
 
   if (!set) {
     return <div role="region" aria-busy aria-label="Loading your moves" />;
@@ -88,6 +97,7 @@ export function PracticePage() {
 const findSet = (
   { games, measures }: SavedGames,
   solved: SolvedMoments,
+  timeClass: TimeClass | null,
   query: Record<string, string | string[] | undefined>
 ): Omit<PracticeSet, "moves"> & { moves: MoveToPractise[] } => {
   const read = (name: string) => {
@@ -96,7 +106,7 @@ const findSet = (
   };
   const habit = read("habit");
   if (isHabit(habit)) {
-    const stats = getHomeStats(games, measures, solved);
+    const stats = getHomeStats(games, measures, solved, timeClass);
     const finding =
       stats.status === "ready"
         ? stats.findings.find(({ kind }) => kind === habit)
@@ -109,14 +119,14 @@ const findSet = (
   }
   const stage = read("stage");
   if (!isStage(stage)) {
-    const stats = getHomeStats(games, measures, solved);
+    const stats = getHomeStats(games, measures, solved, timeClass);
     return {
       name: "Moves to practise",
       back: { label: "Back to Home", href: routes.home },
       moves: stats.status === "ready" ? stats.movesToPractise : [],
     };
   }
-  const details = getStageDetails(stage, games, measures, solved);
+  const details = getStageDetails(stage, games, measures, solved, timeClass);
   const wanted = {
     group: read("group"),
     filter: read("filter"),

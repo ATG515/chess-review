@@ -409,6 +409,15 @@ export class Progress implements GameStore {
       : undefined;
   }
 
+  /** Whether it was analysed before the engine's work changed. */
+  async hasOldAnalysis(id: GameId, preset: AnalysisPreset) {
+    const stored = await (await this.openLocal()).get("analyses", [id, preset]);
+    return (
+      stored !== undefined &&
+      stored.analysis.version < ANALYSIS_VERSIONS[preset]
+    );
+  }
+
   async saveAnalysis(analysis: GameAnalysis) {
     const local = await this.openLocal();
     const { gameId, preset } = analysis;

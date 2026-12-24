@@ -1,4 +1,4 @@
-import type { GameId, GameRecord, Side } from "@/core";
+import type { GameId, GameRecord, Side, TimeClass } from "@/core";
 import type { BlunderCause } from "./blunderCause";
 import type { MoveInGame } from "./findings";
 import { type CheckedGame, GAMES_NEEDED, getCheckedGames } from "./home";
@@ -96,9 +96,11 @@ export const getStageDetails = (
   allGames: GameRecord[],
   measures: ReadonlyMap<GameId, GameMeasures>,
   /** What the player has found before, so that new moves come first. */
-  solved?: SolvedMoments
+  solved?: SolvedMoments,
+  /** The kind the player picked, as on Home. */
+  wanted?: TimeClass | null
 ): StageDetails | undefined => {
-  const { checked } = getCheckedGames(allGames, measures);
+  const { checked } = getCheckedGames(allGames, measures, wanted);
   if (checked.length < GAMES_NEEDED) return undefined;
   const { tasks, ...counts } = countStage(stage, checked);
   return { ...counts, tasks: pickTasks(tasks, solved) } as StageDetails;

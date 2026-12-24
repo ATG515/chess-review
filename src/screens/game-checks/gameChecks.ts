@@ -4,6 +4,7 @@ import type {
   GameId,
   GameRecord,
   PlayerProfile,
+  TimeClass,
 } from "@/core";
 import type { analyseGame } from "@/lib/engine/analyseGame";
 import type { PositionEval } from "@/types/eval";
@@ -40,6 +41,8 @@ export interface GameChecksState {
   checked: number;
   /** How many of them weren't checked when this check started. */
   queued?: number;
+  /** Whether they were checked before, less closely than the app does now. */
+  isAgain?: boolean;
   /** With "checking": how long the rest may take. Missing until it is known. */
   msLeft?: number;
   /** With "not-answering": when asking again can work, since 1970. */
@@ -87,6 +90,7 @@ export interface GameChecksParts {
     | "listGames"
     | "saveGames"
     | "getAnalysis"
+    | "hasOldAnalysis"
     | "saveAnalysis"
     | "saveChessAccount"
     | "listChessAccounts"
@@ -106,6 +110,8 @@ export interface GameChecksParts {
   measureGames: typeof measureGames;
   /** When the games that the player wants start (ISO 8601), or "" for all. */
   getPeriodStart: () => Promise<string>;
+  /** The kind of games that the player picked, or null for the most played. */
+  getTimeClass: () => Promise<TimeClass | null>;
   /** How many engines to run side by side. */
   countEngines: () => number;
   now?: () => number;
@@ -122,8 +128,6 @@ const ENOUGH_GAMES = 30;
 export const MOST_SAVED_GAMES = 3000;
 /** How many of the games loaded before the job go into the account. */
 const FOR_THE_ACCOUNT = 100;
-/** How many checked older games are saved together. */
-const OLDER_AT_ONCE = 5;
 /** Fewer than this say little about how long the rest takes. */
 const GAMES_TO_TIME = 3;
 /** In place of where the older games start, once they are all here. */
@@ -216,13 +220,26 @@ export class GameChecks {
 
   /** Before logging out, deleting or removing an account. */
   stop() {
+    this.unfinished.clear();
+    this.olderRetryAt.clear();
+    this.unreadable.clear();
+    this.abort();
+  }
+
+  /**
+   * After the player picks another kind of games. What the sites answered still
+   * holds, so they aren't asked again.
+   */
+  restart(accounts: ChessAccount[]) {
+    this.abort();
+    this.start(accounts);
+  }
+
+  private abort() {
     this.running?.abort();
     this.running = undefined;
     this.background?.abort();
     this.background = undefined;
-    this.unfinished.clear();
-    this.olderRetryAt.clear();
-    this.unreadable.clear();
     this.state = IDLE;
     this.setState({});
   }
@@ -261,17 +278,20 @@ export class GameChecks {
     const from = await this.parts.getPeriodStart();
     signal.throwIfAborted();
     await this.loadOlder(accounts, from, signal);
-    await this.checkAndMeasure(accounts, from, signal);
-    this.checkOthers(accounts, from);
+    const timeClass = await this.parts.getTimeClass();
+    signal.throwIfAborted();
+    await this.checkAndMeasure(accounts, from, timeClass, signal);
+    this.checkOthers(accounts, from, timeClass);
   }
 
   private async checkAndMeasure(
     accounts: ChessAccount[],
     from: string,
+    timeClass: TimeClass | null,
     signal: AbortSignal
   ) {
     const saved = await this.parts.progress.listGames({ accounts });
-    const games = pickMainGames(saved.filter(isWithin(from)));
+    const games = pickMainGames(saved.filter(isWithin(from)), timeClass);
     const analyses = await this.check(games, signal);
     signal.throwIfAborted();
 
@@ -349,7 +369,11 @@ export class GameChecks {
    * A few games of other kinds, for the accuracy on My games. Not part of the
    * job, so that nothing waits for it.
    */
-  private checkOthers(accounts: ChessAccount[], from: string) {
+  private checkOthers(
+    accounts: ChessAccount[],
+    from: string,
+    timeClass: TimeClass | null
+  ) {
     if (this.background) return;
     const background = new AbortController();
     this.background = background;
@@ -359,7 +383,8 @@ export class GameChecks {
     const work = async () => {
       const queue: GameRecord[] = [];
       const saved = await progress.listGames({ accounts });
-      for (const game of pickOtherGames(saved.filter(isWithin(from)))) {
+      const others = pickOtherGames(saved.filter(isWithin(from)), timeClass);
+      for (const game of others) {
         if (!(await progress.getAnalysis(game.id, "quick"))) queue.push(game);
       }
       signal.throwIfAborted();
@@ -563,6 +588,11 @@ export class GameChecks {
       if (analysis) analyses.push({ game, analysis });
       else queue.push(game);
     }
+    let isAgain = false;
+    for (const { id } of queue) {
+      isAgain = await progress.hasOldAnalysis(id, "quick");
+      if (isAgain) break;
+    }
     signal.throwIfAborted();
     this.setState({
       ...(queue.length || this.state.phase !== "done"
@@ -571,18 +601,13 @@ export class GameChecks {
       toCheck: games.length,
       checked: analyses.length,
       queued: queue.length,
+      isAgain,
       msLeft: undefined,
     });
     if (!queue.length) return analyses;
 
     // Only the newest go into the account, where room is scarce.
     const newest = new Set(games.slice(0, MAIN_GAMES).map(({ id }) => id));
-    let unsaved: GameAnalysis[] = [];
-    const saveOlder = async () => {
-      const list = unsaved;
-      unsaved = [];
-      if (list.length) await progress.saveOlderAnalyses(list);
-    };
 
     const waiting = queue.length;
     const engines = Math.min(this.parts.countEngines(), waiting);
@@ -592,10 +617,7 @@ export class GameChecks {
       if (analysis) {
         analyses.push({ game, analysis });
         if (newest.has(game.id)) await progress.saveAnalysis(analysis);
-        else {
-          unsaved.push(analysis);
-          if (unsaved.length >= OLDER_AT_ONCE) await saveOlder();
-        }
+        else await progress.saveOlderAnalyses([analysis]);
       } else failed.push(game.id);
       if (signal.aborted) return;
       durations.push(ms);
@@ -610,7 +632,6 @@ export class GameChecks {
       });
     });
     signal.throwIfAborted();
-    await saveOlder();
     if (failed.length === waiting) throw new Error("No game could be checked");
     failed.forEach((id) => this.unreadable.add(id));
     return analyses;

@@ -5,6 +5,7 @@ import { getHomeStats, type HabitKind } from "@/lib/stats";
 import { EmptyState } from "@/ui";
 import { useCurrentAccount, useStartChecks } from "../game-checks";
 import { useSavedGames, useSolved } from "../saved-games";
+import { useTimeClass } from "../time-class";
 import { isHabit } from "./describeHabit";
 import { HabitScreen } from "./HabitScreen";
 
@@ -26,6 +27,7 @@ function OneHabit({ habit }: { habit: HabitKind }) {
   const { ready, account, shown } = useCurrentAccount();
   const saved = useSavedGames(shown);
   const solved = useSolved();
+  const timeClass = useTimeClass();
   const isNew = ready && !account;
 
   useEffect(() => {
@@ -34,14 +36,15 @@ function OneHabit({ habit }: { habit: HabitKind }) {
   useStartChecks();
 
   const finding = useMemo(() => {
-    const stats =
-      saved && solved && getHomeStats(saved.games, saved.measures, solved);
-    return stats?.status === "ready"
+    if (!saved || !solved || timeClass === undefined) return undefined;
+    const { games, measures } = saved;
+    const stats = getHomeStats(games, measures, solved, timeClass);
+    return stats.status === "ready"
       ? stats.findings.find(({ kind }) => kind === habit)
       : undefined;
-  }, [saved, solved, habit]);
+  }, [saved, solved, habit, timeClass]);
 
-  if (!saved || !solved) {
+  if (!saved || !solved || timeClass === undefined) {
     return <div role="region" aria-busy aria-label="Loading your moves" />;
   }
   if (!finding) {

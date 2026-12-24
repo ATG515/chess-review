@@ -101,6 +101,76 @@ const checking = (checked: number, toCheck: number): GameChecksState => ({
 });
 
 describe("describeHome", () => {
+  it("follows the kind of games that the player picked", () => {
+    const games = [
+      ...Array.from({ length: 20 }, (_, i) => createGame(i)),
+      ...Array.from({ length: 12 }, (_, i) =>
+        createGame(100 + i, { timeClass: "bullet" })
+      ),
+      createGame(200, { timeClass: "blitz" }),
+      createGame(201, { timeClass: "daily" }),
+    ];
+    const describeKind = (
+      timeClass: GameRecord["timeClass"] | null,
+      checks = DONE,
+      checked = games
+    ) =>
+      describeHome({
+        accounts: [{ site: "chesscom", username: "Player" }],
+        games,
+        measures: new Map(checked.map(({ id }) => [id, measure(id)])),
+        checks,
+        timeClass,
+        now: NOW,
+      });
+
+    expect(describeKind(null)).toMatchObject({
+      kind: "patterns",
+      kinds: {
+        value: "rapid",
+        items: [{ label: "Rapid" }, { label: "Blitz" }, { label: "Bullet" }],
+      },
+      coverage: expect.stringContaining("20 rapid games"),
+    });
+    expect(describeKind("bullet")).toMatchObject({
+      kind: "patterns",
+      mainRating: "bullet",
+      kinds: { value: "bullet" },
+      last: { title: expect.stringContaining("bullet") },
+      coverage: expect.stringContaining("12 bullet games"),
+    });
+    // Only rapid was checked so far.
+    expect(
+      describeKind("bullet", checking(0, 12), games.slice(0, 20))
+    ).toMatchObject({
+      kind: "reading",
+      card: { title: "Reading your bullet games" },
+      kinds: { value: "bullet" },
+    });
+    expect(describeKind("blitz").kind).toBe("too-few");
+  });
+
+  it("offers a kind without games in the period, and says so", () => {
+    const view = describeHome({
+      accounts: [{ site: "chesscom", username: "Player" }],
+      games: Array.from({ length: 20 }, (_, i) => createGame(i)),
+      measures: new Map(),
+      checks: DONE,
+      timeClass: "bullet",
+      period: "year",
+      now: NOW,
+    });
+    expect(view).toMatchObject({
+      kind: "too-few",
+      card: { games: 0, action: { label: "Look further back" } },
+      kinds: {
+        value: "bullet",
+        items: [{ label: "Rapid" }, { label: "Blitz" }, { label: "Bullet" }],
+        note: "You have no bullet games in the last year.",
+      },
+    });
+  });
+
   it("counts the games being read, even when some patterns are known", () => {
     const view = describeWith(37, { checked: 24, checks: checking(24, 37) });
     expect(view).toMatchObject({
@@ -108,6 +178,14 @@ describe("describeHome", () => {
       headline: { title: "Welcome, Player." },
       card: { done: 24, total: 37, caption: "of 37 games" },
     });
+  });
+
+  it("carries on counting right after a refresh", () => {
+    const view = describeWith(37, {
+      checked: 24,
+      checks: { ...DONE, phase: "idle" },
+    });
+    expect(view).toMatchObject({ card: { done: 24, total: 37 } });
   });
 
   it("says how many games are found before it knows the total", () => {

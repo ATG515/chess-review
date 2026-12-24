@@ -7,6 +7,7 @@ import { progress } from "@/lib/progress";
 import { getPeriodStart, readPeriod } from "../period";
 import { measureSavedGames } from "../saved-games/measureSavedGames";
 import { toAccountsKey } from "../sites";
+import { readTimeClass } from "../time-class";
 import { useCurrentAccount } from "./currentAccount";
 import { GameChecks } from "./gameChecks";
 
@@ -46,6 +47,7 @@ export const gameChecks = new GameChecks({
   measureGames: measureSavedGames,
   countEngines,
   getPeriodStart: async () => getPeriodStart(await readPeriod()),
+  getTimeClass: readTimeClass,
 });
 
 export const useGameChecks = () =>

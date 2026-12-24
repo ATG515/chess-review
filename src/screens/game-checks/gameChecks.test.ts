@@ -58,6 +58,9 @@ const setUp = (engines = 2) => {
       saveGames: async (list: GameRecord[]) =>
         list.forEach((item) => saved.set(item.id, item)),
       getAnalysis: async (id: GameId) => analyses.get(id),
+      hasOldAnalysis: vi.fn<(id: GameId) => Promise<boolean>>(
+        async () => false
+      ),
       saveAnalysis: async (analysis: GameAnalysis) =>
         void analyses.set(analysis.gameId, analysis),
       saveOlderGames: vi.fn(async (list: GameRecord[]) =>
@@ -84,6 +87,7 @@ const setUp = (engines = 2) => {
     >(async (_, { id }) => ({ gameId: id }) as GameAnalysis),
     measureGames: vi.fn(async () => new Map()),
     getPeriodStart: vi.fn(async () => ""),
+    getTimeClass: vi.fn(async (): Promise<TimeClass | null> => null),
     countEngines: () => engines,
     now: () => clock.now,
   };
@@ -410,6 +414,29 @@ describe("the older games", () => {
     expect(checks.getState().toCheck).toBe(38);
   });
 
+  it("check another kind once it is picked, without asking the site", async () => {
+    const { checks, parts, until } = setUp();
+    const bullet = Array.from({ length: 12 }, (_, i) =>
+      game(100 + i, "bullet")
+    );
+    parts.loadGames.mockResolvedValueOnce(
+      page([...games(35), ...bullet], null)
+    );
+    checks.start([ACCOUNT], { found: FOUND });
+    await until("done");
+    expect(checks.getState().toCheck).toBe(35);
+
+    parts.getTimeClass.mockResolvedValue("bullet");
+    checks.restart([ACCOUNT]);
+    expect(checks.getState().phase).toBe("idle");
+    await until("done");
+    expect(parts.loadGames).toHaveBeenCalledTimes(1);
+    expect(checks.getState().toCheck).toBeLessThanOrEqual(12);
+    expect(
+      new Set(parts.analyseGame.mock.calls.map(([, { id }]) => id)).size
+    ).toBe(47);
+  });
+
   it("aren't loaded twice when the login already did", async () => {
     const { checks, parts, saved, notes, until } = setUp();
     checks.start([ACCOUNT], {
@@ -509,6 +536,17 @@ describe("checking every game", () => {
     expect(left.get(2)).toBeUndefined();
     expect(left.get(10)).toBe(30_000);
     expect(left.get(20)).toBe(0);
+  });
+
+  it("says when games are checked again", async () => {
+    const { checks, parts, until } = setUp();
+    parts.loadGames.mockResolvedValueOnce(load(games(20)));
+    parts.progress.hasOldAnalysis.mockImplementation(
+      async (id) => id === "chesscom:7"
+    );
+    checks.start([ACCOUNT], { found: FOUND });
+    await until("done");
+    expect(checks.getState().isAgain).toBe(true);
   });
 
   it("doesn't count the time that a phone was locked", async () => {

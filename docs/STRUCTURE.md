@@ -73,6 +73,10 @@ your own branch and say so in the commit message. Don't rename or remove one.
   account keeps its own ratings.
 - The setting `period` says how far back the app looks: it loads, shows and
   counts only the games from then on. `useSavedGames()` leaves out the others.
+- The setting `timeClass` says which kind of games Home and the pages behind it
+  are about: rapid, blitz, bullet or classical. Without it, the kind played
+  most. A kind is checked when the player first picks it, not before. Pass
+  `useTimeClass()` to `getHomeStats()` and `getStageDetails()`.
 - `/home/opening`, `/home/middlegame` and `/home/endgame` show one stage up
   close. `/practice?stage=middlegame&group=better` practises a set from there.
   In the opening, the filter is the side and the group is the way down, such as
