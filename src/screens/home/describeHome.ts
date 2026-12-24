@@ -25,6 +25,7 @@ import type {
 import { routes } from "@/config/routes";
 import type { GameChecksState } from "../game-checks";
 import type { LinkedAccount } from "@/lib/progress";
+import { describeRecentGames, type GameView } from "../my-games";
 import { SITES } from "../sites";
 import {
   describeFlow,
@@ -32,6 +33,7 @@ import {
   describeStages,
 } from "./describePatterns";
 import { describeFinding, type InsightView } from "./describeInsights";
+import { describeTab, describeWait } from "./describeProgress";
 import { describeRatings } from "./describeRatings";
 import { HEADLINES, type HeadlineWords } from "./headlines";
 
@@ -45,6 +47,8 @@ export interface HomeData {
   solved?: SolvedMoments;
   checks: GameChecksState;
   now: Date;
+  /** A phone pauses the checks when the app is out of sight. */
+  isMobile?: boolean;
 }
 
 /** Everything Home shows, in words, with nothing left to decide. */
@@ -53,7 +57,14 @@ export type HomeView = {
   ratings: RatingEntry[];
   mainRating: string;
 } & (
-  | { kind: "reading"; card: ComponentProps<typeof ReadingCard> }
+  | {
+      kind: "reading";
+      card: ComponentProps<typeof ReadingCard>;
+      /** To review meanwhile, the newest first. */
+      recent: GameView[];
+      /** For the browser's tab. */
+      tab: string;
+    }
   | { kind: "stopped"; title: string; body: string; retryAt?: number }
   | { kind: "too-few"; card: ComponentProps<typeof GamesSoFarCard> }
   | {
@@ -83,7 +94,20 @@ export const describeHome = (data: HomeData): HomeView => {
   };
 
   if (isReading(stats, checks, played.length)) {
-    return { ...base, kind: "reading", card: describeReading(checks) };
+    return {
+      ...base,
+      kind: "reading",
+      card: {
+        ...describeReading(checks, games.length),
+        wait: describeWait(checks, data.isMobile ?? false),
+        action: played[0] && {
+          label: "Review your last game",
+          href: routes.game(played[0].id),
+        },
+      },
+      recent: describeRecentGames(played, measures, accounts, now),
+      tab: describeTab(checks),
+    };
   }
   if (stats.status === "checking" || (!played.length && hasStopped(checks))) {
     return { ...base, kind: "stopped", ...describeStop(data) };
@@ -169,8 +193,7 @@ const hasStopped = ({ phase }: GameChecksState) =>
 
 /**
  * The patterns wait for a big check to finish, so they don't change under the
- * player's eyes, unless the player chose to look around. When only a few games
- * are new, they are added quietly.
+ * player's eyes. When only a few games are new, they are added quietly.
  */
 const isReading = (
   stats: HomeStats,
@@ -179,15 +202,17 @@ const isReading = (
 ): boolean => {
   if (!isRunning(checks)) return false;
   if (gamesPlayed === 0 || stats.status === "checking") return true;
-  if (checks.isEarly) return false;
   if (checks.phase === "collecting") return true;
   if (stats.status !== "ready") return false;
   const { checked, played } = stats.coverage;
   return Math.min(played, MOST_IN_PATTERNS) - checked >= GAMES_NEEDED;
 };
 
-const describeReading = ({ collected, toCheck, checked }: GameChecksState) =>
-  toCheck
+const describeReading = (
+  { phase, collected, toCheck, checked }: GameChecksState,
+  saved: number
+) =>
+  toCheck && phase !== "collecting"
     ? {
         title: "Reading your games",
         done: checked,
@@ -196,8 +221,9 @@ const describeReading = ({ collected, toCheck, checked }: GameChecksState) =>
       }
     : {
         title: "Collecting your games",
-        done: collected,
-        caption: collected === 1 ? "game found" : "games found",
+        done: Math.max(collected, saved),
+        caption:
+          Math.max(collected, saved) === 1 ? "game found" : "games found",
       };
 
 const describeStop = ({ accounts, checks }: HomeData) => {

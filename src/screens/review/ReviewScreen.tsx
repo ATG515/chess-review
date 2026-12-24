@@ -70,6 +70,7 @@ import { useAnswer, useCommentary } from "./useCommentary";
 import { ownMoveOn, useOwnMoves } from "./useOwnMoves";
 import { usePractised } from "./usePractised";
 import { boardFor } from "./boardFor";
+import { useStartChecks } from "../game-checks";
 import { isHabit } from "../habit";
 
 /** How long each move of a line stays on the board while it plays. */
@@ -90,6 +91,8 @@ const QUALITY_NOTE = {
 
 export function ReviewScreen({ id }: { id: GameId | undefined }) {
   const { review, carryOn } = useGameAnalysis(id);
+  // After a reload here, the games still have to be checked.
+  useStartChecks();
   if (review.phase === "missing") {
     return (
       <EmptyState

@@ -1,13 +1,20 @@
 import { useRouter } from "next/router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { routes } from "@/config/routes";
+import { isMobileDevice } from "@/lib/engine/shared";
+import { useFrame } from "../frame";
 import {
   gameChecks,
   useCurrentAccount,
   useGameChecks,
   useStartChecks,
 } from "../game-checks";
-import { SaveProgressPrompt } from "../save-progress";
+import {
+  SaveProgressPopup,
+  SaveProgressPrompt,
+  useProgress,
+  useSavePopup,
+} from "../save-progress";
 import { useSavedGames, useSolved } from "../saved-games";
 import { toAccountsKey } from "../sites";
 import { describeHome } from "./describeHome";
@@ -40,20 +47,40 @@ export function HomePage() {
               ? checks
               : { phase: "idle", collected: 0, toCheck: 0, checked: 0 },
           now: new Date(),
+          isMobile: isMobileDevice(),
         })
       : undefined;
-  // The loading page shows how far it is, and comes back here when it's done.
-  const isWaiting = view?.kind === "reading" && !checks.isEarly;
-  useEffect(() => {
-    if (isWaiting) void replace(routes.loading);
-  }, [isWaiting, replace]);
+  const isReading = view?.kind === "reading";
+  useFrame({ title: isReading ? view.tab : undefined });
 
-  if (!view || isWaiting) return <HomePlaceholder />;
+  if (!view) return <HomePlaceholder />;
   return (
-    <HomeScreen
-      view={view}
-      notice={<SaveProgressPrompt />}
-      onRetry={() => void gameChecks.start(shown)}
+    <>
+      <HomeScreen
+        view={view}
+        notice={<SaveProgressPrompt />}
+        onRetry={() => void gameChecks.start(shown)}
+      />
+      <AskToSave when={isReading && checks.phase === "checking"} />
+    </>
+  );
+}
+
+/** Asks once, during the first check. From then on the games are saved. */
+function AskToSave({ when }: { when: boolean }) {
+  const popup = useSavePopup(when);
+  // Once open it waits for an answer, even if the checks finish first.
+  const [isAsking, setIsAsking] = useState(false);
+  if (popup.open && !isAsking) setIsAsking(true);
+  const { account } = useProgress();
+  return (
+    <SaveProgressPopup
+      open={isAsking && !account}
+      onSkip={() => {
+        popup.skip();
+        setIsAsking(false);
+      }}
+      returnTo={routes.home}
     />
   );
 }

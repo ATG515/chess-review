@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import {
   GameFlowCard,
+  GameRow,
   GamesSoFarCard,
   Headline,
   LastGamesCard,
@@ -12,6 +13,7 @@ import {
   StageList,
 } from "@/ui";
 import type { HomeView } from "./describeHome";
+import type { GameView } from "../my-games";
 import { Insight } from "./Insight";
 import { StoppedCard } from "./StoppedCard";
 
@@ -49,6 +51,10 @@ export function HomeScreen({ view, onRetry, notice }: HomeScreenProps) {
             <RatingsCard ratings={ratings} initialOpen={mainRating} />
           ))}
       </div>
+
+      {view.kind === "reading" && view.recent.length > 0 && (
+        <RecentGames games={view.recent} />
+      )}
 
       {view.kind === "patterns" && (
         <div className="flex flex-col gap-16 transition-opacity motion-panel desktop:gap-32 starting:opacity-0">
@@ -96,6 +102,23 @@ function FirstCard({
     case "stopped":
       return <StoppedCard {...view} onRetry={onRetry} />;
   }
+}
+
+/** Something to do while the games are checked. */
+function RecentGames({ games }: { games: GameView[] }) {
+  return (
+    <section className="flex flex-col gap-12 transition-opacity motion-panel desktop:gap-16 starting:opacity-0">
+      <h2 className="type-h3 text-primary">Review a game meanwhile</h2>
+      <ul className="overflow-hidden rounded-2xl bg-surface shadow-elevation-1">
+        {games.map(({ id, ...game }) => (
+          <li key={id} className="group/item">
+            <div className="mx-16 h-1 bg-border-subtle group-first/item:hidden desktop:mx-20" />
+            <GameRow {...game} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
 }
 
 /** Three cards side by side. On a phone, the weakest and a list of the others. */

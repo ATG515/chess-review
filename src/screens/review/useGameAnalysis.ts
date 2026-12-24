@@ -7,6 +7,7 @@ import { createStockfish } from "@/lib/engine/stockfish";
 import type { UciEngine } from "@/lib/engine/uciEngine";
 import { progress } from "@/lib/progress";
 import type { PositionEval } from "@/types/eval";
+import { gameChecks } from "../game-checks";
 
 export type Review =
   | { phase: "opening" }
@@ -63,6 +64,8 @@ export function useGameAnalysis(id: GameId | undefined) {
     let closed = false;
     let engine: UciEngine | undefined;
     let watchdog: ReturnType<typeof setTimeout> | undefined;
+    // The player waits for this game, so the others wait for it too.
+    let letOthersGoOn: (() => void) | undefined;
 
     const run = async () => {
       setReview({ phase: "opening" });
@@ -90,11 +93,13 @@ export function useGameAnalysis(id: GameId | undefined) {
       const report = (phase: "analysing" | "stopped") =>
         setReview({ phase, game, done, early });
       report("analysing");
+      letOthersGoOn = gameChecks.makeWay();
 
       const stop = () => {
         if (closed) return;
         closed = true;
         engine?.shutdown();
+        letOthersGoOn?.();
         report("stopped");
       };
       const watch = () => {
@@ -130,6 +135,7 @@ export function useGameAnalysis(id: GameId | undefined) {
         stop();
       } finally {
         clearTimeout(watchdog);
+        letOthersGoOn();
       }
     };
     void run();
@@ -138,6 +144,7 @@ export function useGameAnalysis(id: GameId | undefined) {
       closed = true;
       clearTimeout(watchdog);
       engine?.shutdown();
+      letOthersGoOn?.();
     };
   }, [id, attempt]);
 

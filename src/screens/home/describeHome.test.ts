@@ -134,16 +134,15 @@ describe("describeHome", () => {
     expect(describeWith(219, { checked: 41 }).kind).toBe("patterns");
   });
 
-  it("shows what there is to someone who looks around early", () => {
-    const early = { ...checking(41, 219), isEarly: true };
-    expect(describeWith(219, { checked: 41, checks: early })).toMatchObject({
-      kind: "patterns",
-      coverage:
-        "From 41 of your 219 rapid games. The rest are still being checked.",
-    });
-    expect(describeWith(219, { checked: 4, checks: early }).kind).toBe(
-      "reading"
-    );
+  it("offers a game to review while the rest are checked", () => {
+    const view = describeWith(219, { checked: 41, checks: checking(41, 219) });
+    if (view.kind !== "reading") throw new Error(view.kind);
+    expect(view.card.action?.href).toBe("/games/chesscom%3A218");
+    expect(view.recent).toHaveLength(5);
+    expect(view.recent[0].id).toBe("chesscom:218");
+    // Nothing to open yet.
+    const empty = describeWith(0, { checks: { ...DONE, phase: "idle" } });
+    expect(empty).toMatchObject({ kind: "reading", recent: [] });
   });
 
   it("says which games the patterns are from", () => {

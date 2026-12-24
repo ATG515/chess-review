@@ -6,6 +6,7 @@ import type {
   PlayerProfile,
 } from "@/core";
 import type { analyseGame } from "@/lib/engine/analyseGame";
+import type { PositionEval } from "@/types/eval";
 import type { UciEngine } from "@/lib/engine/uciEngine";
 import type { findPlayer, GamesCursor, loadGames } from "@/lib/games";
 import type { Progress } from "@/lib/progress";
@@ -38,8 +39,6 @@ export interface GameChecksState {
   checked: number;
   /** With "checking": how long the rest may take. Missing until it is known. */
   msLeft?: number;
-  /** The player didn't want to wait. Home shows what there is so far. */
-  isEarly?: boolean;
   /** With "not-answering": when asking again can work, since 1970. */
   retryAt?: number;
   /** With "not-answering": which site. */
@@ -117,7 +116,7 @@ const MOST_SAVED_GAMES = 3000;
 /** How many checked older games are saved together. */
 const OLDER_AT_ONCE = 5;
 /** Fewer than this say little about how long the rest takes. */
-const GAMES_TO_TIME = 6;
+const GAMES_TO_TIME = 3;
 /** In place of where the older games start, once they are all here. */
 const ALL_LOADED = "all";
 
@@ -145,11 +144,18 @@ export class GameChecks {
   private readonly unfinished = new Map<string, FoundPlayer>();
   /**
    * When to ask a site for older games again. Without it, every visit to Home
-   * would ask, and go back to the loading page.
+   * would ask, and hide the patterns.
    */
   private readonly olderRetryAt = new Map<Site, number>();
   /** Not tried again until the app is reopened, for the same reason. */
   private readonly unreadable = new Set<GameId>();
+
+  /** Whoever needs the engines more, while they do. */
+  private readonly guests = new Set<object>();
+  /** Opens when the first guest comes. */
+  private interruption = createGate();
+  /** Opens when the last guest leaves. */
+  private freedom = createGate();
 
   constructor(private readonly parts: GameChecksParts) {}
 
@@ -212,9 +218,21 @@ export class GameChecks {
     this.setState({});
   }
 
-  /** Lets Home open before everything is checked. */
-  lookAround() {
-    this.setState({ isEarly: true });
+  /**
+   * Stops the engines while something the player waits for needs them, such as
+   * the review of a game. Call the result to let them go on. What they had
+   * read of a game is kept.
+   */
+  makeWay(): () => void {
+    const guest = {};
+    this.guests.add(guest);
+    this.interruption.open();
+    return () => {
+      if (!this.guests.delete(guest) || this.guests.size) return;
+      this.interruption = createGate();
+      this.freedom.open();
+      this.freedom = createGate();
+    };
   }
 
   private setState(change: Partial<GameChecksState>) {
@@ -246,7 +264,7 @@ export class GameChecks {
     if (this.state.phase !== "done") this.setState({ phase: "finishing" });
     await this.parts.measureGames(analyses);
     signal.throwIfAborted();
-    this.setState({ phase: "done", isEarly: undefined });
+    this.setState({ phase: "done" });
   }
 
   /**
@@ -527,36 +545,31 @@ export class GameChecks {
       if (list.length) await progress.saveOlderAnalyses(list);
     };
 
-    const now = this.parts.now ?? Date.now;
-    const startedAt = now();
     const waiting = queue.length;
-    let finished = 0;
+    const engines = Math.min(this.parts.countEngines(), waiting);
+    const durations: number[] = [];
     const failed: GameId[] = [];
-    await this.analyse(
-      queue,
-      this.parts.countEngines(),
-      signal,
-      async (game, analysis) => {
-        if (analysis) {
-          analyses.push({ game, analysis });
-          if (newest.has(game.id)) await progress.saveAnalysis(analysis);
-          else {
-            unsaved.push(analysis);
-            if (unsaved.length >= OLDER_AT_ONCE) await saveOlder();
-          }
-        } else failed.push(game.id);
-        if (signal.aborted) return;
-        finished++;
-        const left = waiting - finished;
-        this.setState({
-          checked: this.state.checked + 1,
-          msLeft:
-            finished < GAMES_TO_TIME
-              ? undefined
-              : ((now() - startedAt) / finished) * left,
-        });
-      }
-    );
+    await this.analyse(queue, engines, signal, async (game, analysis, ms) => {
+      if (analysis) {
+        analyses.push({ game, analysis });
+        if (newest.has(game.id)) await progress.saveAnalysis(analysis);
+        else {
+          unsaved.push(analysis);
+          if (unsaved.length >= OLDER_AT_ONCE) await saveOlder();
+        }
+      } else failed.push(game.id);
+      if (signal.aborted) return;
+      durations.push(ms);
+      const left = waiting - durations.length;
+      this.setState({
+        checked: this.state.checked + 1,
+        msLeft:
+          // The first ones to finish are the short ones.
+          durations.length < Math.max(GAMES_TO_TIME, engines)
+            ? undefined
+            : (getUsual(durations) * left) / engines,
+      });
+    });
     signal.throwIfAborted();
     await saveOlder();
     if (failed.length === waiting) throw new Error("No game could be checked");
@@ -569,31 +582,82 @@ export class GameChecks {
     queue: GameRecord[],
     most: number,
     signal: AbortSignal,
-    onDone: (game: GameRecord, analysis?: GameAnalysis) => Promise<void>
+    onDone: (
+      game: GameRecord,
+      analysis: GameAnalysis | undefined,
+      ms: number
+    ) => Promise<void>
   ) {
+    const now = this.parts.now ?? Date.now;
+    const aborted = createGate();
+    signal.addEventListener("abort", aborted.open);
+
     const work = async () => {
-      const engine = await this.parts.createEngine();
-      const stop = () => engine.shutdown();
+      let engine: Awaited<ReturnType<GameChecksParts["createEngine"]>>;
+      let isRunning = false;
+      const start = async () => {
+        engine = await this.parts.createEngine();
+        isRunning = true;
+      };
+      const stop = () => {
+        if (isRunning) engine.shutdown();
+        isRunning = false;
+      };
       signal.addEventListener("abort", stop);
+
+      /** Reads a game, in several goes if the engines are needed elsewhere. */
+      const read = async (game: GameRecord) => {
+        const finished = new Map<string, PositionEval>();
+        let ms = 0;
+        for (;;) {
+          while (this.guests.size && !signal.aborted) {
+            stop();
+            await Promise.race([this.freedom.opened, aborted.opened]);
+          }
+          if (signal.aborted) return;
+          if (!isRunning) await start();
+          if (signal.aborted) return;
+          if (this.guests.size) continue;
+
+          const startedAt = now();
+          const result = await Promise.race([
+            this.parts
+              .analyseGame(engine as UciEngine, game, {
+                preset: "quick",
+                finished,
+              })
+              .then((analysis) => ({ analysis }))
+              .catch((error: unknown) => {
+                // One unreadable game shouldn't hold up the others.
+                if (!signal.aborted && !this.guests.size) console.error(error);
+                return { analysis: undefined };
+              }),
+            // A stopped engine never answers.
+            this.interruption.opened,
+            aborted.opened,
+          ]);
+          ms += now() - startedAt;
+          if (signal.aborted) return;
+          if (result && (result.analysis || !this.guests.size)) {
+            return { analysis: result.analysis, ms };
+          }
+          stop();
+        }
+      };
+
       try {
         for (
           let game = queue.shift();
           game && !signal.aborted;
           game = queue.shift()
         ) {
-          const analysis = await this.parts
-            .analyseGame(engine as UciEngine, game, { preset: "quick" })
-            .catch((error: unknown) => {
-              // One unreadable game shouldn't hold up the others.
-              if (!signal.aborted) console.error(error);
-              return undefined;
-            });
-          if (signal.aborted) return;
-          await onDone(game, analysis);
+          const result = await read(game);
+          if (!result) return;
+          await onDone(game, result.analysis, result.ms);
         }
       } finally {
         signal.removeEventListener("abort", stop);
-        engine.shutdown();
+        stop();
       }
     };
 
@@ -601,11 +665,29 @@ export class GameChecks {
     const results = await Promise.allSettled(
       Array.from({ length: engines }, work)
     );
+    signal.removeEventListener("abort", aborted.open);
     signal.throwIfAborted();
     const broken = results.find((result) => result.status === "rejected");
     if (broken && queue.length) throw broken.reason;
   }
 }
+
+/** A promise to open from outside. */
+const createGate = () => {
+  let open: () => void = () => {};
+  const opened = new Promise<void>((resolve) => (open = resolve));
+  return { opened, open: () => open() };
+};
+
+/**
+ * The average, where a game during which the phone was locked or the computer
+ * asleep doesn't count as hours of work.
+ */
+const getUsual = (durations: number[]) => {
+  const middle = [...durations].sort((a, b) => a - b)[durations.length >> 1];
+  const sum = durations.reduce((all, ms) => all + Math.min(ms, middle * 3), 0);
+  return sum / durations.length;
+};
 
 /** Not "olderGames", which said that only the last year was here. */
 const getOlderNote = (account: ChessAccount) =>
