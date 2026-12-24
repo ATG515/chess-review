@@ -1,6 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
-import { expect, fn, userEvent } from "storybook/test";
+import {
+  expect,
+  fireEvent,
+  fn,
+  screen,
+  userEvent,
+  waitFor,
+} from "storybook/test";
 import { QualityTable } from "./QualityTable";
 
 const meta = {
@@ -94,8 +101,29 @@ export const LetGo: Story = {
       canvas.getByRole("button", { name: "Great, You: 2" })
     );
     await canvas.findByRole("button", { name: "Great, You: 1/2" });
-    await userEvent.click(canvas.getByText("Moves by quality"));
+    await userEvent.click(canvas.getByText("Moves"));
     await canvas.findByRole("button", { name: "Great, You: 2" });
     await expect(args.onSelect).toHaveBeenCalledTimes(1);
+  },
+};
+
+/** Touch screens have no hover, so a tap on an icon names it. */
+export const NameOnTap: Story = {
+  play: async ({ args, canvas }) => {
+    const tap = (target: Element) =>
+      userEvent.pointer({ keys: "[TouchA]", target });
+    const inaccuracy = canvas.getByRole("button", { name: "Inaccuracy" });
+    await tap(inaccuracy);
+    await screen.findByText("Inaccuracy");
+    // A phone sends mouse events after a tap. They don't take the name away.
+    await fireEvent.mouseLeave(inaccuracy);
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    await expect(await screen.findByText("Inaccuracy")).toBeVisible();
+    await tap(canvas.getByRole("button", { name: "Blunder" }));
+    await expect(await screen.findByText("Blunder")).toBeVisible();
+    await waitFor(() => expect(screen.queryByText("Inaccuracy")).toBeNull());
+    await tap(canvas.getByText("Moves"));
+    await waitFor(() => expect(screen.queryByText("Blunder")).toBeNull());
+    await expect(args.onSelect).not.toHaveBeenCalled();
   },
 };

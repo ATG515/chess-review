@@ -24,6 +24,7 @@ import * as Stories from "./Tooltip.stories";
 
 - Appears after 400 ms hover or at once on focus; `motion/fast`.
 - When one is already showing, the next one appears at once.
+- With `showOnPress`, a tap shows it too, and a tap anywhere else closes it. Only for something that has no other action.
 
 ## Content
 
@@ -32,7 +33,7 @@ import * as Stories from "./Tooltip.stories";
 ## Accessibility
 
 - The control has the same words as its aria-label, so the tooltip itself is hidden from screen readers and nothing is read twice.
-- Never the only place for something the user must know, because touch screens don’t show it.
+- Never the only place for something the user must know, because touch screens don’t show it without `showOnPress`.
 
 ## Tokens
 
