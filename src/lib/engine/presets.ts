@@ -28,8 +28,8 @@ export interface Search {
 /**
  * The searches run one after the other, and each uses what the ones before it
  * found. The last one decides the score and the best move, so it looks at one
- * line only. Sharing the effort between three lines made more than twice as
- * many moves look good that weren't, or the other way round.
+ * line only. With the effort shared between three lines, twice as many good
+ * moves were called bad, or bad ones good.
  */
 export const ANALYSIS_PRESETS: Record<AnalysisPreset, Search[]> = {
   /** For Home and My games, where many games are checked at once. */
