@@ -18,7 +18,7 @@ export interface GameStore {
   }): Promise<GameRecord[]>;
   getGame(id: GameId): Promise<GameRecord | undefined>;
   saveGames(games: GameRecord[]): Promise<void>;
-  /** Only a result made with the current ANALYSIS_VERSION. */
+  /** Only a result made with the current ANALYSIS_VERSIONS. */
   getAnalysis(
     id: GameId,
     preset: AnalysisPreset

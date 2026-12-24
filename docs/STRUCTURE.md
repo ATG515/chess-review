@@ -110,6 +110,10 @@ Smooth movement is a requirement of this app, not a finish.
   with AGPL-3.0.
 - The app's name and contact come from `src/config/app.ts`.
 - Never mix analysis presets or versions in one statistic.
+- Move names such as "brilliant" follow from the saved scores. After a change to
+  the rules in `moveClassification.ts`, `relabel()` names the moves of saved
+  games again, so leave `ANALYSIS_VERSIONS` alone. Raise it only when the engine
+  or its effort changes.
 - Text for players is plain English, in sentence case, with no exclamation
   marks.
 

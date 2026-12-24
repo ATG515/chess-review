@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { GameAnalysis, GameId, GameRecord, MoveQuality } from "@/core";
 import { analyseGame, analyseMove } from "@/lib/engine/analyseGame";
+import { relabel } from "@/lib/engine/relabel";
 import { isMobileDevice } from "@/lib/engine/shared";
 import { createStockfish } from "@/lib/engine/stockfish";
 import type { UciEngine } from "@/lib/engine/uciEngine";
@@ -72,13 +73,13 @@ export function useGameAnalysis(id: GameId | undefined) {
       const saved = await progress.getAnalysis(id, "standard");
       if (closed) return;
       if (saved) {
-        const analysis = withoutRepeats(saved);
+        const analysis = relabel(game, withoutRepeats(saved));
         return setReview({ phase: "ready", game, analysis });
       }
 
-      const early = (await progress.getAnalysis(id, "quick"))?.moves.map(
-        ({ quality }) => quality
-      );
+      const quick = await progress.getAnalysis(id, "quick");
+      const early =
+        quick && relabel(game, quick).moves.map(({ quality }) => quality);
       if (closed) return;
       if (finished.current?.id !== id) {
         finished.current = { id, positions: new Map() };

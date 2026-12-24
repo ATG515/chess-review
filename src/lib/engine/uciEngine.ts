@@ -1,6 +1,7 @@
 import { EngineName } from "@/types/enums";
 import { EvaluateGameParams, GameEval, PositionEval } from "@/types/eval";
 import {
+  addDeeperLine,
   getResultProperty,
   parseEvaluationResults,
 } from "./helpers/parseResults";
@@ -9,8 +10,8 @@ import { getIsStalemate, getWhoIsCheckmated } from "../chess";
 import { getMovesClassification } from "./helpers/moveClassification";
 import { computeEstimatedElo } from "./helpers/estimateElo";
 import { EngineWorker, WorkerJob } from "@/types/engine";
-import { getEngineWorker, sendCommandsToWorker } from "./worker";
-import { ANALYSIS_PRESETS, ANALYSIS_VERSION } from "./presets";
+import { getEngineWorker, sendCommandsToWorker, splitSearches } from "./worker";
+import { ANALYSIS_PRESETS, ANALYSIS_VERSIONS, type Search } from "./presets";
 
 export class UciEngine {
   public readonly name: EngineName;
@@ -19,7 +20,6 @@ export class UciEngine {
   private isReady = false;
   private enginePath: string;
   private createWorker: (enginePath: string) => EngineWorker;
-  private multiPv = 3;
   private elo: number | undefined = undefined;
 
   private constructor(
@@ -72,21 +72,6 @@ export class UciEngine {
 
     this.releaseWorker(worker);
     nextJob.resolve(res);
-  }
-
-  private async setMultiPv(multiPv: number) {
-    if (multiPv === this.multiPv) return;
-
-    if (multiPv < 1 || multiPv > 6) {
-      throw new Error(`Invalid MultiPV value : ${multiPv}`);
-    }
-
-    await this.sendCommandsToEachWorker(
-      [`setoption name MultiPV value ${multiPv}`, "isready"],
-      "readyok"
-    );
-
-    this.multiPv = multiPv;
   }
 
   private async setElo(elo: number) {
@@ -205,11 +190,6 @@ export class UciEngine {
     const worker = this.createWorker(this.enginePath);
 
     await sendCommandsToWorker(worker, ["uci"], "uciok");
-    await sendCommandsToWorker(
-      worker,
-      [`setoption name MultiPV value ${this.multiPv}`, "isready"],
-      "readyok"
-    );
     await sendCommandsToWorker(worker, ["ucinewgame", "isready"], "readyok");
 
     this.workers.push(worker);
@@ -256,9 +236,6 @@ export class UciEngine {
     this.isReady = false;
     setEvaluationProgress?.(1);
 
-    const { nodes, multiPv } = ANALYSIS_PRESETS[preset];
-
-    await this.setMultiPv(multiPv);
     await this.setWorkersNb(workersNb);
 
     const positions: PositionEval[] = new Array(fens.length);
@@ -305,7 +282,8 @@ export class UciEngine {
         }
 
         const result =
-          finished?.get(fen) ?? (await this.evaluatePosition(fen, nodes));
+          finished?.get(fen) ??
+          (await this.evaluatePosition(fen, ANALYSIS_PRESETS[preset]));
         finished?.set(fen, result);
         updateEval(i, result);
       })
@@ -335,7 +313,7 @@ export class UciEngine {
       settings: {
         engine: this.name,
         date: new Date().toISOString(),
-        version: ANALYSIS_VERSION,
+        version: ANALYSIS_VERSIONS[preset],
         preset,
       },
     };
@@ -343,16 +321,25 @@ export class UciEngine {
 
   private async evaluatePosition(
     fen: string,
-    nodes: number
+    searches: Search[]
   ): Promise<PositionEval> {
     // "ucinewgame" clears the engine's memory. Without it, the result would
     // depend on which positions this worker happened to look at before.
     const results = await this.sendCommands(
-      ["ucinewgame", `position fen ${fen}`, `go nodes ${nodes}`],
+      [
+        "ucinewgame",
+        ...searches.flatMap(({ nodes, multiPv }) => [
+          `setoption name MultiPV value ${multiPv}`,
+          `position fen ${fen}`,
+          `go nodes ${nodes}`,
+        ]),
+      ],
       "bestmove"
     );
 
-    return parseEvaluationResults(results, fen);
+    return splitSearches(results)
+      .map((messages) => parseEvaluationResults(messages, fen))
+      .reduce(addDeeperLine, { lines: [] });
   }
 
   public async getEngineNextMove(

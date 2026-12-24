@@ -13,7 +13,7 @@ import type { AnalysisPreset } from "./presets";
 import type { UciEngine } from "./uciEngine";
 
 /** Our names for the kinds of move that Chesskit's code works out. */
-const QUALITY: Record<MoveClassification, MoveQuality> = {
+export const QUALITY: Record<MoveClassification, MoveQuality> = {
   [MoveClassification.Splendid]: "brilliant",
   [MoveClassification.Perfect]: "great",
   [MoveClassification.Best]: "best",
