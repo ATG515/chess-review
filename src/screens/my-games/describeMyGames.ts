@@ -186,6 +186,25 @@ export const describeMyGames = ({
   };
 };
 
+const RECENT = 5;
+
+/** The first few of these games, for a short list on another screen. */
+export const describeRecentGames = (
+  games: GameRecord[],
+  measures: ReadonlyMap<GameId, { accuracy: number }>,
+  accounts: LinkedAccount[],
+  now: Date
+): GameView[] =>
+  games.slice(0, RECENT).map((game) => ({
+    ...describeGame(
+      game,
+      capital(describeDay(game.endedAt, now)),
+      measures.get(game.id)?.accuracy
+    ),
+    ...(accounts.length > 1 &&
+      game.account && { account: nameAmong(game.account, accounts) }),
+  }));
+
 const describeGame = (
   game: GameRecord,
   when: string,

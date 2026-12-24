@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
       destination: "/catalogue/index.html",
       permanent: false,
     },
+    // The first check had a page of its own until 24 December 2026.
+    { source: "/loading", destination: "/home", permanent: false },
   ],
   // The engine's folder name holds its version, so its files never change.
   headers: async () => [

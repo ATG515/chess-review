@@ -75,9 +75,13 @@ const setUp = (engines = 2) => {
         void settings.set(name, value),
     },
     createEngine: vi.fn(async () => ({ shutdown })),
-    analyseGame: vi.fn(
-      async (_: unknown, { id }: GameRecord) => ({ gameId: id }) as GameAnalysis
-    ),
+    analyseGame: vi.fn<
+      (
+        engine: unknown,
+        game: GameRecord,
+        options: { finished: Map<string, unknown> }
+      ) => Promise<GameAnalysis>
+    >(async (_, { id }) => ({ gameId: id }) as GameAnalysis),
     measureGames: vi.fn(async () => new Map()),
     countEngines: () => engines,
     now: () => clock.now,
@@ -461,25 +465,63 @@ describe("checking every game", () => {
     });
     checks.start([ACCOUNT], { found: FOUND });
     await until("done");
-    expect(left.get(5)).toBeUndefined();
+    expect(left.get(2)).toBeUndefined();
     expect(left.get(10)).toBe(30_000);
     expect(left.get(20)).toBe(0);
   });
 
-  it("remembers who looks around early, until it is done", async () => {
-    const { checks, parts, until } = setUp(1);
-    let finish: (analysis: GameAnalysis) => void = () => {};
-    parts.analyseGame.mockReturnValueOnce(
-      new Promise((resolve) => (finish = resolve))
-    );
+  it("doesn't count the time that a phone was locked", async () => {
+    const { checks, parts, clock, until } = setUp(1);
+    parts.loadGames.mockResolvedValueOnce(load(games(20)));
+    let calls = 0;
+    parts.analyseGame.mockImplementation(async (_: unknown, { id }) => {
+      clock.now += ++calls === 5 ? 3_600_000 : 3000;
+      return { gameId: id } as GameAnalysis;
+    });
+    let left: number | undefined;
+    checks.watch(() => {
+      const { checked, msLeft } = checks.getState();
+      if (checked === 10) left = msLeft;
+    });
     checks.start([ACCOUNT], { found: FOUND });
-    await until("checking");
-    await vi.waitFor(() => expect(parts.analyseGame).toHaveBeenCalled());
-    checks.lookAround();
-    expect(checks.getState().isEarly).toBe(true);
-    finish({ gameId: "chesscom:3" } as unknown as GameAnalysis);
     await until("done");
-    expect(checks.getState().isEarly).toBeUndefined();
+    expect(left).toBe(36_000);
+  });
+
+  it("makes way for a game that someone opens, and goes on after", async () => {
+    const { checks, parts, shutdown, until } = setUp(1);
+    // Like a real engine, it never answers once it is stopped.
+    parts.analyseGame.mockImplementationOnce(async (_, _game, options) => {
+      options.finished.set("a board", {});
+      return new Promise<GameAnalysis>(() => {});
+    });
+    checks.start([ACCOUNT], { found: FOUND });
+    await vi.waitFor(() => expect(parts.analyseGame).toHaveBeenCalled());
+
+    const goOn = checks.makeWay();
+    const goOnToo = checks.makeWay();
+    await vi.waitFor(() => expect(shutdown).toHaveBeenCalledTimes(1));
+    goOn();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(parts.analyseGame).toHaveBeenCalledTimes(1);
+
+    goOnToo();
+    await until("done");
+    const [first, again] = parts.analyseGame.mock.calls;
+    expect(again[1]).toBe(first[1]);
+    expect(again[2].finished.has("a board")).toBe(true);
+    expect(checks.getState().checked).toBe(3);
+  });
+
+  it("can be stopped while it makes way", async () => {
+    const { checks, parts } = setUp(1);
+    checks.makeWay();
+    checks.start([ACCOUNT], { found: FOUND });
+    await vi.waitFor(() => expect(checks.getState().phase).toBe("checking"));
+    checks.stop();
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    expect(parts.analyseGame).not.toHaveBeenCalled();
+    expect(checks.getState().phase).toBe("idle");
   });
 
   it("doesn't try a game again that can't be read", async () => {

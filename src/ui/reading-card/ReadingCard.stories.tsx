@@ -31,6 +31,22 @@ export const Default: Story = {
   },
 };
 
+/** A long wait. The button leads to something to do meanwhile. */
+export const WithAction: Story = {
+  args: {
+    wait: {
+      title: "Ready in about 30 minutes.",
+      body: "Review a game meanwhile, or come back later. Keep this tab open.",
+    },
+    action: { label: "Review your last game", href: "#" },
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByText("Ready in about 30 minutes.")
+    ).toBeInTheDocument();
+  },
+};
+
 /** Games are still being collected, so nobody knows how many there will be. */
 export const Collecting: Story = {
   args: { done: 12, total: undefined, caption: "games found" },

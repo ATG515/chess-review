@@ -80,7 +80,7 @@ export function SignInScreen() {
     gameChecks.start([{ site: profile.site, username }], {
       found: { player: profile, start },
     });
-    await router.push(routes.loading);
+    await router.push(routes.home);
   };
 
   return (

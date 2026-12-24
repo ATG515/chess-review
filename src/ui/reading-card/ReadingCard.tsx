@@ -1,4 +1,5 @@
 import { cx } from "../lib/cx";
+import { InkAction, type InkActionProps } from "../lib/InkAction";
 
 export interface ReadingCardProps {
   /** "Reading your games" */
@@ -8,13 +9,23 @@ export interface ReadingCardProps {
   total?: number;
   /** Follows the number: "of 37 games". */
   caption: string;
+  /** How long it takes, and what to do meanwhile. */
+  wait?: { title: string; body: string };
+  action?: InkActionProps;
 }
 
 /** More would be too thin to see on a phone. */
 const MOST_BARS = 40;
 
 /** Long work, one bar per game. Each bar lights up when its game is done. */
-export function ReadingCard({ title, done, total, caption }: ReadingCardProps) {
+export function ReadingCard({
+  title,
+  done,
+  total,
+  caption,
+  wait,
+  action,
+}: ReadingCardProps) {
   const bars = Math.min(total || MOST_BARS, MOST_BARS);
   const lit = total ? Math.floor((bars * done) / total) : 0;
   return (
@@ -52,6 +63,21 @@ export function ReadingCard({ title, done, total, caption }: ReadingCardProps) {
           </span>
         ))}
       </div>
+      {(wait || action) && (
+        <div className="flex flex-col gap-20 desktop:flex-row desktop:items-end desktop:justify-between">
+          {wait && (
+            <div className="flex flex-col gap-4">
+              <p className="type-title-l">{wait.title}</p>
+              <p className="type-body-m text-on-ink-muted">{wait.body}</p>
+            </div>
+          )}
+          {action && (
+            <div className="shrink-0">
+              <InkAction {...action} />
+            </div>
+          )}
+        </div>
+      )}
     </section>
   );
 }

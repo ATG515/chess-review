@@ -6,6 +6,7 @@ import * as Stories from "./ReadingCard.stories";
 # Reading card
 
 <Canvas of={Stories.Default} />
+<Canvas of={Stories.WithAction} />
 <Canvas of={Stories.Collecting} />
 
 ## Purpose
@@ -16,10 +17,11 @@ import * as Stories from "./ReadingCard.stories";
 ## Anatomy
 
 - Black card, title, big number, what it counts, and one bar per game.
+- For a long wait: how long it takes, and one button to something else.
 
 ## States
 
-- Default · Collecting
+- Default · With a wait and a button · Collecting
 
 ## Behaviour
 
@@ -29,6 +31,7 @@ import * as Stories from "./ReadingCard.stories";
 ## Content
 
 - The title says what is happening: “Reading your games”. No percentages.
+- Only say “come back later” where the work goes on without the player.
 
 ## Accessibility
 
