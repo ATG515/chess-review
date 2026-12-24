@@ -3,7 +3,7 @@ import { ComputerGame } from "./types";
 
 /**
  * What must survive a reload or a closed tab: the game being played, and
- * finished games that haven't reached My games yet.
+ * finished games that haven't reached Review games yet.
  */
 export interface PlayStorage {
   loadCurrent(): ComputerGame | undefined;

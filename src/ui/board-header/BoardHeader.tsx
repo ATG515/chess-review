@@ -6,7 +6,7 @@ export interface BoardHeaderProps {
   subtitle?: string;
   /** For phones, where the full one doesn't fit. */
   shortSubtitle?: string;
-  /** Where the arrow goes: "Back to my games". */
+  /** Where the arrow goes: "Back to Review games". */
   backLabel: string;
   onBack: () => void;
   /** One or two icon buttons. */

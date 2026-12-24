@@ -14,7 +14,7 @@ export const pickMainGames = (
   return main.slice(0, MOST_IN_PATTERNS);
 };
 
-/** The newest of the other kinds. My games shows how they went. */
+/** The newest of the other kinds. Review games shows how they went. */
 export const pickOtherGames = (
   all: GameRecord[],
   wanted?: TimeClass | null

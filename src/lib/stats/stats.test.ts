@@ -423,7 +423,7 @@ describe("what went wrong", () => {
   });
 });
 
-describe("My games", () => {
+describe("Review games", () => {
   const games = [
     createGame(0, { timeClass: "blitz", outcome: "loss" }),
     createGame(1, { opening: "Queen’s Gambit Accepted", outcome: "draw" }),

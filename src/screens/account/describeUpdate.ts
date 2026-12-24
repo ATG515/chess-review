@@ -53,7 +53,7 @@ export const describeUpdate = (
   // A game that ended after the site made its list can still be missing.
   if (listedAt && now.getTime() - Date.parse(listedAt) >= 2 * MINUTE) {
     return {
-      message: `No new games yet. ${name} last updated its list ${describeWhen(listedAt, now)}. If one is missing, paste it in My games.`,
+      message: `No new games yet. ${name} last updated its list ${describeWhen(listedAt, now)}. If one is missing, paste it in Review games.`,
     };
   }
   return { message: `No new games on ${name}`, tone: "success" };

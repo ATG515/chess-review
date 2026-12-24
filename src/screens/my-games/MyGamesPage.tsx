@@ -17,7 +17,7 @@ import { MyGamesScreen } from "./MyGamesScreen";
 import { useCheckGame } from "./useCheckGame";
 import { useOtherGames } from "./useOtherGames";
 
-/** My games with the player's own games. Sends new players to sign in. */
+/** Review games with the player's own games. Sends new players to sign in. */
 export function MyGamesPage() {
   const router = useRouter();
   const { ready, account } = useCurrentAccount();

@@ -103,7 +103,7 @@ export function ReviewScreen({ id }: { id: GameId | undefined }) {
         title="We can’t find"
         accent="this game."
         body="It may belong to another account, or have been removed."
-        action={{ label: "Back to my games", href: routes.games }}
+        action={{ label: "Back to Review games", href: routes.games }}
       />
     );
   }
@@ -136,7 +136,7 @@ function OpenReview({
   const { habit } = router.query;
   const back = isHabit(habit)
     ? { label: "Back to the list", href: routes.habit(habit) }
-    : { label: "Back to my games", href: routes.games };
+    : { label: "Back to Review games", href: routes.games };
   const [orientation, setOrientation] = useState(near);
   const [isAsking, setAsking] = useState(false);
   const { ply, mode } = state;
@@ -726,7 +726,7 @@ function Waiting({
           <Button variant="primary" label="Carry on" onClick={carryOn} />
           <Button
             variant="secondary"
-            label="Back to my games"
+            label="Back to Review games"
             href={routes.games}
           />
         </div>

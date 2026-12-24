@@ -25,9 +25,9 @@ export const Home: Story = {};
 export const Games: Story = { args: { active: "games" } };
 export const Play: Story = { args: { active: "play" } };
 
-/** The longest name on a phone of 360 px. Nothing sticks out of the bar. */
+/** The longest name on a phone of 360 px. Nothing covers the account. */
 export const Narrow: Story = {
-  args: { active: "games" },
+  args: { active: "openings" },
   decorators: [
     (Story) => (
       <div style={{ width: 328 }}>
@@ -36,7 +36,7 @@ export const Narrow: Story = {
     ),
   ],
   play: async ({ canvas }) => {
-    const bar = canvas.getByRole("navigation");
-    await expect(bar.scrollWidth).toBeLessThanOrEqual(bar.clientWidth);
+    const places = canvas.getByRole("list");
+    await expect(places.scrollWidth).toBeLessThanOrEqual(places.clientWidth);
   },
 };

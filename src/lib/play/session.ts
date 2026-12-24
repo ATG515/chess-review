@@ -61,7 +61,7 @@ export interface PlayState {
   /** The engine stopped answering. "retry" asks it again. */
   computerFailed: boolean;
   /**
-   * Whether the finished game is in My games, and so can be reviewed.
+   * Whether the finished game is in Review games, and so can be reviewed.
    * "skipped" means the player never moved, so there is nothing to review.
    */
   saved: "no" | "saving" | "yes" | "failed" | "skipped";
@@ -355,7 +355,7 @@ export class PlaySession {
     this.thinking = undefined;
   }
 
-  /** Moves the game from "being played" to My games. */
+  /** Moves the game from "being played" to Review games. */
   private async finishGame(): Promise<void> {
     const { game } = this;
     const outcome = game && getOutcome(this.chess, game);
@@ -396,7 +396,7 @@ export class PlaySession {
     }
   }
 
-  /** Games stay in "unsaved" until My games has really taken them. */
+  /** Games stay in "unsaved" until Review games has really taken them. */
   private async saveFinished(latest?: GameRecord): Promise<void> {
     const { storage, gameStore } = this.options;
     const waiting = storage.loadUnsaved();

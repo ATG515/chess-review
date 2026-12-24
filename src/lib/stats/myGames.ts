@@ -35,7 +35,7 @@ export interface MyGames {
 }
 
 /**
- * Everything on My games. Games the user didn't play in are left out, unless
+ * Everything on Review games. Games the user didn't play in are left out, unless
  * they pasted them.
  */
 export const getMyGames = (
