@@ -1,5 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect, fn, userEvent } from "storybook/test";
+import {
+  MistakeCard,
+  type MistakeCardProps,
+} from "../mistake-card/MistakeCard";
 import { AllClearCard } from "./AllClearCard";
 
 const meta = {
@@ -71,4 +75,40 @@ export const NothingToShow: Story = {
 /** Nowhere else to go either. */
 export const NoWayOn: Story = {
   args: { next: undefined, gameHref: undefined },
+};
+
+const mistake: MistakeCardProps = {
+  title: "Behind in Queen’s Pawn",
+  number: 1,
+  of: 20,
+  fen: "r1bqkb1r/pppp1ppp/5n2/4n3/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 5",
+  side: "white",
+  text: "Nc3 weakened your position.",
+  source: "Move 4 against Anna",
+  practise: { label: "Practise these 20", href: "/practice" },
+  gameHref: "/games/chesscom%3A1?move=7",
+  onPrevious: fn(),
+  onNext: fn(),
+};
+
+/** On a small phone, where two buttons need two rows. */
+export const AsHighAsMistakeCard: Story = {
+  globals: { viewport: { value: "mobile2" } },
+  args: ManyGames.args,
+  render: (args) => (
+    <div className="flex max-w-field flex-col gap-16">
+      <div>
+        <AllClearCard {...args} />
+      </div>
+      <div>
+        <MistakeCard {...mistake} />
+      </div>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const [clear, other] = canvas
+      .getAllByRole("region")
+      .map((card) => card.getBoundingClientRect().height);
+    await expect(clear).toBe(other);
+  },
 };

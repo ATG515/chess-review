@@ -104,7 +104,7 @@ const describeStart = ({
   if (worse) {
     return {
       headline: { first: "Nothing to practise", second: "from here." },
-      text: `You fell behind in ${worse} of ${countGames(games)}, but no single move stands out.`,
+      text: "No single move put you behind.",
     };
   }
   const second = "after move 10.";
