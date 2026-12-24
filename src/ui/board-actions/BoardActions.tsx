@@ -16,7 +16,7 @@ export interface BoardAction {
 export interface BoardActionsProps {
   /** What can be done from this board, the main one last. Two at most. */
   actions?: BoardAction[];
-  /** Shown when there is nothing to do: "Best move". */
+  /** "Best move". Beside a button, it makes room when the bar is narrow. */
   note?: { text: string; quality?: MoveQuality };
   /** Fills the row, for phones. */
   wide?: boolean;
@@ -28,9 +28,18 @@ export function BoardActions({
   note,
   wide = false,
 }: BoardActionsProps) {
+  const words = (
+    <span className="flex h-control-md shrink-0 items-center justify-center gap-8 px-12 type-label-m text-secondary">
+      {note?.quality && <ClassificationBadge quality={note.quality} />}
+      {note?.text}
+    </span>
+  );
   if (actions.length) {
     return (
       <div className="flex gap-8">
+        {note && (
+          <span className={wide ? undefined : "control-roomy"}>{words}</span>
+        )}
         {actions.map(({ label, short, onSelect, quiet }) => {
           const button = {
             variant: quiet ? "secondary" : "primary",
@@ -59,10 +68,5 @@ export function BoardActions({
       </div>
     );
   }
-  return (
-    <span className="flex h-control-md items-center justify-center gap-8 px-12 type-label-m text-secondary">
-      {note?.quality && <ClassificationBadge quality={note.quality} />}
-      {note?.text}
-    </span>
-  );
+  return words;
 }

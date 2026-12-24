@@ -1,0 +1,56 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./LabelPicker.stories";
+
+<Meta of={Stories} />
+
+# Label picker
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** Asking the player what a move should have been called.
+- **Use instead:** Classification badge to show what a move is called.
+
+## Anatomy
+
+- Nine cards, three in a row. Each has a badge and its name.
+
+## States
+
+- Default · Hover · Selected
+
+## Behaviour
+
+- One card is always chosen. It starts on the name the move has now.
+- The chosen look fades in with `motion/fast` and nothing moves.
+
+## Content
+
+- From Brilliant to Blunder, always in this order. Forced isn’t offered, because it is a fact.
+
+## Accessibility
+
+- A radio group. Arrow keys move the choice. The badges are decoration, the words are read.
+
+## Tokens
+
+- **Colour & size:** `bg/inset`, `bg/signal-subtle`, `border/strong`, `radius/md`, `space/12`, `space/8`, `text/primary`
+- **Text:** Label/S
+
+## Do and don’t
+
+- **Do:** Put it in a Dialog, with a button that saves the answer
+- **Don’t:** Change the move’s own label when a card is chosen
+
+## Code
+
+```tsx
+<LabelPicker
+  label="What should this move be?"
+  value={quality}
+  onChange={setQuality}
+/>
+```
+
+<Controls />

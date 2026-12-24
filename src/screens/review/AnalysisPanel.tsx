@@ -16,8 +16,6 @@ import {
   type ReviewState,
   type Tried,
 } from "./reviewState";
-import { LabelCorrection } from "./LabelCorrection";
-import type { LabelCorrections } from "./useLabelCorrections";
 import type { LineComment, LineOnBoard, MoveComment } from "./commentary";
 import type { OwnVerdict } from "./useOwnMoves";
 import type { Explanation } from "@/lib/explain";
@@ -34,7 +32,6 @@ export interface AnalysisPanelProps {
   verdict?: OwnVerdict;
   lineComment?: LineComment;
   hint?: Explanation;
-  corrections: LabelCorrections;
   state: ReviewState;
   orientation: Side;
   dispatch: Dispatch<ReviewAction>;
@@ -43,7 +40,7 @@ export interface AnalysisPanelProps {
 export const AnalysisPanel = memo(function AnalysisPanel(
   props: AnalysisPanelProps
 ) {
-  const { game, analysis, comment, hint, corrections, state } = props;
+  const { game, analysis, comment, hint, state } = props;
   const { ply, mode } = state;
   const path = pathOf(mode);
   if (path) return <OwnMoves {...props} path={path} />;
@@ -109,15 +106,7 @@ export const AnalysisPanel = memo(function AnalysisPanel(
         </div>
       ) : (
         <div className="flex flex-col gap-12">
-          <div className="flex min-h-control-sm items-center justify-between gap-8">
-            <ClassificationBadge quality={quality} size="chip" />
-            <LabelCorrection
-              key={ply}
-              ours={quality}
-              yours={corrections.yours.get(ply)}
-              onCorrect={(yours) => corrections.correct(ply, yours)}
-            />
-          </div>
+          <ClassificationBadge quality={quality} size="chip" />
           <Headline
             key={ply}
             size="panel"
