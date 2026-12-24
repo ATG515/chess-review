@@ -53,6 +53,7 @@ export const createGameLoader = (sites: GameSites) => ({
     {
       minGames = DEFAULT_MIN_GAMES,
       since = "",
+      lookFurther,
       onProgress,
       signal,
     }: LoadGamesOptions = {}
@@ -64,6 +65,8 @@ export const createGameLoader = (sites: GameSites) => ({
         const page = await sites[player.site].loadPage(player, loaded.next, {
           onProgress: (count) => onProgress?.(loaded.games.length + count),
           since,
+          // Older months don't change.
+          lookFurther: loaded.next === start ? lookFurther : undefined,
           signal,
         });
         const newGames = page.games.filter((game) => game.endedAt > since);

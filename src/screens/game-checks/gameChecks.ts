@@ -113,6 +113,11 @@ export interface GameChecksParts {
 
 /** Opening Home again within this time doesn't download anything. */
 const FRESH_MS = 15 * 60 * 1000;
+/**
+ * An update asks for this much again. The site's lists aren't equally new, so a
+ * game can turn up after one that was played later.
+ */
+const OVERLAP_MS = 2 * 24 * 60 * 60 * 1000;
 /** With fewer games than this, look further back than the newest one. */
 const ENOUGH_GAMES = 30;
 /**
@@ -149,6 +154,8 @@ export class GameChecks {
   private running?: AbortController;
   /** Checking a few games of other kinds, after everything Home needs. */
   private background?: AbortController;
+  /** Asking for new games while others are being checked. */
+  private isAsking = false;
   /** Where the site stopped answering, by account. */
   private readonly unfinished = new Map<string, FoundPlayer>();
   /**
@@ -189,7 +196,10 @@ export class GameChecks {
   ) {
     const same =
       toAccountsKey(accounts) === toAccountsKey(this.state.accounts ?? []);
-    if (this.running && same) return;
+    if (this.running && same) {
+      if (refresh) this.collectWhileChecking(accounts, this.running);
+      return;
+    }
     if (!same) this.stop();
 
     const running = new AbortController();
@@ -211,6 +221,42 @@ export class GameChecks {
       })
       .finally(() => {
         if (this.running === running) this.running = undefined;
+      });
+  }
+
+  /**
+   * Checking can take long, and nobody should have to wait for it to see the
+   * game they just played. With a new game it starts again, newest first. What
+   * is checked is saved, so it goes on where it was.
+   */
+  private collectWhileChecking(
+    accounts: ChessAccount[],
+    running: AbortController
+  ) {
+    const { phase, lastUpdate } = this.state;
+    if (phase !== "checking" && phase !== "finishing") return;
+    if (this.isAsking) return;
+    this.isAsking = true;
+    void this.collectAll(accounts, true, running.signal)
+      .then(() => {
+        if (this.running !== running) {
+          // The checks ended in the meantime, without the new games.
+          if (!this.running && !running.signal.aborted) this.start(accounts);
+          return;
+        }
+        // Asking says "collecting" for an account that has no games yet.
+        this.setState({ phase, retryAt: undefined, stoppedSite: undefined });
+        const update = this.state.lastUpdate;
+        if (update === lastUpdate || !update?.newGames) return;
+        running.abort();
+        this.running = undefined;
+        this.start(accounts);
+      })
+      .catch((error: unknown) => {
+        if (!running.signal.aborted) console.error(error);
+      })
+      .finally(() => {
+        this.isAsking = false;
       });
   }
 
@@ -501,7 +547,17 @@ export class GameChecks {
     const result = loaded
       ? { status: "loaded" as const, ...loaded, listedAt: undefined }
       : await this.parts.loadGames(found.player, found.start, {
-          since: isUpdate ? saved[0].endedAt : undefined,
+          ...(isUpdate && {
+            since: new Date(
+              Date.parse(saved[0].endedAt) - OVERLAP_MS
+            ).toISOString(),
+            lookFurther: {
+              known: new Set(saved.map(({ endedAt }) => endedAt)),
+              timeControls: refresh
+                ? [...new Set(saved.map(({ timeControl }) => timeControl))]
+                : [],
+            },
+          }),
           onProgress: (count) => {
             if (!signal.aborted && !isUpdate) {
               onCount(Math.max(saved.length, count));

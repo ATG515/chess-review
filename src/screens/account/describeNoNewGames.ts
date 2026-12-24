@@ -12,6 +12,9 @@ export const describeNoNewGames = (
     return "No new games";
   }
   const day = describeDay(listedAt, now);
-  const when = day === "today" ? describeTime(listedAt) : day;
-  return `No new games. ${siteName}’s list is from ${when}.`;
+  const when = {
+    today: `at ${describeTime(listedAt)}`,
+    yesterday: "yesterday",
+  }[day];
+  return `${siteName} last updated its list ${when ?? `on ${day}`}. Missing a game? Paste it in My games.`;
 };

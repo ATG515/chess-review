@@ -13,7 +13,7 @@ it("says how old the site's list is, unless it is new or unknown", () => {
   expect(describe()).toBe("No new games");
   expect(describe(at(23, 16, 7))).toBe("No new games");
   expect(describe(at(23, 15, 49))).toBe(
-    `No new games. Chess.com’s list is from ${describeTime(at(23, 15, 49))}.`
+    `Chess.com last updated its list at ${describeTime(at(23, 15, 49))}. Missing a game? Paste it in My games.`
   );
-  expect(describe(at(20, 15, 49))).toContain("20 Dec");
+  expect(describe(at(20, 15, 49))).toContain("on 20 Dec.");
 });

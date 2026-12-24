@@ -189,12 +189,17 @@ describe("loading games from Chess.com", () => {
         [bobs]: { games: [chessComGame(9, 21, { end_time: endedAt })] },
       };
     };
-    const update = async (all: Record<string, Answer>) => {
+    const update = async (
+      all: Record<string, Answer>,
+      timeControls: string[] = [],
+      known: string[] = []
+    ) => {
       const site = setUp(all);
       site.clock.now = Date.UTC(2026, 11, 22, 0, 10);
       const { player, start } = await findAnn(site);
       const result = await site.loadGames(player, start, {
         since: "2026-12-03T00:00:00.000Z",
+        lookFurther: { known: new Set(known), timeControls },
       });
       return { ...result, fetchFn: site.fetchFn };
     };
@@ -223,6 +228,45 @@ describe("loading games from Chess.com", () => {
       });
       expect(status).toBe("loaded");
       expect(games).toEqual([]);
+    });
+
+    describe("and an old text too", () => {
+      const live = (base: number, extra: number) =>
+        `${CHESSCOM}/games/live/${base}/${extra}`;
+      const old = () => ({
+        ...answers(),
+        [`${month}/pgn`]: listed("", "00:00:00"),
+        [live(300, 3)]: {
+          games: [chessComGame(9, 21, { end_time: endedAt })],
+        },
+        [live(600, 0)]: {
+          games: [chessComGame(10, 21), chessComGame(1, 2)],
+        },
+      });
+      const asked = (fetchFn: ReturnType<typeof setUp>["fetchFn"]) =>
+        fetchFn.mock.calls
+          .map(([url]) => String(url))
+          .filter((url) => url.includes("/live/"));
+
+      it("looks in the list of a time control", async () => {
+        const { games, fetchFn } = await update(old(), ["300+3", "600"]);
+        expect(games.map((game) => game.id)).toEqual(["chesscom:9"]);
+        expect(asked(fetchFn)).toEqual([live(300, 3)]);
+      });
+
+      it("goes on to the next when that has nothing new", async () => {
+        const { games, fetchFn } = await update(
+          old(),
+          ["300+3", "1/86400", "600"],
+          [new Date(endedAt * 1000).toISOString()]
+        );
+        expect(games.map((game) => game.id)).toEqual(["chesscom:10"]);
+        expect(asked(fetchFn)).toEqual([live(300, 3), live(600, 0)]);
+      });
+
+      it("leaves them alone in a quiet update", async () => {
+        expect(asked((await update(old())).fetchFn)).toEqual([]);
+      });
     });
 
     it("asks no further when the list is new", async () => {

@@ -44,10 +44,6 @@ const getNewGames = (accounts: LinkedAccount[]) => {
     showToast({ message: "Still getting your games" });
     return;
   }
-  if (now === "checking" || now === "finishing") {
-    showToast({ message: "Still checking the games you have" });
-    return;
-  }
   gameChecks.start(accounts, { refresh: true });
 
   const stop = gameChecks.watch(() => {

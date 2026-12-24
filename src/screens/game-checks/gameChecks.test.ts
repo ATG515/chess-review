@@ -28,6 +28,7 @@ const game = (number: number, timeClass: TimeClass = "rapid") =>
     timeClass,
     endedAt: new Date(Date.UTC(2026, 10, 1) + number * 3_600_000).toISOString(),
   }) as GameRecord;
+const twoDaysBefore = (number: number) => game(number - 48).endedAt;
 const games = (count: number, timeClass?: TimeClass) =>
   Array.from({ length: count }, (_, i) => game(i + 1, timeClass));
 
@@ -236,7 +237,7 @@ it("asks for every missing game again when an update stops halfway", async () =>
     expect(parts.loadGames).toHaveBeenCalledTimes(3);
   });
   expect(parts.loadGames.mock.calls[2][1]).toBe(START);
-  expect(parts.loadGames.mock.calls[2][2].since).toBe(game(35).endedAt);
+  expect(parts.loadGames.mock.calls[2][2].since).toBe(twoDaysBefore(35));
   await vi.waitFor(() => expect(saved.size).toBe(40));
 });
 
@@ -277,7 +278,7 @@ describe("coming back", () => {
     });
     checks.start([ACCOUNT]);
     await vi.waitFor(() => expect(parts.measureGames).toHaveBeenCalledTimes(2));
-    expect(parts.loadGames.mock.calls[1][2].since).toBe(game(35).endedAt);
+    expect(parts.loadGames.mock.calls[1][2].since).toBe(twoDaysBefore(35));
     expect(phases).toHaveLength(before);
   });
 });
@@ -383,7 +384,7 @@ describe("the older games", () => {
     checks.start([ACCOUNT]);
     await vi.waitFor(() => expect(notes.get(NOTE)).toBe("all"));
 
-    expect(parts.loadGames.mock.calls[0][2].since).toBe(game(35).endedAt);
+    expect(parts.loadGames.mock.calls[0][2].since).toBe(twoDaysBefore(35));
     expect(parts.loadGames.mock.calls[1][1]).toBe(START);
     expect(saved.size).toBe(36);
   });
@@ -577,6 +578,88 @@ describe("checking every game", () => {
     await new Promise((resolve) => setTimeout(resolve, 20));
     expect(parts.analyseGame).toHaveBeenCalledTimes(3);
     expect(phases).toHaveLength(before);
+  });
+});
+
+describe("Get new games while others are being checked", () => {
+  const startChecking = async () => {
+    const all = setUp();
+    const { checks, parts, until } = all;
+    parts.loadGames.mockResolvedValue({
+      status: "loaded",
+      games: games(35),
+      next: null,
+    });
+    // The first two are read, and then the engines are busy for good.
+    const { analyseGame } = parts;
+    const read = analyseGame.getMockImplementation()!;
+    let left = 2;
+    analyseGame.mockImplementation((...args) =>
+      left-- > 0 ? read(...args) : new Promise(() => {})
+    );
+    checks.start([ACCOUNT], { found: FOUND });
+    await until("checking");
+    await vi.waitFor(() => expect(checks.getState().checked).toBe(2));
+    return { ...all, read };
+  };
+
+  it("checks a new one first, and keeps what is checked", async () => {
+    const { checks, parts, saved, analyses, read, until } =
+      await startChecking();
+    parts.loadGames.mockResolvedValue({
+      status: "loaded",
+      games: [game(36)],
+      next: null,
+    });
+    parts.analyseGame.mockClear();
+    parts.analyseGame.mockImplementation(read);
+    checks.start([ACCOUNT], { refresh: true });
+    await until("done");
+
+    expect(checks.getState().lastUpdate?.newGames).toBe(1);
+    expect(saved.size).toBe(36);
+    expect(analyses.size).toBe(36);
+    expect(parts.analyseGame).toHaveBeenCalledTimes(34);
+    expect(parts.analyseGame.mock.calls[0][1].id).toBe("chesscom:36");
+  });
+
+  it("doesn't disturb the checks when there is nothing new", async () => {
+    const { checks, parts, shutdown } = await startChecking();
+    const before = checks.getState().lastUpdate;
+    checks.start([ACCOUNT], { refresh: true });
+    await vi.waitFor(() =>
+      expect(checks.getState().lastUpdate).not.toBe(before)
+    );
+    await Promise.resolve();
+    expect(checks.getState()).toMatchObject({ phase: "checking", checked: 2 });
+    expect(shutdown).not.toHaveBeenCalled();
+    expect(parts.createEngine).toHaveBeenCalledTimes(2);
+  });
+
+  it("names the time controls only when someone asks", async () => {
+    const { checks, parts, saved, settings, clock, until } = setUp();
+    parts.loadGames.mockResolvedValue({
+      status: "loaded",
+      games: [],
+      next: null,
+    });
+    games(35).forEach((item) =>
+      saved.set(item.id, { ...item, timeControl: "300+3" })
+    );
+    settings.set("collected:chesscom:ann", "2026-12-01T00:00:00.000Z");
+    checks.start([ACCOUNT]);
+    await until("done");
+    expect(parts.loadGames.mock.calls[0][2].lookFurther.timeControls).toEqual(
+      []
+    );
+
+    clock.now += 1;
+    await vi.waitFor(() => {
+      checks.start([ACCOUNT], { refresh: true });
+      expect(
+        parts.loadGames.mock.calls.at(-1)?.[2].lookFurther?.timeControls
+      ).toEqual(["300+3"]);
+    });
   });
 });
 

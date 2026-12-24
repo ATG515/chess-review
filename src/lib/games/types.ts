@@ -28,11 +28,24 @@ export interface LoadedGames {
 export type LoadGamesResult =
   ({ status: "loaded" } & LoadedGames) | (NotAnswering & LoadedGames);
 
+export interface LookFurther {
+  /** When the games that are already here ended (ISO 8601). */
+  known: ReadonlySet<string>;
+  /**
+   * Such as "300+3", the likeliest first. Each has its own list, which stays
+   * the same for up to a day once asked for. So name them only when the player
+   * asks for new games, and not in a quiet update.
+   */
+  timeControls: string[];
+}
+
 export interface LoadGamesOptions {
   /** Stop once there are this many games. A page is never cut short. */
   minGames?: number;
   /** Stop at games that ended at or before this ISO date. For "Get new games". */
   since?: string;
+  /** With `since`: where else to look when the site's own list is old. */
+  lookFurther?: LookFurther;
   /** At most 10 times a second, and once at the end of each page. */
   onProgress?: (gamesSoFar: number) => void;
   signal?: AbortSignal;
@@ -51,6 +64,7 @@ export interface GameSiteApi {
       onProgress?: (gamesInPage: number) => void;
       /** Only games that ended after this are wanted. */
       since?: string;
+      lookFurther?: LookFurther;
       signal?: AbortSignal;
     }
   ): Promise<LoadedGames>;
