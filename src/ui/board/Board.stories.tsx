@@ -157,6 +157,17 @@ export const StepThroughAGame: Story = {
         canvasElement.querySelector<HTMLElement>('[data-piece="d8"] img')
       ).toHaveAttribute("src", "/piece/cburnett/wR.svg")
     );
+
+    // Leaving the checkmate takes all of its marks away.
+    const mate = () =>
+      canvasElement.querySelectorAll(
+        ".bg-board-highlight-checkmate, [data-checkmate]"
+      ).length;
+    await expect(mate()).toBe(2);
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Previous move" })
+    );
+    await expect(mate()).toBe(0);
   },
 };
 
@@ -312,6 +323,60 @@ export const ArrowsAndMarks: Story = {
     await draw("f3", "g5");
     await draw("f6", "a1");
     await draw("a1", "a1");
+  },
+};
+
+/** What a player drew stays with the position and the game it was drawn in. */
+export const DrawingsClear: Story = {
+  args: { label: "Your board" },
+  render: function Example(args) {
+    const [now, setNow] = useState({ game: "first", ply: 0 });
+    return (
+      <div className="flex flex-col gap-16">
+        <Board {...args} {...POSITIONS[now.ply]} game={now.game} />
+        <div className="flex gap-8">
+          <IconButton
+            icon="chevron-left"
+            label="Previous move"
+            onClick={() => setNow({ ...now, ply: 0 })}
+          />
+          <IconButton
+            icon="chevron-right"
+            label="Next move"
+            onClick={() => setNow({ ...now, ply: 1 })}
+          />
+          <IconButton
+            icon="plus"
+            label="New game"
+            onClick={() => setNow({ game: "second", ply: 0 })}
+          />
+        </div>
+      </div>
+    );
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const board = canvas.getByRole("img", { name: "Your board" });
+    const draw = () =>
+      userEvent.pointer({
+        keys: "[MouseRight]",
+        target: board,
+        coords: middleOf(board),
+      });
+    const marks = () =>
+      canvasElement.querySelectorAll(".bg-board-mark-amber").length;
+    const go = (name: string) =>
+      userEvent.click(canvas.getByRole("button", { name }));
+
+    await draw();
+    await expect(marks()).toBe(1);
+    await go("Next move");
+    await go("Previous move");
+    await expect(marks()).toBe(0);
+
+    await draw();
+    await expect(marks()).toBe(1);
+    await go("New game");
+    await expect(marks()).toBe(0);
   },
 };
 
