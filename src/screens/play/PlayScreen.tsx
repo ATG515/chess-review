@@ -320,6 +320,7 @@ export function PlayScreen() {
       {rows[top]}
       <Board
         fen={fen}
+        game={state.gameId}
         orientation={bottom}
         label={boardLabel(shown, bottom)}
         lastMove={shown && { from: shown.from, to: shown.to }}

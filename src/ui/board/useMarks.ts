@@ -30,23 +30,24 @@ const colorFor = ({ shiftKey, ctrlKey, altKey }: Keys): MarkColor =>
 
 /**
  * Arrows and marked squares, drawn with the right mouse button. Nothing shows
- * until the button is released. They belong to the position they were drawn on.
+ * until the button is released. A new position clears them for good.
  */
 export function useMarks(
-  fen: string,
+  position: string,
   squareAt: (x: number, y: number) => Square | undefined
 ) {
-  const [drawn, setDrawn] = useState<{ fen: string; marks: Mark[] }>({
-    fen,
+  const [drawn, setDrawn] = useState<{ position: string; marks: Mark[] }>({
+    position,
     marks: [],
   });
   const stop = useRef<() => void>(undefined);
   useEffect(() => () => stop.current?.(), []);
 
-  const marks = drawn.fen === fen ? drawn.marks : [];
+  if (drawn.position !== position) setDrawn({ position, marks: [] });
+  const marks = drawn.position === position ? drawn.marks : [];
 
   const clear = () => {
-    if (marks.length) setDrawn({ fen, marks: [] });
+    if (marks.length) setDrawn({ position, marks: [] });
   };
 
   const start = (event: ReactPointerEvent) => {
@@ -68,8 +69,8 @@ export function useMarks(
       if (!to) return;
       const mark = { from, to, color };
       setDrawn((now) => ({
-        fen,
-        marks: toggleMark(now.fen === fen ? now.marks : [], mark),
+        position,
+        marks: toggleMark(now.position === position ? now.marks : [], mark),
       }));
     };
     window.addEventListener("pointerup", up);

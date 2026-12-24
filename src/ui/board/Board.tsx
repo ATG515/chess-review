@@ -48,6 +48,11 @@ export interface BoardProps {
    * is found from it.
    */
   fen: string;
+  /**
+   * Which game this is, on a board that stays for the next one. A new game
+   * starts without the arrows and marks a player drew.
+   */
+  game?: string;
   /** The side at the bottom. */
   orientation?: Side;
   /** Read aloud: "Board after 19. Qg3, White at the bottom". */
@@ -135,6 +140,7 @@ const castleTo = (from: Square, to: Square) =>
  */
 export function Board({
   fen,
+  game,
   orientation = "white",
   label,
   lastMove,
@@ -259,7 +265,7 @@ export function Board({
     marks,
     start: startMark,
     clear: clearMarks,
-  } = useMarks(fen, squareAt);
+  } = useMarks(`${game} ${fen}`, squareAt);
 
   const onPointerDown = (event: ReactPointerEvent) => {
     if (!event.isPrimary) return;
@@ -470,7 +476,7 @@ export function Board({
       )}
       {attacked?.by === "checkmate" && (
         <CornerMark
-          key={`checkmate-${attacked.square}`}
+          key={`checkmate-mark-${attacked.square}`}
           square={attacked.square}
           orientation={orientation}
         >
