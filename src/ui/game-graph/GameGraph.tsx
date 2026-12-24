@@ -93,7 +93,7 @@ export function GameGraph({
             jumpTo(event);
           }
         }}
-        className="relative h-104 cursor-pointer touch-pan-y rounded-md focus-ring select-none"
+        className="relative h-80 cursor-pointer touch-pan-y rounded-md focus-ring select-none"
       >
         <Plot chances={chances} />
         {moments.map((moment) => (
