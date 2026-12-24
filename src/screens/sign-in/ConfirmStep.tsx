@@ -28,7 +28,7 @@ export function ConfirmStep({
   result: PlayerFound;
   /** After "Check again". */
   onResult: (result: PlayerFound) => void;
-  onConfirm: () => Promise<void>;
+  onConfirm: () => void;
   onOther: () => void;
 }) {
   const { player } = result;
@@ -62,20 +62,6 @@ export function ConfirmStep({
     }
   };
 
-  const confirm = async () => {
-    setIsBusy(true);
-    try {
-      await onConfirm();
-    } catch (error) {
-      console.error(error);
-      setIsBusy(false);
-      showToast({
-        message: "This browser can’t save games. Try another one.",
-        tone: "error",
-      });
-    }
-  };
-
   const hasGames = result.status === "found";
   return (
     <>
@@ -95,11 +81,10 @@ export function ConfirmStep({
             <Button
               variant="primary"
               size="large"
-              label="Yes, read my games"
+              label="Yes, that’s me"
               trailingIcon="arrow-right"
               fullWidth
-              loading={isBusy}
-              onClick={confirm}
+              onClick={onConfirm}
             />
             <Button
               variant="ghost"

@@ -38,7 +38,7 @@ export const WithAction: Story = {
       title: "Ready in about 30 minutes.",
       body: "Review a game meanwhile, or come back later. Keep this tab open.",
     },
-    action: { label: "Review your last game", href: "#" },
+    action: { label: "See all games", href: "#" },
   },
   play: async ({ canvas }) => {
     await expect(

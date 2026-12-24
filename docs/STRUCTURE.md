@@ -71,6 +71,8 @@ your own branch and say so in the commit message. Don't rename or remove one.
   `currentAccount` says which one is shown, or `all`. Screens read the `shown`
   accounts from `useCurrentAccount()`. Games are counted together, but each
   account keeps its own ratings.
+- The setting `period` says how far back the app looks: it loads, shows and
+  counts only the games from then on. `useSavedGames()` leaves out the others.
 - `/home/opening`, `/home/middlegame` and `/home/endgame` show one stage up
   close. `/practice?stage=middlegame&group=better` practises a set from there.
   In the opening, the filter is the side and the group is the way down, such as

@@ -83,6 +83,7 @@ const setUp = (engines = 2) => {
       ) => Promise<GameAnalysis>
     >(async (_, { id }) => ({ gameId: id }) as GameAnalysis),
     measureGames: vi.fn(async () => new Map()),
+    getPeriodStart: vi.fn(async () => ""),
     countEngines: () => engines,
     now: () => clock.now,
   };
@@ -385,6 +386,46 @@ describe("the older games", () => {
     expect(parts.loadGames.mock.calls[0][2].since).toBe(game(35).endedAt);
     expect(parts.loadGames.mock.calls[1][1]).toBe(START);
     expect(saved.size).toBe(36);
+  });
+
+  it("stop at the start of the period, and go on when it gets longer", async () => {
+    const { checks, parts, saved, until } = setUp();
+    parts.getPeriodStart.mockResolvedValue(old(100).endedAt);
+    parts.loadGames
+      .mockResolvedValueOnce(page(games(35), "2026/05"))
+      .mockResolvedValueOnce(page([old(120), old(90)], "2026/01"))
+      .mockResolvedValueOnce(page([old(20)], null));
+    checks.start([ACCOUNT], { found: FOUND });
+    await until("done");
+    expect(parts.loadGames).toHaveBeenCalledTimes(2);
+    expect(saved.size).toBe(37);
+    // The one from before the period is kept, but not checked.
+    expect(checks.getState().toCheck).toBe(36);
+
+    parts.getPeriodStart.mockResolvedValue("");
+    checks.stop();
+    checks.start([ACCOUNT]);
+    await until("done");
+    expect(parts.loadGames.mock.calls[2][1]).toBe("2026/01");
+    expect(checks.getState().toCheck).toBe(38);
+  });
+
+  it("aren't loaded twice when the login already did", async () => {
+    const { checks, parts, saved, notes, until } = setUp();
+    checks.start([ACCOUNT], {
+      found: {
+        ...FOUND,
+        loaded: { games: games(150).reverse(), next: "2026/01" as GamesCursor },
+      },
+    });
+    parts.loadGames.mockResolvedValueOnce(page([old(20)], null));
+    await until("done");
+    expect(parts.loadGames).toHaveBeenCalledTimes(1);
+    expect(parts.loadGames.mock.calls[0][1]).toBe("2026/01");
+    expect(saved.size).toBe(151);
+    expect(notes.get(NOTE)).toBe("all");
+    // Only the newest take up room in the account.
+    expect(parts.progress.saveOlderGames.mock.calls[0][0]).toHaveLength(50);
   });
 
   it("stops at 3,000 games", async () => {

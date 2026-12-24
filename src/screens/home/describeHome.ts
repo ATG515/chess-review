@@ -26,6 +26,7 @@ import { routes } from "@/config/routes";
 import type { GameChecksState } from "../game-checks";
 import type { LinkedAccount } from "@/lib/progress";
 import { describeRecentGames, type GameView } from "../my-games";
+import { getPeriod, type Period } from "../period";
 import { SITES } from "../sites";
 import {
   describeFlow,
@@ -47,6 +48,8 @@ export interface HomeData {
   solved?: SolvedMoments;
   checks: GameChecksState;
   now: Date;
+  /** How far back the player wants to look. All games when left out. */
+  period?: Period;
   /** A phone pauses the checks when the app is out of sight. */
   isMobile?: boolean;
 }
@@ -100,10 +103,9 @@ export const describeHome = (data: HomeData): HomeView => {
       card: {
         ...describeReading(checks, games.length),
         wait: describeWait(checks, data.isMobile ?? false),
-        action: played[0] && {
-          label: "Review your last game",
-          href: routes.game(played[0].id),
-        },
+        action: games.length
+          ? { label: "See all games", href: routes.games }
+          : undefined,
       },
       recent: describeRecentGames(played, measures, accounts, now),
       tab: describeTab(checks),
@@ -129,10 +131,13 @@ export const describeHome = (data: HomeData): HomeView => {
         } to see your patterns.`,
         games: stats.games,
         needed: GAMES_NEEDED,
-        action: latest && {
-          label: "Review your last game",
-          href: routes.game(latest.id),
-        },
+        action:
+          data.period && data.period !== "all"
+            ? { label: "Look further back", href: routes.settings }
+            : latest && {
+                label: "Review your last game",
+                href: routes.game(latest.id),
+              },
       },
     };
   }
@@ -144,14 +149,20 @@ export const describeHome = (data: HomeData): HomeView => {
     insights: stats.findings.map(describeFinding),
     flow: describeFlow(stats.flow),
     stages: describeStages(stats),
-    coverage: describeCoverage(stats.coverage, stats.timeClass, checks),
+    coverage: describeCoverage(
+      stats.coverage,
+      stats.timeClass,
+      checks,
+      data.period
+    ),
   };
 };
 
 const describeCoverage = (
   { checked, played, since }: HomePatterns["coverage"],
   timeClass: string,
-  checks: GameChecksState
+  checks: GameChecksState,
+  period: Period = "all"
 ): string => {
   const total = Math.min(played, MOST_IN_PATTERNS);
   if (checked < total) {
@@ -159,6 +170,9 @@ const describeCoverage = (
     return isRunning(checks)
       ? `${some} The rest are still being checked.`
       : some;
+  }
+  if (total === played && period !== "all") {
+    return `From your ${checked} ${timeClass} games in the ${getPeriod(period).words}.`;
   }
   const month = new Date(since).toLocaleDateString("en-GB", {
     month: "long",
@@ -204,6 +218,10 @@ const isReading = (
   if (gamesPlayed === 0 || stats.status === "checking") return true;
   if (checks.phase === "collecting") return true;
   if (stats.status !== "ready") return false;
+  // By how many there were, or the patterns would come before the last few.
+  if (checks.phase !== "idle" && checks.queued !== undefined) {
+    return checks.queued >= GAMES_NEEDED;
+  }
   const { checked, played } = stats.coverage;
   return Math.min(played, MOST_IN_PATTERNS) - checked >= GAMES_NEEDED;
 };

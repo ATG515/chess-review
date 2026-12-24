@@ -4,6 +4,7 @@ import { isMobileDevice } from "@/lib/engine/shared";
 import { createStockfish } from "@/lib/engine/stockfish";
 import { findPlayer, loadGames } from "@/lib/games";
 import { progress } from "@/lib/progress";
+import { getPeriodStart, readPeriod } from "../period";
 import { measureSavedGames } from "../saved-games/measureSavedGames";
 import { toAccountsKey } from "../sites";
 import { useCurrentAccount } from "./currentAccount";
@@ -23,6 +24,15 @@ const getMostEngines = () => {
   return deviceMemory < 8 ? 4 : 6;
 };
 
+/** Measured on a laptop: what one engine needs for a game of 35 moves. */
+const MS_PER_GAME = 5500;
+/** A phone's cores are slower, and get slower still when they are warm. */
+const PHONE_FACTOR = 2.5;
+
+/** A guess before anything is checked on this device. In a browser only. */
+export const getMsPerGame = () =>
+  (MS_PER_GAME * (isMobileDevice() ? PHONE_FACTOR : 1)) / countEngines();
+
 /** The app's one download-and-check job. */
 export const gameChecks = new GameChecks({
   findPlayer,
@@ -32,6 +42,7 @@ export const gameChecks = new GameChecks({
   analyseGame,
   measureGames: measureSavedGames,
   countEngines,
+  getPeriodStart: async () => getPeriodStart(await readPeriod()),
 });
 
 export const useGameChecks = () =>
@@ -63,6 +74,7 @@ export {
   switchAccount,
   useCurrentAccount,
 } from "./currentAccount";
+export { MOST_SAVED_GAMES } from "./gameChecks";
 export type {
   FoundPlayer,
   GameChecksPhase,
