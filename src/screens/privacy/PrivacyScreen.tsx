@@ -5,7 +5,7 @@ import { routes } from "@/config/routes";
 import { Logo } from "@/ui";
 
 /** Change it with every change to the text below. */
-const UPDATED = "23 December 2026";
+const UPDATED = "24 December 2026";
 
 /**
  * What the app keeps and sends. It has to stay true: update it in the same
@@ -27,8 +27,9 @@ export function PrivacyScreen() {
           <p className="type-body-s text-secondary">Last updated {UPDATED}</p>
           <p className="type-body-l text-primary">
             {APP.name} is a free app for reviewing your chess games. There are
-            no ads and no trackers, and we never sell your data. You can use it
-            without an account, and delete everything whenever you like.
+            no ads, and we never sell your data. We count visits without cookies
+            and without finding out who you are. You can use the app without an
+            account, and delete your data whenever you like.
           </p>
         </header>
 
@@ -96,7 +97,19 @@ export function PrivacyScreen() {
             </li>
             <li>
               <strong>Vercel</strong> runs this website. Like any web host, it
-              handles your IP address and keeps short technical logs.
+              handles your IP address and keeps short technical logs. It also
+              counts visits for us, so that we know how many people use the app.
+              For each page you open, it records the time, the kind of page, the
+              site you came from, your approximate location, such as your city,
+              and your type of device and browser. It recognises repeat visits
+              within a day by a code made from your browser’s request, and
+              discards that code after 24 hours. We leave usernames and which
+              game you opened out of the page address, and we don’t connect
+              visits to accounts. Vercel{" "}
+              <TextLink href="https://vercel.com/docs/analytics/privacy-policy">
+                explains what it records
+              </TextLink>
+              .
             </li>
             <li>
               <strong>Cloudflare</strong> runs the AI that writes about your
@@ -125,7 +138,8 @@ export function PrivacyScreen() {
             and everything in it, and clears this browser. It can’t be undone.
             Otherwise it clears this browser only. Our backups still hold your
             data until they are deleted, about 30 days later. Technical logs
-            disappear on their own after a short time.
+            disappear on their own after a short time. Visit counts aren’t
+            linked to you, so we can’t find or delete yours.
           </p>
           <p>
             We keep your account, with up to 1,000 of your newest games, until

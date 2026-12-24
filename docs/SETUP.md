@@ -46,6 +46,9 @@ same values under Environment Variables. Another host needs to run Next.js, with
 `vercel.json` publishes only `main`. Vercel's free plan stops at 100 deployments a
 day, and copies of every branch would use them up.
 
+To count visits, turn on Web Analytics for the project in Vercel and publish
+again. `src/screens/visits` leaves usernames and game ids out of what is sent.
+
 If other people can use your version, the [licence](../LICENCE) asks you to offer
 them its source code. Before you open it, change the name, addresses and source link in `src/config/app.ts`, and read `src/screens/privacy`, because that
 policy describes our site and not yours.
