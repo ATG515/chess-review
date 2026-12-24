@@ -218,9 +218,6 @@ export function LineExplorer({
                 disabled={step === moves.length - 1}
                 onClick={() => onStep?.(step + 1)}
               />
-              <span className="ml-auto type-caption text-tertiary">
-                Move {step + 1} of {moves.length}
-              </span>
             </div>
           </div>
         )}

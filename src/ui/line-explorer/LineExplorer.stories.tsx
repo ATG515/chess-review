@@ -82,8 +82,10 @@ export const OpenAndStep: Story = {
     await userEvent.click(
       canvas.getByRole("button", { name: "Next move in this line" })
     );
-    // The card fades in, so it can still be see-through at this point.
-    await waitFor(() => expect(canvas.getByText("Move 2 of 8")).toBeVisible());
+    await expect(canvas.getByRole("button", { name: "Qd4+" })).toHaveAttribute(
+      "aria-current",
+      "step"
+    );
   },
 };
 
