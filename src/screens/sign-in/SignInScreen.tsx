@@ -10,19 +10,22 @@ import {
   readCurrentAccount,
   useCurrentAccount,
 } from "../game-checks";
+import { type Period, savePeriod } from "../period";
 import { useGoogleSignIn, useProgress } from "../save-progress";
 import { isSite, type Site } from "../sites";
 import { Artwork } from "./Artwork";
 import { ConfirmStep } from "./ConfirmStep";
+import { PeriodStep } from "./PeriodStep";
 import { StartStep } from "./StartStep";
+import { useFirstGames } from "./useFirstGames";
 import { type PlayerFound, UsernameStep } from "./UsernameStep";
 
-const STEPS = ["start", "username", "confirm"] as const;
+const STEPS = ["start", "username", "confirm", "period"] as const;
 type Step = (typeof STEPS)[number];
 
 /**
  * The steps are in the address, so the browser's Back button works:
- * /login, /login?site=lichess, /login?site=lichess&player=ann
+ * /login, /login?site=lichess, /login?site=lichess&player=ann, and &ask=period
  * `from` says where the first Back leads, that Google sent them, or that they
  * are adding another account.
  */
@@ -42,7 +45,9 @@ export function SignInScreen() {
   const step: Step = !site
     ? "start"
     : found && player && isFound
-      ? "confirm"
+      ? router.query.ask === "period"
+        ? "period"
+        : "confirm"
       : "username";
 
   const [shown, setShown] = useState({ step, isBack: false });
@@ -51,13 +56,14 @@ export function SignInScreen() {
     setShown({ step, isBack });
   }
 
-  const go = (query: { site?: Site; player?: string }) =>
+  const go = (query: { site?: Site; player?: string; ask?: "period" }) =>
     router.push(
       { pathname: routes.login, query: { ...query, ...(from && { from }) } },
       undefined,
       { shallow: true }
     );
   const goBack = () => {
+    if (step === "period") return go({ site, player });
     if (step === "confirm") return go({ site });
     if (from === "settings") return router.push(routes.settings);
     if (isAdding) return go({});
@@ -68,17 +74,21 @@ export function SignInScreen() {
   const { signIn } = useGoogleSignIn(`${routes.login}?from=google`, "log-in");
   const isLoggingIn = useWhoIsHere(router, step, from);
 
-  const confirm = async () => {
+  const first = useFirstGames(found);
+  const { accounts } = useCurrentAccount();
+
+  const confirm = async (period: Period) => {
     if (found?.status !== "found") return;
     const { player: profile, start } = found;
     const { username } = profile;
+    await savePeriod(period);
     await addAccount({
       site: profile.site,
       username,
       profile,
     });
     gameChecks.start([{ site: profile.site, username }], {
-      found: { player: profile, start },
+      found: { player: profile, start, loaded: first },
     });
     await router.push(routes.home);
   };
@@ -136,11 +146,18 @@ export function SignInScreen() {
                   <ConfirmStep
                     result={found}
                     onResult={setFound}
-                    onConfirm={confirm}
+                    onConfirm={() => void go({ site, player, ask: "period" })}
                     onOther={() => {
                       setFound(undefined);
                       void go({ site });
                     }}
+                  />
+                )}
+                {step === "period" && (
+                  <PeriodStep
+                    first={first}
+                    isAdding={accounts.length > 0}
+                    onConfirm={confirm}
                   />
                 )}
               </div>

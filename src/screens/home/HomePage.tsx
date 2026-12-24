@@ -15,6 +15,7 @@ import {
   useProgress,
   useSavePopup,
 } from "../save-progress";
+import { usePeriod } from "../period";
 import { useSavedGames, useSolved } from "../saved-games";
 import { toAccountsKey } from "../sites";
 import { describeHome } from "./describeHome";
@@ -28,6 +29,7 @@ export function HomePage() {
   const saved = useSavedGames(shown);
   const solved = useSolved();
   const checks = useGameChecks();
+  const period = usePeriod();
   const isNew = ready && !account;
 
   useEffect(() => {
@@ -40,6 +42,7 @@ export function HomePage() {
       ? describeHome({
           accounts: shown,
           ...saved,
+          period,
           solved,
           // Just after switching, the job may still be about the other account.
           checks:

@@ -1,25 +1,11 @@
 import type { GameChecksState } from "../game-checks";
+import { nameWait } from "../waits";
 
 const MINUTE = 60_000;
 
 /** In whole minutes, or undefined while nobody can tell. */
 const getMinutesLeft = ({ msLeft }: GameChecksState) =>
   msLeft === undefined ? undefined : Math.ceil(msLeft / MINUTE);
-
-/**
- * Rounded up, because finishing early is the nicer surprise, and more so the
- * longer it takes, so that it doesn't change every minute.
- */
-const nameWait = (minutes: number): string => {
-  if (minutes <= 1) return "less than a minute";
-  if (minutes <= 10) return `about ${minutes} minutes`;
-  const rounded = Math.ceil(minutes / 5) * 5;
-  if (rounded < 60) return `about ${rounded} minutes`;
-  const hours = Math.ceil(minutes / 30) / 2;
-  if (hours === 1) return "about an hour";
-  if (hours === 1.5) return "about an hour and a half";
-  return `about ${hours} hours`;
-};
 
 /** Shorter waits than this aren't worth leaving for. */
 const WORTH_LEAVING = 3;

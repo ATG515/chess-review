@@ -17,6 +17,7 @@ import { gameChecks, removeAccount, useCurrentAccount } from "../game-checks";
 import { useGoogleSignIn, useProgress } from "../save-progress";
 import { useMoveSounds } from "../moveSounds";
 import { SITES } from "../sites";
+import { PeriodSetting } from "./PeriodSetting";
 
 type Question = { ask: "remove"; account: ChessAccount } | { ask: "delete" };
 
@@ -123,6 +124,8 @@ export function SettingsScreen() {
           }
         />
       </SettingsSection>
+
+      {accounts.length > 0 && <PeriodSetting />}
 
       {(account || accountsAvailable) && (
         <SettingsSection title="Log in">

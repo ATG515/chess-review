@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ChessAccount } from "@/core";
 import { progress } from "@/lib/progress";
+import { getPeriodStart, isWithin, usePeriod } from "../period";
 import { toAccountsKey } from "../sites";
 import { measureSavedGames } from "./measureSavedGames";
 import { type SavedGames, watchSavedGames } from "./savedGames";
 
 /**
- * The games of these accounts and what the engine's quick check says about
+ * The games of these accounts, from the period the player chose, and what the engine's quick check says about
  * them, kept up to date. Undefined until they are read, or without an account.
  */
 export function useSavedGames(
@@ -31,5 +32,13 @@ export function useSavedGames(
   }, [key]);
 
   // Never another account's games while the new ones are being read.
-  return found?.key === key ? found.saved : undefined;
+  const saved = found?.key === key ? found.saved : undefined;
+  const period = usePeriod();
+  return useMemo(() => {
+    if (!saved || !period) return undefined;
+    const start = getPeriodStart(period);
+    return start
+      ? { ...saved, games: saved.games.filter(isWithin(start)) }
+      : saved;
+  }, [saved, period]);
 }

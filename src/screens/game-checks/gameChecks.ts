@@ -12,6 +12,7 @@ import type { findPlayer, GamesCursor, loadGames } from "@/lib/games";
 import type { Progress } from "@/lib/progress";
 import type { measureGames } from "@/lib/stats";
 import { toAccountKey, toAccountsKey } from "../sites";
+import { isWithin } from "../period/period";
 import { MAIN_GAMES, pickMainGames, pickOtherGames } from "./pickGames";
 
 export type GameChecksPhase =
@@ -37,6 +38,8 @@ export interface GameChecksState {
   /** Only the games that Home is about, so it can be less than `collected`. */
   toCheck: number;
   checked: number;
+  /** How many of them weren't checked when this check started. */
+  queued?: number;
   /** With "checking": how long the rest may take. Missing until it is known. */
   msLeft?: number;
   /** With "not-answering": when asking again can work, since 1970. */
@@ -72,6 +75,8 @@ interface Collected {
 export interface FoundPlayer {
   player: PlayerProfile;
   start: GamesCursor;
+  /** The newest games, when they are here already, and where the rest start. */
+  loaded?: { games: GameRecord[]; next: GamesCursor | null };
 }
 
 export interface GameChecksParts {
@@ -99,6 +104,8 @@ export interface GameChecksParts {
     options: Parameters<typeof analyseGame>[2]
   ) => Promise<GameAnalysis>;
   measureGames: typeof measureGames;
+  /** When the games that the player wants start (ISO 8601), or "" for all. */
+  getPeriodStart: () => Promise<string>;
   /** How many engines to run side by side. */
   countEngines: () => number;
   now?: () => number;
@@ -112,7 +119,9 @@ const ENOUGH_GAMES = 30;
  * Some people have tens of thousands. More than this makes the app slow, so
  * someone's accounts share it.
  */
-const MOST_SAVED_GAMES = 3000;
+export const MOST_SAVED_GAMES = 3000;
+/** How many of the games loaded before the job go into the account. */
+const FOR_THE_ACCOUNT = 100;
 /** How many checked older games are saved together. */
 const OLDER_AT_ONCE = 5;
 /** Fewer than this say little about how long the rest takes. */
@@ -249,15 +258,20 @@ export class GameChecks {
     signal.throwIfAborted();
     if (!isReady) return;
 
-    await this.loadOlder(accounts, signal);
-    await this.checkAndMeasure(accounts, signal);
-    this.checkOthers(accounts);
+    const from = await this.parts.getPeriodStart();
+    signal.throwIfAborted();
+    await this.loadOlder(accounts, from, signal);
+    await this.checkAndMeasure(accounts, from, signal);
+    this.checkOthers(accounts, from);
   }
 
-  private async checkAndMeasure(accounts: ChessAccount[], signal: AbortSignal) {
-    const games = pickMainGames(
-      await this.parts.progress.listGames({ accounts })
-    );
+  private async checkAndMeasure(
+    accounts: ChessAccount[],
+    from: string,
+    signal: AbortSignal
+  ) {
+    const saved = await this.parts.progress.listGames({ accounts });
+    const games = pickMainGames(saved.filter(isWithin(from)));
     const analyses = await this.check(games, signal);
     signal.throwIfAborted();
 
@@ -268,19 +282,27 @@ export class GameChecks {
   }
 
   /**
-   * Gets every older game, a page at a time. It remembers how far it got, so
+   * Gets the older games of the period, a page at a time. It remembers how far it got, so
    * closing the app or a site that stops answering only means that it carries
    * on next time.
    */
-  private async loadOlder(accounts: ChessAccount[], signal: AbortSignal) {
+  private async loadOlder(
+    accounts: ChessAccount[],
+    from: string,
+    signal: AbortSignal
+  ) {
     const now = this.parts.now ?? Date.now;
     for (const account of accounts) {
       if ((this.olderRetryAt.get(account.site) ?? 0) > now()) continue;
-      await this.loadOlderOf(account, signal);
+      await this.loadOlderOf(account, from, signal);
     }
   }
 
-  private async loadOlderOf(account: ChessAccount, signal: AbortSignal) {
+  private async loadOlderOf(
+    account: ChessAccount,
+    from: string,
+    signal: AbortSignal
+  ) {
     const { progress, loadGames } = this.parts;
     const note = getOlderNote(account);
     let next = (await progress.getNote(note)) as GamesCursor | undefined;
@@ -288,13 +310,17 @@ export class GameChecks {
 
     const saved = await progress.listGames({ account });
     const ids = new Set(saved.map(({ id }) => id));
+    // Not the oldest saved one: an old game may have come from the account.
+    let oldest = await progress.getNote(getOldestNote(account));
+    const isPast = () => oldest !== undefined && oldest < from;
+    if (isPast()) return;
     const linked = (await progress.listChessAccounts()).length;
     const mostGames = Math.floor(MOST_SAVED_GAMES / Math.max(1, linked));
     signal.throwIfAborted();
     this.setState({ phase: "collecting" });
     const others = this.state.collected - ids.size;
 
-    while (next !== ALL_LOADED) {
+    while (next !== ALL_LOADED && !isPast()) {
       signal.throwIfAborted();
       const result = await loadGames({ ...account, ratings: {} }, next, {
         minGames: 1,
@@ -309,6 +335,8 @@ export class GameChecks {
 
       const isEnough = ids.size >= mostGames;
       next = (isEnough ? null : result.next) ?? (ALL_LOADED as GamesCursor);
+      oldest = findOldest(games, oldest);
+      if (oldest) await progress.saveNote(getOldestNote(account), oldest);
       await progress.saveNote(note, next);
       if (result.status === "not-answering") {
         this.olderRetryAt.set(account.site, result.retryAt);
@@ -321,7 +349,7 @@ export class GameChecks {
    * A few games of other kinds, for the accuracy on My games. Not part of the
    * job, so that nothing waits for it.
    */
-  private checkOthers(accounts: ChessAccount[]) {
+  private checkOthers(accounts: ChessAccount[], from: string) {
     if (this.background) return;
     const background = new AbortController();
     this.background = background;
@@ -330,9 +358,8 @@ export class GameChecks {
 
     const work = async () => {
       const queue: GameRecord[] = [];
-      for (const game of pickOtherGames(
-        await progress.listGames({ accounts })
-      )) {
+      const saved = await progress.listGames({ accounts });
+      for (const game of pickOtherGames(saved.filter(isWithin(from)))) {
         if (!(await progress.getAnalysis(game.id, "quick"))) queue.push(game);
       }
       signal.throwIfAborted();
@@ -469,15 +496,19 @@ export class GameChecks {
     // Only the newer games, once the older ones are known to be here.
     const isUpdate = collectedAt && saved.length >= ENOUGH_GAMES;
     const startedAt = new Date(now()).toISOString();
-    const result = await this.parts.loadGames(found.player, found.start, {
-      since: isUpdate ? saved[0].endedAt : undefined,
-      onProgress: (count) => {
-        if (!signal.aborted && !isUpdate) {
-          onCount(Math.max(saved.length, count));
-        }
-      },
-      signal,
-    });
+    const loaded =
+      !isUpdate && found.loaded?.games.length ? found.loaded : undefined;
+    const result = loaded
+      ? { status: "loaded" as const, ...loaded, listedAt: undefined }
+      : await this.parts.loadGames(found.player, found.start, {
+          since: isUpdate ? saved[0].endedAt : undefined,
+          onProgress: (count) => {
+            if (!signal.aborted && !isUpdate) {
+              onCount(Math.max(saved.length, count));
+            }
+          },
+          signal,
+        });
     signal.throwIfAborted();
     // The newest games come first. With only those saved, the next update would
     // start after them and never ask for the ones in between.
@@ -485,7 +516,12 @@ export class GameChecks {
       this.unfinished.delete(key);
       return stopped(result.retryAt);
     }
-    await progress.saveGames(result.games);
+    // The rest stay in this browser, because room in the account is scarce.
+    const newest = loaded ? FOR_THE_ACCOUNT : result.games.length;
+    await progress.saveGames(result.games.slice(0, newest));
+    signal.throwIfAborted();
+    const older = result.games.slice(newest);
+    if (older.length) await progress.saveOlderGames(older);
     const all = await progress.listGames({ account });
     signal.throwIfAborted();
     onCount(all.length);
@@ -501,6 +537,8 @@ export class GameChecks {
     // be missing: before this browser had the note, only 30 games were loaded.
     if (isFirst || !olderStart) {
       const start = isUpdate ? found.start : result.next;
+      const oldest = isUpdate ? undefined : findOldest(result.games);
+      if (oldest) await progress.saveNote(getOldestNote(account), oldest);
       await progress.saveNote(olderNote, start ?? ALL_LOADED);
     }
     await progress.saveSetting(setting, startedAt);
@@ -532,6 +570,7 @@ export class GameChecks {
         : {}),
       toCheck: games.length,
       checked: analyses.length,
+      queued: queue.length,
       msLeft: undefined,
     });
     if (!queue.length) return analyses;
@@ -671,6 +710,16 @@ export class GameChecks {
     if (broken && queue.length) throw broken.reason;
   }
 }
+
+/** When the oldest game ended that the pages so far had. */
+const getOldestNote = (account: ChessAccount) =>
+  `oldestLoaded:${toAccountKey(account)}`;
+
+const findOldest = (games: GameRecord[], oldest?: string) =>
+  games.reduce<string | undefined>(
+    (first, { endedAt }) => (!first || endedAt < first ? endedAt : first),
+    oldest
+  );
 
 /** A promise to open from outside. */
 const createGate = () => {

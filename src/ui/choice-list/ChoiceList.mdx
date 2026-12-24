@@ -1,0 +1,57 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./ChoiceList.stories";
+
+<Meta of={Stories} />
+
+# Choice list
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** Choosing one of two to six, and each needs a line of explanation.
+- **Use instead:** Segmented control when a word each is enough. Menu when the choice is a side matter.
+
+## Anatomy
+
+- One card for each choice: its name, a line below and a short note at the end.
+
+## States
+
+- Default · Hover · Selected
+
+## Behaviour
+
+- One card is always chosen. The chosen look fades in with `motion/fast` and nothing moves.
+
+## Content
+
+- The note is a number with its unit: “41 games”. The line says what choosing it means.
+
+## Accessibility
+
+- A radio group. Arrow keys move the choice. Each card is read as one sentence.
+- The chosen card has a border as well as a colour.
+
+## Tokens
+
+- **Colour & size:** `bg/inset`, `bg/signal-subtle`, `border/strong`, `radius/md`, `space/8`, `space/16`, `text/primary`, `text/secondary`
+- **Text:** Body/S, Mono/Meta, Title/M
+
+## Do and don’t
+
+- **Do:** Keep a card in place while its numbers are still coming
+- **Don’t:** Put the choices in an order that changes
+
+## Code
+
+```tsx
+<ChoiceList
+  label="How far back"
+  items={periods}
+  value={period}
+  onChange={setPeriod}
+/>
+```
+
+<Controls />

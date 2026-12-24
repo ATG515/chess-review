@@ -3,6 +3,7 @@ import type { GameId, GameRecord, PlayerProfile } from "@/core";
 import type { LinkedAccount } from "@/lib/progress";
 import type { GameMeasures } from "@/lib/stats";
 import type { GameChecksState } from "../game-checks";
+import type { Period } from "../period";
 import { describeHome } from "./describeHome";
 
 const NOW = new Date("2026-12-22T12:00:00");
@@ -70,11 +71,13 @@ const describeWith = (
     checks = DONE,
     change = {},
     measured = {},
+    period,
   }: {
     checked?: number;
     checks?: GameChecksState;
     change?: Partial<GameRecord>;
     measured?: Partial<GameMeasures>;
+    period?: Period;
   } = {}
 ) => {
   const games = Array.from({ length: count }, (_, i) => createGame(i, change));
@@ -85,6 +88,7 @@ const describeWith = (
       games.slice(0, checked).map(({ id }) => [id, measure(id, measured)])
     ),
     checks,
+    period,
     now: NOW,
   });
 };
@@ -128,6 +132,13 @@ describe("describeHome", () => {
     expect(
       describeWith(219, { ...half, checks: { ...DONE, phase: "idle" } }).kind
     ).toBe("reading");
+    // Nor just before the end.
+    expect(
+      describeWith(37, {
+        checked: 35,
+        checks: { ...checking(35, 37), queued: 37 },
+      }).kind
+    ).toBe("reading");
     expect(
       describeWith(30, { checks: { ...DONE, phase: "collecting" } }).kind
     ).toBe("reading");
@@ -137,7 +148,7 @@ describe("describeHome", () => {
   it("offers a game to review while the rest are checked", () => {
     const view = describeWith(219, { checked: 41, checks: checking(41, 219) });
     if (view.kind !== "reading") throw new Error(view.kind);
-    expect(view.card.action?.href).toBe("/games/chesscom%3A218");
+    expect(view.card.action?.href).toBe("/games");
     expect(view.recent).toHaveLength(5);
     expect(view.recent[0].id).toBe("chesscom:218");
     // Nothing to open yet.
@@ -158,6 +169,17 @@ describe("describeHome", () => {
     expect(cover(600)).toBe(
       "From your newest 500 rapid games, since December 2026."
     );
+  });
+
+  it("names the period the player chose, and offers a longer one", () => {
+    const describeIn = (count: number) =>
+      describeWith(count, { period: "3-months" });
+    expect(describeIn(20)).toMatchObject({
+      coverage: "From your 20 rapid games in the last 3 months.",
+    });
+    expect(describeIn(3)).toMatchObject({
+      card: { action: { label: "Look further back", href: "/settings" } },
+    });
   });
 
   it("asks for more games when there are fewer than ten", () => {

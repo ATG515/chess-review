@@ -119,6 +119,7 @@ export { ScoreCard } from "./score-card/ScoreCard";
 export { boardPicture } from "./board/boardPicture";
 export { BoardHeader } from "./board-header/BoardHeader";
 export { GameResult } from "./game-result/GameResult";
+export { ChoiceList, type ChoiceListProps } from "./choice-list/ChoiceList";
 export { LevelPicker } from "./level-picker/LevelPicker";
 export { PlayActions } from "./play-actions/PlayActions";
 export { SidePicker, type SideChoice } from "./side-picker/SidePicker";
