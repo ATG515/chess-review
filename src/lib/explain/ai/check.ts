@@ -47,6 +47,8 @@ const IDEAS: [said: RegExp, needs: RegExp][] = [
 const LISTING =
   /\b(line (starts|begins|ends|involves)|after (several|some|a few|more|the following)\b.*\b(moves|exchanges|trades)|(sequence|series) (of|where|that))\b/;
 
+export const countWords = (text: string) => text.trim().split(/\s+/).length;
+
 const plain = (text: string) => text.replace(/[’‘]/g, "'");
 const all = (text: string, pattern: RegExp) => text.match(pattern) ?? [];
 
@@ -66,8 +68,11 @@ export const whatIsWrong = (
   maxLength: number
 ): string | undefined => {
   if (text.length < MIN_LENGTH || text.length > maxLength) return "length";
-  // A pawn move, such as "a6", may start a sentence.
-  if (!/^(?:[A-Z]|[a-h][1-8x])[^\n!{}*#_[\]<>]*[.]$/.test(text)) return "form";
+  // A move, such as "a6" or "5… a6", may start a sentence.
+  if (
+    !/^(?:\d+(?:\.|…) ?)?(?:[A-Z]|[a-h][1-8x])[^\n!{}*#_[\]<>]*[.]$/.test(text)
+  )
+    return "form";
 
   const said = plain(text);
   const known = plain(facts);

@@ -1,4 +1,4 @@
-import { isFaithful } from "./check";
+import { countWords, isFaithful } from "./check";
 import { factsFor, factsOfGame, toGame } from "./facts";
 import { STORY_KEY, wordingKey, type WordingRequest } from "./request";
 
@@ -24,8 +24,13 @@ When the other side made the mistake, tell the player what chance it gave them.
 For A GOOD MOVE write only "why": two sentences, 40 words at most. What problem the move solved or what chance it used, and why other moves would not have.
 Answer with JSON only, like {"1": {"why": "...", "better": "..."}, "2": {"why": "..."}}.`;
 
+/** The summary is read at a glance, above everything else about the game. */
+const MAX_STORY_WORDS = 35;
+
 const ABOUT_GAME = `${COACH}
-You get the course of a whole game. Tell its story in three or four sentences, 70 words at most: how it began, the moment that decided it and why, and how it ended. Pick what mattered and leave the rest out. Name at most three moves, and say in words what happened on the board. Connect the events, so the player understands how one led to the next. Don't give advice.
+You get the course of a whole game. Tell its story in 30 to 35 words, never more than ${MAX_STORY_WORDS}: how it began, the moment that decided it and why, and how it ended. Name at most three moves, and say in words what happened on the board.
+Be crisp and direct. Use short sentences with active verbs. Start with what happened, not with "The game began". Leave out filler such as "which gave", "then", "shortly after" and "simultaneously". Don't give advice.
+An example of the style, from another game: "5… a6 gave you an early edge. You blundered with 7. Bb3, but Black missed the chance to win material. 10… c5 let your bishop reach d5, attacking queen and rook at once. Black resigned."
 Answer with JSON only, like {"story": "..."}.`;
 
 export interface CloudflareKeys {
@@ -46,6 +51,8 @@ export interface Question {
   facts: string;
   maxTokens: number;
   read: (answer: Record<string, unknown>) => Text[];
+  /** What to ask when the answer is too long. Undefined when it isn't. */
+  shorten?: (answer: Record<string, unknown>) => string | undefined;
 }
 
 interface Text {
@@ -54,11 +61,20 @@ interface Text {
   /** What the text is held against. */
   facts: string;
   maxLength: number;
+  maxWords?: number;
 }
 
 const AT_ONCE = 3;
 const MAX_LENGTH = 360;
-const MAX_STORY_LENGTH = 560;
+const MAX_STORY_LENGTH = 300;
+
+const shortenStory = ({ story }: Record<string, unknown>) => {
+  if (typeof story !== "string") return undefined;
+  const words = countWords(story);
+  if (words <= MAX_STORY_WORDS) return undefined;
+  return `Your story: "${story}"
+It has ${words} words. Write it again in 30 to ${MAX_STORY_WORDS} words. Keep every move and event, and cut the words around them. Answer with the same JSON.`;
+};
 
 export const toQuestions = (request: WordingRequest): Question[] => {
   const game = toGame(request);
@@ -78,8 +94,10 @@ export const toQuestions = (request: WordingRequest): Question[] => {
           text: answer.story,
           facts: story,
           maxLength: MAX_STORY_LENGTH,
+          maxWords: MAX_STORY_WORDS,
         },
       ],
+      shorten: shortenStory,
     },
   ];
   // Asked side by side, a few at a time, so that nobody waits for one long
@@ -122,9 +140,17 @@ export const writeWording = async (
   send: typeof fetch = fetch
 ): Promise<Record<string, string>> => {
   const answers = await Promise.allSettled(
-    toQuestions(request).map(async (question) =>
-      question.read(await askModel(question, keys, send))
-    )
+    toQuestions(request).map(async (question) => {
+      // For both tries together, as the server stops soon after.
+      const signal = AbortSignal.timeout(TIMEOUT);
+      const answer = await askModel(question, keys, send, signal);
+      const again = question.shorten?.(answer);
+      if (!again) return question.read(answer);
+      const facts = `${question.facts}\n\n${again}`;
+      return question.read(
+        await askModel({ ...question, facts }, keys, send, signal)
+      );
+    })
   );
   const failed = answers.find((answer) => answer.status === "rejected");
   if (failed && answers.every(({ status }) => status === "rejected")) {
@@ -133,9 +159,13 @@ export const writeWording = async (
   return Object.fromEntries(
     answers
       .flatMap((answer) => (answer.status === "fulfilled" ? answer.value : []))
-      .flatMap(({ key, text, facts, maxLength }) => {
+      .flatMap(({ key, text, facts, maxLength, maxWords = Infinity }) => {
         if (typeof text !== "string") return [];
-        const tidy = text.trim().replace(/'/g, "’");
+        const tidy = text
+          .trim()
+          .replace(/'/g, "’")
+          .replace(/(\d)\.{3}/g, "$1…");
+        if (countWords(tidy) > maxWords) return [];
         return isFaithful(tidy, facts, maxLength) ? [[key, tidy]] : [];
       })
   );
@@ -145,6 +175,7 @@ export const askModel = async (
   { instructions, facts, maxTokens }: Question,
   { accountId, token }: CloudflareKeys,
   send: typeof fetch,
+  signal: AbortSignal = AbortSignal.timeout(TIMEOUT),
   model = MODEL
 ): Promise<Record<string, unknown>> => {
   const response = await send(
@@ -165,7 +196,7 @@ export const askModel = async (
         // It would spend the whole answer on thinking.
         chat_template_kwargs: { enable_thinking: false },
       }),
-      signal: AbortSignal.timeout(TIMEOUT),
+      signal,
     }
   );
   if (!response.ok) throw new WordingFailed(response.status);

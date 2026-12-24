@@ -7,7 +7,7 @@ const meta = {
   args: {
     headline: { first: "You were losing,", second: "and turned it around." },
     story:
-      "The game was level until your queen left the pawn on d5 without protection, and White took it. You stayed close, and when White’s bishop stepped away from the pawn on c4, your rook came in and won the game.",
+      "Level until your queen left the d5 pawn unguarded and White took it. You stayed close. When White’s bishop stepped away from the c4 pawn, your rook came in and won the game.",
   },
   decorators: [
     (Story) => (

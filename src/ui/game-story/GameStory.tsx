@@ -2,7 +2,7 @@ import { Headline } from "../headline/Headline";
 
 export interface GameStoryProps {
   headline: { first: string; second?: string };
-  /** How the game went, in two to four sentences. */
+  /** How the game went, in two to four short sentences, 35 words at most. */
   story: string;
 }
 
