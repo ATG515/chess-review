@@ -29,6 +29,7 @@ export type { Progress } from "./progress";
 export type {
   Account,
   Json,
+  LabelCorrection,
   LinkedAccount,
   PracticeResult,
   ProgressState,

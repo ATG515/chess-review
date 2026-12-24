@@ -5,7 +5,7 @@ import { routes } from "@/config/routes";
 import { Logo } from "@/ui";
 
 /** Change it with every change to the text below. */
-const UPDATED = "24 December 2026";
+const UPDATED = "25 December 2026";
 
 /**
  * What the app keeps and sends. It has to stay true: update it in the same
@@ -35,10 +35,10 @@ export function PrivacyScreen() {
 
         <Section title="What stays in your browser">
           <p>
-            Your games, their analysis, your practice results, the chess
-            accounts you add and your settings are saved in your own browser.
-            The chess engine also runs on your device. If you don’t log in, we
-            have no copy of your saved progress.
+            Your games, their analysis, your practice results, the move labels
+            you correct, the chess accounts you add and your settings are saved
+            in your own browser. The chess engine also runs on your device. If
+            you don’t log in, we have no copy of your saved progress.
           </p>
           <p>
             We use this browser storage to make the app work, including to keep

@@ -67,6 +67,7 @@ import {
 } from "./reviewState";
 import { type Review, useGameAnalysis, useMoveJudge } from "./useGameAnalysis";
 import { useAnswer, useCommentary } from "./useCommentary";
+import { useLabelCorrections } from "./useLabelCorrections";
 import { ownMoveOn, useOwnMoves } from "./useOwnMoves";
 import { usePractised } from "./usePractised";
 import { boardFor } from "./boardFor";
@@ -137,7 +138,9 @@ function OpenReview({
   const [orientation, setOrientation] = useState(near);
   const { ply, mode } = state;
 
-  const { fens, uciMoves } = useMemo(() => replay(game), [game]);
+  const replayed = useMemo(() => replay(game), [game]);
+  const { fens, uciMoves } = replayed;
+  const corrections = useLabelCorrections(game, analysis, replayed);
   const toExplain = useMemo(
     () => analysis && { fens, uciMoves, userSide: game.userSide, analysis },
     [analysis, fens, uciMoves, game]
@@ -591,6 +594,7 @@ function OpenReview({
                       verdict={shownPath && verdictOn(shownPath)}
                       lineComment={lineComment}
                       hint={hint}
+                      corrections={corrections}
                       state={shown}
                       orientation={orientation}
                       dispatch={dispatch}

@@ -13,6 +13,7 @@ import { sync } from "./sync";
 import {
   Account,
   Json,
+  LabelCorrection,
   LinkedAccount,
   PracticeResult,
   ProgressState,
@@ -542,6 +543,26 @@ export class Progress implements GameStore {
     });
   }
 
+  /** The move labels the player disagreed with, in one game or in all. */
+  async listLabelCorrections(gameId?: GameId) {
+    const items = await (await this.openLocal()).items("setting");
+    return items
+      .filter(({ id, deleted }) => !deleted && id.startsWith(CORRECTION))
+      .map(({ data }) => data as unknown as LabelCorrection)
+      .filter((correction) => !gameId || correction.gameId === gameId);
+  }
+
+  /** Replaces the earlier correction of the same move. */
+  async saveLabelCorrection(correction: LabelCorrection) {
+    await this.writeItem("setting", correctionId(correction), {
+      ...correction,
+    });
+  }
+
+  async removeLabelCorrection(move: Pick<LabelCorrection, "gameId" | "ply">) {
+    await this.writeItem("setting", correctionId(move), undefined);
+  }
+
   /** A small value kept under a name of your choice. Follows the player. */
   async getSetting<T extends Json>(name: string) {
     const item = await (await this.openLocal()).get("items", ["setting", name]);
@@ -589,6 +610,14 @@ export class Progress implements GameStore {
     this.syncSoon();
   }
 }
+
+/** Kept as settings, because the database takes no new kinds of item. */
+const CORRECTION = "label ";
+
+const correctionId = ({
+  gameId,
+  ply,
+}: Pick<LabelCorrection, "gameId" | "ply">) => `${CORRECTION}${gameId} ${ply}`;
 
 /** The account doesn't have this game, and isn't waiting for it either. */
 const isOnlyHere = ({ dirty, syncedAt }: StoredGame) => !dirty && !syncedAt;

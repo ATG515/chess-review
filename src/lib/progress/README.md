@@ -29,6 +29,7 @@ progress.subscribe((ids) => reload(ids)); // An empty list means reload all.
 | Log out                             | `signOut()`. If it returns `unsaved` above 0, nothing happened: ask first, then call `signOut({ loseUnsaved: true })` |
 | Delete my data                      | `deleteMyData()`. If it throws, nothing was deleted                                                                   |
 | Practice                            | `recordPractice(attempt)`, `savePractice(result)`, `listPractice()`                                                   |
+| "This label looks wrong"            | `saveLabelCorrection(correction)`, `removeLabelCorrection(move)`, `listLabelCorrections(gameId)`                      |
 | An unfinished game, or a preference | `saveSetting(name, value)`, `getSetting(name)`, up to 2,700 characters                                                |
 
 In React, `useSyncExternalStore(progress.watchState, progress.getState,
@@ -54,6 +55,8 @@ progress is repeated.
   them again, and room in the accounts is what runs out first. A game moves into
   the account when it is analysed, except in the background, with
   `saveOlderAnalyses()`. Another device downloads its own older games.
+- Label corrections are settings named `label <game id> <ply>`. They hold the
+  board and the move, so they can test the label rules without the game.
 - `saveNote()` is a setting that stays in this browser.
 - Two devices changing the same practice result or setting: the latest wins.
 
