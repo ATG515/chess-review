@@ -32,7 +32,7 @@ export interface Search {
  * moves were called bad, or bad ones good.
  */
 export const ANALYSIS_PRESETS: Record<AnalysisPreset, Search[]> = {
-  /** For Home and My games, where many games are checked at once. */
+  /** For Home and Review games, where many games are checked at once. */
   quick: [{ nodes: 150_000, multiPv: 1 }],
   /** For a game that someone has opened. */
   standard: [

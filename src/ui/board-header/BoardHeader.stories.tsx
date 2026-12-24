@@ -10,7 +10,7 @@ const meta = {
     title: "You vs. sinafatai",
     subtitle: "Rapid · Giuoco Pianissimo · Lost",
     shortSubtitle: "Rapid · Lost",
-    backLabel: "Back to my games",
+    backLabel: "Back to Review games",
     onBack: fn(),
     actions: <IconButton icon="more" label="More" />,
   },

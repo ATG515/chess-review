@@ -432,7 +432,7 @@ export class GameChecks {
   }
 
   /**
-   * A few games of other kinds, for the accuracy on My games. Not part of the
+   * A few games of other kinds, for the accuracy on Review games. Not part of the
    * job, so that nothing waits for it.
    */
   private checkOthers(

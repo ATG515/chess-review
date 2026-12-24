@@ -15,7 +15,7 @@ const SIDES: { value: Played; label: string }[] = [
   { value: "neither", label: "Neither" },
 ];
 
-/** Takes the moves of any game, keeps it in My games and opens its review. */
+/** Takes the moves of any game, keeps it in Review games and opens its review. */
 export function PasteGame({
   open,
   onClose,

@@ -7,6 +7,7 @@ export type Destination = "home" | "games" | "openings" | "play";
 export const DESTINATIONS: {
   id: Destination;
   label: string;
+  /** On the phone tab bar, where "Review games" doesn't fit. */
   shortLabel: string;
   icon: IconName;
   href: string;
@@ -20,8 +21,8 @@ export const DESTINATIONS: {
   },
   {
     id: "games",
-    label: "My games",
-    shortLabel: "My games",
+    label: "Review games",
+    shortLabel: "Review",
     icon: "swords",
     href: routes.games,
   },

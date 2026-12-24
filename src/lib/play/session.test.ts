@@ -216,7 +216,7 @@ describe("the end of a game", () => {
     await test.reply();
   };
 
-  it("sends the game to My games", async () => {
+  it("sends the game to Review games", async () => {
     const test = setUp(["e7e5", "d8h4"], {
       getPlayer: () => ({ name: "Ann", rating: 900 }),
     });

@@ -46,7 +46,7 @@ export const Open: Story = {
   },
 };
 
-/** More than fits, such as the months on My games. */
+/** More than fits, such as the months on Review games. */
 export const Long: Story = {
   args: {
     trigger: <Button label="Month" trailingIcon="chevron-down" />,

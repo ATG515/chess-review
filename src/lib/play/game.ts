@@ -126,7 +126,7 @@ export interface PlayerDetails {
   rating?: number;
 }
 
-/** The finished game in the shape that My games and the review use. */
+/** The finished game in the shape that Review games and the review use. */
 export const toGameRecord = (
   game: ComputerGame,
   outcome: Outcome,

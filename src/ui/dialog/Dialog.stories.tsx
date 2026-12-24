@@ -47,7 +47,7 @@ export const Destructive: Story = {
     open: true,
     type: "destructive",
     title: "Resign this game?",
-    body: "The computer wins, and the game is saved to My games.",
+    body: "The computer wins, and the game is saved to Review games.",
     confirm: { label: "Resign", onSelect: () => {} },
   },
 };

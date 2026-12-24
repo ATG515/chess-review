@@ -38,7 +38,7 @@ export interface GameRowProps {
 const RESULT = { win: "You won", loss: "You lost", draw: "Draw" };
 
 /**
- * One game in My games. A table row on a wide screen, two lines on a phone.
+ * One game in Review games. A table row on a wide screen, two lines on a phone.
  * Remembered, so typing in the search draws only the rows that change.
  */
 export const GameRow = memo(function GameRow({

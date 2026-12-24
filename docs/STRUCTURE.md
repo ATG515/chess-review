@@ -13,7 +13,7 @@ shared, and what each part is for.
 | `src/screens`                                                  | One folder per screen, put together from `src/ui`                                                  |
 | `src/pages`                                                    | Addresses only. Each page is a few lines that show a screen. `api/` holds server routes            |
 | `src/lib/games`                                                | Downloading games from Chess.com and Lichess and turning them, and pasted ones, into `GameRecord`s |
-| `src/lib/stats`                                                | The numbers on Home and My games                                                                   |
+| `src/lib/stats`                                                | The numbers on Home and Review games                                                               |
 | `src/lib/progress`                                             | `GameStore` in the browser and in the account, sign-in, saved progress, deletion                   |
 | `supabase`                                                     | Database changes, as numbered SQL files, their tests and the nightly backup                        |
 | `src/lib/explain`                                              | Sentences about moves, and the AI's wording                                                        |
@@ -87,7 +87,7 @@ your own branch and say so in the commit message. Don't rename or remove one.
   a short set from `pickMoments()` in `src/lib/stats`: at most 20 beside a
   stage's chart and 10 anywhere else, without the moves found before.
 - A page is typed `AppPage` (from `@/screens/frame`) and says which frame it
-  wants: `Page.frame = { title: "My games", active: "games" }`. Add
+  wants: `Page.frame = { title: "Review games", active: "games" }`. Add
   `board: true` when it has a board. The sidebar then starts closed.
   Players can change its width, and the browser keeps it (`frame/sidebar.ts`). `Page.frame = false` fills the window.
 

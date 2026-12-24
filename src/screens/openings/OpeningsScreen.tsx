@@ -15,7 +15,7 @@ export function OpeningsScreen() {
         />
       </div>
       <div className="relative">
-        <Button label="Go to my games" variant="ink" href={routes.games} />
+        <Button label="Go to Review games" variant="ink" href={routes.games} />
       </div>
     </div>
   );
