@@ -15,7 +15,7 @@
 export type AnalysisPreset = "quick" | "standard";
 
 export const ANALYSIS_VERSIONS: Record<AnalysisPreset, number> = {
-  quick: 1,
+  quick: 2,
   standard: 2,
 };
 
@@ -33,7 +33,7 @@ export interface Search {
  */
 export const ANALYSIS_PRESETS: Record<AnalysisPreset, Search[]> = {
   /** For Home and My games, where many games are checked at once. */
-  quick: [{ nodes: 50_000, multiPv: 1 }],
+  quick: [{ nodes: 150_000, multiPv: 1 }],
   /** For a game that someone has opened. */
   standard: [
     { nodes: 150_000, multiPv: 3 },

@@ -5,26 +5,36 @@ import { gainFromTaking, valueOf } from "@/lib/exchange";
 const REAL_LOSS = 2;
 const MINOR_PIECE = 3;
 
+/** Whether a move gives up a piece. */
+export const isSacrifice = (fen: string, uciMove: string): boolean =>
+  getSacrificed(fen, uciMove).length > 0;
+
 /**
- * Whether a move lets the opponent win a piece, not counting what the mover
- * takes for it at once. It reads the board, not the engine's line: a line can
- * stop halfway through a trade, or decline what was offered.
+ * The squares where a move lets the opponent win a piece, not counting what
+ * the mover takes for it at once. It reads the board, not the engine's line: a
+ * line can stop halfway through a trade, or decline what was offered.
  */
-export const isSacrifice = (fen: string, uciMove: string): boolean => {
+export const getSacrificed = (fen: string, uciMove: string): Square[] => {
   const { board, gained, to } = playMove(fen, uciMove);
   const after = board.fen();
   const enemy = board.turn();
   const mover: Color = enemy === "w" ? "b" : "w";
   const from = uciMove.slice(0, 2) as Square;
 
-  const isOffered = (square: Square) =>
-    getWaysToTake(after, square, enemy).some(({ taken, by, givenBack }) => {
-      const lost = taken - givenBack - gained;
-      // A knight for two pawns counts. A trade that loses a pawn doesn't.
-      const isForPawns = taken === MINOR_PIECE && by === "p";
-      return lost >= (isForPawns ? 1 : REAL_LOSS);
-    }) && !wasLostAnyway(fen, square === to ? from : square);
-  return piecesOf(board, mover).some(isOffered);
+  const isOffered = (square: Square) => {
+    const losses = getWaysToTake(after, square, enemy).flatMap(
+      ({ taken, by, givenBack }) => {
+        const lost = taken - givenBack - gained;
+        // A knight for two pawns counts. A trade that loses a pawn doesn't.
+        const isForPawns = taken === MINOR_PIECE && by === "p";
+        return lost >= (isForPawns ? 1 : REAL_LOSS) ? [lost] : [];
+      }
+    );
+    if (!losses.length) return false;
+    const { danger, hadToGo } = getDanger(fen, square === to ? from : square);
+    return !hadToGo || Math.max(danger, ...losses) - hadToGo >= REAL_LOSS;
+  };
+  return piecesOf(board, mover).filter(isOffered);
 };
 
 /**
@@ -85,24 +95,32 @@ const getWaysToTake = (fen: string, square: Square, enemy: Color) => {
 };
 
 /**
- * A piece that couldn't be saved isn't given up by choice. That is when it has
- * no safe square, or when another piece is in danger too.
+ * What the enemy was about to win on a square, in pawns, and how much of it
+ * couldn't be saved. A piece that had to go isn't given up by choice. That is
+ * when it has no safe square, or when another piece is in danger too: then the
+ * smaller one had to go. Leaving a queen to save a knight is a choice again.
  */
-const wasLostAnyway = (fen: string, square: Square): boolean => {
+const getDanger = (fen: string, square: Square) => {
   const board = new Chess(fen);
   const enemy: Color = board.turn() === "w" ? "b" : "w";
   const enemyToMove = passTurn(fen, enemy);
-  const isInDanger = (at: Square) =>
-    (gainFromTaking(enemyToMove, at, enemy) ?? 0) >= REAL_LOSS;
-  if (!isInDanger(square)) return false;
+  const lossOn = (at: Square) => gainFromTaking(enemyToMove, at, enemy) ?? 0;
+  const danger = lossOn(square);
+  if (danger < REAL_LOSS) return { danger, hadToGo: 0 };
 
-  const isAlone = piecesOf(board, board.turn()).every(
-    (other) => other === square || !isInDanger(other)
-  );
   const canEscape = board
     .moves({ square, verbose: true })
     .some(({ after, to }) => !gainFromTaking(after, to, enemy));
-  return !isAlone || !canEscape;
+  if (!canEscape) return { danger, hadToGo: danger };
+
+  const others = piecesOf(board, board.turn())
+    .filter((other) => other !== square)
+    .map(lossOn)
+    .filter((loss) => loss >= REAL_LOSS);
+  return {
+    danger,
+    hadToGo: others.length ? Math.min(danger, ...others) : 0,
+  };
 };
 
 /** Also while in check, because a piece can be in danger at the same time. */

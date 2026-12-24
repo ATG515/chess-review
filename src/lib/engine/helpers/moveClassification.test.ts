@@ -77,6 +77,41 @@ describe("brilliant", () => {
       )
     ).toBe(MoveClassification.Blunder);
   });
+
+  it("is still given when the best move turns out to score a bit lower", () => {
+    // Fischer's queen sacrifice in the Game of the Century.
+    expect(
+      nameMove(
+        "r3r1k1/pp3pbp/1qp3p1/2B5/2BP2b1/Q1n2N2/P4PPP/3R1K1R b - - 3 17",
+        "g4e6",
+        { g4e6: { cp: -270 }, c3b5: { cp: 140 } },
+        { cp: -230 }
+      )
+    ).toBe(MoveClassification.Splendid);
+  });
+
+  it("is given once for leaving the same piece there", () => {
+    // White leaves the rook on a1 to the knight, twice.
+    const board = new Chess(
+      "r2q1bnr/ppp2kpp/4pp2/3p1b2/Q1PP4/2N2NP1/PPn1PPBP/R1B2RK1 w - - 6 9"
+    );
+    const moves = ["c4d5", "e6d5", "f3h4"];
+    const fens = [board.fen()];
+    for (const move of moves) {
+      board.move(move);
+      fens.push(board.fen());
+    }
+    const positions = fens.map((_, at) => ({
+      bestMove: moves[at],
+      lines: [
+        toLine(moves[at] ?? "g7g6", { cp: 300 }, 0),
+        toLine("h2h3", { cp: 250 }, 1),
+      ],
+    }));
+    const [, first, , second] = getMovesClassification(positions, moves, fens);
+    expect(first.moveClassification).toBe(MoveClassification.Splendid);
+    expect(second.moveClassification).toBe(MoveClassification.Best);
+  });
 });
 
 describe("great", () => {
@@ -101,6 +136,17 @@ describe("great", () => {
         "c3d5",
         { c3d5: { cp: 500 }, e1d2: { cp: 0 } },
         { cp: 500 }
+      )
+    ).toBe(MoveClassification.Best);
+  });
+
+  it("isn't stepping out of check with hardly any choice", () => {
+    expect(
+      nameMove(
+        "1r2k2r/p1p2p2/2B4p/4pP2/3b4/8/P2K1PPP/1R6 b k - 2 19",
+        "e8e7",
+        { e8e7: { cp: -600 }, e8f8: { cp: 600 } },
+        { cp: -600 }
       )
     ).toBe(MoveClassification.Best);
   });
@@ -132,6 +178,17 @@ it("calls missing a short checkmate an inaccuracy, however much is left", () => 
     MoveClassification.Inaccuracy
   );
   expect(nameMove(fen, "g1g2", lines, { mate: 4 })).toBe(
+    MoveClassification.Excellent
+  );
+});
+
+it("doesn't call losing a piece excellent, even in a decided game", () => {
+  const fen = "7k/8/8/8/8/8/4PP2/QR4K1 w - - 0 1";
+  const lines = { a1a7: { cp: 2200 } };
+  expect(nameMove(fen, "g1g2", lines, { cp: 1800 })).toBe(
+    MoveClassification.Okay
+  );
+  expect(nameMove(fen, "g1g2", lines, { cp: 2100 })).toBe(
     MoveClassification.Excellent
   );
 });
