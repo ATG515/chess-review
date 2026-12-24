@@ -10,7 +10,7 @@ import {
   isPlainRescue,
   isTrade,
 } from "./sacrifice";
-import { getMaterialLost } from "./material";
+import { getMaterialLost, getMaterialWon } from "./material";
 
 /**
  * Win chance lost, for each name after "best". Chess.com publishes 2, 5, 10 and
@@ -18,6 +18,7 @@ import { getMaterialLost } from "./material";
  */
 const EXCELLENT = 3.5;
 const INACCURACY = 6;
+/** Below this, a slip is a miss only if it loses two pawns or more. */
 const MISTAKE = 10;
 const BLUNDER = 20;
 /** A move this close to the best one, in win chance, is as good as it. */
@@ -58,6 +59,9 @@ const A_CHANCE = 12;
 const ABOUT_THE_SAME = 15;
 /** A blunder loses at least this much, in pawns, or allows checkmate. */
 const REAL_LOSS = 2;
+const A_PAWN = 1;
+/** From this win chance, about two pawns up, the game is there to be won. */
+const WINNING = 70;
 /** Losing this much is a blunder even when it only wastes a chance. */
 const HEAVY_LOSS = 4;
 /** Letting a checkmate in this many moves slip is a mistake, even if winning. */
@@ -205,18 +209,20 @@ const classify = (played: PlayedMove): MoveClassification => {
   }
 
   const lost = played.before - played.after;
-  if (lost > MISTAKE) {
-    const costs = lost > BLUNDER ? getCost(played) : 0;
-    if (costs >= HEAVY_LOSS) return MoveClassification.Blunder;
-    if (wastesChance(played)) return MoveClassification.Mistake;
-    return costs >= REAL_LOSS
-      ? MoveClassification.Blunder
-      : MoveClassification.Mistake;
+  const overlooked =
+    isMateMissed(played, SHORT_MATE) || isMateMuchSlower(played);
+  if (lost > INACCURACY || overlooked) {
+    const costs = getCost(played);
+    if (lost > BLUNDER) {
+      if (costs >= HEAVY_LOSS) return MoveClassification.Blunder;
+      if (costs >= REAL_LOSS && !wastesChance(played)) {
+        return MoveClassification.Blunder;
+      }
+    }
+    return overlooked || isMiss(played, costs)
+      ? MoveClassification.Mistake
+      : MoveClassification.Inaccuracy;
   }
-  if (isMateMissed(played, SHORT_MATE) || isMateMuchSlower(played)) {
-    return MoveClassification.Mistake;
-  }
-  if (lost > INACCURACY) return MoveClassification.Inaccuracy;
   if (
     lost > EXCELLENT ||
     played.pawnsLost >= A_PIECE ||
@@ -226,6 +232,24 @@ const classify = (played: PlayedMove): MoveClassification => {
     return MoveClassification.Okay;
   }
   return MoveClassification.Excellent;
+};
+
+/**
+ * Something was there to see: material that goes, a tactic that would have won
+ * some, or a chance that the other side had just given. A move that is only
+ * bad is an inaccuracy, however much it costs.
+ */
+const isMiss = (played: PlayedMove, costs: number): boolean => {
+  const { fen, move, bestLine, answer, before, after } = played;
+  if (costs >= REAL_LOSS) return true;
+  if (before - after <= MISTAKE) return false;
+  return (
+    costs >= A_PAWN ||
+    (before >= WINNING && wastesChance(played)) ||
+    (played.mateBefore ?? 0) > 0 ||
+    getMaterialWon(fen, bestLine) - getMaterialWon(fen, [move, ...answer]) >=
+      REAL_LOSS
+  );
 };
 
 /** The other side slipped, and this lets them get away with it. */

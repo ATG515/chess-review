@@ -10,6 +10,10 @@ import type { GameId, Side } from "./game";
  * the starting board.
  */
 
+/**
+ * Best first. "mistake" is called a miss on screen: something was overlooked.
+ * Its name here stays, because saved games and label corrections hold it.
+ */
 export const MOVE_QUALITIES = [
   "brilliant",
   "great",

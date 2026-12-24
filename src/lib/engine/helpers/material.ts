@@ -28,6 +28,18 @@ const balanceAfter = (fen: string, line: string[], side: Color): number => {
   return balanceOf(end, side) + (board.turn() === side ? open : -open);
 };
 
+/** Far enough for a tactic to work, and not for the game to be another. */
+const LONGEST_TACTIC = 8;
+
+/** What a line wins for the side to move, in pawns, once it has worked. */
+export const getMaterialWon = (fen: string, line: string[]): number => {
+  const side = new Chess(fen).turn();
+  return (
+    balanceAfter(fen, line.slice(0, LONGEST_TACTIC), side) -
+    balanceOf(fen, side)
+  );
+};
+
 /**
  * What a move loses, in pawns, when both sides go on as the engine says.
  * Something that could have been won isn't lost: the mover never had it. A

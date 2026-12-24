@@ -57,7 +57,7 @@ const LOOK: Record<
     symbol: "?!",
   },
   mistake: {
-    name: "Mistake",
+    name: "Miss",
     solid: "bg-move-mistake-solid text-move-mistake-on",
     tint: "bg-move-mistake-tint",
     symbol: "?",
