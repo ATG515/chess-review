@@ -571,7 +571,9 @@ function OpenReview({
             <MoveStrip {...strip} />
           </div>
           <div className="flex min-h-0 flex-1 gap-12">
-            <div className="min-w-0 flex-1 overflow-y-auto rounded-xl border border-subtle bg-surface p-16 scroll-quiet tablet:p-20">
+            {/* "relative" keeps hidden text for screen readers inside. Without
+                it, that text makes the whole page longer. */}
+            <div className="relative min-w-0 flex-1 overflow-y-auto rounded-xl border border-subtle bg-surface p-16 scroll-quiet tablet:p-20">
               <Tabs
                 label="Review"
                 fullWidth
