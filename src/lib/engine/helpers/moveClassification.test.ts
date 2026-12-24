@@ -2,6 +2,7 @@ import { Chess } from "chess.js";
 import { describe, expect, it } from "vitest";
 import type { LineEval, PositionEval } from "@/types/eval";
 import { MoveClassification } from "@/types/enums";
+import { openings } from "@/data/openings";
 import { getMovesClassification } from "./moveClassification";
 
 type Score = { cp: number } | { mate: number };
@@ -129,6 +130,22 @@ describe("great", () => {
     ).toBe(MoveClassification.Perfect);
   });
 
+  it("needs less of a gap when the move isn't a capture", () => {
+    const lines = { c3b5: { cp: 0 }, e1d2: { cp: -180 } };
+    expect(nameMove(LOOSE, "c3b5", lines, { cp: 0 })).toBe(
+      MoveClassification.Perfect
+    );
+  });
+
+  it("can be a trade when nothing else works", () => {
+    // A knight for a knight, where any other move loses.
+    const fen = "4k3/pp3p2/4p3/3n4/8/2N5/PP6/4K3 w - - 0 1";
+    const lines = { c3d5: { cp: 0 }, e1d2: { cp: -180 } };
+    expect(nameMove(fen, "c3d5", lines, { cp: 0 })).toBe(
+      MoveClassification.Perfect
+    );
+  });
+
   it("isn't taking a piece that is simply there", () => {
     expect(
       nameMove(
@@ -236,15 +253,34 @@ describe("a big drop without a chance missed", () => {
   });
 });
 
-it("calls missing a short checkmate a mistake, however much is left", () => {
-  const fen = "7k/8/8/8/8/8/4PP2/QR4K1 w - - 0 1";
-  const lines = { a1a7: { mate: 2 }, g1g2: { cp: 1500 } };
-  expect(nameMove(fen, "g1g2", lines, { cp: 1500 })).toBe(
-    MoveClassification.Mistake
-  );
-  expect(nameMove(fen, "g1g2", lines, { mate: 4 })).toBe(
-    MoveClassification.Excellent
-  );
+describe("with checkmate in sight", () => {
+  const FEN = "7k/8/8/8/8/8/4PP2/QR4K1 w - - 0 1";
+  const nameWith = (mate: number, after: Score) =>
+    nameMove(FEN, "g1g2", { a1a7: { mate }, g1g2: { cp: 1500 } }, after);
+
+  it("is a mistake to miss a short one, however much is left", () => {
+    expect(nameWith(2, { cp: 1500 })).toBe(MoveClassification.Mistake);
+  });
+
+  it("is only a good move to miss a longer one", () => {
+    expect(nameWith(6, { cp: 1500 })).toBe(MoveClassification.Okay);
+    expect(nameWith(12, { cp: 1500 })).toBe(MoveClassification.Excellent);
+  });
+
+  it("depends on how much longer it takes", () => {
+    expect(nameWith(3, { mate: 2 })).toBe(MoveClassification.Best);
+    expect(nameWith(3, { mate: 3 })).toBe(MoveClassification.Excellent);
+    expect(nameWith(2, { mate: 4 })).toBe(MoveClassification.Okay);
+    expect(nameWith(1, { mate: 2 })).toBe(MoveClassification.Mistake);
+  });
+});
+
+it("calls a move that ties with the best one best too", () => {
+  const fen = "4k3/pp6/8/8/8/2N5/PP6/4K3 w - - 0 1";
+  const nameTied = (cp: number) =>
+    nameMove(fen, "e1d2", { e1e2: { cp: 300 }, e1d2: { cp } }, { cp: 300 });
+  expect(nameTied(290)).toBe(MoveClassification.Best);
+  expect(nameTied(250)).toBe(MoveClassification.Excellent);
 });
 
 it("doesn't call losing a piece excellent, even in a decided game", () => {
@@ -264,4 +300,21 @@ it("keeps a named gambit as theory", () => {
   expect(nameMove(fen, "g1f3", { e4d5: { cp: 60 } }, { cp: -110 })).toBe(
     MoveClassification.Opening
   );
+});
+
+it("counts the moves on the way to a named opening as theory", () => {
+  // Only the last position has a name, or none has.
+  const [first, second, third] = [
+    "rnbqkbnr/pppppppp/8/8/8/P7/1PPPPPPP/RNBQKBNR w KQkq - 0 1",
+    "8/8/8/8/8/8/8/K1k5 b - - 0 1",
+    `${openings[0].fen} w - - 0 2`,
+  ];
+  const nameFirst = (fens: string[]) =>
+    getMovesClassification(
+      fens.map(() => ({ lines: [toLine("b2b3", { cp: 20 }, 0)] })),
+      ["a3a4", "c1c2"],
+      fens
+    )[1].moveClassification;
+  expect(nameFirst([first, second, third])).toBe(MoveClassification.Opening);
+  expect(nameFirst([first, second, second])).toBe(MoveClassification.Excellent);
 });
