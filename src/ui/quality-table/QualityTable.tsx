@@ -58,16 +58,14 @@ export function QualityTable({
   }, [pressed]);
 
   return (
-    <table className="mx-auto w-menu table-fixed border-collapse">
+    <table
+      aria-label="Moves by quality"
+      className="mx-auto w-menu table-fixed border-collapse"
+    >
       <thead>
         <tr>
           <PlayerName name={players[0]} />
-          <th
-            scope="col"
-            className="w-64 pb-4 text-center type-title-m text-primary"
-          >
-            Moves
-          </th>
+          <td className="w-64" />
           <PlayerName name={players[1]} />
         </tr>
       </thead>

@@ -101,7 +101,7 @@ export const LetGo: Story = {
       canvas.getByRole("button", { name: "Great, You: 2" })
     );
     await canvas.findByRole("button", { name: "Great, You: 1/2" });
-    await userEvent.click(canvas.getByText("Moves"));
+    await userEvent.click(canvas.getByText("You"));
     await canvas.findByRole("button", { name: "Great, You: 2" });
     await expect(args.onSelect).toHaveBeenCalledTimes(1);
   },
@@ -122,7 +122,7 @@ export const NameOnTap: Story = {
     await tap(canvas.getByRole("button", { name: "Blunder" }));
     await expect(await screen.findByText("Blunder")).toBeVisible();
     await waitFor(() => expect(screen.queryByText("Inaccuracy")).toBeNull());
-    await tap(canvas.getByText("Moves"));
+    await tap(canvas.getByText("You"));
     await waitFor(() => expect(screen.queryByText("Blunder")).toBeNull());
     await expect(args.onSelect).not.toHaveBeenCalled();
   },
