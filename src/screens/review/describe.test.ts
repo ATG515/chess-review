@@ -47,12 +47,13 @@ it("offers another try only where a clearly better move was missed", () => {
   ]);
 });
 
-it("marks only brilliant moves, great moves and blunders on the graph", () => {
+it("marks only brilliant moves, great moves, misses and blunders on the graph", () => {
   const moves = MOVE_QUALITIES.map((quality) => ({ quality }));
   const marked = momentsOf({ moves } as GameAnalysis);
   expect(marked.map(({ quality }) => quality).sort()).toEqual([
     "blunder",
     "brilliant",
     "great",
+    "mistake",
   ]);
 });
