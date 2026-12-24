@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_POSITION } from "chess.js";
-import { parseEvaluationResults } from "./parseResults";
+import { addDeeperLine, parseEvaluationResults } from "./parseResults";
 
 const BLACK_TO_MOVE =
   "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1";
@@ -77,5 +77,53 @@ describe("parseEvaluationResults", () => {
     );
 
     expect(lines[0].cp).toBe(-30);
+  });
+});
+
+describe("addDeeperLine", () => {
+  const read = (moves: [string, number][]) =>
+    parseEvaluationResults(
+      [
+        ...moves.map(
+          ([move, cp], at) =>
+            `info depth 12 multipv ${at + 1} score cp ${cp} pv ${move}`
+        ),
+        `bestmove ${moves[0][0]}`,
+      ],
+      DEFAULT_POSITION
+    );
+  const shape = ({ bestMove, lines }: ReturnType<typeof read>) => ({
+    bestMove,
+    lines: lines.map(({ pv, cp, multiPv }) => [multiPv, pv[0], cp]),
+  });
+
+  it("replaces the score of the best move", () => {
+    const wide = read([
+      ["e2e4", 30],
+      ["d2d4", 28],
+    ]);
+    expect(shape(addDeeperLine(wide, read([["e2e4", 41]])))).toEqual({
+      bestMove: "e2e4",
+      lines: [
+        [1, "e2e4", 41],
+        [2, "d2d4", 28],
+      ],
+    });
+  });
+
+  it("puts a new best move first, and lists it once", () => {
+    const wide = read([
+      ["e2e4", 30],
+      ["d2d4", 28],
+      ["c2c4", 20],
+    ]);
+    expect(shape(addDeeperLine(wide, read([["c2c4", 35]])))).toEqual({
+      bestMove: "c2c4",
+      lines: [
+        [1, "c2c4", 35],
+        [2, "e2e4", 30],
+        [3, "d2d4", 28],
+      ],
+    });
   });
 });

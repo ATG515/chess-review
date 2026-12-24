@@ -1,3 +1,4 @@
+import { relabel } from "@/lib/engine/relabel";
 import type { MeasureReply, MeasureRequest } from "./measureGames";
 import { measureGame } from "./measureGame";
 
@@ -5,7 +6,7 @@ import { measureGame } from "./measureGame";
 self.onmessage = ({ data }: MessageEvent<MeasureRequest>) => {
   const reply: MeasureReply = {
     key: data.key,
-    measures: measureGame(data.game, data.analysis),
+    measures: measureGame(data.game, relabel(data.game, data.analysis)),
   };
   self.postMessage(reply);
 };

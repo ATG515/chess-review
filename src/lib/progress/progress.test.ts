@@ -9,7 +9,7 @@ import {
   it,
   vi,
 } from "vitest";
-import { ANALYSIS_VERSION } from "@/lib/engine/presets";
+import { ANALYSIS_VERSIONS } from "@/lib/engine/presets";
 import { createTestClient } from "../../../supabase/tests/client";
 import { createDatabase, Database } from "../../../supabase/tests/database";
 import type { AccountService } from "./account";
@@ -461,7 +461,7 @@ it("never replaces an analysis with an older version", async () => {
   }
   await phone.progress.saveAnalysis(makeAnalysis("chesscom:1", "quick"));
   await laptop.progress.saveAnalysis(
-    makeAnalysis("chesscom:1", "quick", ANALYSIS_VERSION - 1)
+    makeAnalysis("chesscom:1", "quick", ANALYSIS_VERSIONS.quick - 1)
   );
   // An out-of-date analysis isn't given to screens, so the app redoes it.
   expect(

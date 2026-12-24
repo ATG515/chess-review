@@ -18,6 +18,12 @@ export const getEngineWorker = (enginePath: string): EngineWorker => {
   return engineWorker;
 };
 
+const isSearch = (command: string) => command.startsWith("go ");
+
+/**
+ * Sends the commands and resolves with every answer up to the final message.
+ * With several searches, each starts when the one before it is done.
+ */
 export const sendCommandsToWorker = (
   worker: EngineWorker,
   commands: string[],
@@ -26,21 +32,40 @@ export const sendCommandsToWorker = (
 ): Promise<string[]> => {
   return new Promise((resolve) => {
     const messages: string[] = [];
+    const waiting = [...commands];
+
+    const sendNext = () => {
+      while (waiting.length) {
+        const command = waiting.shift()!;
+        worker.uci(command);
+        if (isSearch(command)) return;
+      }
+    };
 
     worker.listen = (data) => {
       messages.push(data);
       onNewMessage?.(messages);
 
-      if (data.startsWith(finalMessage)) {
+      if (!data.startsWith(finalMessage)) return;
+      if (waiting.length) sendNext();
+      else {
         worker.listen = () => null;
         resolve(messages);
       }
     };
 
-    for (const command of commands) {
-      worker.uci(command);
-    }
+    sendNext();
   });
+};
+
+/** The answers to each search on its own. Every search ends with a best move. */
+export const splitSearches = (messages: string[]): string[][] => {
+  const searches: string[][] = [[]];
+  for (const message of messages) {
+    searches.at(-1)!.push(message);
+    if (message.startsWith("bestmove")) searches.push([]);
+  }
+  return searches.slice(0, -1);
 };
 
 export const getRecommendedWorkersNb = (): number => {

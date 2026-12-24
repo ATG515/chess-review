@@ -5,7 +5,7 @@ import type {
   GameRecord,
   GameStore,
 } from "@/core";
-import { ANALYSIS_VERSION, AnalysisPreset } from "@/lib/engine/presets";
+import { ANALYSIS_VERSIONS, AnalysisPreset } from "@/lib/engine/presets";
 import type { AccountService } from "./account";
 import { LocalProgress } from "./local";
 import { isSame } from "./pack";
@@ -404,7 +404,7 @@ export class Progress implements GameStore {
 
   async getAnalysis(id: GameId, preset: AnalysisPreset) {
     const stored = await (await this.openLocal()).get("analyses", [id, preset]);
-    return stored?.analysis.version === ANALYSIS_VERSION
+    return stored?.analysis.version === ANALYSIS_VERSIONS[preset]
       ? stored.analysis
       : undefined;
   }

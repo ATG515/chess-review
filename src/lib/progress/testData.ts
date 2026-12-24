@@ -1,5 +1,5 @@
 import type { GameAnalysis, GameId, GameRecord } from "@/core";
-import { ANALYSIS_VERSION, AnalysisPreset } from "@/lib/engine/presets";
+import { ANALYSIS_VERSIONS, AnalysisPreset } from "@/lib/engine/presets";
 
 /** A short game with everything Chess.com puts in its PGNs. */
 export const makeGame = (
@@ -40,7 +40,7 @@ export const makeGame = (
 export const makeAnalysis = (
   gameId: GameId,
   preset: AnalysisPreset = "quick",
-  version = ANALYSIS_VERSION
+  version = ANALYSIS_VERSIONS[preset]
 ): GameAnalysis => ({
   gameId,
   preset,

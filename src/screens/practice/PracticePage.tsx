@@ -1,6 +1,7 @@
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import { routes } from "@/config/routes";
+import { relabel } from "@/lib/engine/relabel";
 import { progress } from "@/lib/progress";
 import {
   getHomeStats,
@@ -142,7 +143,8 @@ const readMoves = async (
     if (isGone()) break;
     try {
       const analysis = await progress.getAnalysis(move.game.id, "quick");
-      const ready = analysis && toPracticeMove(move, analysis);
+      const ready =
+        analysis && toPracticeMove(move, relabel(move.game, analysis));
       if (ready) found.push(ready);
     } catch (error) {
       console.error(error);

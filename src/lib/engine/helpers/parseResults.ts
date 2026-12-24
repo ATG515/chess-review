@@ -80,6 +80,21 @@ export const parseEvaluationResults = (
   return parsedResults;
 };
 
+/**
+ * Puts the line of a deeper search first. The other lines keep the scores they
+ * had, for comparing the best move with the next best.
+ */
+export const addDeeperLine = (
+  { lines }: PositionEval,
+  deeper: PositionEval
+): PositionEval => ({
+  bestMove: deeper.bestMove,
+  lines: [
+    ...deeper.lines,
+    ...lines.filter(({ pv }) => pv[0] !== deeper.lines[0]?.pv[0]),
+  ].map((line, at) => ({ ...line, multiPv: at + 1 })),
+});
+
 export const sortLines = (a: LineEval, b: LineEval): number => {
   if (a.mate !== undefined && b.mate !== undefined) {
     if (a.mate > 0 && b.mate < 0) return -1;
