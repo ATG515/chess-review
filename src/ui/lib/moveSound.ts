@@ -38,9 +38,21 @@ const HITS: Record<Knock, Hit[]> = {
   ],
 };
 
-/** A note over the knock. */
+/**
+ * Check is the same knock with a second, harder one right behind it, like a
+ * piece put down to threaten. It rises, where a capture falls.
+ */
+const STRIKE = { after: 0.08, loudness: 1.15, pitch: 1.3 };
+
+const hitsFor = (kind: Knock, attack?: Attack): Hit[] => {
+  const hits = HITS[kind];
+  if (attack !== "check") return hits;
+  const { after, ...strike } = STRIKE;
+  return [...hits, { ...strike, at: hits[hits.length - 1].at + after }];
+};
+
+/** A small chime over the knock. */
 interface Note {
-  voice: keyof typeof VOICES;
   at: number;
   loudness: number;
   /** In hertz. */
@@ -48,50 +60,16 @@ interface Note {
   fade: number;
 }
 
-/** What rings along with a note: how many times higher, how strong, and how much faster it fades. */
-const VOICES = {
-  // The bar of a chime also rings about four times higher, for a moment.
-  chime: [
-    { times: 1, strength: 1, fades: 1 },
-    { times: 3.9, strength: 0.25, fades: 4 },
-  ],
-  // Like a horn: the higher tones stay, which gives it an edge.
-  alarm: [
-    { times: 1, strength: 1, fades: 1 },
-    { times: 2, strength: 0.6, fades: 1 },
-    { times: 3, strength: 0.45, fades: 1.2 },
-    { times: 4, strength: 0.25, fades: 1.5 },
-    { times: 5, strength: 0.15, fades: 2 },
-  ],
-};
 /** Softer than the knock's own start, so that it rings and doesn't hit. */
-const NOTE_RISE = 0.004;
-
-/**
- * Three tones that clash: the first two are so close that they rattle, and the
- * third is the most uneasy distance above.
- */
-const warning = (at: number): Note[] =>
-  [220, 233, 311].map((tone) => ({
-    voice: "alarm",
-    at,
-    loudness: 0.34,
-    tone,
-    fade: 0.075,
-  }));
-
-const NOTES: Record<Attack, Note[]> = {
-  // The same warning twice, quickly: something is wrong.
-  check: [...warning(0.03), ...warning(0.18)],
-  // Three notes down to a low one that rings on: the game is over.
-  checkmate: [
-    { voice: "chime", at: 0.04, loudness: 0.5, tone: 784, fade: 0.12 },
-    { voice: "chime", at: 0.17, loudness: 0.5, tone: 587, fade: 0.14 },
-    { voice: "chime", at: 0.32, loudness: 0.7, tone: 392, fade: 0.28 },
-    { voice: "chime", at: 0.32, loudness: 0.35, tone: 196, fade: 0.32 },
-  ],
-};
-const LENGTH = { quiet: 0.22, check: 0.8, checkmate: 2 };
+const CHIME_RISE = 0.004;
+/** Three notes down to a low one that rings on: the game is over. */
+const CHECKMATE: Note[] = [
+  { at: 0.04, loudness: 0.5, tone: 784, fade: 0.12 },
+  { at: 0.17, loudness: 0.5, tone: 587, fade: 0.14 },
+  { at: 0.32, loudness: 0.7, tone: 392, fade: 0.28 },
+  { at: 0.32, loudness: 0.35, tone: 196, fade: 0.32 },
+];
+const LENGTH = { quiet: 0.22, check: 0.34, checkmate: 2 };
 const PEAK = 0.8;
 
 /** The sound as numbers from -1 to 1, `rate` of them a second. */
@@ -107,7 +85,7 @@ export function knock(
     seed = (seed * 16807) % 2147483647;
     return (seed / 2147483647) * 2 - 1;
   };
-  for (const { at, loudness, pitch } of HITS[kind]) {
+  for (const { at, loudness, pitch } of hitsFor(kind, attack)) {
     for (let i = Math.round(at * rate); i < sound.length; i++) {
       const t = i / rate - at;
       let value = CONTACT.strength * noise() * Math.exp(-t / CONTACT.fade);
@@ -120,19 +98,18 @@ export function knock(
       sound[i] += loudness * value * Math.min(1, Math.max(0, t / RISE));
     }
   }
-  for (const { voice, at, loudness, tone, fade } of attack
-    ? NOTES[attack]
+  for (const { at, loudness, tone, fade } of attack === "checkmate"
+    ? CHECKMATE
     : []) {
     for (let i = Math.ceil(at * rate); i < sound.length; i++) {
       const t = i / rate - at;
-      let ring = 0;
-      for (const { times, strength, fades } of VOICES[voice]) {
-        ring +=
-          strength *
-          Math.sin(2 * Math.PI * tone * times * t) *
-          Math.exp((-t * fades) / fade);
-      }
-      sound[i] += loudness * ring * Math.min(1, t / NOTE_RISE);
+      const ring =
+        Math.sin(2 * Math.PI * tone * t) * Math.exp(-t / fade) +
+        // The bar of a chime also rings about four times higher, for a moment.
+        0.25 *
+          Math.sin(2 * Math.PI * tone * 3.9 * t) *
+          Math.exp((-t * 4) / fade);
+      sound[i] += loudness * ring * Math.min(1, t / CHIME_RISE);
     }
   }
   const loudest = sound.reduce((max, v) => Math.max(max, Math.abs(v)), 0);
@@ -166,7 +143,9 @@ export function playMoveSound(kind: Knock, attack?: Attack) {
     const source = context.createBufferSource();
     source.buffer = buffer;
     // No two knocks on a real board are quite the same. Notes stay in tune.
-    if (!attack) source.playbackRate.value = 0.97 + Math.random() * 0.06;
+    if (attack !== "checkmate") {
+      source.playbackRate.value = 0.97 + Math.random() * 0.06;
+    }
     const volume = context.createGain();
     volume.gain.value = VOLUME;
     source.connect(volume).connect(context.destination);
