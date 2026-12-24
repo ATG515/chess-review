@@ -193,12 +193,7 @@ const getPiece = (move: string): MovedPiece => {
     : "pawn";
 };
 
-const LOST_SOMETHING: MoveQuality[] = [
-  "inaccuracy",
-  "mistake",
-  "miss",
-  "blunder",
-];
+const LOST_SOMETHING: MoveQuality[] = ["inaccuracy", "mistake", "blunder"];
 
 const wasGood = (quality: MoveQuality | undefined) =>
   quality && !LOST_SOMETHING.includes(quality);

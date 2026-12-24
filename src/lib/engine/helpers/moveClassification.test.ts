@@ -206,9 +206,9 @@ describe("after the other side's mistake", () => {
     ).at(-1)!.moveClassification;
   };
 
-  it("is a miss to let them get away with it", () => {
+  it("is a mistake to let them get away with it", () => {
     expect(nameReply("g2g3", { cp: 0 }, ["e5c6"])).toBe(
-      MoveClassification.Miss
+      MoveClassification.Mistake
     );
   });
 
@@ -236,11 +236,11 @@ describe("a big drop without a chance missed", () => {
   });
 });
 
-it("calls missing a short checkmate a miss, however much is left", () => {
+it("calls missing a short checkmate a mistake, however much is left", () => {
   const fen = "7k/8/8/8/8/8/4PP2/QR4K1 w - - 0 1";
   const lines = { a1a7: { mate: 2 }, g1g2: { cp: 1500 } };
   expect(nameMove(fen, "g1g2", lines, { cp: 1500 })).toBe(
-    MoveClassification.Miss
+    MoveClassification.Mistake
   );
   expect(nameMove(fen, "g1g2", lines, { mate: 4 })).toBe(
     MoveClassification.Excellent

@@ -1,3 +1,4 @@
+import { deflateRawSync, inflateRawSync } from "node:zlib";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { GameAnalysis } from "@/core";
 import { analyseGame } from "@/lib/engine/analyseGame";
@@ -61,6 +62,28 @@ describe("packing an analysis", () => {
 
     expect(packed[0]).not.toBe(JSON_FORMAT);
     expect(await unpackAnalysis(packed)).toEqual(analysis);
+  });
+
+  it("reads a miss, which some games were saved with, as a mistake", async () => {
+    const analysis = makeAnalysis("chesscom:1");
+    const packed = await packAnalysis(analysis);
+    const body = inflateRawSync(packed.subarray(1));
+    const textEnd = 4 + body.readUInt32BE(0);
+    const text = Buffer.from(
+      body
+        .subarray(4, textEnd)
+        .toString()
+        .replace(/"qualities":\[\d+/, '"qualities":[10')
+    );
+    const length = Buffer.alloc(4);
+    length.writeUInt32BE(text.length);
+    const old = Buffer.concat([length, text, body.subarray(textEnd)]);
+
+    const { moves } = await unpackAnalysis(
+      Uint8Array.from([packed[0], ...deflateRawSync(old)])
+    );
+    expect(moves[0].quality).toBe("mistake");
+    expect(moves.slice(1)).toEqual(analysis.moves.slice(1));
   });
 
   it.each<[string, (analysis: GameAnalysis) => void]>([

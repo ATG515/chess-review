@@ -1,4 +1,4 @@
-import type { EngineLine, GameAnalysis, GameRecord, MoveQuality } from "@/core";
+import type { EngineLine, GameAnalysis, GameRecord } from "@/core";
 import { MOVE_QUALITIES } from "@/core";
 import { getLineWinPercentage } from "@/lib/engine/helpers/winPercentage";
 import { movesAndClocks, positionHeader } from "./pgn";
@@ -208,6 +208,9 @@ const fromColumns = ({ text, moves: bytes }: AnalysisColumns): GameAnalysis => {
     return { moves, depth, whiteWinChance, ...score };
   };
 
+  // Some saved games hold one more name: a miss, which is now a mistake.
+  const qualityAt = (place: number) => MOVE_QUALITIES[place] ?? "mistake";
+
   const positions = text.linesPerPosition.map((length) => ({
     lines: Array.from({ length }, nextLine),
   }));
@@ -228,7 +231,7 @@ const fromColumns = ({ text, moves: bytes }: AnalysisColumns): GameAnalysis => {
       return {
         ply: i + 1,
         side,
-        quality: MOVE_QUALITIES[quality] as MoveQuality,
+        quality: qualityAt(quality),
         ...(bestMove && { bestMove }),
         winChanceBefore: chance(i),
         winChanceAfter: chance(i + 1),

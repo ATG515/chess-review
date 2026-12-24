@@ -62,12 +62,6 @@ const LOOK: Record<
     tint: "bg-move-mistake-tint",
     symbol: "?",
   },
-  miss: {
-    name: "Miss",
-    solid: "bg-move-miss-solid text-move-miss-on",
-    tint: "bg-move-miss-tint",
-    icon: "close",
-  },
   blunder: {
     name: "Blunder",
     solid: "bg-move-blunder-solid text-move-blunder-on",

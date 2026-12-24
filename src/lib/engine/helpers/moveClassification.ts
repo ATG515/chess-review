@@ -49,8 +49,8 @@ const GREAT = {
  */
 const BAD_THEORY = 20;
 /**
- * Win chance the other side just gave away, for a bad reply to be a miss. The
- * mover then stands about where they stood before that, or a bit worse.
+ * Win chance the other side just gave away, for a bad reply to only waste it.
+ * The mover then stands about where they stood before that, or a bit worse.
  */
 const A_CHANCE = 12;
 const ABOUT_THE_SAME = 15;
@@ -182,12 +182,12 @@ const classify = (played: PlayedMove): MoveClassification => {
   if (lost > MISTAKE) {
     const costs = lost > BLUNDER ? getCost(played) : 0;
     if (costs >= HEAVY_LOSS) return MoveClassification.Blunder;
-    if (isMiss(played)) return MoveClassification.Miss;
+    if (wastesChance(played)) return MoveClassification.Mistake;
     return costs >= REAL_LOSS
       ? MoveClassification.Blunder
       : MoveClassification.Mistake;
   }
-  if (isMateMissed(played)) return MoveClassification.Miss;
+  if (isMateMissed(played)) return MoveClassification.Mistake;
   if (lost > INACCURACY) return MoveClassification.Inaccuracy;
   if (lost > EXCELLENT || played.pawnsLost >= A_PIECE)
     return MoveClassification.Okay;
@@ -195,7 +195,7 @@ const classify = (played: PlayedMove): MoveClassification => {
 };
 
 /** The other side slipped, and this lets them get away with it. */
-const isMiss = ({ before, after, earlierChance }: PlayedMove): boolean =>
+const wastesChance = ({ before, after, earlierChance }: PlayedMove): boolean =>
   earlierChance !== undefined &&
   before - earlierChance >= A_CHANCE &&
   after >= earlierChance - ABOUT_THE_SAME;
