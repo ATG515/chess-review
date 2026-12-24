@@ -120,6 +120,10 @@ Smooth movement is a requirement of this app, not a finish.
   the rules in `moveClassification.ts`, `relabel()` names the moves of saved
   games again, so leave `ANALYSIS_VERSIONS` alone. Raise it only when the engine
   or its effort changes.
+- Tune those rules only on open data and strong engines, such as Lichess's games
+  and puzzles. Chess.com doesn't allow its reviews to be used for that.
+- A player's rating can move a name one step at most, such as "great" to
+  "brilliant". Games without ratings are named the same as ever.
 - Text for players is plain English, in sentence case, with no exclamation
   marks.
 

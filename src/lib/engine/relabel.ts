@@ -1,4 +1,5 @@
 import type { GameAnalysis, GameRecord } from "@/core";
+import { getLevels } from "./helpers/findChance";
 import { getMovesClassification } from "./helpers/moveClassification";
 import { QUALITY, replay } from "./analyseGame";
 import type { PositionEval } from "@/types/eval";
@@ -9,7 +10,7 @@ import type { PositionEval } from "@/types/eval";
  * games without the engine reading them again.
  */
 export const relabel = (
-  game: Pick<GameRecord, "moves" | "startFen">,
+  game: Pick<GameRecord, "moves" | "startFen" | "source" | "white" | "black">,
   analysis: GameAnalysis
 ): GameAnalysis => {
   if (analysis.positions.length !== game.moves.length + 1) return analysis;
@@ -31,7 +32,12 @@ export const relabel = (
       multiPv: at + 1,
     })),
   }));
-  const named = getMovesClassification(positions, uciMoves, fens);
+  const named = getMovesClassification(
+    positions,
+    uciMoves,
+    fens,
+    getLevels(game)
+  );
   return {
     ...analysis,
     moves: analysis.moves.map((move, i) => {
