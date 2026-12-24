@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { TimeClass } from "@/core";
 import {
   GameFlowCard,
   GameRow,
@@ -8,6 +9,7 @@ import {
   RatingsCard,
   RatingsSummary,
   ReadingCard,
+  SegmentedControl,
   type Stage,
   StageCard,
   StageList,
@@ -19,14 +21,22 @@ import { StoppedCard } from "./StoppedCard";
 
 export interface HomeScreenProps {
   view: HomeView;
+  /** After the player picks rapid, blitz, bullet or classical. */
+  onPickKind: (kind: TimeClass) => void;
   /** Starts the check again after it stopped. */
   onRetry: () => void;
   /** Shown after the first card on phones, such as "Save your progress". */
   notice?: ReactNode;
 }
 
-export function HomeScreen({ view, onRetry, notice }: HomeScreenProps) {
-  const { headline, ratings, mainRating } = view;
+export function HomeScreen({
+  view,
+  onPickKind,
+  onRetry,
+  notice,
+}: HomeScreenProps) {
+  const { headline, ratings, mainRating, kinds } = view;
+  const note = view.kind === "patterns" ? view.coverage : kinds?.note;
   return (
     <div className="flex flex-col gap-16 desktop:gap-32">
       <Headline size="screen" first={headline.title} second={headline.accent} />
@@ -48,9 +58,39 @@ export function HomeScreen({ view, onRetry, notice }: HomeScreenProps) {
           (view.kind === "too-few" ? (
             <RatingsSummary ratings={ratings} />
           ) : (
-            <RatingsCard ratings={ratings} initialOpen={mainRating} />
+            <RatingsCard
+              key={mainRating}
+              ratings={ratings}
+              initialOpen={mainRating}
+            />
           ))}
       </div>
+
+      {/* Stays in place whatever is picked, so the choice doesn't jump. */}
+      {note && (
+        <div className="flex flex-col gap-12 desktop:gap-16">
+          <div
+            data-slide
+            className="flex flex-col gap-12 tablet:flex-row tablet:items-end tablet:justify-between tablet:gap-16"
+          >
+            <div className="flex flex-col gap-4">
+              <h2 className="type-h3 text-primary">How your games go</h2>
+              <p className="type-body-m text-secondary">{note}</p>
+            </div>
+            {kinds && (
+              <div>
+                <SegmentedControl
+                  label="Kind of games"
+                  items={kinds.items}
+                  value={kinds.value}
+                  onChange={onPickKind}
+                />
+              </div>
+            )}
+          </div>
+          {view.kind === "patterns" && <GameFlowCard {...view.flow} />}
+        </div>
+      )}
 
       {view.kind === "reading" && view.recent.length > 0 && (
         <RecentGames games={view.recent} />
@@ -58,13 +98,6 @@ export function HomeScreen({ view, onRetry, notice }: HomeScreenProps) {
 
       {view.kind === "patterns" && (
         <div className="flex flex-col gap-16 transition-opacity motion-panel desktop:gap-32 starting:opacity-0">
-          <div className="flex flex-col gap-12 desktop:gap-16">
-            <div data-slide className="flex flex-col gap-4">
-              <h2 className="type-h3 text-primary">How your games go</h2>
-              <p className="type-body-m text-secondary">{view.coverage}</p>
-            </div>
-            <GameFlowCard {...view.flow} />
-          </div>
           <Stages stages={view.stages} />
           {view.insights.length > 0 && (
             <section data-slide className="flex flex-col gap-12 desktop:gap-16">

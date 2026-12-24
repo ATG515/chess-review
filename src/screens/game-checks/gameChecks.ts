@@ -4,6 +4,7 @@ import type {
   GameId,
   GameRecord,
   PlayerProfile,
+  TimeClass,
 } from "@/core";
 import type { analyseGame } from "@/lib/engine/analyseGame";
 import type { PositionEval } from "@/types/eval";
@@ -106,6 +107,8 @@ export interface GameChecksParts {
   measureGames: typeof measureGames;
   /** When the games that the player wants start (ISO 8601), or "" for all. */
   getPeriodStart: () => Promise<string>;
+  /** The kind of games that the player picked, or null for the most played. */
+  getTimeClass: () => Promise<TimeClass | null>;
   /** How many engines to run side by side. */
   countEngines: () => number;
   now?: () => number;
@@ -216,13 +219,26 @@ export class GameChecks {
 
   /** Before logging out, deleting or removing an account. */
   stop() {
+    this.unfinished.clear();
+    this.olderRetryAt.clear();
+    this.unreadable.clear();
+    this.abort();
+  }
+
+  /**
+   * After the player picks another kind of games. What the sites answered still
+   * holds, so they aren't asked again.
+   */
+  restart(accounts: ChessAccount[]) {
+    this.abort();
+    this.start(accounts);
+  }
+
+  private abort() {
     this.running?.abort();
     this.running = undefined;
     this.background?.abort();
     this.background = undefined;
-    this.unfinished.clear();
-    this.olderRetryAt.clear();
-    this.unreadable.clear();
     this.state = IDLE;
     this.setState({});
   }
@@ -261,17 +277,20 @@ export class GameChecks {
     const from = await this.parts.getPeriodStart();
     signal.throwIfAborted();
     await this.loadOlder(accounts, from, signal);
-    await this.checkAndMeasure(accounts, from, signal);
-    this.checkOthers(accounts, from);
+    const timeClass = await this.parts.getTimeClass();
+    signal.throwIfAborted();
+    await this.checkAndMeasure(accounts, from, timeClass, signal);
+    this.checkOthers(accounts, from, timeClass);
   }
 
   private async checkAndMeasure(
     accounts: ChessAccount[],
     from: string,
+    timeClass: TimeClass | null,
     signal: AbortSignal
   ) {
     const saved = await this.parts.progress.listGames({ accounts });
-    const games = pickMainGames(saved.filter(isWithin(from)));
+    const games = pickMainGames(saved.filter(isWithin(from)), timeClass);
     const analyses = await this.check(games, signal);
     signal.throwIfAborted();
 
@@ -349,7 +368,11 @@ export class GameChecks {
    * A few games of other kinds, for the accuracy on My games. Not part of the
    * job, so that nothing waits for it.
    */
-  private checkOthers(accounts: ChessAccount[], from: string) {
+  private checkOthers(
+    accounts: ChessAccount[],
+    from: string,
+    timeClass: TimeClass | null
+  ) {
     if (this.background) return;
     const background = new AbortController();
     this.background = background;
@@ -359,7 +382,8 @@ export class GameChecks {
     const work = async () => {
       const queue: GameRecord[] = [];
       const saved = await progress.listGames({ accounts });
-      for (const game of pickOtherGames(saved.filter(isWithin(from)))) {
+      const others = pickOtherGames(saved.filter(isWithin(from)), timeClass);
+      for (const game of others) {
         if (!(await progress.getAnalysis(game.id, "quick"))) queue.push(game);
       }
       signal.throwIfAborted();

@@ -84,6 +84,7 @@ const setUp = (engines = 2) => {
     >(async (_, { id }) => ({ gameId: id }) as GameAnalysis),
     measureGames: vi.fn(async () => new Map()),
     getPeriodStart: vi.fn(async () => ""),
+    getTimeClass: vi.fn(async (): Promise<TimeClass | null> => null),
     countEngines: () => engines,
     now: () => clock.now,
   };
@@ -408,6 +409,29 @@ describe("the older games", () => {
     await until("done");
     expect(parts.loadGames.mock.calls[2][1]).toBe("2026/01");
     expect(checks.getState().toCheck).toBe(38);
+  });
+
+  it("check another kind once it is picked, without asking the site", async () => {
+    const { checks, parts, until } = setUp();
+    const bullet = Array.from({ length: 12 }, (_, i) =>
+      game(100 + i, "bullet")
+    );
+    parts.loadGames.mockResolvedValueOnce(
+      page([...games(35), ...bullet], null)
+    );
+    checks.start([ACCOUNT], { found: FOUND });
+    await until("done");
+    expect(checks.getState().toCheck).toBe(35);
+
+    parts.getTimeClass.mockResolvedValue("bullet");
+    checks.restart([ACCOUNT]);
+    expect(checks.getState().phase).toBe("idle");
+    await until("done");
+    expect(parts.loadGames).toHaveBeenCalledTimes(1);
+    expect(checks.getState().toCheck).toBeLessThanOrEqual(12);
+    expect(
+      new Set(parts.analyseGame.mock.calls.map(([, { id }]) => id)).size
+    ).toBe(47);
   });
 
   it("aren't loaded twice when the login already did", async () => {

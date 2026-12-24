@@ -4,6 +4,7 @@ import {
   type GameId,
   type GameRecord,
   outcomeForUser,
+  type TimeClass,
 } from "@/core";
 import {
   GAMES_NEEDED,
@@ -11,6 +12,7 @@ import {
   getHomeStats,
   type HomePatterns,
   type HomeStats,
+  MAIN_TIME_CLASSES,
   MOST_IN_PATTERNS,
   type SolvedMoments,
 } from "@/lib/stats";
@@ -35,7 +37,7 @@ import {
 } from "./describePatterns";
 import { describeFinding, type InsightView } from "./describeInsights";
 import { describeTab, describeWait } from "./describeProgress";
-import { describeRatings } from "./describeRatings";
+import { capitalise, describeRatings } from "./describeRatings";
 import { HEADLINES, type HeadlineWords } from "./headlines";
 
 export interface HomeData {
@@ -50,8 +52,17 @@ export interface HomeData {
   now: Date;
   /** How far back the player wants to look. All games when left out. */
   period?: Period;
+  /** The kind of games the player picked. The most played when left out. */
+  timeClass?: TimeClass | null;
   /** A phone pauses the checks when the app is out of sight. */
   isMobile?: boolean;
+}
+
+export interface KindChoice {
+  value: TimeClass;
+  items: { value: TimeClass; label: string }[];
+  /** Said in place of the patterns, while there are none of this kind. */
+  note: string;
 }
 
 /** Everything Home shows, in words, with nothing left to decide. */
@@ -59,6 +70,8 @@ export type HomeView = {
   headline: HeadlineWords;
   ratings: RatingEntry[];
   mainRating: string;
+  /** Which kinds there are to pick from. Missing when there is only one. */
+  kinds?: KindChoice;
 } & (
   | {
       kind: "reading";
@@ -83,7 +96,7 @@ export type HomeView = {
 
 export const describeHome = (data: HomeData): HomeView => {
   const { accounts, games, measures, solved, checks, now } = data;
-  const stats = getHomeStats(games, measures, solved);
+  const stats = getHomeStats(games, measures, solved, data.timeClass);
   const played = games
     .filter((game) => countsInStatistics(game) && outcomeForUser(game))
     .sort((a, b) => b.endedAt.localeCompare(a.endedAt));
@@ -94,6 +107,9 @@ export const describeHome = (data: HomeData): HomeView => {
       accent: "Let’s see how you play.",
     },
     ...describeRatings(accounts, games, stats.timeClass, now),
+    // While games come in, the kinds would change under the player's hands.
+    kinds:
+      checks.phase === "collecting" ? undefined : describeKinds(played, stats),
   };
 
   if (isReading(stats, checks, played.length)) {
@@ -101,7 +117,7 @@ export const describeHome = (data: HomeData): HomeView => {
       ...base,
       kind: "reading",
       card: {
-        ...describeReading(checks, games.length),
+        ...describeReading(checks, games.length, stats.timeClass),
         wait: describeWait(checks, data.isMobile ?? false),
         action: games.length
           ? { label: "See all games", href: routes.games }
@@ -155,6 +171,24 @@ export const describeHome = (data: HomeData): HomeView => {
       checks,
       data.period
     ),
+  };
+};
+
+const describeKinds = (
+  played: GameRecord[],
+  { timeClass, status }: HomeStats
+): KindChoice | undefined => {
+  const kinds = MAIN_TIME_CLASSES.filter((kind) =>
+    played.some((game) => game.timeClass === kind)
+  );
+  if (kinds.length < 2) return undefined;
+  return {
+    value: timeClass,
+    items: kinds.map((kind) => ({ value: kind, label: capitalise(kind) })),
+    note:
+      status === "too-few-games"
+        ? `It takes ${GAMES_NEEDED} ${timeClass} games to see a pattern.`
+        : `Your ${timeClass} games show here once they are checked.`,
   };
 };
 
@@ -228,11 +262,12 @@ const isReading = (
 
 const describeReading = (
   { phase, collected, toCheck, checked }: GameChecksState,
-  saved: number
+  saved: number,
+  timeClass: TimeClass
 ) =>
   toCheck && phase !== "collecting"
     ? {
-        title: "Reading your games",
+        title: `Reading your ${timeClass} games`,
         done: checked,
         total: toCheck,
         caption: `of ${toCheck} ${toCheck === 1 ? "game" : "games"}`,

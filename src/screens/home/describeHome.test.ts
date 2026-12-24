@@ -101,6 +101,57 @@ const checking = (checked: number, toCheck: number): GameChecksState => ({
 });
 
 describe("describeHome", () => {
+  it("follows the kind of games that the player picked", () => {
+    const games = [
+      ...Array.from({ length: 20 }, (_, i) => createGame(i)),
+      ...Array.from({ length: 12 }, (_, i) =>
+        createGame(100 + i, { timeClass: "bullet" })
+      ),
+      createGame(200, { timeClass: "blitz" }),
+      createGame(201, { timeClass: "daily" }),
+    ];
+    const describeKind = (
+      timeClass: GameRecord["timeClass"] | null,
+      checks = DONE,
+      checked = games
+    ) =>
+      describeHome({
+        accounts: [{ site: "chesscom", username: "Player" }],
+        games,
+        measures: new Map(checked.map(({ id }) => [id, measure(id)])),
+        checks,
+        timeClass,
+        now: NOW,
+      });
+
+    expect(describeKind(null)).toMatchObject({
+      kind: "patterns",
+      kinds: {
+        value: "rapid",
+        items: [{ label: "Rapid" }, { label: "Blitz" }, { label: "Bullet" }],
+      },
+      coverage: expect.stringContaining("20 rapid games"),
+    });
+    expect(describeKind("bullet")).toMatchObject({
+      kind: "patterns",
+      mainRating: "bullet",
+      kinds: { value: "bullet" },
+      last: { title: expect.stringContaining("bullet") },
+      coverage: expect.stringContaining("12 bullet games"),
+    });
+    // Only rapid was checked so far.
+    expect(
+      describeKind("bullet", checking(0, 12), games.slice(0, 20))
+    ).toMatchObject({
+      kind: "reading",
+      card: { title: "Reading your bullet games" },
+      kinds: { value: "bullet" },
+    });
+    expect(describeKind("blitz").kind).toBe("too-few");
+    // None of those: what is played most.
+    expect(describeKind("classical").kinds?.value).toBe("rapid");
+  });
+
   it("counts the games being read, even when some patterns are known", () => {
     const view = describeWith(37, { checked: 24, checks: checking(24, 37) });
     expect(view).toMatchObject({

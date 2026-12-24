@@ -34,7 +34,7 @@ const MOVES_TO_PRACTISE = 3;
 const OPENING_ROWS = 4;
 
 /** The speeds Home can be about. Daily games are a different kind of chess. */
-const MAIN_TIME_CLASSES: TimeClass[] = [
+export const MAIN_TIME_CLASSES: TimeClass[] = [
   "rapid",
   "blitz",
   "bullet",
@@ -42,7 +42,7 @@ const MAIN_TIME_CLASSES: TimeClass[] = [
 ];
 
 export type HomeStats = {
-  /** The kind played most. All patterns are about these games only. */
+  /** The kind picked, or played most. All patterns are about these games only. */
   timeClass: TimeClass;
   /** Games of every kind. */
   progress: { checked: number; total: number };
@@ -132,9 +132,15 @@ export const getHomeStats = (
   allGames: GameRecord[],
   measures: ReadonlyMap<GameId, GameMeasures>,
   /** What the player has found before, so that new moves come first. */
-  solved?: SolvedMoments
+  solved?: SolvedMoments,
+  /** The kind the player picked. Without one, the kind they play most. */
+  wanted?: TimeClass | null
 ): HomeStats => {
-  const { checked, played, ...base } = getCheckedGames(allGames, measures);
+  const { checked, played, ...base } = getCheckedGames(
+    allGames,
+    measures,
+    wanted
+  );
   if (played < GAMES_NEEDED) {
     return {
       ...base,
@@ -151,7 +157,8 @@ export const getHomeStats = (
 /** The games that patterns are about: one kind, checked the same way. */
 export const getCheckedGames = (
   allGames: GameRecord[],
-  measures: ReadonlyMap<GameId, GameMeasures>
+  measures: ReadonlyMap<GameId, GameMeasures>,
+  wanted?: TimeClass | null
 ): Pick<HomeStats, "timeClass" | "progress"> & {
   /** Games of this kind, checked or not. */
   played: number;
@@ -172,7 +179,7 @@ export const getCheckedGames = (
       .map((found) => [found.gameId, found])
   );
 
-  const timeClass = getMainTimeClass(games);
+  const timeClass = pickTimeClass(games, wanted);
   const played = games.filter((game) => game.timeClass === timeClass);
   return {
     timeClass,
@@ -216,6 +223,15 @@ export const getMainTimeClass = (games: GameRecord[]): TimeClass => {
     countGames(timeClass) > countGames(most) ? timeClass : most
   );
 };
+
+/** What the player picked, unless they have no such games. */
+export const pickTimeClass = (
+  games: GameRecord[],
+  wanted?: TimeClass | null
+): TimeClass =>
+  wanted && games.some(({ timeClass }) => timeClass === wanted)
+    ? wanted
+    : getMainTimeClass(games);
 
 /** `checked` is one time class, oldest first. */
 const getPatterns = (
