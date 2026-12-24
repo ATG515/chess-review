@@ -3,6 +3,7 @@ import type {
   GameAnalysis,
   GameId,
   GameRecord,
+  MoveQuality,
   PlayerProfile,
 } from "@/core";
 
@@ -27,6 +28,26 @@ export interface PracticeResult {
   solvedAt?: string;
   /** When they were first shown the best move. Missing until they are. */
   shownAt?: string;
+}
+
+/**
+ * A move label that the player says is wrong, and what they would call it. It
+ * holds the board too, so it is still an example after the game is gone.
+ */
+export interface LabelCorrection {
+  gameId: GameId;
+  /** As in GameAnalysis: 1 is the first move of the game. */
+  ply: number;
+  /** What the app said at the time. */
+  ours: MoveQuality;
+  yours: MoveQuality;
+  /** The board before the move, and the move in engine notation. */
+  fen: string;
+  move: string;
+  /** The rating of the player who made the move. */
+  rating?: number;
+  /** ISO 8601, in UTC. */
+  correctedAt: string;
 }
 
 export type ItemKind = "account" | "practice" | "setting";

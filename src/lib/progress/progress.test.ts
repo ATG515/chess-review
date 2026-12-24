@@ -184,6 +184,39 @@ it("remembers that a move was practised, whatever happens later", async () => {
   ]);
 });
 
+it("keeps the labels a player corrected, on every device", async () => {
+  const phone = await createDevice();
+  const laptop = await createDevice();
+  const correction = {
+    gameId: "chesscom:1",
+    ply: 7,
+    ours: "great",
+    yours: "good",
+    fen: "4k3/8/8/8/8/8/8/4K2R w K - 0 30",
+    move: "h1h8",
+    rating: 812,
+    correctedAt: "2026-12-24T12:00:00Z",
+  } as const;
+  await phone.signIn();
+  await phone.progress.saveLabelCorrection(correction);
+  await phone.progress.saveLabelCorrection({ ...correction, yours: "best" });
+  await phone.progress.saveLabelCorrection({
+    ...correction,
+    gameId: "chesscom:2",
+  });
+  await phone.progress.syncNow();
+
+  await laptop.signIn();
+  await laptop.progress.syncNow();
+  expect(await laptop.progress.listLabelCorrections("chesscom:1")).toEqual([
+    { ...correction, yours: "best" },
+  ]);
+  expect(await laptop.progress.listLabelCorrections()).toHaveLength(2);
+
+  await laptop.progress.removeLabelCorrection(correction);
+  expect(await laptop.progress.listLabelCorrections("chesscom:1")).toEqual([]);
+});
+
 it("says so when a sign-in doesn't finish", async () => {
   const phone = await createDevice();
   await phone.failSignIn();
