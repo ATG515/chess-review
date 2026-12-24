@@ -13,14 +13,14 @@ const LOOK: Record<
   win: {
     letter: "W",
     name: "Won",
-    tone: "bg-status-success-bg text-status-success",
+    tone: "bg-result-win text-on-signal",
   },
   loss: {
     letter: "L",
     name: "Lost",
-    tone: "bg-status-danger-bg text-status-danger",
+    tone: "bg-result-loss text-on-signal",
   },
-  draw: { letter: "½", name: "Draw", tone: "bg-inset text-secondary" },
+  draw: { letter: "½", name: "Draw", tone: "bg-result-draw text-primary" },
 };
 
 export function ResultChip({ result }: ResultChipProps) {
