@@ -70,7 +70,7 @@ export type HomeView = {
   headline: HeadlineWords;
   ratings: RatingEntry[];
   mainRating: string;
-  /** Which kinds there are to pick from. Missing when there is only one. */
+  /** Which kinds there are to pick from. Missing until there are games. */
   kinds?: KindChoice;
 } & (
   | {
@@ -109,7 +109,9 @@ export const describeHome = (data: HomeData): HomeView => {
     ...describeRatings(accounts, games, stats.timeClass, now),
     // While games come in, the kinds would change under the player's hands.
     kinds:
-      checks.phase === "collecting" ? undefined : describeKinds(played, stats),
+      checks.phase === "collecting"
+        ? undefined
+        : describeKinds(played, stats, data.period),
   };
 
   if (isReading(stats, checks, played.length)) {
@@ -182,18 +184,30 @@ export const describeHome = (data: HomeData): HomeView => {
 
 const describeKinds = (
   played: GameRecord[],
-  { timeClass, status }: HomeStats
+  stats: HomeStats,
+  period: Period = "all"
 ): KindChoice | undefined => {
-  const kinds = MAIN_TIME_CLASSES.filter((kind) =>
-    played.some((game) => game.timeClass === kind)
+  if (!played.length) return undefined;
+  const { timeClass, status } = stats;
+  // Most people never play classical, so it only shows for those who do.
+  const kinds = MAIN_TIME_CLASSES.filter(
+    (kind) =>
+      kind !== "classical" ||
+      kind === timeClass ||
+      played.some((game) => game.timeClass === kind)
   );
-  if (kinds.length < 2) return undefined;
+  const none = `You have no ${timeClass} games${
+    period === "all" ? "" : ` in the ${getPeriod(period).words}`
+  }.`;
+  const few = `It takes ${GAMES_NEEDED} ${timeClass} games to see a pattern.`;
   return {
     value: timeClass,
     items: kinds.map((kind) => ({ value: kind, label: capitalise(kind) })),
     note:
       status === "too-few-games"
-        ? `It takes ${GAMES_NEEDED} ${timeClass} games to see a pattern.`
+        ? stats.games
+          ? few
+          : none
         : `Your ${timeClass} games show here once they are checked.`,
   };
 };

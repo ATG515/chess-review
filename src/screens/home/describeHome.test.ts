@@ -148,8 +148,27 @@ describe("describeHome", () => {
       kinds: { value: "bullet" },
     });
     expect(describeKind("blitz").kind).toBe("too-few");
-    // None of those: what is played most.
-    expect(describeKind("classical").kinds?.value).toBe("rapid");
+  });
+
+  it("offers a kind without games in the period, and says so", () => {
+    const view = describeHome({
+      accounts: [{ site: "chesscom", username: "Player" }],
+      games: Array.from({ length: 20 }, (_, i) => createGame(i)),
+      measures: new Map(),
+      checks: DONE,
+      timeClass: "bullet",
+      period: "year",
+      now: NOW,
+    });
+    expect(view).toMatchObject({
+      kind: "too-few",
+      card: { games: 0, action: { label: "Look further back" } },
+      kinds: {
+        value: "bullet",
+        items: [{ label: "Rapid" }, { label: "Blitz" }, { label: "Bullet" }],
+        note: "You have no bullet games in the last year.",
+      },
+    });
   });
 
   it("counts the games being read, even when some patterns are known", () => {

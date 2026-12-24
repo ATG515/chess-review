@@ -179,7 +179,7 @@ export const getCheckedGames = (
       .map((found) => [found.gameId, found])
   );
 
-  const timeClass = pickTimeClass(games, wanted);
+  const timeClass = wanted ?? getMainTimeClass(games);
   const played = games.filter((game) => game.timeClass === timeClass);
   return {
     timeClass,
@@ -223,15 +223,6 @@ export const getMainTimeClass = (games: GameRecord[]): TimeClass => {
     countGames(timeClass) > countGames(most) ? timeClass : most
   );
 };
-
-/** What the player picked, unless they have no such games. */
-export const pickTimeClass = (
-  games: GameRecord[],
-  wanted?: TimeClass | null
-): TimeClass =>
-  wanted && games.some(({ timeClass }) => timeClass === wanted)
-    ? wanted
-    : getMainTimeClass(games);
 
 /** `checked` is one time class, oldest first. */
 const getPatterns = (
