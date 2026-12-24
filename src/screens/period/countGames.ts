@@ -40,11 +40,18 @@ export const countGames = (
   });
 };
 
-/** The first period to offer: recent, but with enough games to say something. */
-export const suggestPeriod = (counts: PeriodCount[]): Period => {
+/**
+ * The first period to offer: recent, but with enough games to say something. A
+ * phone takes much longer, so there it starts with the shortest.
+ */
+export const suggestPeriod = (
+  counts: PeriodCount[],
+  isMobile: boolean
+): Period => {
+  const needed = isMobile ? GAMES_NEEDED : GAMES_NEEDED * 2;
   const enough = counts
-    .slice(1)
-    .find(({ main, isComplete }) => main >= GAMES_NEEDED * 2 || !isComplete);
+    .slice(isMobile ? 0 : 1)
+    .find(({ main, isComplete }) => main >= needed || !isComplete);
   return enough?.value ?? "all";
 };
 

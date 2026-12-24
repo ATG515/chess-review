@@ -47,11 +47,24 @@ describe("counting", () => {
 
 describe("the first choice", () => {
   it("is three months for someone who plays often", () => {
-    expect(suggestPeriod(countGames(play(100, 1), true, NOW))).toBe("3-months");
+    expect(suggestPeriod(countGames(play(100, 1), true, NOW), false)).toBe(
+      "3-months"
+    );
   });
   it("is longer for someone who doesn't", () => {
-    expect(suggestPeriod(countGames(play(40, 15), true, NOW))).toBe("year");
-    expect(suggestPeriod(countGames(play(4, 15), true, NOW))).toBe("all");
+    expect(suggestPeriod(countGames(play(40, 15), true, NOW), false)).toBe(
+      "year"
+    );
+    expect(suggestPeriod(countGames(play(4, 15), true, NOW), false)).toBe(
+      "all"
+    );
+  });
+  it("is the last month on a phone, unless that has too few games", () => {
+    const suggest = (count: number, apart: number) =>
+      suggestPeriod(countGames(play(count, apart), true, NOW), true);
+    expect(suggest(100, 1)).toBe("month");
+    expect(suggest(40, 5)).toBe("3-months");
+    expect(suggest(4, 15)).toBe("all");
   });
 });
 
