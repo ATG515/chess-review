@@ -28,6 +28,13 @@ describe("describeWait", () => {
     expect(describeWait(checking(30), true).body).toContain("pauses");
     expect(describeWait(checking(1), true).body).not.toContain("pauses");
   });
+
+  it("explains why games are checked again", () => {
+    const again = { ...checking(30), isAgain: true };
+    expect(describeWait(again, false).body).toContain("once more");
+    expect(describeWait(again, false).body).toContain("Keep this tab open");
+    expect(describeWait(again, true).body).toContain("pauses");
+  });
 });
 
 it("says in the tab how far it is", () => {

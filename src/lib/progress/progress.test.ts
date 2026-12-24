@@ -319,6 +319,17 @@ describe("older games", () => {
     expect(await laptop.progress.getAnalysis(recent.id, "quick")).toBeDefined();
   });
 
+  it("say when they were checked by an older version of the app", async () => {
+    const { progress } = await createDevice();
+    const analysis = makeAnalysis(OLD.id);
+    await progress.saveOlderGames([OLD]);
+    expect(await progress.hasOldAnalysis(OLD.id, "quick")).toBe(false);
+    await progress.saveOlderAnalyses([{ ...analysis, version: 0 }]);
+    expect(await progress.hasOldAnalysis(OLD.id, "quick")).toBe(true);
+    await progress.saveOlderAnalyses([analysis]);
+    expect(await progress.hasOldAnalysis(OLD.id, "quick")).toBe(false);
+  });
+
   it("leave a game that is already here alone", async () => {
     const phone = await createDevice();
     await phone.signIn();

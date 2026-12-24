@@ -58,6 +58,9 @@ const setUp = (engines = 2) => {
       saveGames: async (list: GameRecord[]) =>
         list.forEach((item) => saved.set(item.id, item)),
       getAnalysis: async (id: GameId) => analyses.get(id),
+      hasOldAnalysis: vi.fn<(id: GameId) => Promise<boolean>>(
+        async () => false
+      ),
       saveAnalysis: async (analysis: GameAnalysis) =>
         void analyses.set(analysis.gameId, analysis),
       saveOlderGames: vi.fn(async (list: GameRecord[]) =>
@@ -533,6 +536,17 @@ describe("checking every game", () => {
     expect(left.get(2)).toBeUndefined();
     expect(left.get(10)).toBe(30_000);
     expect(left.get(20)).toBe(0);
+  });
+
+  it("says when games are checked again", async () => {
+    const { checks, parts, until } = setUp();
+    parts.loadGames.mockResolvedValueOnce(load(games(20)));
+    parts.progress.hasOldAnalysis.mockImplementation(
+      async (id) => id === "chesscom:7"
+    );
+    checks.start([ACCOUNT], { found: FOUND });
+    await until("done");
+    expect(checks.getState().isAgain).toBe(true);
   });
 
   it("doesn't count the time that a phone was locked", async () => {

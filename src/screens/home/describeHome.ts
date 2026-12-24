@@ -117,7 +117,13 @@ export const describeHome = (data: HomeData): HomeView => {
       ...base,
       kind: "reading",
       card: {
-        ...describeReading(checks, games.length, stats.timeClass),
+        ...describeReading(
+          checks.phase === "idle"
+            ? { ...checks, ...countChecked(played, measures, stats) }
+            : checks,
+          games.length,
+          stats.timeClass
+        ),
         wait: describeWait(checks, data.isMobile ?? false),
         action: games.length
           ? { label: "See all games", href: routes.games }
@@ -258,6 +264,19 @@ const isReading = (
   }
   const { checked, played } = stats.coverage;
   return Math.min(played, MOST_IN_PATTERNS) - checked >= GAMES_NEEDED;
+};
+
+/** Right after opening the app, so that a check carries on where it was. */
+const countChecked = (
+  played: GameRecord[],
+  measures: HomeData["measures"],
+  { timeClass }: HomeStats
+) => {
+  const games = played
+    .filter((game) => game.timeClass === timeClass)
+    .slice(0, MOST_IN_PATTERNS);
+  const checked = games.filter(({ id }) => measures.has(id)).length;
+  return checked ? { checked, toCheck: games.length } : {};
 };
 
 const describeReading = (

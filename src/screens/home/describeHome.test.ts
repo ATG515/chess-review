@@ -161,6 +161,14 @@ describe("describeHome", () => {
     });
   });
 
+  it("carries on counting right after a refresh", () => {
+    const view = describeWith(37, {
+      checked: 24,
+      checks: { ...DONE, phase: "idle" },
+    });
+    expect(view).toMatchObject({ card: { done: 24, total: 37 } });
+  });
+
   it("says how many games are found before it knows the total", () => {
     const view = describeWith(0, {
       checks: { ...DONE, phase: "collecting", collected: 1 },

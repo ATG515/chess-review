@@ -36,6 +36,14 @@ export const describeWait = (
   if (minutes !== undefined && minutes < WORTH_LEAVING) {
     return { title, body: "Your patterns appear here." };
   }
+  if (state.isAgain) {
+    return {
+      title,
+      body: `We check more closely now, so your games are read once more. ${
+        isMobile ? "This pauses when you leave the app." : "Keep this tab open."
+      }`,
+    };
+  }
   return {
     title,
     body: isMobile

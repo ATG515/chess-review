@@ -41,6 +41,8 @@ export interface GameChecksState {
   checked: number;
   /** How many of them weren't checked when this check started. */
   queued?: number;
+  /** Whether they were checked before, less closely than the app does now. */
+  isAgain?: boolean;
   /** With "checking": how long the rest may take. Missing until it is known. */
   msLeft?: number;
   /** With "not-answering": when asking again can work, since 1970. */
@@ -88,6 +90,7 @@ export interface GameChecksParts {
     | "listGames"
     | "saveGames"
     | "getAnalysis"
+    | "hasOldAnalysis"
     | "saveAnalysis"
     | "saveChessAccount"
     | "listChessAccounts"
@@ -125,8 +128,6 @@ const ENOUGH_GAMES = 30;
 export const MOST_SAVED_GAMES = 3000;
 /** How many of the games loaded before the job go into the account. */
 const FOR_THE_ACCOUNT = 100;
-/** How many checked older games are saved together. */
-const OLDER_AT_ONCE = 5;
 /** Fewer than this say little about how long the rest takes. */
 const GAMES_TO_TIME = 3;
 /** In place of where the older games start, once they are all here. */
@@ -587,6 +588,11 @@ export class GameChecks {
       if (analysis) analyses.push({ game, analysis });
       else queue.push(game);
     }
+    let isAgain = false;
+    for (const { id } of queue) {
+      isAgain = await progress.hasOldAnalysis(id, "quick");
+      if (isAgain) break;
+    }
     signal.throwIfAborted();
     this.setState({
       ...(queue.length || this.state.phase !== "done"
@@ -595,18 +601,13 @@ export class GameChecks {
       toCheck: games.length,
       checked: analyses.length,
       queued: queue.length,
+      isAgain,
       msLeft: undefined,
     });
     if (!queue.length) return analyses;
 
     // Only the newest go into the account, where room is scarce.
     const newest = new Set(games.slice(0, MAIN_GAMES).map(({ id }) => id));
-    let unsaved: GameAnalysis[] = [];
-    const saveOlder = async () => {
-      const list = unsaved;
-      unsaved = [];
-      if (list.length) await progress.saveOlderAnalyses(list);
-    };
 
     const waiting = queue.length;
     const engines = Math.min(this.parts.countEngines(), waiting);
@@ -616,10 +617,7 @@ export class GameChecks {
       if (analysis) {
         analyses.push({ game, analysis });
         if (newest.has(game.id)) await progress.saveAnalysis(analysis);
-        else {
-          unsaved.push(analysis);
-          if (unsaved.length >= OLDER_AT_ONCE) await saveOlder();
-        }
+        else await progress.saveOlderAnalyses([analysis]);
       } else failed.push(game.id);
       if (signal.aborted) return;
       durations.push(ms);
@@ -634,7 +632,6 @@ export class GameChecks {
       });
     });
     signal.throwIfAborted();
-    await saveOlder();
     if (failed.length === waiting) throw new Error("No game could be checked");
     failed.forEach((id) => this.unreadable.add(id));
     return analyses;
