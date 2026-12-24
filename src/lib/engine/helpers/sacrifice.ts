@@ -22,7 +22,7 @@ export const getSacrificed = (fen: string, uciMove: string): Square[] => {
   const from = uciMove.slice(0, 2) as Square;
 
   const isOffered = (square: Square) => {
-    const losses = getWaysToTake(after, square, enemy).flatMap(
+    const losses = getWaysToTake(after, square, enemy, square === to).flatMap(
       ({ taken, by, givenBack }) => {
         const lost = taken - givenBack - gained;
         // A knight for two pawns counts. A trade that loses a pawn doesn't.
@@ -47,6 +47,38 @@ export const getFreeMaterial = (fen: string, uciMove: string): number => {
   return Math.max(0, gained - lost);
 };
 
+/** Taking a piece for one worth no more, which most players look at first. */
+export const isTrade = (fen: string, uciMove: string): boolean => {
+  const { captured, piece } = new Chess(fen).move(uciMove);
+  return (
+    captured !== undefined &&
+    captured !== "p" &&
+    valueOf(captured) >= valueOf(piece)
+  );
+};
+
+/**
+ * Moving a piece out of danger, when none of the other moves saves it too.
+ * Then those are worse because they lose it, which anyone sees.
+ */
+export const isPlainRescue = (
+  fen: string,
+  uciMove: string,
+  otherMoves: string[]
+): boolean => {
+  const from = uciMove.slice(0, 2) as Square;
+  const isSafe = (move: string) => {
+    const { board, to } = playMove(fen, move);
+    return !gainFromTaking(board.fen(), to, board.turn());
+  };
+  return (
+    new Chess(fen).get(from)?.type !== "k" &&
+    getDanger(fen, from).danger > 0 &&
+    isSafe(uciMove) &&
+    !otherMoves.some((move) => move.startsWith(from) && isSafe(move))
+  );
+};
+
 const playMove = (fen: string, uciMove: string) => {
   const board = new Chess(fen);
   const { captured, promotion, to } = board.move(uciMove);
@@ -69,17 +101,25 @@ const piecesOf = (board: Chess, color: Color): Square[] =>
 
 /**
  * What `enemy` can take on a square, and what the best capture in reply gives
- * back: on the same square, or something that was in danger already. Something
- * that can be taken only because of the sacrifice is what it was for.
+ * back. A piece that moves there is given up, whatever else can be won: only
+ * taking back on the same square counts. A piece that was left there isn't
+ * given up when something else that is in danger pays for it.
  */
-const getWaysToTake = (fen: string, square: Square, enemy: Color) => {
+const getWaysToTake = (
+  fen: string,
+  square: Square,
+  enemy: Color,
+  hasMoved: boolean
+) => {
   if (!gainFromTaking(fen, square, enemy)) return [];
   const mover: Color = enemy === "w" ? "b" : "w";
   const beforeTaking = passTurn(fen, mover);
   const board = new Chess(fen);
-  const inDanger = piecesOf(board, enemy).filter((target) =>
-    gainFromTaking(beforeTaking, target, mover)
-  );
+  const inDanger = hasMoved
+    ? []
+    : piecesOf(board, enemy).filter((target) =>
+        gainFromTaking(beforeTaking, target, mover)
+      );
   return board
     .moves({ verbose: true })
     .filter((move) => move.to === square && move.captured)

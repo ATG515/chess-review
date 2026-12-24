@@ -140,6 +140,17 @@ describe("great", () => {
     ).toBe(MoveClassification.Best);
   });
 
+  it("isn't moving an attacked piece to its only safe square", () => {
+    expect(
+      nameMove(
+        "r2qk2r/pppb1p2/2nbpn1p/6p1/3P3B/P1NB1N2/1PP2PPP/R2Q1RK1 w kq - 0 11",
+        "h4g3",
+        { h4g3: { cp: 130 }, d4d5: { cp: -110 }, f1e1: { cp: -390 } },
+        { cp: 120 }
+      )
+    ).toBe(MoveClassification.Best);
+  });
+
   it("isn't stepping out of check with hardly any choice", () => {
     expect(
       nameMove(

@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { getFreeMaterial, isSacrifice } from "./sacrifice";
+import {
+  getFreeMaterial,
+  isPlainRescue,
+  isSacrifice,
+  isTrade,
+} from "./sacrifice";
 
 describe("sacrifices", () => {
   it.each([
@@ -32,6 +37,11 @@ describe("sacrifices", () => {
       "a queen that three pawns and pieces can take, in Marshall's gold coins game",
       "5rk1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 b - - 1 23",
       "c3g3",
+    ],
+    [
+      "a rook for a knight, while a rook that is pinned hangs elsewhere, in the Opera Game",
+      "3rkb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/2KR3R w k - 3 13",
+      "d1d7",
     ],
   ])("sees %s", (_, fen, move) => {
     expect(isSacrifice(fen, move)).toBe(true);
@@ -96,5 +106,30 @@ describe("free material", () => {
     ],
   ])("counts %s", (_, fen, move, pawns) => {
     expect(getFreeMaterial(fen, move)).toBe(pawns);
+  });
+});
+
+describe("moves that anyone would play", () => {
+  // A pawn attacks the bishop on h4, which has one safe square.
+  const ATTACKED =
+    "r2qk2r/pppb1p2/2nbpn1p/6p1/3P3B/P1NB1N2/1PP2PPP/R2Q1RK1 w kq - 0 11";
+
+  it("knows a bishop that just gets out of danger", () => {
+    expect(isPlainRescue(ATTACKED, "h4g3", ["d4d5", "f1e1"])).toBe(true);
+    expect(isPlainRescue(ATTACKED, "f1e1", ["d4d5", "h4g3"])).toBe(false);
+  });
+
+  it("keeps a rescue where the square mattered", () => {
+    // The queen can go to several safe squares.
+    const fen = "4k3/8/8/2p5/3Q4/8/8/4K3 w - - 0 1";
+    expect(isPlainRescue(fen, "d4e5", ["e1d2"])).toBe(true);
+    expect(isPlainRescue(fen, "d4e5", ["d4f4", "e1d2"])).toBe(false);
+  });
+
+  it("knows a trade", () => {
+    const fen = "4kr2/8/4p3/3n4/8/2N5/8/4KR2 w - - 0 1";
+    expect(isTrade(fen, "f1f8")).toBe(true);
+    expect(isTrade(fen, "c3d5")).toBe(true);
+    expect(isTrade(fen, "c3b5")).toBe(false);
   });
 });

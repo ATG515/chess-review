@@ -4,12 +4,22 @@ import { getLineWinPercentage } from "./winPercentage";
 import { MoveClassification } from "@/types/enums";
 import { openings } from "@/data/openings";
 import { getLegalMovesNb, isSimplePieceRecapture } from "@/lib/chess";
-import { getFreeMaterial, getSacrificed } from "./sacrifice";
+import {
+  getFreeMaterial,
+  getSacrificed,
+  isPlainRescue,
+  isTrade,
+} from "./sacrifice";
 
 /** A move this close to the best one, in win chance, is as good as it. */
 const NEARLY_BEST = 2;
 /** Below this, a move was no find: the mover still stands badly. */
 const STANDS_BADLY = 45;
+/**
+ * A sacrifice may cost a bit more and leave the mover a bit worse. These come
+ * from comparing with the moves that Chess.com calls brilliant.
+ */
+const SACRIFICE = { nearlyBest: 5, standsBadly: 40 };
 /** With another move that wins this surely, there was nothing to find. */
 const WINS_ANYWAY = 90;
 /** The same for a sacrifice that forces checkmate, which is always a find. */
@@ -43,6 +53,8 @@ interface PlayedMove {
   after: number;
   /** The best move that wasn't played, if the engine looked at one. */
   alternative?: number;
+  /** All the other moves that the engine looked at. */
+  otherMoves: string[];
   /** What the move cost, in hundredths of a pawn, with no checkmate in sight. */
   pawnsLost: number;
   /** The mover's move before this one. */
@@ -88,6 +100,9 @@ export const getMovesClassification = (
       before: chance(previous.lines[0]),
       after: chance(rawPosition.lines[0]),
       alternative: alternative && chance(alternative),
+      otherMoves: previous.lines
+        .map((line) => line.pv[0])
+        .filter((other) => other !== move),
       pawnsLost:
         cpBefore === undefined || cpAfter === undefined
           ? 0
@@ -144,8 +159,11 @@ const isSplendid = (played: PlayedMove): boolean => {
   const { fen, move, mateAfter, earlier } = played;
   const forcesMate = mateAfter !== undefined && mateAfter > 0;
   return (
-    isFind(played, forcesMate ? WINS_ANYWAY_BEFORE_MATE : WINS_ANYWAY) &&
-    isNewSacrifice(fen, move, earlier)
+    isFind(
+      played,
+      forcesMate ? WINS_ANYWAY_BEFORE_MATE : WINS_ANYWAY,
+      SACRIFICE
+    ) && isNewSacrifice(fen, move, earlier)
   );
 };
 
@@ -163,14 +181,15 @@ const isNewSacrifice = (
   );
 };
 
-/** The only good move, when it wasn't simply there to take. */
+/** The only good move, when it wasn't one that anyone would play. */
 const isPerfect = (played: PlayedMove): boolean => {
-  const { fen, move, after, alternative, isRecapture } = played;
+  const { fen, move, after, alternative, otherMoves, isRecapture } = played;
   if (alternative === undefined || !isFind(played, WINS_ANYWAY)) return false;
   const gap = after - alternative;
   if (gap <= ONLY_GOOD_MOVE || isRecapture || isLeavingCheck(fen)) {
     return false;
   }
+  if (isTrade(fen, move) || isPlainRescue(fen, move, otherMoves)) return false;
 
   const free = getFreeMaterial(fen, move);
   return free === 0 || (free === 1 && gap > WORTH_A_PAWN);
@@ -188,12 +207,16 @@ const isLeavingCheck = (fen: string): boolean => {
  */
 const isFind = (
   { before, after, alternative, isBest }: PlayedMove,
-  winsAnyway: number
+  winsAnyway: number,
+  { nearlyBest, standsBadly } = {
+    nearlyBest: NEARLY_BEST,
+    standsBadly: STANDS_BADLY,
+  }
 ): boolean =>
   alternative !== undefined &&
   alternative <= winsAnyway &&
-  after >= STANDS_BADLY &&
-  (before - after <= NEARLY_BEST || (isBest && after >= alternative));
+  after >= standsBadly &&
+  (before - after <= nearlyBest || (isBest && after >= alternative));
 
 /** When winning by a lot, this hardly changes the win chance. */
 const isMateMissed = ({ mateBefore = 0, mateAfter = 0 }: PlayedMove) =>
