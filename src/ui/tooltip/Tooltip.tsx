@@ -1,5 +1,5 @@
 import { Tooltip as Base } from "@base-ui/react/tooltip";
-import type { ReactElement, ReactNode } from "react";
+import { type ReactElement, type ReactNode, useRef, useState } from "react";
 import { Kbd } from "../kbd/Kbd";
 
 export interface TooltipProps {
@@ -9,6 +9,8 @@ export interface TooltipProps {
   side?: "top" | "right" | "bottom" | "left";
   /** While the name is already in view. */
   disabled?: boolean;
+  /** A press or tap shows the name too. For something that has no other action. */
+  showOnPress?: boolean;
   /** The control it names. It must accept a ref. */
   children: ReactElement;
 }
@@ -27,11 +29,32 @@ export function Tooltip({
   shortcut,
   side = "top",
   disabled = false,
+  showOnPress = false,
   children,
 }: TooltipProps) {
+  const [open, setOpen] = useState(false);
+  const tapped = useRef(false);
   return (
-    <Base.Root disabled={disabled}>
-      <Base.Trigger render={children} />
+    <Base.Root
+      disabled={disabled}
+      open={open}
+      onOpenChange={(next, { reason, cancel }) => {
+        if (reason === "trigger-hover") {
+          // A phone follows a tap with mouse events, as if the pointer had left.
+          if (!next && tapped.current) return cancel();
+          tapped.current = false;
+        }
+        setOpen(next);
+      }}
+    >
+      <Base.Trigger
+        render={children}
+        closeOnClick={!showOnPress}
+        onPointerDown={({ pointerType }) => {
+          tapped.current = showOnPress && pointerType === "touch";
+        }}
+        onClick={showOnPress ? () => setOpen(true) : undefined}
+      />
       <Base.Portal>
         <Base.Positioner side={side} sideOffset={8} className="z-20">
           <Base.Popup

@@ -5,12 +5,13 @@ import {
   qualityName,
 } from "../classification-badge/ClassificationBadge";
 import { cx } from "../lib/cx";
+import { Tooltip } from "../tooltip/Tooltip";
 
 /** The moves of each kind, by their place in the game. Missing means none. */
 export type MovesByQuality = Partial<Record<MoveQuality, number[]>>;
 
 export interface QualityTableProps {
-  /** The two players, yours first. */
+  /** The two players, yours first. Yours is on the left. */
   players: [string, string];
   /** Their moves, in the same order. */
   moves: [MovesByQuality, MovesByQuality];
@@ -57,64 +58,81 @@ export function QualityTable({
   }, [pressed]);
 
   return (
-    <table className="w-full table-fixed border-collapse">
+    <table className="mx-auto w-menu table-fixed border-collapse">
       <thead>
         <tr>
-          <th scope="col" className="pb-4 text-left type-title-m text-primary">
-            Moves by quality
+          <PlayerName name={players[0]} />
+          <th
+            scope="col"
+            className="w-64 pb-4 text-center type-title-m text-primary"
+          >
+            Moves
           </th>
-          {players.map((name) => (
-            <th
-              key={name}
-              scope="col"
-              className="w-76 truncate px-8 pb-4 text-right type-caption text-secondary"
-            >
-              {name}
-            </th>
-          ))}
+          <PlayerName name={players[1]} />
         </tr>
       </thead>
       <tbody>
-        {ORDER.map((quality) => (
-          <tr
-            key={quality}
-            className="h-36 border-t border-subtle type-mono-clock-m"
-          >
-            <th scope="row" className="text-left type-label-m text-primary">
-              <span className="flex items-center gap-12">
-                <ClassificationBadge quality={quality} size="medium" />
-                {qualityName(quality)}
-              </span>
-            </th>
-            {moves.map(({ [quality]: list = [] }, player) => {
-              const isPressed =
-                pressed?.player === player && pressed.quality === quality;
-              // Back to -1 when the board has moved on to something else.
-              const at =
-                isPressed && current !== undefined ? list.indexOf(current) : -1;
-              return (
-                <td key={player} className="text-right">
-                  {list.length ? (
-                    <Count
-                      ref={isPressed ? button : undefined}
-                      label={`${qualityName(quality)}, ${players[player]}`}
-                      at={at}
-                      total={list.length}
-                      onPress={() => {
-                        setPressed({ player, quality });
-                        onSelect(list[(at + 1) % list.length]);
-                      }}
-                    />
-                  ) : (
-                    <span className="px-8 text-tertiary">0</span>
-                  )}
-                </td>
-              );
-            })}
-          </tr>
-        ))}
+        {ORDER.map((quality) => {
+          const count = (player: 0 | 1) => {
+            const list = moves[player][quality] ?? [];
+            const isPressed =
+              pressed?.player === player && pressed.quality === quality;
+            // Back to -1 when the board has moved on to something else.
+            const at =
+              isPressed && current !== undefined ? list.indexOf(current) : -1;
+            return (
+              <td className="text-center">
+                {list.length ? (
+                  <Count
+                    ref={isPressed ? button : undefined}
+                    label={`${qualityName(quality)}, ${players[player]}`}
+                    at={at}
+                    total={list.length}
+                    onPress={() => {
+                      setPressed({ player, quality });
+                      onSelect(list[(at + 1) % list.length]);
+                    }}
+                  />
+                ) : (
+                  <span className="text-tertiary">0</span>
+                )}
+              </td>
+            );
+          };
+          return (
+            <tr
+              key={quality}
+              className="h-36 border-t border-subtle type-mono-clock-m"
+            >
+              {count(0)}
+              <th scope="row">
+                <Tooltip label={qualityName(quality)} showOnPress>
+                  <button
+                    type="button"
+                    aria-label={qualityName(quality)}
+                    className="mx-auto grid size-32 place-items-center rounded-round focus-ring"
+                  >
+                    <ClassificationBadge quality={quality} size="medium" />
+                  </button>
+                </Tooltip>
+              </th>
+              {count(1)}
+            </tr>
+          );
+        })}
       </tbody>
     </table>
+  );
+}
+
+function PlayerName({ name }: { name: string }) {
+  return (
+    <th
+      scope="col"
+      className="truncate px-8 pb-4 text-center type-caption text-secondary"
+    >
+      {name}
+    </th>
   );
 }
 
@@ -141,7 +159,7 @@ function Count({
       aria-label={`${label}: ${text}`}
       onClick={onPress}
       className={cx(
-        "h-28 min-w-28 cursor-pointer rounded-sm px-8 text-right focus-ring transition-colors motion-fast",
+        "h-28 min-w-28 cursor-pointer rounded-sm px-8 text-center focus-ring transition-colors motion-fast",
         isOn ? "bg-ink text-on-ink" : "text-primary wash"
       )}
     >
