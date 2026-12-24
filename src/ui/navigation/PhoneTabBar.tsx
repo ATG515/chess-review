@@ -39,7 +39,7 @@ export function PhoneTabBar({
                 className={cx(
                   "flex h-52 items-center justify-center gap-8 rounded-lg type-label-m whitespace-nowrap focus-ring transition-colors motion-fast",
                   isActive
-                    ? "bg-signal px-12 text-on-signal"
+                    ? "bg-signal px-8 text-on-signal"
                     : "text-on-ink wash-ink"
                 )}
               >
