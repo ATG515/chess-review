@@ -206,7 +206,12 @@ describe("after the other side's mistake", () => {
   const EARLIER = "6k1/5ppp/2n5/8/8/8/5PPP/4R1K1 b - - 0 1";
   const FEN = "6k1/5ppp/8/4n3/8/8/5PPP/4R1K1 w - - 1 2";
 
-  const nameReply = (move: string, after: Score, answer: string[]) => {
+  const nameReply = (
+    move: string,
+    after: Score,
+    answer: string[],
+    before = 500
+  ) => {
     const board = new Chess(FEN);
     board.move(move);
     const line = (moves: string[], score: Score) => ({
@@ -215,7 +220,7 @@ describe("after the other side's mistake", () => {
     });
     const positions: PositionEval[] = [
       { bestMove: "c6d4", lines: [line(["c6d4"], { cp: 0 })] },
-      { bestMove: "e1e5", lines: [line(["e1e5"], { cp: 500 })] },
+      { bestMove: "e1e5", lines: [line(["e1e5"], { cp: before })] },
       { lines: [line(answer, after)] },
     ];
     return getMovesClassification(
@@ -227,6 +232,18 @@ describe("after the other side's mistake", () => {
 
   it("is a miss to let them get away with it", () => {
     expect(nameReply("g2g3", { cp: 0 }, ["e5c6"])).toBe(
+      MoveClassification.Mistake
+    );
+  });
+
+  it("is a miss to let a smaller advantage go", () => {
+    expect(nameReply("g2g3", { cp: 0 }, ["e5c6"], 160)).toBe(
+      MoveClassification.Mistake
+    );
+  });
+
+  it("is still a miss when the chance was the whole game", () => {
+    expect(nameReply("g2g3", { cp: -120 }, ["e5c6"], 900)).toBe(
       MoveClassification.Mistake
     );
   });
@@ -243,6 +260,8 @@ describe("a smaller drop", () => {
   const KNIGHT = "6k1/5ppp/8/8/8/2n5/1P3PPP/R5K1 w - - 0 1";
   /** The knight can take a pawn. */
   const PAWN = "6k1/5ppp/8/8/8/2n5/4PPPP/R5K1 w - - 0 1";
+  /** The knight needs three moves to take a pawn. */
+  const LATER = "6k1/5ppp/8/8/8/2n5/2P2PPP/R5K1 w - - 0 1";
   const nameWith = (best: string[], answer: string[], fen = KNIGHT) => {
     const board = new Chess(fen);
     board.move("h2h3");
@@ -272,6 +291,13 @@ describe("a smaller drop", () => {
     );
   });
 
+  it("is an inaccuracy when the pawn only goes much later", () => {
+    const answer = ["c3d5", "g1h2", "d5b4", "h2g1", "b4c2", "a1a8"];
+    expect(nameWith(["a1a3", "g7g6"], answer, LATER)).toBe(
+      MoveClassification.Inaccuracy
+    );
+  });
+
   it("is an inaccuracy when it only makes the position worse", () => {
     expect(nameWith(["g2g3", "g7g6"], ["g7g6"])).toBe(
       MoveClassification.Inaccuracy
@@ -286,6 +312,12 @@ describe("a big drop without a chance missed", () => {
   it("is an inaccuracy when nothing was there to see", () => {
     expect(nameMove(FEN, "h2h3", lines, { cp: -400 })).toBe(
       MoveClassification.Inaccuracy
+    );
+  });
+
+  it("is a blunder when it throws the game away", () => {
+    expect(nameMove(FEN, "h2h3", lines, { cp: -700 })).toBe(
+      MoveClassification.Blunder
     );
   });
 
