@@ -1,4 +1,4 @@
-import { Chess } from "chess.js";
+import { Chess, type Square } from "chess.js";
 import { LineEval, PositionEval } from "@/types/eval";
 import { getLineWinPercentage } from "./winPercentage";
 import { MoveClassification } from "@/types/enums";
@@ -30,7 +30,7 @@ const SACRIFICE = { nearlyBest: 5, standsBadly: 40 };
 /** With another move that wins this surely, there was nothing to find. */
 const WINS_ANYWAY = 90;
 /** The same for a sacrifice that forces checkmate, which is always a find. */
-const WINS_ANYWAY_BEFORE_MATE = 97;
+const WINS_ANYWAY_BEFORE_MATE = 98;
 /**
  * What a great move is, in win chance. It is critical to the game: the only
  * good one by far, or the only right answer to a mistake. These numbers come
@@ -40,6 +40,8 @@ const GREAT = {
   standsBadly: 40,
   winsAnyway: 80,
   onlyGoodMove: 20,
+  /** Enough for a move that isn't there to be seen, or a trade. */
+  onlyGoodMoveToFind: 12,
   rightAnswer: 6,
   theirMistake: 15,
 };
@@ -58,13 +60,17 @@ const ABOUT_THE_SAME = 15;
 const REAL_LOSS = 2;
 /** Losing this much is a blunder even when it only wastes a chance. */
 const HEAVY_LOSS = 4;
-/** Letting a checkmate in this many moves slip is never a good move. */
-const SHORT_MATE = 5;
+/** Letting a checkmate in this many moves slip is a mistake, even if winning. */
+const SHORT_MATE = 3;
+/** A longer one, up to this many moves, is still worth more than "excellent". */
+const LONG_MATE = 7;
 /**
  * In a decided game the win chance hardly moves, whatever is played. Losing
  * this much, in hundredths of a pawn, is still not "excellent".
  */
 const A_PIECE = 300;
+/** A second line this close to the first, in hundredths of a pawn, ties it. */
+const TIED = 20;
 /** Out of check with this few moves to choose from is no find. */
 const FEW_MOVES = 3;
 
@@ -78,6 +84,8 @@ interface PlayedMove {
   after: number;
   /** The best move that wasn't played, if the engine looked at one. */
   alternative?: number;
+  /** Whether the engine liked it as much as the best move, before and after. */
+  isTied: boolean;
   /** All the other moves that the engine looked at. */
   otherMoves: string[];
   /** What the move cost, in hundredths of a pawn, with no checkmate in sight. */
@@ -106,6 +114,11 @@ export const getMovesClassification = (
   fens: string[]
 ): PositionEval[] => {
   let currentOpening: string | undefined = undefined;
+  // The moves on the way to a named opening are theory too.
+  const lastNamed = fens.reduce(
+    (last, fen, index) => (bookPositions.has(boardOf(fen)) ? index : last),
+    0
+  );
 
   return rawPositions.map((rawPosition, index) => {
     if (index === 0) return rawPosition;
@@ -124,12 +137,18 @@ export const getMovesClassification = (
       rawPosition.lines[0],
     ];
     const alternative = previous.lines.find((line) => line.pv[0] !== move);
+    const own = previous.lines.find((line) => line.pv[0] === move);
     const played: PlayedMove = {
       fen,
       move,
       before: chance(previous.lines[0]),
       after: chance(rawPosition.lines[0]),
       alternative: alternative && chance(alternative),
+      isTied:
+        own?.cp !== undefined &&
+        cpBefore !== undefined &&
+        (cpBefore - own.cp) * sign <= TIED &&
+        chance(rawPosition.lines[0]) >= chance(previous.lines[0]),
       otherMoves: previous.lines
         .map((line) => line.pv[0])
         .filter((other) => other !== move),
@@ -153,9 +172,12 @@ export const getMovesClassification = (
       isBest: move === previous.bestMove,
     };
 
-    const opening = bookPositions.get(fens[index].split(" ")[0]);
+    const opening = bookPositions.get(boardOf(fens[index]));
     currentOpening = opening ?? currentOpening;
-    const isBook = opening && played.before - played.after <= BAD_THEORY;
+    const lost = played.before - played.after;
+    const isBook =
+      (opening && lost <= BAD_THEORY) ||
+      (index < lastNamed && lost <= INACCURACY);
 
     return {
       ...rawPosition,
@@ -169,6 +191,8 @@ export const getMovesClassification = (
   });
 };
 
+const boardOf = (fen: string) => fen.split(" ")[0];
+
 /** Counting moves is slow, so not when the engine found several. */
 const isOnlyMove = (fen: string, { lines }: PositionEval) =>
   lines.length === 1 && getLegalMovesNb(fen) === 1;
@@ -176,7 +200,9 @@ const isOnlyMove = (fen: string, { lines }: PositionEval) =>
 const classify = (played: PlayedMove): MoveClassification => {
   if (isSplendid(played)) return MoveClassification.Splendid;
   if (isPerfect(played)) return MoveClassification.Perfect;
-  if (played.isBest) return MoveClassification.Best;
+  if (played.isBest || played.isTied || isFastestMate(played)) {
+    return MoveClassification.Best;
+  }
 
   const lost = played.before - played.after;
   if (lost > MISTAKE) {
@@ -187,10 +213,18 @@ const classify = (played: PlayedMove): MoveClassification => {
       ? MoveClassification.Blunder
       : MoveClassification.Mistake;
   }
-  if (isMateMissed(played)) return MoveClassification.Mistake;
+  if (isMateMissed(played, SHORT_MATE) || isMateMuchSlower(played)) {
+    return MoveClassification.Mistake;
+  }
   if (lost > INACCURACY) return MoveClassification.Inaccuracy;
-  if (lost > EXCELLENT || played.pawnsLost >= A_PIECE)
+  if (
+    lost > EXCELLENT ||
+    played.pawnsLost >= A_PIECE ||
+    isMateMissed(played, LONG_MATE) ||
+    isMateSlower(played)
+  ) {
     return MoveClassification.Okay;
+  }
   return MoveClassification.Excellent;
 };
 
@@ -236,26 +270,31 @@ const isNewSacrifice = (
 /** The move the game hung on, when it wasn't one that anyone would play. */
 const isPerfect = (played: PlayedMove): boolean => {
   const { fen, move, before, after, alternative, earlierChance } = played;
+  const isTrading = isTrade(fen, move);
+  const isHardToSee = isTrading || !new Chess(fen).get(squareTo(move));
   const isCritical =
     alternative !== undefined &&
     isFind(played, GREAT.winsAnyway, {
       nearlyBest: NEARLY_BEST,
       standsBadly: GREAT.standsBadly,
     }) &&
-    (after - alternative >= GREAT.onlyGoodMove ||
+    (after - alternative >=
+      (isHardToSee ? GREAT.onlyGoodMoveToFind : GREAT.onlyGoodMove) ||
       (after - alternative >= GREAT.rightAnswer &&
         earlierChance !== undefined &&
+        !isTrading &&
         before - earlierChance >= GREAT.theirMistake));
   return (
     isCritical &&
     played.mateBefore !== 1 &&
     !played.isRecapture &&
     !isLeavingCheck(fen) &&
-    !isTrade(fen, move) &&
     !isPlainRescue(fen, move, played.otherMoves) &&
     getFreeMaterial(fen, move) <= 1
   );
 };
+
+const squareTo = (move: string) => move.slice(2, 4) as Square;
 
 const isLeavingCheck = (fen: string): boolean => {
   const board = new Chess(fen);
@@ -277,6 +316,19 @@ const isFind = (
   after >= standsBadly &&
   (before - after <= nearlyBest || (isBest && after >= alternative));
 
-/** When winning by a lot, this hardly changes the win chance. */
-const isMateMissed = ({ mateBefore = 0, mateAfter = 0 }: PlayedMove) =>
-  mateBefore > 0 && mateBefore <= SHORT_MATE && mateAfter <= 0;
+/** Checkmate was near and is gone, which may hardly change the win chance. */
+const isMateMissed = (
+  { mateBefore = 0, mateAfter = 0 }: PlayedMove,
+  within: number
+) => mateBefore > 0 && mateBefore <= within && mateAfter <= 0;
+
+/** Checkmate, or as close to it as the best move. */
+const isFastestMate = ({ mateBefore = 0, mateAfter = 0, answer }: PlayedMove) =>
+  mateAfter > 0 && (!answer.length || mateAfter < mateBefore);
+
+/** Checkmate still comes, but a short one got a lot longer. */
+const isMateMuchSlower = ({ mateBefore = 0, mateAfter = 0 }: PlayedMove) =>
+  mateBefore > 0 && mateBefore <= SHORT_MATE && mateAfter >= 3 * mateBefore - 1;
+
+const isMateSlower = ({ mateBefore = 0, mateAfter = 0 }: PlayedMove) =>
+  mateBefore > 1 && mateBefore <= SHORT_MATE && mateAfter >= 1.5 * mateBefore;
