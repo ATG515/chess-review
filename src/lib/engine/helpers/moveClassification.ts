@@ -1,9 +1,10 @@
+import { Chess } from "chess.js";
 import { LineEval, PositionEval } from "@/types/eval";
 import { getLineWinPercentage } from "./winPercentage";
 import { MoveClassification } from "@/types/enums";
 import { openings } from "@/data/openings";
 import { getLegalMovesNb, isSimplePieceRecapture } from "@/lib/chess";
-import { getFreeMaterial, isSacrifice } from "./sacrifice";
+import { getFreeMaterial, getSacrificed } from "./sacrifice";
 
 /** A move this close to the best one, in win chance, is as good as it. */
 const NEARLY_BEST = 2;
@@ -24,6 +25,13 @@ const WORTH_A_PAWN = 20;
 const BAD_THEORY = 20;
 /** Letting a checkmate in this many moves slip is never a good move. */
 const SHORT_MATE = 5;
+/**
+ * In a decided game the win chance hardly moves, whatever is played. Losing
+ * this much, in hundredths of a pawn, is still not "excellent".
+ */
+const A_PIECE = 300;
+/** Out of check with this few moves to choose from is no find. */
+const FEW_MOVES = 3;
 
 const bookPositions = new Map(openings.map(({ fen, name }) => [fen, name]));
 
@@ -35,10 +43,15 @@ interface PlayedMove {
   after: number;
   /** The best move that wasn't played, if the engine looked at one. */
   alternative?: number;
+  /** What the move cost, in hundredths of a pawn, with no checkmate in sight. */
+  pawnsLost: number;
+  /** The mover's move before this one. */
+  earlier?: { fen: string; move: string };
   /** Moves to checkmate: above 0 when the mover gives it. */
   mateBefore?: number;
   mateAfter?: number;
   isRecapture: boolean;
+  isBest: boolean;
 }
 
 /**
@@ -64,6 +77,10 @@ export const getMovesClassification = (
       return sign === 1 ? white : 100 - white;
     };
     const mate = ({ mate }: LineEval) => mate && mate * sign;
+    const [{ cp: cpBefore }, { cp: cpAfter }] = [
+      previous.lines[0],
+      rawPosition.lines[0],
+    ];
     const alternative = previous.lines.find((line) => line.pv[0] !== move);
     const played: PlayedMove = {
       fen,
@@ -71,11 +88,20 @@ export const getMovesClassification = (
       before: chance(previous.lines[0]),
       after: chance(rawPosition.lines[0]),
       alternative: alternative && chance(alternative),
+      pawnsLost:
+        cpBefore === undefined || cpAfter === undefined
+          ? 0
+          : (cpBefore - cpAfter) * sign,
+      earlier:
+        index > 2
+          ? { fen: fens[index - 3], move: uciMoves[index - 3] }
+          : undefined,
       mateBefore: mate(previous.lines[0]),
       mateAfter: mate(rawPosition.lines[0]),
       isRecapture:
         index > 1 &&
         isSimplePieceRecapture(fens[index - 2], [uciMoves[index - 2], move]),
+      isBest: move === previous.bestMove,
     };
 
     const opening = bookPositions.get(fens[index].split(" ")[0]);
@@ -89,7 +115,7 @@ export const getMovesClassification = (
         ? MoveClassification.Opening
         : isOnlyMove(fen, previous)
           ? MoveClassification.Forced
-          : classify(played, move === previous.bestMove),
+          : classify(played),
     };
   });
 };
@@ -98,10 +124,10 @@ export const getMovesClassification = (
 const isOnlyMove = (fen: string, { lines }: PositionEval) =>
   lines.length === 1 && getLegalMovesNb(fen) === 1;
 
-const classify = (played: PlayedMove, isBest: boolean): MoveClassification => {
+const classify = (played: PlayedMove): MoveClassification => {
   if (isSplendid(played)) return MoveClassification.Splendid;
   if (isPerfect(played)) return MoveClassification.Perfect;
-  if (isBest) return MoveClassification.Best;
+  if (played.isBest) return MoveClassification.Best;
 
   const lost = played.before - played.after;
   if (lost > 20) return MoveClassification.Blunder;
@@ -109,17 +135,31 @@ const classify = (played: PlayedMove, isBest: boolean): MoveClassification => {
   if (lost > 5 || isMateMissed(played)) {
     return MoveClassification.Inaccuracy;
   }
-  if (lost > 2) return MoveClassification.Okay;
+  if (lost > 2 || played.pawnsLost >= A_PIECE) return MoveClassification.Okay;
   return MoveClassification.Excellent;
 };
 
 /** A good piece sacrifice that the game was still open enough to need. */
 const isSplendid = (played: PlayedMove): boolean => {
-  const { fen, move, mateAfter } = played;
+  const { fen, move, mateAfter, earlier } = played;
   const forcesMate = mateAfter !== undefined && mateAfter > 0;
   return (
     isFind(played, forcesMate ? WINS_ANYWAY_BEFORE_MATE : WINS_ANYWAY) &&
-    isSacrifice(fen, move)
+    isNewSacrifice(fen, move, earlier)
+  );
+};
+
+/** Leaving the same piece there for another move isn't a second sacrifice. */
+const isNewSacrifice = (
+  fen: string,
+  move: string,
+  earlier: PlayedMove["earlier"]
+): boolean => {
+  const sacrificed = getSacrificed(fen, move);
+  if (!sacrificed.length || !earlier) return sacrificed.length > 0;
+  const before = getSacrificed(earlier.fen, earlier.move);
+  return sacrificed.some(
+    (square) => square === move.slice(2, 4) || !before.includes(square)
   );
 };
 
@@ -128,21 +168,32 @@ const isPerfect = (played: PlayedMove): boolean => {
   const { fen, move, after, alternative, isRecapture } = played;
   if (alternative === undefined || !isFind(played, WINS_ANYWAY)) return false;
   const gap = after - alternative;
-  if (gap <= ONLY_GOOD_MOVE || isRecapture) return false;
+  if (gap <= ONLY_GOOD_MOVE || isRecapture || isLeavingCheck(fen)) {
+    return false;
+  }
 
   const free = getFreeMaterial(fen, move);
   return free === 0 || (free === 1 && gap > WORTH_A_PAWN);
 };
 
-/** As good as the best move, in a game that wasn't decided. */
+const isLeavingCheck = (fen: string): boolean => {
+  const board = new Chess(fen);
+  return board.inCheck() && board.moves().length <= FEW_MOVES;
+};
+
+/**
+ * As good as the best move, in a game that wasn't decided. The engine's own
+ * best move can score a bit lower once played, because the next search sees
+ * further. It is still the best if nothing else scored higher.
+ */
 const isFind = (
-  { before, after, alternative }: PlayedMove,
+  { before, after, alternative, isBest }: PlayedMove,
   winsAnyway: number
 ): boolean =>
   alternative !== undefined &&
   alternative <= winsAnyway &&
   after >= STANDS_BADLY &&
-  before - after <= NEARLY_BEST;
+  (before - after <= NEARLY_BEST || (isBest && after >= alternative));
 
 /** When winning by a lot, this hardly changes the win chance. */
 const isMateMissed = ({ mateBefore = 0, mateAfter = 0 }: PlayedMove) =>

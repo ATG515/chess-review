@@ -23,6 +23,16 @@ describe("sacrifices", () => {
       "8/2P2p1p/1K4p1/4b1P1/3k4/p6P/8/8 b - - 0 45",
       "e5c7",
     ],
+    [
+      "a queen when a knight is in danger too, in the Game of the Century",
+      "r3r1k1/pp3pbp/1qp3p1/2B5/2BP2b1/Q1n2N2/P4PPP/3R1K1R b - - 3 17",
+      "g4e6",
+    ],
+    [
+      "a queen that three pawns and pieces can take, in Marshall's gold coins game",
+      "5rk1/pp4pp/4p3/2R3Q1/3n4/2q4r/P1P2PPP/5RK1 b - - 1 23",
+      "c3g3",
+    ],
   ])("sees %s", (_, fen, move) => {
     expect(isSacrifice(fen, move)).toBe(true);
   });
