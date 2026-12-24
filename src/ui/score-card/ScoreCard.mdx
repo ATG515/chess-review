@@ -6,7 +6,7 @@ import * as Stories from "./ScoreCard.stories";
 # Score card
 
 <Canvas of={Stories.Default} />
-<Canvas of={Stories.NoRatings} />
+<Canvas of={Stories.NoPlayedLike} />
 
 ## Purpose
 
@@ -14,7 +14,7 @@ import * as Stories from "./ScoreCard.stories";
 
 ## Anatomy
 
-- Side dot and name, accuracy, its label, rating, and the rating this game looked like.
+- Side dot and name, accuracy, its label, and the rating this game looked like.
 
 ## States
 
@@ -27,6 +27,7 @@ import * as Stories from "./ScoreCard.stories";
 ## Content
 
 - One decimal.
+- The player’s current rating isn’t written here.
 
 ## Accessibility
 
@@ -45,13 +46,7 @@ import * as Stories from "./ScoreCard.stories";
 ## Code
 
 ```tsx
-<ScoreCard
-  name="You"
-  side="white"
-  accuracy={75.8}
-  rating={1027}
-  playedLike={1211}
-/>
+<ScoreCard name="You" side="white" accuracy={75.8} playedLike={1211} />
 ```
 
 <Controls />

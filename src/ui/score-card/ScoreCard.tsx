@@ -6,7 +6,6 @@ export interface ScoreCardProps {
   side: Side;
   /** 0 to 100. Shown with one decimal. */
   accuracy: number;
-  rating?: number;
   /** The rating this game looked like. */
   playedLike?: number;
 }
@@ -15,7 +14,6 @@ export function ScoreCard({
   name,
   side,
   accuracy,
-  rating,
   playedLike,
 }: ScoreCardProps) {
   return (
@@ -26,12 +24,11 @@ export function ScoreCard({
       </span>
       <span className="type-numeral-s text-primary">{accuracy.toFixed(1)}</span>
       <span className="type-caption text-secondary">Accuracy</span>
-      <span className="flex flex-col gap-2 pt-6 type-body-s text-secondary">
-        {rating !== undefined && <span>Rating {rating}</span>}
-        {playedLike !== undefined && (
-          <span>Played like {Math.round(playedLike)}</span>
-        )}
-      </span>
+      {playedLike !== undefined && (
+        <span className="pt-6 type-body-s text-secondary">
+          Played like {Math.round(playedLike)}
+        </span>
+      )}
     </div>
   );
 }

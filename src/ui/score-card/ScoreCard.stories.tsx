@@ -8,7 +8,6 @@ const meta = {
     name: "You",
     side: "white",
     accuracy: 75.8,
-    rating: 1027,
     playedLike: 1211,
   },
   decorators: [
@@ -23,6 +22,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
-export const NoRatings: Story = {
-  args: { rating: undefined, playedLike: undefined },
+export const NoPlayedLike: Story = {
+  args: { playedLike: undefined },
 };

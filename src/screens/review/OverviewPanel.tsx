@@ -35,7 +35,6 @@ export function OverviewPanel({
             name={playerName(game, side)}
             side={side}
             accuracy={analysis.accuracy[side]}
-            rating={game[side].rating}
             playedLike={analysis.playedLike?.[side]}
           />
         ))}
