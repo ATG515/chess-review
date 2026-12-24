@@ -45,6 +45,7 @@ import {
   couldBeBetter,
   isMistake,
   momentsOf,
+  moveLabel,
   moveNumber,
   nearSide,
   notable,
@@ -53,6 +54,7 @@ import {
   subtitleOf,
   titleOf,
 } from "./describe";
+import { LabelFeedback } from "./LabelFeedback";
 import { MomentsPanel } from "./MomentsPanel";
 import { OverviewPanel } from "./OverviewPanel";
 import { stageAt, type StageOfGame, stagesOf } from "./stages";
@@ -136,11 +138,12 @@ function OpenReview({
     ? { label: "Back to the list", href: routes.habit(habit) }
     : { label: "Back to my games", href: routes.games };
   const [orientation, setOrientation] = useState(near);
+  const [isAsking, setAsking] = useState(false);
   const { ply, mode } = state;
 
   const replayed = useMemo(() => replay(game), [game]);
   const { fens, uciMoves } = replayed;
-  const corrections = useLabelCorrections(game, analysis, replayed);
+  const { yours, correct } = useLabelCorrections(game, analysis, replayed);
   const toExplain = useMemo(
     () => analysis && { fens, uciMoves, userSide: game.userSide, analysis },
     [analysis, fens, uciMoves, game]
@@ -375,6 +378,14 @@ function OpenReview({
     onSelect: () => dispatch({ type: "backToGame" }),
   };
   const tryIt = () => dispatch({ type: "try" });
+  // An only move is a fact, so there is nothing to disagree about.
+  const doubt = move &&
+    move.quality !== "forced" && {
+      label: "Wrong label?",
+      short: "Wrong?",
+      onSelect: () => setAsking(true),
+      quiet: true,
+    };
   // Every button of a try is under the board, with the main one always last.
   const underBoard = ((): Pick<BoardControlBarProps, "actions" | "note"> => {
     if (review.phase === "analysing") return { note: { text: "Analysing" } };
@@ -393,10 +404,12 @@ function OpenReview({
     }
     if (canTry) {
       const label = isPractised ? "Practise again" : "Try the best move";
-      return { actions: [{ label, onSelect: tryIt, quiet: isPractised }] };
+      const main = { label, onSelect: tryIt, quiet: isPractised };
+      return { actions: doubt ? [doubt, main] : [main] };
     }
     if (!move) return {};
     return {
+      actions: doubt ? [doubt] : undefined,
       note: { text: QUALITY_NOTE[move.quality], quality: move.quality },
     };
   })();
@@ -525,6 +538,16 @@ function OpenReview({
             <MoveStrip {...strip} />
             <BoardActions {...underBoard} wide />
           </div>
+          {move && (
+            <LabelFeedback
+              open={isAsking}
+              onClose={() => setAsking(false)}
+              move={moveLabel(game, ply, game.moves[ply - 1])}
+              ours={move.quality}
+              yours={yours.get(ply)}
+              onSave={(quality) => correct(ply, quality)}
+            />
+          )}
         </>
       }
       panel={
@@ -594,7 +617,6 @@ function OpenReview({
                       verdict={shownPath && verdictOn(shownPath)}
                       lineComment={lineComment}
                       hint={hint}
-                      corrections={corrections}
                       state={shown}
                       orientation={orientation}
                       dispatch={dispatch}

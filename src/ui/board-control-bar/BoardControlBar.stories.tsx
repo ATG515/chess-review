@@ -72,6 +72,37 @@ export const TwoInLittleRoom: Story = {
 export const Note: Story = {
   args: { actions: undefined, note: { text: "Book move", quality: "book" } },
 };
+/** A move with nothing better to find still takes feedback on its name. */
+export const NoteAndButton: Story = {
+  args: {
+    actions: [{ label: "Wrong label?", onSelect: fn(), quiet: true }],
+    note: { text: "Excellent move", quality: "excellent" },
+  },
+  play: async ({ canvas }) => {
+    const bar = canvas.getByRole("toolbar");
+    await expect(bar.scrollWidth).toBeLessThanOrEqual(bar.clientWidth);
+    await expect(canvas.getByText("Excellent move")).toBeVisible();
+  },
+};
+export const FeedbackInLittleRoom: Story = {
+  args: {
+    actions: [
+      { label: "Wrong label?", short: "Wrong?", onSelect: fn(), quiet: true },
+      { label: "Try the best move", onSelect: fn() },
+    ],
+  },
+  decorators: TwoInLittleRoom.decorators,
+  play: async ({ canvas }) => {
+    const bar = canvas.getByRole("toolbar");
+    // The position goes at 436, so just above it is the tightest fit.
+    for (const width of [392, 440, 480, 575]) {
+      bar.style.width = `${width}px`;
+      await expect(bar.scrollWidth, `${width}`).toBeLessThanOrEqual(
+        bar.clientWidth
+      );
+    }
+  },
+};
 export const Start: Story = {
   args: {
     position: "Start",

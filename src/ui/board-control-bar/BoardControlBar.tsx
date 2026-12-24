@@ -34,8 +34,9 @@ export function BoardControlBar({
   actions,
   note,
 }: BoardControlBarProps) {
-  // Two buttons need more room, so the least used controls give way sooner.
-  const isFull = actions && actions.length > 1;
+  // Two buttons, or a button and a note, need more room. The least used
+  // controls then give way sooner.
+  const isFull = actions && (actions.length > 1 || note !== undefined);
   const extra = cx("control-extra", isFull && "control-extra-soon");
   return (
     <div

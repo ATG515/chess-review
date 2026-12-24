@@ -1,13 +1,12 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { GameAnalysis, GameRecord, MoveQuality } from "@/core";
 import { type LabelCorrection, progress } from "@/lib/progress";
-import { showToast } from "@/ui";
 
 export interface LabelCorrections {
   /** What the player would call each move they disagreed about, by ply. */
   yours: ReadonlyMap<number, MoveQuality>;
   /** Without a quality, the correction is taken back. */
-  correct: (ply: number, quality?: MoveQuality) => void;
+  correct: (ply: number, quality?: MoveQuality) => Promise<void>;
 }
 
 /**
@@ -50,7 +49,7 @@ export function useLabelCorrections(
   );
 
   const correct = useCallback(
-    (ply: number, quality?: MoveQuality) => {
+    async (ply: number, quality?: MoveQuality) => {
       const move = analysis?.moves[ply - 1];
       if (!move) return;
       const before = yours.get(ply);
@@ -66,17 +65,17 @@ export function useLabelCorrections(
         correctedAt: new Date().toISOString(),
       };
       show(ply, quality);
-      const saving = quality
-        ? progress.saveLabelCorrection(correction)
-        : progress.removeLabelCorrection(correction);
-      saving.catch((error: unknown) => {
-        console.error(error);
+      try {
+        await (quality
+          ? progress.saveLabelCorrection(correction)
+          : progress.removeLabelCorrection(correction));
+      } catch (error) {
         show(ply, before);
-        showToast({ message: "We couldn’t save that", tone: "error" });
-      });
+        throw error;
+      }
     },
     [analysis, black, fens, gameId, show, uciMoves, white, yours]
   );
 
-  return useMemo(() => ({ yours, correct }), [yours, correct]);
+  return { yours, correct };
 }

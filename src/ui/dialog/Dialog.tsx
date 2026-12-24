@@ -13,7 +13,13 @@ export interface DialogProps {
   /** Anything between the text and the buttons, such as a field. */
   children?: ReactNode;
   /** Say the action, never "Yes": "Resign". */
-  confirm?: { label: string; onSelect: () => void; loading?: boolean };
+  confirm?: {
+    label: string;
+    onSelect: () => void;
+    loading?: boolean;
+    /** Until the player has picked something. */
+    disabled?: boolean;
+  };
   /** The safe way out. */
   cancelLabel?: string;
   /** Destructive uses the red button and ignores a press outside. */
@@ -65,6 +71,7 @@ export function Dialog({
                   variant={destructive ? "danger" : "primary"}
                   label={confirm.label}
                   loading={confirm.loading}
+                  disabled={confirm.disabled}
                   onClick={confirm.onSelect}
                 />
               </div>
