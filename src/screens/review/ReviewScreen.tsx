@@ -708,7 +708,8 @@ function Waiting({
   const { game, done, phase } = review;
   const total = moveNumber(game, game.moves.length).number;
   const at = Math.min(moveNumber(game, Math.max(done, 1)).number, total);
-  const share = (done / (game.moves.length + 1)) * 100;
+  const boards = game.moves.length + 1;
+  const share = (done / boards) * 100;
   const bar = <ProgressBar value={share} label="Checking this game" />;
 
   if (phase === "stopped") {
@@ -736,7 +737,14 @@ function Waiting({
   return (
     <div className="flex flex-col gap-20" aria-busy>
       <div className="flex flex-col gap-12">
-        <Headline size="panel" first={`Looking at move ${at} of ${total}.`} />
+        <Headline
+          size="panel"
+          first={
+            done < boards
+              ? `Looking at move ${at} of ${total}.`
+              : "Taking a longer look at the closest calls."
+          }
+        />
         {bar}
       </div>
       {[0, 1, 2].map((i) => (

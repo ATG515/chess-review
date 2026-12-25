@@ -6,6 +6,8 @@ export interface PositionEval {
   bestMove?: string;
   moveClassification?: MoveClassification;
   opening?: string;
+  /** The engine has taken its longer look, so it needn't again. */
+  hadLongerLook?: boolean;
   lines: LineEval[];
 }
 

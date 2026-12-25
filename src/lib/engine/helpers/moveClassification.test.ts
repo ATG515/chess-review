@@ -201,6 +201,25 @@ describe("great", () => {
   });
 });
 
+describe("with a piece there to take", () => {
+  const FEN = "1r1q3k/1Rp2prp/p1Qp4/2b1P3/P1P5/6PP/2P2P1K/4R3 b - - 2 26";
+  const nameWith = (third: number) =>
+    nameMove(
+      FEN,
+      "c5f2",
+      { c5f2: { cp: -647 }, b8b7: { cp: -613 }, b8c8: { cp: third } },
+      { cp: -647 }
+    );
+
+  it("is great to find something better, if little else is good", () => {
+    expect(nameWith(-309)).toBe(MoveClassification.Perfect);
+  });
+
+  it("is only the best move when others are good too", () => {
+    expect(nameWith(-560)).toBe(MoveClassification.Best);
+  });
+});
+
 describe("after the other side's mistake", () => {
   // Black has just left the knight on e5 for the rook on e1.
   const EARLIER = "6k1/5ppp/2n5/8/8/8/5PPP/4R1K1 b - - 0 1";

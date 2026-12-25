@@ -115,12 +115,13 @@ export function useGameAnalysis(id: GameId | undefined) {
           preset: "standard",
           workersNb: countWorkers(),
           finished: positions,
-          onPosition: (count) => {
+          onPosition: (count, total) => {
             if (closed) return;
             watch();
             done = Math.max(done, count);
             const now = performance.now();
-            if (now - updatedAt < UPDATE_EVERY) return;
+            const isLast = count === total;
+            if (!isLast && now - updatedAt < UPDATE_EVERY) return;
             updatedAt = now;
             report("analysing");
           },

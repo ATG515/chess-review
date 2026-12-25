@@ -7,11 +7,19 @@ import {
 } from "./helpers/parseResults";
 import { computeAccuracy } from "./helpers/accuracy";
 import { getIsStalemate, getWhoIsCheckmated } from "../chess";
-import { getMovesClassification } from "./helpers/moveClassification";
+import {
+  getCloseCalls,
+  getMovesClassification,
+} from "./helpers/moveClassification";
 import { computeEstimatedElo } from "./helpers/estimateElo";
 import { EngineWorker, WorkerJob } from "@/types/engine";
 import { getEngineWorker, sendCommandsToWorker, splitSearches } from "./worker";
-import { ANALYSIS_PRESETS, ANALYSIS_VERSIONS, type Search } from "./presets";
+import {
+  ANALYSIS_PRESETS,
+  ANALYSIS_VERSIONS,
+  CLOSE_CALL_SEARCHES,
+  type Search,
+} from "./presets";
 
 export class UciEngine {
   public readonly name: EngineName;
@@ -289,6 +297,23 @@ export class UciEngine {
         updateEval(i, result);
       })
     );
+
+    const longerLook = CLOSE_CALL_SEARCHES[preset];
+    if (longerLook) {
+      await Promise.all(
+        getCloseCalls(positions, uciMoves, fens, levels).map(async (i) => {
+          const { bestMove, hadLongerLook } = positions[i];
+          // Without a best move the game is over there.
+          if (!bestMove || hadLongerLook) return;
+          positions[i] = {
+            ...(await this.evaluatePosition(fens[i], longerLook)),
+            hadLongerLook: true,
+          };
+          finished?.set(fens[i], positions[i]);
+          onPosition?.(completed, fens.length);
+        })
+      );
+    }
 
     await this.setWorkersNb(1);
     this.isReady = true;
