@@ -223,6 +223,61 @@ describe("describeHome", () => {
     expect(describeWith(219, { checked: 41 }).kind).toBe("patterns");
   });
 
+  it("shows the first 100 games while the rest are checked", () => {
+    const running = (checked: number, size?: number): GameChecksState => ({
+      ...checking(checked, 500),
+      queued: 500,
+      batch: size
+        ? {
+            size,
+            measures: new Map(
+              Array.from({ length: size }, (_, i): [GameId, GameMeasures] => [
+                `chesscom:${i}`,
+                measure(`chesscom:${i}`),
+              ])
+            ),
+          }
+        : undefined,
+    });
+    expect(
+      describeWith(600, { checked: 99, checks: running(99) })
+    ).toMatchObject({
+      kind: "reading",
+      kinds: { note: expect.stringContaining("once the first 100") },
+    });
+
+    const at = (checked: number, size: number) => {
+      const view = describeWith(600, {
+        checked,
+        checks: running(checked, size),
+      });
+      if (view.kind !== "patterns") throw new Error(view.kind);
+      return view;
+    };
+    const first = at(100, 100);
+    expect(first.coverage).toBe("From 100 of your 500 newest rapid games.");
+    expect(first.more).toMatchObject({ checked: 100, toCheck: 500 });
+    // Only the count goes on until there are 100 more.
+    expect({ ...at(170, 100), more: undefined }).toEqual({
+      ...first,
+      more: undefined,
+    });
+    expect(at(200, 200).coverage).toContain("From 200 of");
+    expect(describeWith(600)).toMatchObject({ more: undefined });
+  });
+
+  it("shows the same games right after a refresh", () => {
+    const view = describeWith(600, {
+      checked: 170,
+      checks: { ...DONE, phase: "idle" },
+    });
+    expect(view).toMatchObject({
+      kind: "patterns",
+      coverage: "From 100 of your 500 newest rapid games.",
+      more: { checked: 70, toCheck: 500 },
+    });
+  });
+
   it("offers a game to review while the rest are checked", () => {
     const view = describeWith(219, { checked: 41, checks: checking(41, 219) });
     if (view.kind !== "reading") throw new Error(view.kind);

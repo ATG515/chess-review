@@ -12,8 +12,12 @@ import {
   type SolvedMoments,
 } from "@/lib/stats";
 import { EmptyState } from "@/ui";
-import { useCurrentAccount, useStartChecks } from "../game-checks";
-import { type SavedGames, useSavedGames, useSolved } from "../saved-games";
+import {
+  useCountedGames,
+  useCurrentAccount,
+  useStartChecks,
+} from "../game-checks";
+import { type SavedGames, useSolved } from "../saved-games";
 import { isHabit, nameMistakes } from "../habit";
 import { describeSet, isStage, STAGES } from "../stage";
 import { useTimeClass } from "../time-class";
@@ -24,9 +28,9 @@ import { type PracticeSet, PracticeScreen } from "./PracticeScreen";
 export function PracticePage() {
   const router = useRouter();
   const { ready, account, shown } = useCurrentAccount();
-  const saved = useSavedGames(shown);
   const solved = useSolved();
   const timeClass = useTimeClass();
+  const saved = useCountedGames(shown, timeClass);
   // Kept from the first look. More games may be checked meanwhile, and the
   // moves must not change under the player's hands.
   const [found, setFound] = useState<{ set: PracticeSet; key: string }>();

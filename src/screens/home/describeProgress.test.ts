@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { GameChecksState } from "../game-checks";
-import { describeTab, describeWait } from "./describeProgress";
+import { describeMore, describeTab, describeWait } from "./describeProgress";
 
 const checking = (minutes?: number): GameChecksState => ({
   phase: "checking",
-  collected: 219,
-  toCheck: 219,
+  collected: 90,
+  toCheck: 90,
   checked: 41,
   msLeft: minutes === undefined ? undefined : minutes * 60_000,
 });
@@ -21,6 +21,14 @@ describe("describeWait", () => {
     [undefined, "Working out how long this takes."],
   ])("names a wait of %s minutes", (minutes, title) => {
     expect(describeWait(checking(minutes), false).title).toBe(title);
+  });
+
+  it("names the wait for the first 100 games when there are more", () => {
+    const state = { ...checking(40), toCheck: 500, checked: 20 };
+    expect(describeWait(state, false).title).toBe(
+      "First stats in about 7 minutes."
+    );
+    expect(describeTab(state)).toBe("7 min left");
   });
 
   it("only sends people away where the checks go on without them", () => {
@@ -45,6 +53,45 @@ describe("describeWait", () => {
     expect(describeWait(again, false).body).toContain("once more");
     expect(describeWait(again, false).body).toContain("Keep this tab open");
     expect(describeWait(again, true).body).toContain("pauses");
+  });
+});
+
+describe("describeMore", () => {
+  const more = (
+    checked: number,
+    {
+      size = 100,
+      toCheck = 500,
+      ...change
+    }: Partial<GameChecksState> & {
+      size?: number;
+    } = {}
+  ) =>
+    describeMore(
+      {
+        ...checking(40),
+        toCheck,
+        checked,
+        batch: { size, measures: new Map() },
+        ...change,
+      },
+      false
+    );
+
+  it("says how many games the stats are from, and when that changes", () => {
+    expect(more(150)).toMatchObject({
+      title: "Stats from 100 games so far",
+      body: "150 of 500 read. Next update at 200, in about 6 minutes. Keep this tab open.",
+    });
+    expect(more(150, { msLeft: undefined }).body).toContain("at 200. Keep");
+    expect(more(210, { size: 200, toCheck: 219 }).body).toContain("at 219,");
+  });
+
+  it("says when the next stats are being worked out", () => {
+    expect(more(201).body).toContain("Updating now.");
+    expect(
+      more(500, { size: 400, phase: "finishing", msLeft: 0 }).body
+    ).toContain("Updating now.");
   });
 });
 

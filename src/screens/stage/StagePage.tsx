@@ -4,8 +4,12 @@ import { routes } from "@/config/routes";
 import { getStageDetails } from "@/lib/stats";
 import { EmptyState } from "@/ui";
 import { useFrame } from "../frame";
-import { useCurrentAccount, useStartChecks } from "../game-checks";
-import { useSavedGames, useSolved } from "../saved-games";
+import {
+  useCountedGames,
+  useCurrentAccount,
+  useStartChecks,
+} from "../game-checks";
+import { useSolved } from "../saved-games";
 import { useTimeClass } from "../time-class";
 import { isStage, type StageName, STAGES } from "./stages";
 import { StageHeader, StageScreen } from "./StageScreen";
@@ -29,9 +33,9 @@ function OneStage({ stage }: { stage: StageName }) {
   useFrame({ title });
   const { replace } = useRouter();
   const { ready, account, shown } = useCurrentAccount();
-  const saved = useSavedGames(shown);
   const solved = useSolved();
   const timeClass = useTimeClass();
+  const saved = useCountedGames(shown, timeClass);
   const isNew = ready && !account;
 
   useEffect(() => {

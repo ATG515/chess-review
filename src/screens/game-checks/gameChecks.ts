@@ -11,9 +11,10 @@ import type { PositionEval } from "@/types/eval";
 import type { UciEngine } from "@/lib/engine/uciEngine";
 import type { findPlayer, GamesCursor, loadGames } from "@/lib/games";
 import type { Progress } from "@/lib/progress";
-import type { measureGames } from "@/lib/stats";
+import { GAMES_NEEDED, type measureGames } from "@/lib/stats";
 import { toAccountKey, toAccountsKey } from "../sites";
 import { isWithin } from "../period/period";
+import { type Batch, getBatchSize } from "./batches";
 import { MAIN_GAMES, pickMainGames, pickOtherGames } from "./pickGames";
 
 export type GameChecksPhase =
@@ -43,6 +44,8 @@ export interface GameChecksState {
   queued?: number;
   /** Whether they were checked before, less closely than the app does now. */
   isAgain?: boolean;
+  /** During a big check: which games the statistics are from so far. */
+  batch?: Batch;
   /** With "checking": how long the rest may take. Missing until it is known. */
   msLeft?: number;
   /** With "not-answering": when asking again can work, since 1970. */
@@ -364,7 +367,23 @@ export class GameChecks {
     if (this.state.phase !== "done") this.setState({ phase: "finishing" });
     await this.parts.measureGames(analyses);
     signal.throwIfAborted();
-    this.setState({ phase: "done" });
+    this.setState({ phase: "done", batch: undefined });
+  }
+
+  /**
+   * The next statistics during a big check, or undefined if there are none
+   * yet. They stay as they are until 100 more games are checked, also when it
+   * starts again for a new game.
+   */
+  private async getNewBatch(
+    checked: { game: GameRecord; analysis: GameAnalysis }[]
+  ): Promise<Batch | undefined> {
+    const size = getBatchSize(checked.length);
+    if (size <= (this.state.batch?.size ?? 0)) return undefined;
+    const newest = [...checked]
+      .sort((a, b) => b.game.endedAt.localeCompare(a.game.endedAt))
+      .slice(0, size);
+    return { size, measures: await this.parts.measureGames(newest) };
   }
 
   /**
@@ -669,6 +688,9 @@ export class GameChecks {
       isAgain = await progress.hasOldAnalysis(id, "quick");
       if (isAgain) break;
     }
+    // A few new games are added quietly, without steps.
+    const isBig = queue.length >= GAMES_NEEDED;
+    const firstBatch = isBig ? await this.getNewBatch(analyses) : undefined;
     signal.throwIfAborted();
     this.setState({
       ...(queue.length || this.state.phase !== "done"
@@ -679,6 +701,7 @@ export class GameChecks {
       queued: queue.length,
       isAgain,
       msLeft: undefined,
+      ...(firstBatch && { batch: firstBatch }),
     });
     if (!queue.length) return analyses;
 
@@ -689,9 +712,20 @@ export class GameChecks {
     const engines = Math.min(this.parts.countEngines(), waiting);
     const durations: number[] = [];
     const failed: GameId[] = [];
+    // Nobody waits for this: the engines go on with the next games.
+    const showBatch = async () => {
+      const batch = await this.getNewBatch(analyses);
+      if (!batch || signal.aborted || this.state.phase === "done") return;
+      if (batch.size > (this.state.batch?.size ?? 0)) this.setState({ batch });
+    };
     await this.analyse(queue, engines, signal, async (game, analysis, ms) => {
       if (analysis) {
         analyses.push({ game, analysis });
+        // The last step comes with "done".
+        const isStep = getBatchSize(analyses.length) === analyses.length;
+        if (isBig && isStep && analyses.length < games.length) {
+          void showBatch().catch(console.error);
+        }
         if (newest.has(game.id)) await progress.saveAnalysis(analysis);
         else await progress.saveOlderAnalyses([analysis]);
       } else failed.push(game.id);

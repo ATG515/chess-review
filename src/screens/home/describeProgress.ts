@@ -1,11 +1,18 @@
-import type { GameChecksState } from "../game-checks";
+import { type GameChecksState, getNextBatch } from "../game-checks";
 import { nameWait } from "../waits";
 
 const MINUTE = 60_000;
 
-/** In whole minutes, or undefined while nobody can tell. */
-const getMinutesLeft = ({ msLeft }: GameChecksState) =>
-  msLeft === undefined ? undefined : Math.ceil(msLeft / MINUTE);
+/**
+ * Until the statistics come or change next, in whole minutes. Undefined while
+ * nobody can tell.
+ */
+const getMinutesLeft = (state: GameChecksState) => {
+  const { msLeft, toCheck, checked } = state;
+  if (msLeft === undefined) return undefined;
+  const share = (getNextBatch(state) - checked) / (toCheck - checked || 1);
+  return Math.ceil((msLeft * Math.max(0, share)) / MINUTE);
+};
 
 /** Shorter waits than this aren't worth leaving for. */
 const WORTH_LEAVING = 3;
@@ -35,7 +42,9 @@ export const describeWait = (
   const title =
     minutes === undefined
       ? "Working out how long this takes."
-      : `Ready in ${nameWait(minutes)}.`;
+      : getNextBatch(state) < state.toCheck
+        ? `First stats in ${nameWait(minutes)}.`
+        : `Ready in ${nameWait(minutes)}.`;
   if (minutes !== undefined && minutes < WORTH_LEAVING) {
     return { title, body: "Your patterns appear here." };
   }
@@ -54,6 +63,35 @@ export const describeWait = (
         ? "Review a game meanwhile. This pauses when you leave the app."
         : "Review a game meanwhile, or come back later. Keep this tab open."
     }`,
+  };
+};
+
+/** What Home says about the games that its statistics don't have yet. */
+export interface MoreToCome {
+  title: string;
+  body: string;
+  checked: number;
+  toCheck: number;
+}
+
+/** Once the first statistics are up, while the rest is still being checked. */
+export const describeMore = (
+  state: GameChecksState & Required<Pick<GameChecksState, "batch">>,
+  isMobile: boolean
+): MoreToCome => {
+  const { batch, phase, checked, toCheck } = state;
+  const next = getNextBatch(state);
+  const minutes = phase === "checking" ? getMinutesLeft(state) : undefined;
+  const wait = minutes === undefined ? "" : `, in ${nameWait(minutes)}`;
+  const update =
+    checked >= next ? "Updating now." : `Next update at ${next}${wait}.`;
+  return {
+    title: `Stats from ${batch.size} games so far`,
+    body: `${checked} of ${toCheck} read. ${update} ${
+      isMobile ? "This pauses when you leave the app." : "Keep this tab open."
+    }`,
+    checked,
+    toCheck,
   };
 };
 
