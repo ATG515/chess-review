@@ -226,7 +226,7 @@ describe("describeHome", () => {
   it("offers a game to review while the rest are checked", () => {
     const view = describeWith(219, { checked: 41, checks: checking(41, 219) });
     if (view.kind !== "reading") throw new Error(view.kind);
-    expect(view.card.action?.href).toBe("/games");
+    expect(view.card.action).toEqual({ label: "Review games", href: "/games" });
     expect(view.recent).toHaveLength(5);
     expect(view.recent[0].id).toBe("chesscom:218");
     // Nothing to open yet.

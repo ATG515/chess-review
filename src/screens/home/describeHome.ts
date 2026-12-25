@@ -128,7 +128,7 @@ export const describeHome = (data: HomeData): HomeView => {
         ),
         wait: describeWait(checks, data.isMobile ?? false),
         action: games.length
-          ? { label: "See all games", href: routes.games }
+          ? { label: "Review games", href: routes.games }
           : undefined,
       },
       recent: describeRecentGames(played, measures, accounts, now),
