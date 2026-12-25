@@ -193,6 +193,47 @@ describe("describeStage", () => {
   });
 });
 
+describe("the time bars", () => {
+  const timed: StageDetails = {
+    stage: "endgame",
+    played: 4,
+    tasks: [],
+    blunders: createNode("all", { kind: "all" }, [2, 0, 0], {
+      moves,
+      children: [
+        createNode(
+          "walked-into-tactic",
+          { kind: "cause", cause: "walked-into-tactic" },
+          [2, 0, 0],
+          {
+            moves,
+            children: [
+              createNode(
+                "5-to-10",
+                { kind: "time", time: "5-to-10" },
+                [2, 0, 0],
+                {
+                  moves,
+                }
+              ),
+            ],
+          }
+        ),
+      ],
+    }),
+  };
+
+  it("say how long the player thought", () => {
+    const group = "walked-into-tactic/5-to-10";
+    const { chart, mistake } = describeStage(timed, { group });
+    expect(chart?.bars).toMatchObject([
+      { label: "Thought for 5 to 10 seconds" },
+    ]);
+    expect(mistake?.title).toBe("Thought for 5 to 10 seconds");
+    expect(describeSet(timed, { group })).toBe("Thought for 5 to 10 seconds");
+  });
+});
+
 describe("describeSet", () => {
   it("offers other blunders when no better move is known", () => {
     const { mistake, empty } = describeStage(middlegame, {

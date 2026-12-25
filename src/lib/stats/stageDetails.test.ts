@@ -7,7 +7,7 @@ import {
   type MeasuredMove,
   measureGame,
 } from "./measureGame";
-import { getEndgameKind } from "./blunderTree";
+import { buildBlunderTree, getEndgameKind } from "./blunderTree";
 import { getStageDetails, getTaskId, pickSet } from "./stageDetails";
 
 const ROOKS = "4k3/8/8/8/8/8/4R3/4K2r w - - 0 40";
@@ -391,5 +391,34 @@ describe("getStageDetails", () => {
       "lost-from-ahead",
       "walked-into-tactic",
     ]);
+  });
+});
+
+describe("how long the player thought", () => {
+  const timed = (...seconds: (number | undefined)[]) =>
+    buildBlunderTree(
+      seconds.map((time) => ({
+        ...blunder(70, { seconds: time }),
+        game: {} as GameRecord,
+      })),
+      "middlegame"
+    ).children[0].children.map(({ id, count }) => [id, count]);
+
+  it("is the last level, with the quickest first", () => {
+    expect(timed(60, 4.9, 5, 29, 10, 30)).toEqual([
+      ["under-5", 1],
+      ["5-to-10", 1],
+      ["10-to-30", 2],
+      ["30-or-more", 2],
+    ]);
+  });
+
+  it("is shown for two, also when both took as long", () => {
+    expect(timed(7, 8)).toEqual([["5-to-10", 2]]);
+    expect(timed(7)).toEqual([]);
+  });
+
+  it("is left out when a game has no clock", () => {
+    expect(timed(7, undefined)).toEqual([]);
   });
 });

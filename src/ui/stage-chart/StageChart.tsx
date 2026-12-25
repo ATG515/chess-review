@@ -21,7 +21,7 @@ export interface StageBar {
 export interface StageChartProps {
   /** The way down to these bars, from the top. The last one is shown. */
   trail: { id: string; label: string }[];
-  /** Up to six, the biggest first. */
+  /** Up to six, the biggest first, unless they have an order of their own. */
   bars: StageBar[];
   /** What is counted: "game" or "blunder". */
   unit: string;

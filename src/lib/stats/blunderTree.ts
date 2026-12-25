@@ -15,6 +15,9 @@ import type { TreeNode } from "./tree";
 
 export type EndgameKind = "rooks" | "minor-pieces" | "queens";
 
+/** How long the player thought: "10-to-30" is from 10 seconds up to 30. */
+export type ThinkingTime = "under-5" | "5-to-10" | "10-to-30" | "30-or-more";
+
 type HowTaken = NonNullable<NonNullable<Fault["reply"]>["takes"]>["was"];
 
 /** What the blunders in one bar have in common. */
@@ -26,7 +29,8 @@ export type BlunderGroup =
   | { kind: "taken"; was: HowTaken }
   /** The piece that was lost, that the opponent's tactic came from, that would
    * have won material, or that was moved. */
-  | { kind: "lost" | "attacker" | "winner" | "moved"; piece: MovedPiece };
+  | { kind: "lost" | "attacker" | "winner" | "moved"; piece: MovedPiece }
+  | { kind: "time"; time: ThinkingTime };
 
 /** Blunders of one kind, and what they can be split into. */
 export interface BlunderNode extends TreeNode<BlunderNode> {
@@ -41,7 +45,11 @@ export interface BlunderNode extends TreeNode<BlunderNode> {
 /** Fewer than this say nothing when they are split again. */
 const BLUNDERS_TO_SPLIT = 3;
 
-/** Every blunder of a stage by its reason, then by what was behind it. */
+/** But how long the player thought says something about two already. */
+const BLUNDERS_TO_TIME = 2;
+
+/** Every blunder of a stage by its reason, then by what was behind it, and last
+ * by how long the player thought. */
 export const buildBlunderTree = (
   blunders: MoveInGame[],
   stage: Exclude<Stage, "opening">
@@ -124,6 +132,34 @@ const createNode = (
   };
 };
 
+const timeOf = ({ seconds }: MoveInGame): ThinkingTime | undefined =>
+  seconds === undefined
+    ? undefined
+    : THINKING_TIMES.find(({ below }) => seconds < below)?.time;
+
+const THINKING_TIMES: { time: ThinkingTime; below: number }[] = [
+  { time: "under-5", below: 5 },
+  { time: "5-to-10", below: 10 },
+  { time: "10-to-30", below: 30 },
+  { time: "30-or-more", below: Infinity },
+];
+
+/** The quickest first. Empty when a game has no clock. */
+const splitByTime = (blunders: MoveInGame[]): BlunderNode[] => {
+  if (
+    blunders.length < BLUNDERS_TO_TIME ||
+    blunders.some((move) => !timeOf(move))
+  ) {
+    return [];
+  }
+  return THINKING_TIMES.flatMap(({ time }) => {
+    const moves = blunders.filter((move) => timeOf(move) === time);
+    return moves.length
+      ? [{ ...createNode({ kind: "time", time }, moves), children: [] }]
+      : [];
+  });
+};
+
 const getId = (group: BlunderGroup): string => {
   switch (group.kind) {
     case "all":
@@ -134,6 +170,8 @@ const getId = (group: BlunderGroup): string => {
       return group.ending;
     case "taken":
       return group.was;
+    case "time":
+      return group.time;
     default:
       return group.piece;
   }
@@ -161,12 +199,17 @@ const split = (
     }));
 };
 
-/** A level with one thing in it would only be one more click. */
+/** A level with one thing in it would only be one more click. When nothing is
+ * left to split by, or there are too few, what is left is the time. */
 const splitAgain = (
   blunders: MoveInGame[],
   splitters: Splitter[]
 ): BlunderNode[] => {
-  if (!splitters.length || blunders.length < BLUNDERS_TO_SPLIT) return [];
+  if (!splitters.length || blunders.length < BLUNDERS_TO_SPLIT) {
+    return splitByTime(blunders);
+  }
   const nodes = split(blunders, splitters);
+  // The engine's lines don't say it for all of them.
+  if (!nodes.length) return splitAgain(blunders, splitters.slice(1));
   return nodes.length === 1 ? nodes[0].children : nodes;
 };
