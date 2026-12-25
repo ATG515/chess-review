@@ -383,16 +383,20 @@
 }
 
 /* The black card beside a chart. Pressing a bar swaps the mistake card for the
-   all clear card, so both keep room for the longest of their words, and for a
-   second row of buttons where two don't fit in one. */
+   all clear card, so both keep the height of the board, and room for a second
+   row of buttons where two don't fit in one. */
 @utility set-card {
   container: set-card / inline-size;
 }
-@utility set-card-words {
-  min-height: 80px;
-  @media (width >= 48rem) {
-    min-height: 88px;
+@utility set-card-board {
+  flex: none;
+  width: 9rem;
+  @container set-card (width < 312px) {
+    width: 7rem;
   }
+}
+@utility set-card-body {
+  min-height: 9rem;
 }
 @utility set-card-actions {
   align-content: start;
@@ -1042,38 +1046,64 @@ html:has([data-site]) {
   }
 }
 
-/* Lying down on phones, where names need the width, and upright elsewhere. */
+/* Bars that lie down. With room for it the name is in front of its bar, and
+   every bar leaves the same space for its number and a tag. */
+@utility split-chart {
+  container: split-chart / inline-size;
+}
+@utility split-chart-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  @container split-chart (width >= 560px) {
+    gap: 0.75rem;
+    justify-content: center;
+    min-height: 11.25rem;
+  }
+}
+@utility split-chart-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.375rem 0.5rem;
+  @container split-chart (width >= 560px) {
+    grid-template-columns: 13.75rem minmax(0, 1fr);
+    column-gap: 0;
+  }
+}
+/* The number and the tag are above the bar, or behind it. */
+@utility split-chart-above {
+  @container split-chart (width >= 560px) {
+    display: none;
+  }
+}
+@utility split-chart-behind {
+  @container split-chart (width < 560px) {
+    display: none;
+  }
+}
+@utility split-chart-row {
+  grid-column: span 2;
+  @container split-chart (width >= 560px) {
+    grid-column: 2;
+  }
+}
 @utility split-bar {
   display: flex;
   gap: 0.125rem;
   width: calc(100% * var(--share));
-  height: 2rem;
+  height: 1.75rem;
   & > span {
     flex: var(--part) 1 0;
     min-width: 0.25rem;
-    min-height: 0.25rem;
   }
-  @media (width >= 48rem) {
-    flex-direction: column;
-    width: 100%;
-    height: calc(17rem * var(--share));
-  }
-}
-
-/* The name and the number share a line on phones. */
-@utility split-chart-item {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  @media (width >= 48rem) {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: subgrid;
-  }
-}
-
-@utility split-chart {
-  display: grid;
-  @media (width >= 48rem) {
-    grid-template-columns: repeat(var(--bars), minmax(0, 1fr));
-    grid-template-rows: 1fr auto;
+  @container split-chart (width >= 560px) {
+    flex: none;
+    width: calc((100% - 10.5rem) * var(--share));
+    /* Six fill the chart, and one or two don't look like blocks. */
+    height: clamp(
+      1.25rem,
+      calc((11.25rem - (var(--bars) - 1) * 0.75rem) / var(--bars)),
+      3.5rem
+    );
   }
 }

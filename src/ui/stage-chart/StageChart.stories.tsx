@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { useState } from "react";
 import { expect, fn, userEvent, waitFor } from "storybook/test";
+import { FilterChips } from "../filter-chips/FilterChips";
 import { type StageBar, StageChart } from "./StageChart";
 
 const createBar = (
@@ -22,7 +23,7 @@ const createBar = (
 
 const TOP = { id: "", label: "All first moves" };
 const FIRST_MOVES = [
-  createBar("1…d5", 6, 8, 9),
+  createBar("1…d5", 6, 8, 9, { isCore: true }),
   createBar("1…c6", 9, 9, 3),
   createBar("1…e5", 4, 6, 8),
   createBar("1…g6", 3, 9, 5),
@@ -100,13 +101,29 @@ export const Blunders: Story = {
   args: {
     trail: [{ id: "", label: "All reasons" }],
     bars: [
-      createBar("Left something to be taken", 6, 1, 1),
+      createBar("Left something to be taken", 6, 1, 1, { isCore: true }),
       createBar("Walked into a tactic", 0, 3, 0, { opens: false }),
       createBar("Missed winning material", 1, 0, 0, { opens: false }),
       createBar("Weakened your position", 1, 0, 0, { opens: false }),
     ],
     unit: "blunder",
     moment: "Before the blunder",
+  },
+};
+
+export const WithFilter: Story = {
+  args: {
+    filter: (
+      <FilterChips
+        label="Show"
+        chips={[
+          { value: "white", label: "White 98" },
+          { value: "black", label: "Black 113" },
+        ]}
+        value="black"
+        onChange={fn()}
+      />
+    ),
   },
 };
 

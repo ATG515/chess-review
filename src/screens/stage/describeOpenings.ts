@@ -33,9 +33,11 @@ export const describeOpenings = (
     choice.filter === "white" || choice.filter === "black"
       ? choice.filter
       : (worst?.side ?? (sides.white.games ? "white" : "black"));
-  const { trail, current, steps, bars, selected } = openTrail(
+  const { trail, current, steps, bars, selected, core } = openTrail(
     sides[side],
-    choice.group
+    choice.group,
+    // What is too rare to show is not one problem.
+    ({ kind, standings }) => (kind === "other" ? 0 : standings.worse)
   );
 
   return {
@@ -61,6 +63,8 @@ export const describeOpenings = (
             level: node.standings.level,
             behind: node.standings.worse,
             opens: node.children.length > 0,
+            // The other side has its own first moves, but not the core problem.
+            isCore: side === worst?.side && id === core,
           })),
           selected,
         }

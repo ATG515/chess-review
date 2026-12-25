@@ -51,9 +51,9 @@ export function MistakeCard({
   return (
     <section
       aria-label={title}
-      className="set-card flex h-full flex-col gap-16 rounded-2xl bg-ink p-20 text-on-ink shadow-elevation-1 tablet:p-24 tablet:max-desktop:grid tablet:max-desktop:grid-cols-2 tablet:max-desktop:gap-x-24"
+      className="set-card flex h-full flex-col justify-between gap-16 rounded-2xl bg-ink p-20 text-on-ink shadow-elevation-1 tablet:p-24"
     >
-      <header className="flex min-h-40 items-center gap-8 tablet:max-desktop:col-start-2">
+      <header className="flex min-h-40 items-center gap-8">
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <h2 className="type-title-m">{title}</h2>
           <p className="type-body-s text-on-ink-muted">
@@ -82,28 +82,27 @@ export function MistakeCard({
           </>
         )}
       </header>
-      <div className="relative tablet:max-desktop:col-start-1 tablet:max-desktop:row-span-3 tablet:max-desktop:row-start-1">
-        <MiniBoard
-          fen={fen}
-          orientation={side}
-          lastMove={played}
-          inDanger={threat?.takes ? threat.to : undefined}
-        />
-        {threat && (
-          <BoardArrows
-            arrows={[{ from: threat.from, to: threat.to, kind: "threat" }]}
+      <div className="flex set-card-body items-center gap-16">
+        <div className="relative set-card-board">
+          <MiniBoard
+            fen={fen}
             orientation={side}
+            lastMove={played}
+            inDanger={threat?.takes ? threat.to : undefined}
           />
-        )}
+          {threat && (
+            <BoardArrows
+              arrows={[{ from: threat.from, to: threat.to, kind: "threat" }]}
+              orientation={side}
+            />
+          )}
+        </div>
+        <div aria-live="polite" className="flex min-w-0 flex-1 flex-col gap-4">
+          <p className="type-h4">{text}</p>
+          <p className="type-body-s text-on-ink-muted">{source}</p>
+        </div>
       </div>
-      <div
-        aria-live="polite"
-        className="flex set-card-words flex-col gap-4 tablet:max-desktop:col-start-2"
-      >
-        <p className="type-h4">{text}</p>
-        <p className="type-body-s text-on-ink-muted">{source}</p>
-      </div>
-      <div className="mt-auto set-card-actions flex flex-wrap gap-8 tablet:max-desktop:col-start-2">
+      <div className="set-card-actions flex flex-wrap gap-8">
         <Button
           label={practise.label}
           variant="primary"

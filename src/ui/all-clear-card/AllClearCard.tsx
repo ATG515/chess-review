@@ -37,9 +37,9 @@ export function AllClearCard({
   return (
     <section
       aria-label={title}
-      className="set-card flex h-full flex-col gap-16 rounded-2xl bg-ink p-20 text-on-ink shadow-elevation-1 tablet:p-24 tablet:max-desktop:grid tablet:max-desktop:grid-cols-2 tablet:max-desktop:gap-x-24"
+      className="set-card flex h-full flex-col justify-between gap-16 rounded-2xl bg-ink p-20 text-on-ink shadow-elevation-1 tablet:p-24"
     >
-      <header className="flex min-h-40 items-center gap-8 tablet:max-desktop:col-start-2">
+      <header className="flex min-h-40 items-center gap-8">
         <div className="flex min-w-0 flex-1 flex-col gap-2">
           <h2 className="type-title-m">{title}</h2>
           <p className="type-body-s text-on-ink-muted">{note}</p>
@@ -50,28 +50,27 @@ export function AllClearCard({
           </span>
         )}
       </header>
-      {board && (
-        <div className="tablet:max-desktop:col-start-1 tablet:max-desktop:row-span-3 tablet:max-desktop:row-start-1">
-          <MiniBoard
-            fen={board.fen}
-            orientation={board.side}
-            lastMove={board.played}
+      <div className="flex set-card-body items-center gap-16">
+        {board && (
+          <div className="set-card-board">
+            <MiniBoard
+              fen={board.fen}
+              orientation={board.side}
+              lastMove={board.played}
+            />
+          </div>
+        )}
+        <div aria-live="polite" className="flex min-w-0 flex-1 flex-col gap-8">
+          <Headline
+            size="panel"
+            on="ink"
+            first={headline.first}
+            second={headline.second}
           />
+          <p className="type-body-s text-on-ink-muted">{text}</p>
         </div>
-      )}
-      <div
-        aria-live="polite"
-        className="flex set-card-words flex-col gap-8 tablet:max-desktop:col-start-2"
-      >
-        <Headline
-          size="panel"
-          on="ink"
-          first={headline.first}
-          second={headline.second}
-        />
-        <p className="type-body-s text-on-ink-muted">{text}</p>
       </div>
-      <div className="mt-auto set-card-actions flex flex-wrap gap-8 tablet:max-desktop:col-start-2">
+      <div className="set-card-actions flex flex-wrap gap-8">
         {next && (
           <Button
             label={next.label}

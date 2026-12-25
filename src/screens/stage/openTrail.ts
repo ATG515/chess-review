@@ -13,11 +13,15 @@ export interface OpenTrail<Node> {
   bars: { id: string; node: Node }[];
   /** The pressed bar, when it can't be split. */
   selected?: string;
+  /** The bar to look into first. */
+  core?: string;
 }
 
 export const openTrail = <Node extends TreeNode<Node>>(
   root: Node,
-  path: string | undefined
+  path: string | undefined,
+  /** How bad it is. Nothing or 1 is never the core of a problem. */
+  weigh: (node: Node) => number
 ): OpenTrail<Node> => {
   const trail = findTrail(root, path);
   const current = trail[trail.length - 1];
@@ -25,6 +29,11 @@ export const openTrail = <Node extends TreeNode<Node>>(
   const above =
     current.children.length || trail.length === 1 ? trail : trail.slice(0, -1);
   const shown = above[above.length - 1];
+  // Below something that isn't the core problem, nothing is.
+  const isOnCore = above
+    .slice(1)
+    .every((node, index) => node === findCore(above[index], weigh));
+  const core = isOnCore ? findCore(shown, weigh) : undefined;
   return {
     trail,
     current,
@@ -38,7 +47,18 @@ export const openTrail = <Node extends TreeNode<Node>>(
       node,
     })),
     selected: shown === current ? undefined : toPath(trail),
+    core: core && toPath([...above, core]),
   };
+};
+
+/** The one that clearly weighs most, among at least two. */
+const findCore = <Node extends TreeNode<Node>>(
+  { children }: Node,
+  weigh: (node: Node) => number
+): Node | undefined => {
+  if (children.length < 2) return undefined;
+  const [first, second] = [...children].sort((a, b) => weigh(b) - weigh(a));
+  return weigh(first) > Math.max(1, weigh(second)) ? first : undefined;
 };
 
 /** The ids on the way down, without the top. */
