@@ -1,4 +1,5 @@
 import { cx } from "../lib/cx";
+import { Tag } from "../tag/Tag";
 import { InkAction, type InkActionProps } from "../lib/InkAction";
 
 export interface ReadingCardProps {
@@ -12,6 +13,8 @@ export interface ReadingCardProps {
   /** How long it takes, and what to do meanwhile. */
   wait?: { title: string; body: string };
   action?: InkActionProps;
+  /** At the top right: how often this happens, and a promise about it. */
+  badge?: { label: string; note?: string };
 }
 
 /** More would be too thin to see on a phone. */
@@ -25,20 +28,31 @@ export function ReadingCard({
   caption,
   wait,
   action,
+  badge,
 }: ReadingCardProps) {
   const bars = Math.min(total || MOST_BARS, MOST_BARS);
   const lit = total ? Math.floor((bars * done) / total) : 0;
   return (
     <section className="flex h-full flex-col justify-between gap-20 rounded-2xl bg-ink p-20 text-on-ink desktop:p-32">
-      <div className="flex flex-col gap-12">
+      <div className="grid items-center justify-between gap-12">
         <h2 className="type-overline text-on-ink-muted">{title}</h2>
-        <p className="flex items-baseline gap-12">
+        {badge && (
+          <span data-theme="dark" className="col-start-2 flex justify-self-end">
+            <Tag label={badge.label} tone="lime" size="medium" />
+          </span>
+        )}
+        <p className="col-start-1 flex items-baseline gap-12 max-desktop:col-span-2">
           {/* The dark accent, because the card is black in both themes. */}
           <span data-theme="dark" className="type-numeral-l text-accent">
             {done}
           </span>
           <span className="type-h3">{caption}</span>
         </p>
+        {badge?.note && (
+          <p className="self-start type-body-m text-on-ink-muted max-desktop:col-span-2">
+            {badge.note}
+          </p>
+        )}
       </div>
       <div
         role="progressbar"

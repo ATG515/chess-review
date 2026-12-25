@@ -7,6 +7,7 @@ import * as Stories from "./ReadingCard.stories";
 
 <Canvas of={Stories.Default} />
 <Canvas of={Stories.WithAction} />
+<Canvas of={Stories.FirstTime} />
 <Canvas of={Stories.Collecting} />
 
 ## Purpose
@@ -18,10 +19,11 @@ import * as Stories from "./ReadingCard.stories";
 
 - Black card, title, big number, what it counts, and one bar per game.
 - For a long wait: how long it takes, and one button to something else.
+- For a wait that won’t come back: a tag at the top right, with a sentence below.
 
 ## States
 
-- Default · With a wait and a button · Collecting
+- Default · With a wait and a button · With a badge · Collecting
 
 ## Behaviour
 
@@ -32,6 +34,7 @@ import * as Stories from "./ReadingCard.stories";
 
 - The title says what is happening: “Reading your games”. No percentages.
 - Only say “come back later” where the work goes on without the player.
+- Only say “First time only” where it is. Later waits get no badge.
 
 ## Accessibility
 
@@ -40,7 +43,7 @@ import * as Stories from "./ReadingCard.stories";
 ## Tokens
 
 - **Colour & size:** `bg/ink`, `bg/signal`, `border/on-ink`, `text/accent`, `text/on-ink`, `text/on-ink-muted`, `radius/xs`, `radius/2xl`
-- **Text:** Overline, Numeral/L, Heading/H3
+- **Text:** Overline, Body/M, Numeral/L, Heading/H3
 
 ## Do and don’t
 
