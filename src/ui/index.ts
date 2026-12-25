@@ -82,6 +82,7 @@ export { LastGamesCard } from "./last-games-card/LastGamesCard";
 export { PlayerForm } from "./player-form/PlayerForm";
 export { type RatingEntry, RatingsCard } from "./ratings-card/RatingsCard";
 export { RatingsSummary } from "./ratings-card/RatingsSummary";
+export { MoreGamesCard } from "./more-games-card/MoreGamesCard";
 export { ReadingCard } from "./reading-card/ReadingCard";
 export { MoveCard, type MoveCardProps } from "./move-card/MoveCard";
 export {

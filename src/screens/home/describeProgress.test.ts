@@ -75,10 +75,16 @@ describe("describeMore", () => {
   it("says how many games the stats are from, and when that changes", () => {
     expect(more(150)).toMatchObject({
       title: "Stats from 100 games so far",
-      body: "150 of 500 read. Next update at 200, in about 6 minutes. Keep this tab open.",
+      body: "Next update at 200 games, in about 6 minutes. Keep this tab open.",
+      done: 150,
+      total: 500,
     });
-    expect(more(150, { msLeft: undefined }).body).toContain("at 200. Keep");
-    expect(more(210, { size: 200, toCheck: 219 }).body).toContain("at 219,");
+    expect(more(150, { msLeft: undefined }).body).toContain(
+      "at 200 games. Keep"
+    );
+    expect(more(210, { size: 200, toCheck: 219 }).body).toContain(
+      "at 219 games,"
+    );
   });
 
   it("says when the next stats are being worked out", () => {
