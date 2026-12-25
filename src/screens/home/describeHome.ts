@@ -43,6 +43,7 @@ import {
 } from "./describePatterns";
 import { describeFinding, type InsightView } from "./describeInsights";
 import {
+  describeBadge,
   describeMore,
   describeTab,
   describeWait,
@@ -145,6 +146,7 @@ export const describeHome = (data: HomeData): HomeView => {
       kind: "reading",
       card: {
         ...describeReading(counted, games.length, stats.timeClass),
+        badge: describeBadge(checks),
         wait: describeWait(checks, data.isMobile ?? false),
         action: games.length
           ? { label: "Review games", href: routes.games }

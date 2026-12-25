@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest";
 import type { GameChecksState } from "../game-checks";
-import { describeMore, describeTab, describeWait } from "./describeProgress";
+import {
+  describeBadge,
+  describeMore,
+  describeTab,
+  describeWait,
+} from "./describeProgress";
 
 const checking = (minutes?: number): GameChecksState => ({
   phase: "checking",
@@ -35,17 +40,6 @@ describe("describeWait", () => {
     expect(describeWait(checking(30), false).body).toContain("come back later");
     expect(describeWait(checking(30), true).body).toContain("pauses");
     expect(describeWait(checking(1), true).body).not.toContain("pauses");
-  });
-
-  it("says that a long wait isn't for every visit", () => {
-    const again = { ...checking(30), isAgain: true };
-    for (const isMobile of [false, true]) {
-      expect(describeWait(checking(30), isMobile).body).toContain("only new");
-      expect(describeWait(again, isMobile).body).toContain("only new");
-      expect(describeWait(checking(1), isMobile).body).not.toContain(
-        "only new"
-      );
-    }
   });
 
   it("explains why games are checked again", () => {
@@ -92,6 +86,23 @@ describe("describeMore", () => {
     expect(
       more(500, { size: 400, phase: "finishing", msLeft: 0 }).body
     ).toContain("Updating now.");
+  });
+});
+
+describe("describeBadge", () => {
+  it("promises only new players that they won't wait like this again", () => {
+    const first = describeBadge({ ...checking(30), isFirst: true });
+    expect(first?.label).toBe("First time only");
+    expect(first?.note).toContain("again");
+    expect(describeBadge({ ...checking(), phase: "collecting" })).toEqual(
+      first
+    );
+    expect(describeBadge(checking(30))).toBeUndefined();
+  });
+
+  it("doesn't call it the first time when games are checked again", () => {
+    const again = { ...checking(30), isFirst: true, isAgain: true };
+    expect(describeBadge(again)).toEqual({ label: "Just this once" });
   });
 });
 

@@ -17,9 +17,6 @@ const getMinutesLeft = (state: GameChecksState) => {
 /** Shorter waits than this aren't worth leaving for. */
 const WORTH_LEAVING = 3;
 
-/** Not "a one-time wait": many new games, or closer checks, take long again. */
-const ONLY_ONCE = "After this, only new games are read.";
-
 /**
  * How long it takes, and what to do meanwhile. The games are checked in the
  * player's own browser. On a computer that goes on behind other tabs. A phone
@@ -51,18 +48,16 @@ export const describeWait = (
   if (state.isAgain) {
     return {
       title,
-      body: `We check more closely now, so your games are read once more. ${ONLY_ONCE} ${
+      body: `We check more closely now, so your games are read once more. ${
         isMobile ? "This pauses when you leave the app." : "Keep this tab open."
       }`,
     };
   }
   return {
     title,
-    body: `${ONLY_ONCE} ${
-      isMobile
-        ? "Review a game meanwhile. This pauses when you leave the app."
-        : "Review a game meanwhile, or come back later. Keep this tab open."
-    }`,
+    body: isMobile
+      ? "Review a game meanwhile. This pauses when you leave the app."
+      : "Review a game meanwhile, or come back later. Keep this tab open.",
   };
 };
 
@@ -93,6 +88,22 @@ export const describeMore = (
     checked,
     toCheck,
   };
+};
+
+/** Whether the player has to go through this again. Later waits are short. */
+export const describeBadge = ({
+  phase,
+  isFirst,
+  isAgain,
+}: GameChecksState): { label: string; note?: string } | undefined => {
+  // Nobody can promise that the checks never improve again.
+  if (isAgain) return { label: "Just this once" };
+  return isFirst || phase === "collecting"
+    ? {
+        label: "First time only",
+        note: "You won’t have to wait like this again.",
+      }
+    : undefined;
 };
 
 /** Home's name in the browser's tab, to see from another one how far it is. */

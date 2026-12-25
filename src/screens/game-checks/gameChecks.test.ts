@@ -550,6 +550,27 @@ describe("checking every game", () => {
     expect(checks.getState().isAgain).toBe(true);
   });
 
+  it("knows the first check of a player's games, also after a pause", async () => {
+    const { checks, parts, analyses, saved, clock, until } = setUp();
+    parts.loadGames.mockResolvedValueOnce(load(games(20)));
+    checks.start([ACCOUNT], { found: FOUND });
+    await until("done");
+    expect(checks.getState().isFirst).toBe(true);
+
+    // Closed halfway: the newest were checked first.
+    games(9).forEach(({ id }) => analyses.delete(id));
+    checks.restart([ACCOUNT]);
+    await until("done");
+    expect(checks.getState()).toMatchObject({ isFirst: true, queued: 9 });
+
+    // Back after many new games.
+    games(35).forEach((item) => saved.set(item.id, item));
+    clock.now += 1000;
+    checks.restart([ACCOUNT]);
+    await until("done");
+    expect(checks.getState()).toMatchObject({ isFirst: false, queued: 15 });
+  });
+
   it("doesn't count the time that a phone was locked", async () => {
     const { checks, parts, clock, until } = setUp(1);
     parts.loadGames.mockResolvedValueOnce(load(games(20)));
