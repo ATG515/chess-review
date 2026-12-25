@@ -65,8 +65,8 @@ export const describeWait = (
 export interface MoreToCome {
   title: string;
   body: string;
-  checked: number;
-  toCheck: number;
+  done: number;
+  total: number;
 }
 
 /** Once the first statistics are up, while the rest is still being checked. */
@@ -79,14 +79,14 @@ export const describeMore = (
   const minutes = phase === "checking" ? getMinutesLeft(state) : undefined;
   const wait = minutes === undefined ? "" : `, in ${nameWait(minutes)}`;
   const update =
-    checked >= next ? "Updating now." : `Next update at ${next}${wait}.`;
+    checked >= next ? "Updating now." : `Next update at ${next} games${wait}.`;
   return {
     title: `Stats from ${batch.size} games so far`,
-    body: `${checked} of ${toCheck} read. ${update} ${
+    body: `${update} ${
       isMobile ? "This pauses when you leave the app." : "Keep this tab open."
     }`,
-    checked,
-    toCheck,
+    done: checked,
+    total: toCheck,
   };
 };
 

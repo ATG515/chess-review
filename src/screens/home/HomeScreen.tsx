@@ -6,7 +6,7 @@ import {
   GamesSoFarCard,
   Headline,
   LastGamesCard,
-  ProgressBar,
+  MoreGamesCard,
   RatingsCard,
   RatingsSummary,
   ReadingCard,
@@ -17,7 +17,6 @@ import {
 } from "@/ui";
 import type { HomeView } from "./describeHome";
 import type { GameView } from "../my-games";
-import type { MoreToCome } from "./describeProgress";
 import { Insight } from "./Insight";
 import { StoppedCard } from "./StoppedCard";
 
@@ -43,7 +42,9 @@ export function HomeScreen({
     <div className="flex flex-col gap-16 desktop:gap-32">
       <Headline size="screen" first={headline.title} second={headline.accent} />
 
-      {view.kind === "patterns" && view.more && <MoreGames {...view.more} />}
+      {view.kind === "patterns" && view.more && (
+        <MoreGamesCard {...view.more} />
+      )}
 
       <div className="grid gap-16 desktop:grid-cols-3">
         <div
@@ -139,24 +140,6 @@ function FirstCard({
     case "stopped":
       return <StoppedCard {...view} onRetry={onRetry} />;
   }
-}
-
-/** Says that the statistics are from some of the games, and how far it is. */
-function MoreGames({ title, body, checked, toCheck }: MoreToCome) {
-  return (
-    <div className="flex flex-col gap-12 tablet:flex-row tablet:items-center tablet:justify-between tablet:gap-32">
-      <div className="flex flex-col gap-4">
-        <p className="type-title-m text-primary">{title}</p>
-        <p className="type-body-m text-secondary">{body}</p>
-      </div>
-      <div className="w-full shrink-0 tablet:w-1/4">
-        <ProgressBar
-          value={(100 * checked) / toCheck}
-          label={`${checked} of ${toCheck} games read`}
-        />
-      </div>
-    </div>
-  );
 }
 
 /** Something to do while the games are checked. */

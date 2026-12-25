@@ -256,7 +256,7 @@ describe("describeHome", () => {
     };
     const first = at(100, 100);
     expect(first.coverage).toBe("From 100 of your 500 newest rapid games.");
-    expect(first.more).toMatchObject({ checked: 100, toCheck: 500 });
+    expect(first.more).toMatchObject({ done: 100, total: 500 });
     // Only the count goes on until there are 100 more.
     expect({ ...at(170, 100), more: undefined }).toEqual({
       ...first,
@@ -274,7 +274,7 @@ describe("describeHome", () => {
     expect(view).toMatchObject({
       kind: "patterns",
       coverage: "From 100 of your 500 newest rapid games.",
-      more: { checked: 70, toCheck: 500 },
+      more: { done: 70, total: 500 },
     });
   });
 

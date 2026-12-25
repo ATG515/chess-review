@@ -1,0 +1,58 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./MoreGamesCard.stories";
+
+<Meta of={Stories} />
+
+# More games card
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Updating} />
+
+## Purpose
+
+- **Use when:** Statistics are up, but only from some of the games, and the rest are still being read.
+- **Use instead:** Reading card while there are no statistics yet.
+
+## Anatomy
+
+- White card over the full width, above the other cards: title, count, progress bar, and when the next update comes.
+
+## States
+
+- Default · Updating
+
+## Behaviour
+
+- The bar and the count move with every game. The title changes only with the statistics.
+- The card goes away when every game is read.
+
+## Content
+
+- The title says how many games the statistics are from: “Stats from 100 games so far”.
+
+## Accessibility
+
+- A progress bar with the count as its name. The count is also there as text.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `bg/inset`, `bg/signal`, `text/primary`, `text/secondary`, `radius/2xl`, `elevation/1`
+- **Text:** Title/L, Body/M
+
+## Do and don’t
+
+- **Do:** Keep it quieter than the cards below
+- **Don’t:** Use it for a wait without anything to look at
+
+## Code
+
+```tsx
+<MoreGamesCard
+  title="Stats from 100 games so far"
+  body="Next update at 200 games, in about 9 minutes. Keep this tab open."
+  done={110}
+  total={500}
+/>
+```
+
+<Controls />
