@@ -36,7 +36,7 @@ export const WithAction: Story = {
   args: {
     wait: {
       title: "Ready in about 30 minutes.",
-      body: "After this, only new games are read. Review a game meanwhile, or come back later. Keep this tab open.",
+      body: "Review a game meanwhile, or come back later. Keep this tab open.",
     },
     action: { label: "Review games", href: "#" },
   },
@@ -44,6 +44,20 @@ export const WithAction: Story = {
     await expect(
       canvas.getByText("Ready in about 30 minutes.")
     ).toBeInTheDocument();
+  },
+};
+
+/** The first time takes longest, so the badge says that it stays the only one. */
+export const FirstTime: Story = {
+  args: {
+    ...WithAction.args,
+    badge: {
+      label: "First time only",
+      note: "You won’t have to wait like this again.",
+    },
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("First time only")).toBeInTheDocument();
   },
 };
 

@@ -36,7 +36,7 @@ import {
   describeStages,
 } from "./describePatterns";
 import { describeFinding, type InsightView } from "./describeInsights";
-import { describeTab, describeWait } from "./describeProgress";
+import { describeBadge, describeTab, describeWait } from "./describeProgress";
 import { capitalise, describeRatings } from "./describeRatings";
 import { HEADLINES, type HeadlineWords } from "./headlines";
 
@@ -126,6 +126,7 @@ export const describeHome = (data: HomeData): HomeView => {
           games.length,
           stats.timeClass
         ),
+        badge: describeBadge(checks),
         wait: describeWait(checks, data.isMobile ?? false),
         action: games.length
           ? { label: "Review games", href: routes.games }

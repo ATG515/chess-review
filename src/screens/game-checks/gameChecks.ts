@@ -41,6 +41,11 @@ export interface GameChecksState {
   checked: number;
   /** How many of them weren't checked when this check started. */
   queued?: number;
+  /**
+   * Whether these games were never all checked before. The newest are checked
+   * first, so until then the oldest one is missing, also after a pause.
+   */
+  isFirst?: boolean;
   /** Whether they were checked before, less closely than the app does now. */
   isAgain?: boolean;
   /** With "checking": how long the rest may take. Missing until it is known. */
@@ -677,6 +682,7 @@ export class GameChecks {
       toCheck: games.length,
       checked: analyses.length,
       queued: queue.length,
+      isFirst: !isAgain && queue.length > 0 && queue.at(-1) === games.at(-1),
       isAgain,
       msLeft: undefined,
     });
