@@ -38,18 +38,21 @@ export function StageScreen({ details, solved }: StageScreenProps) {
         <div className="grid gap-16 desktop:grid-cols-3">
           <section
             aria-label={view.title}
-            className="flex min-w-0 flex-col gap-16 rounded-2xl bg-surface p-16 shadow-elevation-1 tablet:gap-24 tablet:px-28 tablet:py-24 desktop:col-span-2"
+            className="flex min-w-0 flex-col rounded-2xl bg-surface p-16 shadow-elevation-1 tablet:px-28 tablet:py-24 desktop:col-span-2"
           >
-            {view.filter && filters.length > 0 && (
-              <FilterChips
-                label="Show"
-                chips={filters}
-                value={view.filter}
-                onChange={(filter) => setChoice({ filter })}
-              />
-            )}
             <StageChart
               {...chart}
+              filter={
+                view.filter &&
+                filters.length > 0 && (
+                  <FilterChips
+                    label="Show"
+                    chips={filters}
+                    value={view.filter}
+                    onChange={(filter) => setChoice({ filter })}
+                  />
+                )
+              }
               onSelect={(group) => setChoice({ filter: view.filter, group })}
             />
           </section>

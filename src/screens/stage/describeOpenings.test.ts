@@ -75,6 +75,7 @@ describe("the opening's screen", () => {
           level: 2,
           behind: 3,
           opens: true,
+          isCore: true,
         },
         {
           id: "1…g6",
@@ -84,6 +85,7 @@ describe("the opening's screen", () => {
           level: 0,
           behind: 2,
           opens: false,
+          isCore: false,
         },
       ],
       selected: undefined,

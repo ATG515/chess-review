@@ -1,6 +1,7 @@
-import { type CSSProperties, useEffect, useRef } from "react";
+import { type CSSProperties, type ReactNode, useEffect, useRef } from "react";
 import { Icon } from "../icon/Icon";
 import { cx } from "../lib/cx";
+import { Tag } from "../tag/Tag";
 
 export interface StageBar {
   id: string;
@@ -13,6 +14,8 @@ export interface StageBar {
   behind: number;
   /** Pressing it shows what it is made of. */
   opens?: boolean;
+  /** The one to look into first. At most one bar. */
+  isCore?: boolean;
 }
 
 export interface StageChartProps {
@@ -26,6 +29,8 @@ export interface StageChartProps {
   moment: string;
   /** One that can't be opened further, but was pressed. */
   selected?: string;
+  /** Filter chips, beside the way down. */
+  filter?: ReactNode;
   /** With the id of a bar, or of a step of the trail. */
   onSelect: (id: string) => void;
 }
@@ -46,6 +51,7 @@ export function StageChart({
   unit,
   moment,
   selected,
+  filter,
   onSelect,
 }: StageChartProps) {
   const top = Math.max(LOWEST_TOP, ...bars.map(({ count }) => count));
@@ -61,52 +67,52 @@ export function StageChart({
   }, [current.id]);
 
   return (
-    <div className="flex flex-1 flex-col justify-between gap-20 tablet:gap-24">
-      <nav aria-label="Bars shown">
-        <ol className="flex flex-wrap items-center gap-4 type-label-m">
-          {trail.map(({ id, label }) => (
-            <li key={id} className="flex items-center gap-4">
-              {id === current.id ? (
-                <span
-                  ref={place}
-                  tabIndex={-1}
-                  aria-current="true"
-                  className="text-primary outline-none"
-                >
-                  {label}
-                </span>
-              ) : (
-                <>
-                  <button
-                    type="button"
-                    onClick={() => onSelect(id)}
-                    className="relative hit-area cursor-pointer rounded-xs text-secondary focus-ring hover:text-primary"
+    <div className="split-chart flex flex-1 flex-col justify-between gap-20 tablet:gap-24">
+      <div className="flex flex-col-reverse gap-16 tablet:min-h-32 tablet:flex-row tablet:items-center tablet:justify-between">
+        <nav aria-label="Bars shown">
+          <ol className="flex flex-wrap items-center gap-4 type-label-m">
+            {trail.map(({ id, label }) => (
+              <li key={id} className="flex items-center gap-4">
+                {id === current.id ? (
+                  <span
+                    ref={place}
+                    tabIndex={-1}
+                    aria-current="true"
+                    className="text-primary outline-none"
                   >
                     {label}
-                  </button>
-                  <Icon name="chevron-right" size={16} />
-                </>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
+                  </span>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => onSelect(id)}
+                      className="relative hit-area cursor-pointer rounded-xs text-secondary focus-ring hover:text-primary"
+                    >
+                      {label}
+                    </button>
+                    <Icon name="chevron-right" size={16} />
+                  </>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+        {filter}
+      </div>
       <ul
         key={current.id}
-        className="split-chart gap-x-12 gap-y-16 transition-opacity motion-panel desktop:gap-x-20 tablet:gap-y-12 starting:opacity-0"
+        className="split-chart-bars transition-opacity motion-panel starting:opacity-0"
         style={{ "--bars": bars.length } as CSSProperties}
       >
         {bars.map((bar) => (
-          <li
-            key={bar.id}
-            className="min-w-0 tablet:row-span-2 tablet:grid tablet:grid-rows-subgrid"
-          >
+          <li key={bar.id}>
             <button
               type="button"
               aria-pressed={bar.opens ? undefined : bar.id === selected}
               onClick={() => onSelect(bar.id)}
               className={cx(
-                "group split-chart-item w-full cursor-pointer items-center gap-x-8 gap-y-6 rounded-sm text-left focus-ring transition-opacity motion-fast tablet:row-span-2 tablet:items-start",
+                "group split-chart-item w-full cursor-pointer items-center rounded-sm text-left focus-ring transition-opacity motion-fast",
                 selected && bar.id !== selected && "opacity-60"
               )}
             >
@@ -115,7 +121,7 @@ export function StageChart({
           </li>
         ))}
       </ul>
-      <p className="flex flex-wrap items-center gap-x-16 gap-y-4 type-body-s text-secondary">
+      <p className="flex flex-wrap items-center gap-x-12 gap-y-4 type-body-s tablet:gap-x-16 text-secondary">
         {moment}:
         {PARTS.map(({ id, label, color }) => (
           <span key={id} className="flex items-center gap-6">
@@ -129,21 +135,24 @@ export function StageChart({
 }
 
 function Bar({ bar, top, unit }: { bar: StageBar; top: number; unit: string }) {
+  const core = bar.isCore && <Tag label="Core problem" tone="ink" />;
   return (
     <>
-      <span
-        aria-hidden
-        className="col-start-2 row-start-1 type-numeral-xs tablet:hidden"
-      >
-        {bar.count}
+      <span className="flex min-w-0 items-center gap-2 type-label-m text-primary pr-8">
+        <span className="min-w-0 wrap-break-word">
+          {bar.label}
+          <span className="sr-only">{describeNumbers(bar, unit)}</span>
+        </span>
+        {bar.opens && <Icon name="chevron-right" size={16} />}
       </span>
       <span
         aria-hidden
-        className="col-span-2 row-start-2 flex flex-col gap-8 tablet:col-span-1 tablet:row-start-1 tablet:self-end"
+        className="split-chart-above flex items-center gap-8 type-numeral-xs"
       >
-        <span className="hidden text-center type-numeral-s tablet:block">
-          {bar.count}
-        </span>
+        {core}
+        {bar.count}
+      </span>
+      <span aria-hidden className="split-chart-row flex items-center gap-12">
         <span
           className="split-bar transition-opacity motion-fast group-hover:opacity-80"
           style={{ "--share": bar.count / top } as CSSProperties}
@@ -156,13 +165,10 @@ function Bar({ bar, top, unit }: { bar: StageBar; top: number; unit: string }) {
             />
           ))}
         </span>
-      </span>
-      <span className="col-start-1 row-start-1 flex min-w-0 items-start gap-2 type-label-s text-primary tablet:row-start-2 desktop:type-label-m">
-        <span className="min-w-0 wrap-break-word">
-          {bar.label}
-          <span className="sr-only">{describeNumbers(bar, unit)}</span>
+        <span className="split-chart-behind flex items-center gap-12 type-numeral-s">
+          {bar.count}
+          {core}
         </span>
-        {bar.opens && <Icon name="chevron-right" size={16} />}
       </span>
     </>
   );
@@ -170,7 +176,7 @@ function Bar({ bar, top, unit }: { bar: StageBar; top: number; unit: string }) {
 
 /** ", 23 games: 6 ahead, 8 level, 9 behind", after the name. */
 const describeNumbers = (
-  { count, ahead, level, behind }: StageBar,
+  { count, ahead, level, behind, isCore }: StageBar,
   unit: string
 ): string =>
-  `, ${count} ${unit}${count === 1 ? "" : "s"}: ${ahead} ahead, ${level} level, ${behind} behind`;
+  `, ${count} ${unit}${count === 1 ? "" : "s"}: ${ahead} ahead, ${level} level, ${behind} behind${isCore ? ". Core problem" : ""}`;

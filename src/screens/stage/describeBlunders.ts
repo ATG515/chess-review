@@ -24,9 +24,10 @@ export const describeBlunders = (
   { blunders, played }: BlunderDetails,
   choice: StageChoice
 ): ChartView => {
-  const { trail, current, steps, bars, selected } = openTrail(
+  const { trail, current, steps, bars, selected, core } = openTrail(
     blunders,
-    choice.group
+    choice.group,
+    ({ count }) => count
   );
   return {
     headline: describeHeadline(blunders, played),
@@ -48,6 +49,7 @@ export const describeBlunders = (
             level: node.standings.level,
             behind: node.standings.worse,
             opens: node.children.length > 0,
+            isCore: id === core,
           })),
           selected,
         }

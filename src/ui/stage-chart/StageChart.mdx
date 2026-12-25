@@ -8,6 +8,7 @@ import * as Stories from "./StageChart.stories";
 <Canvas of={Stories.Default} />
 <Canvas of={Stories.Selected} />
 <Canvas of={Stories.Blunders} />
+<Canvas of={Stories.WithFilter} />
 <Canvas of={Stories.FewGames} />
 
 ## Purpose
@@ -17,22 +18,25 @@ import * as Stories from "./StageChart.stories";
 
 ## Anatomy
 
-- The way down to this layer, up to six bars, and what the colours mean. Each bar has its number, its coloured parts and a name.
+- The way down to this layer, room for filter chips, up to six bars that lie down, and what the colours mean. Each bar has a name, its coloured parts and its number.
 
 ## States
 
 - **Opens:** A chevron beside the name.
+- **Core problem:** The tag on the one bar to look into first.
 - **Selected:** A bar that can’t be split further. The others are fainter.
 
 ## Behaviour
 
-- Pressing a bar shows what it is made of. Every step of the way down leads back.
+- Pressing a bar replaces the chart with what the bar is made of. Every step of the way down leads back.
 - “Other” only holds what is too rare to show, and opens like any bar.
-- On phones the bars lie down, so that names have room.
+- On phones, and wherever the chart is narrow, the name and the number share a line above the bar.
+- The chart keeps its height from layer to layer.
 
 ## Content
 
-- One number centred on each bar and one name under it. No numbers inside the bars.
+- One number at the end of each bar. No numbers inside the bars.
+- Leave the core problem out when two bars are equally big.
 - Never put White’s first moves and Black’s answers in one row.
 
 ## Accessibility
@@ -43,7 +47,7 @@ import * as Stories from "./StageChart.stories";
 ## Tokens
 
 - **Colour & size:** `result/win`, `result/draw`, `result/loss`, `radius/xs`
-- **Text:** Numeral/S, Numeral/XS, Label/M, Label/S, Body/S
+- **Text:** Numeral/S, Numeral/XS, Label/M, Body/S
 
 ## Do and don’t
 
