@@ -17,6 +17,8 @@ export interface AppSidebarProps {
   accountItems?: MenuEntry[];
   /** A card above the account, such as "Save your progress". Hidden when only the icons are in view. */
   notice?: ReactNode;
+  /** Shows "Give feedback" above the account. */
+  onFeedback?: () => void;
 }
 
 export function AppSidebar({
@@ -25,6 +27,7 @@ export function AppSidebar({
   account,
   accountItems = [],
   notice,
+  onFeedback,
 }: AppSidebarProps) {
   return (
     <nav
@@ -56,9 +59,19 @@ export function AppSidebar({
         ))}
       </ul>
       {notice && <div className="sidebar-notice">{notice}</div>}
-      {account && (
-        <AccountMenu account={account} items={accountItems} look="row" />
-      )}
+      <div className="flex flex-col gap-8">
+        {onFeedback && (
+          <SidebarItem
+            label="Give feedback"
+            icon="message"
+            onSelect={onFeedback}
+            collapsed={collapsed}
+          />
+        )}
+        {account && (
+          <AccountMenu account={account} items={accountItems} look="row" />
+        )}
+      </div>
     </nav>
   );
 }

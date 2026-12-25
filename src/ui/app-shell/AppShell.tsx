@@ -22,6 +22,8 @@ export interface AppShellProps {
   accountItems?: MenuEntry[];
   /** A card above the account in the open sidebar. */
   notice?: ReactNode;
+  /** Opens the feedback form, from the sidebar or the phone's account menu. */
+  onFeedback?: () => void;
   /** How the player left the sidebar. */
   sidebar?: SidebarState;
   onSidebarChange?: (sidebar: SidebarState) => void;
@@ -37,11 +39,12 @@ export function AppShell({
   account,
   accountItems,
   notice,
+  onFeedback,
   sidebar = DEFAULT_SIDEBAR,
   onSidebarChange = () => {},
   children,
 }: AppShellProps) {
-  const navigation = { active, account, accountItems };
+  const navigation = { active, account, accountItems, onFeedback };
   const place = board ? "boards" : "pages";
   return (
     <div

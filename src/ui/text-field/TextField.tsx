@@ -18,6 +18,9 @@ export interface TextFieldProps {
   leadingIcon?: IconName;
   /** More than one makes room for longer text, such as a pasted game. */
   rows?: number;
+  /** For sentences: phones start with a capital and spelling is checked. */
+  prose?: boolean;
+  maxLength?: number;
   disabled?: boolean;
   name?: string;
   autoComplete?: string;
@@ -35,6 +38,8 @@ export function TextField({
   error,
   leadingIcon,
   rows = 1,
+  prose = false,
+  maxLength,
   disabled = false,
   name,
   autoComplete = "off",
@@ -76,8 +81,9 @@ export function TextField({
           onBlur={onBlur}
           placeholder={placeholder}
           autoComplete={autoComplete}
-          autoCapitalize="none"
-          spellCheck={false}
+          autoCapitalize={prose ? "sentences" : "none"}
+          spellCheck={prose}
+          maxLength={maxLength}
           render={rows > 1 ? <textarea rows={rows} /> : undefined}
           className="w-full resize-none min-w-0 flex-1 bg-transparent type-input outline-none placeholder:text-tertiary disabled:text-disabled"
         />

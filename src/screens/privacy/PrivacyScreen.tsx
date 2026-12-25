@@ -78,6 +78,20 @@ export function PrivacyScreen() {
           </p>
         </Section>
 
+        <Section title="If you give feedback">
+          <p>
+            We receive what you write, the screenshots you add and, if you want
+            a reply, your email address. We also receive the kind of page you
+            were on, without which game, and the type of your browser and the
+            size of its window. We only use this to improve the app and to
+            answer you.
+          </p>
+          <p>
+            Feedback isn’t connected to your account, so deleting your account
+            doesn’t delete it. Write to us and we’ll delete it for you.
+          </p>
+        </Section>
+
         <Section title="Services the app uses">
           <List>
             <li>
@@ -87,8 +101,8 @@ export function PrivacyScreen() {
               password there.
             </li>
             <li>
-              <strong>Supabase</strong> runs our login and stores accounts, in
-              Mumbai, India.
+              <strong>Supabase</strong> runs our login and stores accounts and
+              feedback, in Mumbai, India.
             </li>
             <li>
               <strong>Google Drive</strong> holds our private backups. Every

@@ -17,7 +17,7 @@ import * as Stories from "./AppSidebar.stories";
 
 ## Anatomy
 
-- Brand row, four nav items, Account button at the bottom.
+- Brand row, four nav items, “Give feedback” and the Account button at the bottom.
 
 ## States
 
@@ -27,6 +27,7 @@ import * as Stories from "./AppSidebar.stories";
 ## Behaviour
 
 - Active follows the route. The width comes from the App shell, where the player changes it. Names fade when they no longer fit.
+- “Give feedback” opens a dialog and never looks active. It is there when `onFeedback` is set.
 - The account row opens a menu to switch account, add one and sign out.
 - With several accounts together it says “All accounts”, and the circle counts them.
 
@@ -46,7 +47,7 @@ import * as Stories from "./AppSidebar.stories";
 ## Do and don’t
 
 - **Do:** Start at 240 px
-- **Don’t:** Add an item without a new page
+- **Don’t:** Add an item to the list without a new page
 - **Do:** Show the username exactly as the chess site writes it
 - **Don’t:** Show an email address
 

@@ -28,6 +28,19 @@ Without this, progress stays in one browser and the Google button is hidden.
 [src/lib/progress/README.md](../src/lib/progress/README.md) explains how saving
 works.
 
+## Feedback
+
+"Give feedback" in the menu uses the same Supabase project and shows once its two
+values are filled in. The migrations make what it needs. Read what people send in
+the Supabase dashboard:
+
+- The words are in the table `feedback`.
+- The screenshots are in Storage, in the private bucket `feedback`. Each folder
+  has the `id` of its row as its name.
+
+It takes 100 messages a day and keeps 1,000 screenshots. When the bucket is full,
+messages arrive without pictures until you delete some.
+
 ## AI wording for the biggest mistakes
 
 The app writes its own sentence for every move. With this on, a model on
