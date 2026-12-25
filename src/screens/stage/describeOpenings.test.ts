@@ -62,13 +62,15 @@ describe("the opening's screen", () => {
       "White 4",
       "Black 9",
     ]);
-    expect(view.openings).toEqual({
+    expect(view.chart).toEqual({
+      unit: "game",
+      moment: "After move 10",
       trail: [{ id: "", label: "All first moves" }],
       bars: [
         {
           id: "1…c6",
           label: "1…c6",
-          games: 7,
+          count: 7,
           ahead: 2,
           level: 2,
           behind: 3,
@@ -77,7 +79,7 @@ describe("the opening's screen", () => {
         {
           id: "1…g6",
           label: "1…g6",
-          games: 2,
+          count: 2,
           ahead: 0,
           level: 0,
           behind: 2,
@@ -93,12 +95,12 @@ describe("the opening's screen", () => {
       filter: "black",
       group: "1…c6/Caro-Kann",
     });
-    expect(view.openings?.trail).toEqual([
+    expect(view.chart?.trail).toEqual([
       { id: "", label: "All first moves" },
       { id: "1…c6", label: "1…c6" },
       { id: "1…c6/Caro-Kann", label: "Caro-Kann" },
     ]);
-    expect(view.openings?.bars.map(({ id }) => id)).toEqual([
+    expect(view.chart?.bars.map(({ id }) => id)).toEqual([
       "1…c6/Caro-Kann/Exchange",
       "1…c6/Caro-Kann/2 g4",
     ]);
@@ -106,8 +108,8 @@ describe("the opening's screen", () => {
 
   it("keeps a bar that can't be split among the others", () => {
     const view = describeStage(opening, { filter: "black", group: "1…g6" });
-    expect(view.openings?.bars).toHaveLength(2);
-    expect(view.openings?.selected).toBe("1…g6");
+    expect(view.chart?.bars).toHaveLength(2);
+    expect(view.chart?.selected).toBe("1…g6");
   });
 
   it("names what is being practised", () => {

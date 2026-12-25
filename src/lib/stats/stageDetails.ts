@@ -1,5 +1,10 @@
 import type { GameId, GameRecord, Side, TimeClass } from "@/core";
 import type { BlunderCause } from "./blunderCause";
+import {
+  type BlunderNode,
+  buildBlunderTree,
+  getEndgameKind,
+} from "./blunderTree";
 import type { MoveInGame } from "./findings";
 import { type CheckedGame, GAMES_NEEDED, getCheckedGames } from "./home";
 import {
@@ -8,23 +13,10 @@ import {
   getStanding,
   type MovedPiece,
   type Stage,
-  type Standing,
 } from "./measureGame";
-import { buildOpeningTree, findOpening, type OpeningNode } from "./openingTree";
+import { buildOpeningTree, type OpeningNode } from "./openingTree";
 import { canPractise, pickMoments, type SolvedMoments } from "./pickMoments";
-
-export type EndgameKind = "rooks" | "minor-pieces" | "queens";
-
-/** A blunder, as the chart counts it. */
-export interface StageItem<
-  Group extends string = string,
-  Filter extends string = string,
-> {
-  group: Group;
-  filter: Filter;
-  /** What the player can practise. Missing when no better move is known. */
-  move?: MoveInGame;
-}
+import { findTrail } from "./tree";
 
 /** Everything the screen about one stage counts. The words belong to it. */
 export type StageDetails = {
@@ -36,15 +28,11 @@ export type StageDetails = {
       sides: Record<Side, OpeningNode>;
     }
   | {
-      stage: "middlegame";
-      items: StageItem<Standing, BlunderCause>[];
-      /** With how many moves the player made in each. */
-      groups: { id: Standing; moves: number }[];
-    }
-  | {
-      stage: "endgame";
-      items: StageItem<EndgameKind, Standing>[];
-      groups: { id: EndgameKind; moves: number }[];
+      stage: "middlegame" | "endgame";
+      /** How many moves the player made in it. */
+      played: number;
+      /** Split by what went wrong. */
+      blunders: BlunderNode;
     }
 );
 
@@ -179,22 +167,11 @@ const getWhiteSetup = (moves: string[]): string =>
 const getMiddlegame = (checked: CheckedGame[]): Counts => {
   const moves = getMoves(checked, "middlegame");
   const blunders = moves.filter(isBlunder);
-  const standingOf = ({ winChanceBefore }: MoveInGame) =>
-    getStanding(winChanceBefore);
 
   return {
     stage: "middlegame",
-    items: sortItems(
-      blunders.map((move) => ({
-        group: standingOf(move),
-        filter: move.fault?.cause ?? "weakened-position",
-        move: canPractise(move) ? move : undefined,
-      }))
-    ),
-    groups: (["better", "level", "worse"] as const).map((id) => ({
-      id,
-      moves: moves.filter((move) => standingOf(move) === id).length,
-    })),
+    played: moves.length,
+    blunders: buildBlunderTree(blunders, "middlegame"),
     tasks: [
       ...getTakingTasks(blunders),
       getMissedChances(moves),
@@ -217,19 +194,8 @@ const getEndgame = (checked: CheckedGame[]): Counts => {
 
   return {
     stage: "endgame",
-    items: sortItems(
-      blunders.map((move) => ({
-        group: getEndgameKind(move.fen),
-        filter: getStanding(move.winChanceBefore),
-        move: canPractise(move) ? move : undefined,
-      }))
-    ),
-    groups: (["rooks", "minor-pieces", "queens"] as const)
-      .map((id) => ({
-        id,
-        moves: moves.filter(({ fen }) => getEndgameKind(fen) === id).length,
-      }))
-      .filter(({ moves: played }) => played),
+    played: moves.length,
+    blunders: buildBlunderTree(blunders, "endgame"),
     tasks: [
       getChecks(blunders),
       {
@@ -258,18 +224,6 @@ const byCost = (a: MoveInGame, b: MoveInGame) => getDrop(b) - getDrop(a);
 /** The move that cost most in one stage of one game. */
 const getCostliest = (item: CheckedGame, stage: Stage) =>
   getMoves([item], stage).filter(canPractise).sort(byCost)[0];
-
-const sortItems = <Item extends StageItem>(items: Item[]): Item[] =>
-  [...items].sort((a, b) => {
-    if (a.move && b.move) return byCost(a.move, b.move);
-    return Number(Boolean(b.move)) - Number(Boolean(a.move));
-  });
-
-export const getEndgameKind = (fen: string): EndgameKind => {
-  const [pieces] = fen.split(" ");
-  if (/q/i.test(pieces)) return "queens";
-  return /r/i.test(pieces) ? "rooks" : "minor-pieces";
-};
 
 const getMissedChances = (moves: MoveInGame[]): FoundTask => {
   const chances = moves.filter(({ isAfterBlunder }) => isAfterBlunder);
@@ -383,7 +337,7 @@ const groupBy = <Item, Key>(
 
 /** Part of a stage's moves, as an address can carry it. */
 export interface StageSet {
-  /** In the opening, the ids on the way down: "1…d5/Queen’s Pawn". */
+  /** The ids on the way down: "1…d5/Queen’s Pawn". */
   group?: string;
   /** In the opening, the side. */
   filter?: string;
@@ -409,16 +363,9 @@ const findSet = (
   if (details.stage === "opening") {
     return (["white", "black"] as const)
       .filter((side) => !filter || side === filter)
-      .flatMap((side) => findOpening(details.sides[side], group).at(-1)!.moves);
+      .flatMap((side) => findTrail(details.sides[side], group).at(-1)!.moves);
   }
-  const items: StageItem[] = details.items;
-  return items.flatMap((item) =>
-    (!group || item.group === group) &&
-    (!filter || item.filter === filter) &&
-    item.move
-      ? [item.move]
-      : []
-  );
+  return findTrail(details.blunders, group).at(-1)!.moves;
 };
 
 /** Unique within a stage. */

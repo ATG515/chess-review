@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { getMomentId, type MoveInGame, type StageDetails } from "@/lib/stats";
+import {
+  type BlunderGroup,
+  type BlunderNode,
+  getMomentId,
+  type MoveInGame,
+  type StageDetails,
+} from "@/lib/stats";
 import { describeSet, describeStage } from "./describeStage";
 
 const createMove = (
@@ -44,75 +50,119 @@ const moves = ["r3k3", "r4k2", "r5k1"].map((rank, index) =>
   })
 );
 
+const createNode = (
+  id: string,
+  group: BlunderGroup,
+  [better, level, worse]: [number, number, number],
+  change: Partial<BlunderNode> = {}
+): BlunderNode => ({
+  id,
+  group,
+  count: better + level + worse,
+  standings: { better, level, worse },
+  moves: [],
+  children: [],
+  ...change,
+});
+
 const middlegame: StageDetails = {
   stage: "middlegame",
-  groups: [
-    { id: "better", moves: 20 },
-    { id: "level", moves: 7 },
-    { id: "worse", moves: 0 },
-  ],
-  items: [
-    {
-      group: "better",
-      filter: "left-something-to-take",
-      move: moves[0],
-    },
-    {
-      group: "better",
-      filter: "weakened-position",
-      move: moves[1],
-    },
-    {
-      group: "level",
-      filter: "left-something-to-take",
-      move: moves[2],
-    },
-  ],
+  played: 27,
+  blunders: createNode("all", { kind: "all" }, [3, 1, 1], {
+    moves,
+    children: [
+      createNode(
+        "left-something-to-take",
+        { kind: "cause", cause: "left-something-to-take" },
+        [2, 1, 1],
+        {
+          moves,
+          children: [
+            createNode("moved", { kind: "taken", was: "moved" }, [2, 1, 0], {
+              moves: moves.slice(0, 2),
+            }),
+            createNode(
+              "attacked",
+              { kind: "taken", was: "attacked" },
+              [0, 0, 1]
+            ),
+          ],
+        }
+      ),
+      createNode(
+        "weakened-position",
+        { kind: "cause", cause: "weakened-position" },
+        [1, 0, 0]
+      ),
+    ],
+  }),
   tasks: [{ kind: "moved-into-attack", of: 3, moves, picked: moves }],
 };
 
 describe("describeStage", () => {
-  it("opens the biggest bar first", () => {
+  it("starts with a bar for each reason", () => {
     const view = describeStage(middlegame, {});
     expect(view.headline).toEqual({
-      first: "2 of 3 blunders came",
-      second: "when you were ahead.",
+      first: "4 of your 5 blunders came",
+      second: "from leaving something to be taken.",
     });
-    expect(view.chart?.selected).toBe("better");
-    expect(view.chart?.bars.map(({ value }) => value)).toEqual([2, 1, 0]);
+    expect(view.chart).toMatchObject({
+      trail: [{ id: "", label: "All reasons" }],
+      bars: [
+        {
+          id: "left-something-to-take",
+          label: "Left something to be taken",
+          count: 4,
+          ahead: 2,
+          level: 1,
+          behind: 1,
+          opens: true,
+        },
+        { id: "weakened-position", opens: false },
+      ],
+    });
+    expect(view.chart?.selected).toBeUndefined();
     expect(view.mistake).toMatchObject({
-      title: "You were ahead",
+      title: "Your blunders",
       number: 1,
-      of: 2,
+      of: 3,
+      pickedFrom: 5,
       text: "Na3 lost your knight to the rook.",
       source: "Move 11 against Bo",
       threat: { from: "a8", to: "a3", takes: true },
-      practise: {
-        label: "Practise both",
-        href: "/practice?stage=middlegame&group=better",
-      },
+      practise: { href: "/practice?stage=middlegame" },
     });
     expect(view.previous).toBeUndefined();
     expect(view.next).toBe(getMomentId(moves[1]));
   });
 
-  it("goes through every bar when one cause is chosen", () => {
+  it("goes down into a reason, and keeps its last level in view", () => {
     const view = describeStage(middlegame, {
-      filter: "left-something-to-take",
-      move: getMomentId(moves[2]),
+      group: "left-something-to-take",
     });
-    expect(view.filters.map(({ label }) => label)).toEqual([
-      "All 3",
-      "Left something 2",
-      "Weakened 1",
+    expect(view.chart?.trail.map(({ label }) => label)).toEqual([
+      "All reasons",
+      "Left something to be taken",
     ]);
-    expect(view.mistake).toMatchObject({
-      title: "Left something to be taken",
-      number: 2,
-      of: 2,
+    expect(view.chart?.bars.map(({ label }) => label)).toEqual([
+      "Moved into attack",
+      "Already under attack",
+    ]);
+
+    const last = describeStage(middlegame, {
+      group: "left-something-to-take/moved",
     });
-    // The bar that holds the open blunder.
-    expect(view.chart?.selected).toBe("level");
+    expect(last.chart?.bars).toEqual(view.chart?.bars);
+    expect(last.chart?.selected).toBe("left-something-to-take/moved");
+    expect(last.mistake).toMatchObject({
+      title: "Moved into attack",
+      of: 2,
+      pickedFrom: 3,
+      practise: {
+        label: "Practise both",
+        href: "/practice?stage=middlegame&group=left-something-to-take%2Fmoved",
+      },
+    });
   });
 
   it("only has practice buttons on the cards", () => {
@@ -131,8 +181,8 @@ describe("describeStage", () => {
       describeStage(
         {
           stage: "endgame",
-          groups: played ? [{ id: "rooks", moves: played }] : [],
-          items: [],
+          played,
+          blunders: createNode("all", { kind: "all" }, [0, 0, 0]),
           tasks: [],
         },
         {}
@@ -145,31 +195,30 @@ describe("describeStage", () => {
 
 describe("describeSet", () => {
   it("offers other blunders when no better move is known", () => {
-    const { mistake, empty } = describeStage(
-      {
-        ...middlegame,
-        items: middlegame.items.map((item) =>
-          item.group === "level" ? { ...item, move: undefined } : item
-        ),
-      } as StageDetails,
-      { group: "level" }
-    );
+    const { mistake, empty } = describeStage(middlegame, {
+      group: "weakened-position",
+    });
     expect(mistake).toBeUndefined();
     expect(empty).toMatchObject({
       note: "1 blunder",
       isGood: false,
       headline: { first: "Nothing to practise", second: "from here." },
-      next: { label: "See other blunders", choice: { group: "better" } },
+      next: {
+        label: "See other blunders",
+        choice: { group: "left-something-to-take" },
+      },
     });
   });
 
   it("names what is being practised", () => {
-    expect(describeSet(middlegame, { group: "level" })).toBe("It was level");
+    expect(describeSet(middlegame, { group: "weakened-position" })).toBe(
+      "Weakened your position"
+    );
     expect(describeSet(middlegame, { task: "moved-into-attack" })).toBe(
       "Moved into attack"
     );
     expect(describeSet(middlegame, { group: "nonsense" })).toBe(
-      "Moves to practise"
+      "Your blunders"
     );
   });
 });
