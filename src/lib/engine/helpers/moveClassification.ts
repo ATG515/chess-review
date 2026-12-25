@@ -49,8 +49,16 @@ const GREAT = {
   onlyGoodMove: 20,
   /** Enough for a move that isn't there to be seen, or a trade. */
   onlyGoodMoveToFind: 12,
-  rightAnswer: 6,
+  /** By our own test: with less, one in six greats had a good alternative. */
+  rightAnswer: 10,
   theirMistake: 15,
+};
+/** A best move this near to great, in win chance, gets a longer look too. */
+const CLOSE_CALL = {
+  standsBadly: 36,
+  winsAnyway: 88,
+  atLeast: 8,
+  atMost: 20,
 };
 /**
  * Named gambits give something up, and are still theory. A move that loses
@@ -108,6 +116,8 @@ interface PlayedMove {
   after: number;
   /** The best move that wasn't played, if the engine looked at one. */
   alternative?: number;
+  /** The next one after that. */
+  secondAlternative?: number;
   /** Whether the engine liked it as much as the best move, before and after. */
   isTied: boolean;
   /** All the other moves that the engine looked at. */
@@ -152,53 +162,7 @@ export const getMovesClassification = (
 
     const previous = rawPositions[index - 1];
     const fen = fens[index - 1];
-    const move = uciMoves[index - 1];
-    const sign = fen.split(" ")[1] === "w" ? 1 : -1;
-    const chance = (line: LineEval) => {
-      const white = getLineWinPercentage(line);
-      return sign === 1 ? white : 100 - white;
-    };
-    const mate = ({ mate }: LineEval) => mate && mate * sign;
-    const [{ cp: cpBefore }, { cp: cpAfter }] = [
-      previous.lines[0],
-      rawPosition.lines[0],
-    ];
-    const alternative = previous.lines.find((line) => line.pv[0] !== move);
-    const own = previous.lines.find((line) => line.pv[0] === move);
-    const played: PlayedMove = {
-      fen,
-      move,
-      before: chance(previous.lines[0]),
-      after: chance(rawPosition.lines[0]),
-      alternative: alternative && chance(alternative),
-      isTied:
-        own?.cp !== undefined &&
-        cpBefore !== undefined &&
-        (cpBefore - own.cp) * sign <= TIED &&
-        chance(rawPosition.lines[0]) >= chance(previous.lines[0]),
-      otherMoves: previous.lines
-        .map((line) => line.pv[0])
-        .filter((other) => other !== move),
-      pawnsLost:
-        cpBefore === undefined || cpAfter === undefined
-          ? 0
-          : (cpBefore - cpAfter) * sign,
-      bestLine: previous.lines[0].pv,
-      answer: rawPosition.lines[0].pv,
-      earlierChance:
-        index > 1 ? chance(rawPositions[index - 2].lines[0]) : undefined,
-      earlier:
-        index > 2
-          ? { fen: fens[index - 3], move: uciMoves[index - 3] }
-          : undefined,
-      mateBefore: mate(previous.lines[0]),
-      mateAfter: mate(rawPosition.lines[0]),
-      level: sign === 1 ? levels.white : levels.black,
-      isRecapture:
-        index > 1 &&
-        isSimplePieceRecapture(fens[index - 2], [uciMoves[index - 2], move]),
-      isBest: move === previous.bestMove,
-    };
+    const played = getPlayed(rawPositions, uciMoves, fens, levels, index);
 
     const opening = bookPositions.get(boardOf(fens[index]));
     currentOpening = opening ?? currentOpening;
@@ -217,6 +181,107 @@ export const getMovesClassification = (
           : classify(played),
     };
   });
+};
+
+/** The move that led to the position at this place. */
+const getPlayed = (
+  positions: PositionEval[],
+  uciMoves: string[],
+  fens: string[],
+  levels: Levels,
+  index: number
+): PlayedMove => {
+  const previous = positions[index - 1];
+  const fen = fens[index - 1];
+  const move = uciMoves[index - 1];
+  const sign = fen.split(" ")[1] === "w" ? 1 : -1;
+  const chance = (line: LineEval) => {
+    const white = getLineWinPercentage(line);
+    return sign === 1 ? white : 100 - white;
+  };
+  const mate = ({ mate }: LineEval) => mate && mate * sign;
+  const position = positions[index];
+  const [{ cp: cpBefore }, { cp: cpAfter }] = [
+    previous.lines[0],
+    position.lines[0],
+  ];
+  const [alternative, secondAlternative] = previous.lines.filter(
+    (line) => line.pv[0] !== move
+  );
+  const own = previous.lines.find((line) => line.pv[0] === move);
+  return {
+    fen,
+    move,
+    before: chance(previous.lines[0]),
+    after: chance(position.lines[0]),
+    alternative: alternative && chance(alternative),
+    secondAlternative: secondAlternative && chance(secondAlternative),
+    isTied:
+      own?.cp !== undefined &&
+      cpBefore !== undefined &&
+      (cpBefore - own.cp) * sign <= TIED &&
+      chance(position.lines[0]) >= chance(previous.lines[0]),
+    otherMoves: previous.lines
+      .map((line) => line.pv[0])
+      .filter((other) => other !== move),
+    pawnsLost:
+      cpBefore === undefined || cpAfter === undefined
+        ? 0
+        : (cpBefore - cpAfter) * sign,
+    bestLine: previous.lines[0].pv,
+    answer: position.lines[0].pv,
+    earlierChance:
+      index > 1 ? chance(positions[index - 2].lines[0]) : undefined,
+    earlier:
+      index > 2
+        ? { fen: fens[index - 3], move: uciMoves[index - 3] }
+        : undefined,
+    mateBefore: mate(previous.lines[0]),
+    mateAfter: mate(position.lines[0]),
+    level: sign === 1 ? levels.white : levels.black,
+    isRecapture:
+      index > 1 &&
+      isSimplePieceRecapture(fens[index - 2], [uciMoves[index - 2], move]),
+    isBest: move === previous.bestMove,
+  };
+};
+
+/**
+ * The boards before and after each move that a longer look could still make or
+ * unmake great or brilliant: those named so, and the best moves near the line.
+ */
+export const getCloseCalls = (
+  positions: PositionEval[],
+  uciMoves: string[],
+  fens: string[],
+  levels: Levels = {}
+): number[] => {
+  const named = getMovesClassification(positions, uciMoves, fens, levels);
+  const isCloseCall = (index: number) => {
+    const name = named[index].moveClassification;
+    if (name === MoveClassification.Splendid) return true;
+    if (name === MoveClassification.Perfect) return true;
+    if (name !== MoveClassification.Best) return false;
+    const { isBest, after, alternative } = getPlayed(
+      positions,
+      uciMoves,
+      fens,
+      levels,
+      index
+    );
+    return (
+      isBest &&
+      alternative !== undefined &&
+      alternative <= CLOSE_CALL.winsAnyway &&
+      after >= CLOSE_CALL.standsBadly &&
+      after - alternative >= CLOSE_CALL.atLeast &&
+      after - alternative < CLOSE_CALL.atMost
+    );
+  };
+  const boards = uciMoves.flatMap((_, i) =>
+    isCloseCall(i + 1) ? [i, i + 1] : []
+  );
+  return [...new Set(boards)];
 };
 
 const boardOf = (fen: string) => fen.split(" ")[0];
@@ -367,12 +432,35 @@ const isPerfect = (played: PlayedMove): boolean => {
         !isTrading &&
         before - earlierChance >= GREAT.theirMistake));
   return (
-    isCritical &&
+    (isCritical || isBetterThanTaking(played)) &&
     played.mateBefore !== 1 &&
     !played.isRecapture &&
     !isLeavingCheck(fen) &&
     !isPlainRescue(fen, move, played.otherMoves) &&
     getFreeMaterial(fen, move) <= 1
+  );
+};
+
+/**
+ * A piece was there to take, which is just as good or nearly, and nothing else
+ * was. In 425 Lichess games, three in ten found the better move.
+ */
+const isBetterThanTaking = (played: PlayedMove): boolean => {
+  const { fen, move, after, otherMoves, isBest, secondAlternative } = played;
+  const board = new Chess(fen);
+  const takesPiece = (uci: string) =>
+    (board.get(squareTo(uci))?.type ?? "p") !== "p";
+  return (
+    isBest &&
+    secondAlternative !== undefined &&
+    isFind({ ...played, alternative: secondAlternative }, GREAT.winsAnyway, {
+      nearlyBest: NEARLY_BEST,
+      standsBadly: GREAT.standsBadly,
+    }) &&
+    after - secondAlternative >= GREAT.onlyGoodMoveToFind &&
+    board.get(move.slice(0, 2) as Square)?.type !== "k" &&
+    takesPiece(otherMoves[0]) &&
+    !takesPiece(move)
   );
 };
 

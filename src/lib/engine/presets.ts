@@ -16,7 +16,7 @@ export type AnalysisPreset = "quick" | "standard";
 
 export const ANALYSIS_VERSIONS: Record<AnalysisPreset, number> = {
   quick: 2,
-  standard: 2,
+  standard: 3,
 };
 
 /** One look at a position. `multiPv` is how many lines share the effort. */
@@ -38,5 +38,19 @@ export const ANALYSIS_PRESETS: Record<AnalysisPreset, Search[]> = {
   standard: [
     { nodes: 150_000, multiPv: 3 },
     { nodes: 150_000, multiPv: 1 },
+  ],
+};
+
+/**
+ * A longer look at the few moves that are great or brilliant, or nearly. Those
+ * names hang on small differences. In 240 Lichess games, judged by a much
+ * stronger engine, it took the greats that really were the only good move from
+ * 89% to 93%, and found more of them. It reads about 6 boards in a game. Half
+ * as long found fewer, and blunders didn't need it.
+ */
+export const CLOSE_CALL_SEARCHES: Partial<Record<AnalysisPreset, Search[]>> = {
+  standard: [
+    { nodes: 600_000, multiPv: 3 },
+    { nodes: 600_000, multiPv: 1 },
   ],
 };
