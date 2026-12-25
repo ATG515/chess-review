@@ -10,6 +10,9 @@ const getMinutesLeft = ({ msLeft }: GameChecksState) =>
 /** Shorter waits than this aren't worth leaving for. */
 const WORTH_LEAVING = 3;
 
+/** Not "a one-time wait": many new games, or closer checks, take long again. */
+const ONLY_ONCE = "After this, only new games are read.";
+
 /**
  * How long it takes, and what to do meanwhile. The games are checked in the
  * player's own browser. On a computer that goes on behind other tabs. A phone
@@ -39,16 +42,18 @@ export const describeWait = (
   if (state.isAgain) {
     return {
       title,
-      body: `We check more closely now, so your games are read once more. ${
+      body: `We check more closely now, so your games are read once more. ${ONLY_ONCE} ${
         isMobile ? "This pauses when you leave the app." : "Keep this tab open."
       }`,
     };
   }
   return {
     title,
-    body: isMobile
-      ? "Review a game meanwhile. This pauses when you leave the app."
-      : "Review a game meanwhile, or come back later. Keep this tab open.",
+    body: `${ONLY_ONCE} ${
+      isMobile
+        ? "Review a game meanwhile. This pauses when you leave the app."
+        : "Review a game meanwhile, or come back later. Keep this tab open."
+    }`,
   };
 };
 

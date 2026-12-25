@@ -36,7 +36,7 @@ export const WithAction: Story = {
   args: {
     wait: {
       title: "Ready in about 30 minutes.",
-      body: "Review a game meanwhile, or come back later. Keep this tab open.",
+      body: "After this, only new games are read. Review a game meanwhile, or come back later. Keep this tab open.",
     },
     action: { label: "Review games", href: "#" },
   },
