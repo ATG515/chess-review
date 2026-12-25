@@ -78,6 +78,9 @@ your own branch and say so in the commit message. Don't rename or remove one.
   are about: rapid, blitz, bullet or classical. Without it, the kind played
   most. A kind is checked when the player first picks it, not before. Pass
   `useTimeClass()` to `getHomeStats()` and `getStageDetails()`.
+- During a big check, statistics come from the first 100 checked games, then 200
+  and so on, so they don't change with every game. Screens with statistics take
+  their games from `useCountedGames()`, not `useSavedGames()`.
 - `/home/opening`, `/home/middlegame` and `/home/endgame` show one stage up
   close. `/practice?stage=middlegame&group=walked-into-tactic` practises a set
   from there. The group is the way down through the bars, such as
