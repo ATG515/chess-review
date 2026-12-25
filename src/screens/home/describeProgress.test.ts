@@ -29,6 +29,17 @@ describe("describeWait", () => {
     expect(describeWait(checking(1), true).body).not.toContain("pauses");
   });
 
+  it("says that a long wait isn't for every visit", () => {
+    const again = { ...checking(30), isAgain: true };
+    for (const isMobile of [false, true]) {
+      expect(describeWait(checking(30), isMobile).body).toContain("only new");
+      expect(describeWait(again, isMobile).body).toContain("only new");
+      expect(describeWait(checking(1), isMobile).body).not.toContain(
+        "only new"
+      );
+    }
+  });
+
   it("explains why games are checked again", () => {
     const again = { ...checking(30), isAgain: true };
     expect(describeWait(again, false).body).toContain("once more");
