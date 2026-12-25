@@ -9,13 +9,30 @@ export interface PhoneTabBarProps {
   active?: Destination;
   account?: Account;
   accountItems?: MenuEntry[];
+  /** Adds "Give feedback" to the account's menu. */
+  onFeedback?: () => void;
 }
+
+/** At the end of the menu, but above the last group, which is logging out. */
+const withFeedback = (
+  items: MenuEntry[],
+  onSelect: () => void
+): MenuEntry[] => {
+  const divider = items.lastIndexOf("divider");
+  const end = divider < 0 ? items.length : divider;
+  return [
+    ...items.slice(0, end),
+    { label: "Give feedback", icon: "message", onSelect },
+    ...items.slice(end),
+  ];
+};
 
 /** The page keeps its content clear of the bar and places it at the bottom. */
 export function PhoneTabBar({
   active,
   account,
   accountItems = [],
+  onFeedback,
 }: PhoneTabBarProps) {
   return (
     <nav
@@ -52,7 +69,13 @@ export function PhoneTabBar({
       </ul>
       {account && (
         <span className="grid size-52 shrink-0 place-items-center">
-          <AccountMenu account={account} items={accountItems} look="avatar" />
+          <AccountMenu
+            account={account}
+            items={
+              onFeedback ? withFeedback(accountItems, onFeedback) : accountItems
+            }
+            look="avatar"
+          />
         </span>
       )}
     </nav>

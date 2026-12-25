@@ -20,6 +20,10 @@ export { PhoneTabBar } from "./navigation/PhoneTabBar";
 export { PlayerCard } from "./player-card/PlayerCard";
 export { SaveProgressCard } from "./save-progress/SaveProgressCard";
 export { SaveProgressDialog } from "./save-progress/SaveProgressDialog";
+export {
+  type Screenshot,
+  ScreenshotPicker,
+} from "./screenshot-picker/ScreenshotPicker";
 export { SearchField } from "./search-field/SearchField";
 export { SegmentedControl } from "./segmented-control/SegmentedControl";
 export { SettingsRow, SettingsSection } from "./settings-list/SettingsList";

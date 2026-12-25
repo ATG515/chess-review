@@ -1,0 +1,62 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./ScreenshotPicker.stories";
+
+<Meta of={Stories} />
+
+# Screenshot picker
+
+<Canvas of={Stories.Empty} />
+<Canvas of={Stories.One} />
+<Canvas of={Stories.Full} />
+<Canvas of={Stories.Error} />
+
+## Purpose
+
+- **Use when:** Someone can show us something with a picture, such as in feedback.
+- **Use instead:** Text field for words or a pasted game.
+
+## Anatomy
+
+- Label, then up to three tiles in a row: the pictures, each with a remove button, and a dashed “Add” tile.
+
+## States
+
+- Empty · With pictures · Full, without the “Add” tile · Error · Disabled while sending
+
+## Behaviour
+
+- Press “Add” to choose files, drop them on the picker, or paste one anywhere on the page while it is open.
+- Files that aren’t pictures are left out when dropped or pasted.
+- It keeps nothing itself. The screen gets the files and gives back what to show.
+
+## Content
+
+- The error says what to do: “Try a PNG or JPG”.
+
+## Accessibility
+
+- A named group. Each picture and its remove button are numbered. The error is read out when it appears.
+
+## Tokens
+
+- **Colour & size:** `bg/ink`, `border/default`, `radius/md`, `radius/round`, `space/4`, `space/8`, `status/danger`, `text/on-ink`, `text/primary`, `text/secondary`
+- **Text:** Caption, Label/S
+
+## Do and don’t
+
+- **Do:** Make pictures smaller before sending them
+- **Don’t:** Ask for a picture that isn’t optional
+
+## Code
+
+```tsx
+<ScreenshotPicker
+  label="Screenshots"
+  screenshots={screenshots}
+  max={3}
+  onAdd={add}
+  onRemove={remove}
+/>
+```
+
+<Controls />

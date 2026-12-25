@@ -8,6 +8,7 @@ import {
 } from "react";
 import { AppShell, type Destination } from "@/ui";
 import { useAccountMenu, useLogOut } from "../account";
+import { FeedbackDialog, feedbackAvailable } from "../feedback";
 import { useMoveSounds } from "../moveSounds";
 import { SaveProgressPrompt } from "../save-progress";
 import { useSidebar } from "./sidebar";
@@ -81,10 +82,23 @@ function WithAccount({
   const { logOut, dialog } = useLogOut();
   const menu = useAccountMenu(logOut);
   const sidebar = useSidebar();
+  const [isGivingFeedback, setIsGivingFeedback] = useState(false);
   return (
-    <AppShell {...frame} {...menu} {...sidebar} notice={<SaveProgressPrompt />}>
+    <AppShell
+      {...frame}
+      {...menu}
+      {...sidebar}
+      notice={<SaveProgressPrompt />}
+      onFeedback={
+        feedbackAvailable ? () => setIsGivingFeedback(true) : undefined
+      }
+    >
       {children}
       {dialog}
+      <FeedbackDialog
+        open={isGivingFeedback}
+        onClose={() => setIsGivingFeedback(false)}
+      />
     </AppShell>
   );
 }

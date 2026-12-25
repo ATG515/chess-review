@@ -9,6 +9,7 @@ const meta = {
   args: {
     active: "home",
     account: { username: "ATG_515", site: "Chess.com" },
+    onFeedback: fn(),
     accountItems: [
       { label: "Settings", icon: "settings", onSelect: fn() },
       { label: "Switch account", icon: "swap", onSelect: fn() },
@@ -28,7 +29,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
-  play: async ({ canvas }) => {
+  play: async ({ args, canvas }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Give feedback" })
+    );
+    await expect(args.onFeedback).toHaveBeenCalledOnce();
     await expect(canvas.getByRole("link", { name: "Home" })).toHaveAttribute(
       "aria-current",
       "page"

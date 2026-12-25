@@ -35,7 +35,8 @@ describe("privacy", () => {
        order by relname`
     );
     expect(tables).toEqual(
-      [...TABLES].sort().map((name) => ({ name, secured: true }))
+      // feedback.test.ts covers the last one.
+      [...TABLES, "feedback"].sort().map((name) => ({ name, secured: true }))
     );
   });
 
