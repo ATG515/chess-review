@@ -640,6 +640,106 @@ describe("checking every game", () => {
   });
 });
 
+describe("the statistics during a big check", () => {
+  const measured = async (items: { game: GameRecord }[]) =>
+    new Map(items.map(({ game: { id } }) => [id, { gameId: id }]));
+
+  /** With the games loaded, and every size that the statistics had. */
+  const setUpBig = (count: number) => {
+    const all = setUp();
+    all.parts.measureGames.mockImplementation(measured as never);
+    all.parts.loadGames.mockResolvedValue({
+      status: "loaded",
+      games: games(count),
+      next: null,
+    });
+    const sizes: (number | undefined)[] = [];
+    all.checks.watch(() => {
+      const size = all.checks.getState().batch?.size;
+      if (sizes.at(-1) !== size) sizes.push(size);
+    });
+    return { ...all, sizes };
+  };
+
+  it("come at 100 and 200 games, and then from all of them", async () => {
+    const { checks, sizes, until } = setUpBig(250);
+    checks.start([ACCOUNT], { found: FOUND });
+    await until("done");
+    expect(sizes).toEqual([100, 200, undefined]);
+  });
+
+  it("have no steps with 100 games or fewer", async () => {
+    const { checks, sizes, until } = setUpBig(100);
+    checks.start([ACCOUNT], { found: FOUND });
+    await until("done");
+    expect(sizes).toEqual([]);
+  });
+
+  it("carry on from the newest games that are checked", async () => {
+    const { checks, analyses, phases, until } = setUpBig(250);
+    for (const { id } of games(250).slice(-130)) {
+      analyses.set(id, { gameId: id } as GameAnalysis);
+    }
+    const first: (GameId[] | undefined)[] = [];
+    checks.watch(() => {
+      if (checks.getState().phase !== "checking" || first.length) return;
+      first.push([...(checks.getState().batch?.measures.keys() ?? [])]);
+    });
+    checks.start([ACCOUNT], { found: FOUND });
+    await until("done");
+    expect(phases).toContain("checking");
+    // There from the start, without the ten games on the way to 200.
+    expect(first[0]).toHaveLength(100);
+    expect(first[0]).toContain("chesscom:250");
+    expect(first[0]).not.toContain("chesscom:150");
+  });
+
+  it("stay the same when a few games are new", async () => {
+    const { checks, analyses, sizes, until } = setUpBig(250);
+    for (const { id } of games(247)) {
+      analyses.set(id, { gameId: id } as GameAnalysis);
+    }
+    checks.start([ACCOUNT], { found: FOUND });
+    await until("done");
+    expect(sizes).toEqual([]);
+  });
+
+  it("stay the same when it starts again for a new game", async () => {
+    const { checks, parts, sizes, until } = setUpBig(250);
+    const { analyseGame } = parts;
+    let isHeld = true;
+    analyseGame.mockImplementation(async (_, { id }) => {
+      if (isHeld && Number(id.split(":")[1]) < 130) await new Promise(() => {});
+      return { gameId: id } as GameAnalysis;
+    });
+    checks.start([ACCOUNT], { found: FOUND });
+    await vi.waitFor(() =>
+      expect(checks.getState()).toMatchObject({
+        checked: 121,
+        batch: { size: 100 },
+      })
+    );
+    const before = checks.getState().batch;
+    const after = new Set<unknown>();
+    checks.watch(() => {
+      const { batch } = checks.getState();
+      if (batch?.size !== 200) after.add(batch);
+    });
+
+    parts.loadGames.mockResolvedValue({
+      status: "loaded",
+      games: [...games(250), game(251)],
+      next: null,
+    });
+    isHeld = false;
+    checks.start([ACCOUNT], { refresh: true });
+    await until("done");
+    expect(checks.getState().toCheck).toBe(251);
+    expect([...after]).toEqual([before, undefined]);
+    expect(sizes).toEqual([100, 200, undefined]);
+  });
+});
+
 describe("Get new games while others are being checked", () => {
   const startChecking = async () => {
     const all = setUp();

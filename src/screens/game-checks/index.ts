@@ -79,6 +79,14 @@ export {
   switchAccount,
   useCurrentAccount,
 } from "./currentAccount";
+export {
+  type Batch,
+  BATCH_GAMES,
+  findBatch,
+  getNextBatch,
+  isRunning,
+} from "./batches";
+export { useCountedGames } from "./useCountedGames";
 export { MOST_SAVED_GAMES } from "./gameChecks";
 export type {
   FoundPlayer,

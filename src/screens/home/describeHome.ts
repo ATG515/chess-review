@@ -25,7 +25,13 @@ import type {
   Stage,
 } from "@/ui";
 import { routes } from "@/config/routes";
-import type { GameChecksState } from "../game-checks";
+import {
+  type Batch,
+  BATCH_GAMES,
+  findBatch,
+  type GameChecksState,
+  isRunning,
+} from "../game-checks";
 import type { LinkedAccount } from "@/lib/progress";
 import { describeRecentGames, type GameView } from "../my-games";
 import { getPeriod, type Period } from "../period";
@@ -36,7 +42,13 @@ import {
   describeStages,
 } from "./describePatterns";
 import { describeFinding, type InsightView } from "./describeInsights";
-import { describeBadge, describeTab, describeWait } from "./describeProgress";
+import {
+  describeBadge,
+  describeMore,
+  describeTab,
+  describeWait,
+  type MoreToCome,
+} from "./describeProgress";
 import { capitalise, describeRatings } from "./describeRatings";
 import { HEADLINES, type HeadlineWords } from "./headlines";
 
@@ -91,12 +103,20 @@ export type HomeView = {
       stages: Stage[];
       /** Which games the patterns are from. */
       coverage: string;
+      /** While these are only the first 100, 200 or more of the games. */
+      more?: MoreToCome;
     }
 );
 
 export const describeHome = (data: HomeData): HomeView => {
   const { accounts, games, measures, solved, checks, now } = data;
-  const stats = getHomeStats(games, measures, solved, data.timeClass);
+  const batch = findBatch(checks, games, measures, data.timeClass);
+  const stats = getHomeStats(
+    games,
+    batch?.measures ?? measures,
+    solved,
+    data.timeClass
+  );
   const played = games
     .filter((game) => countsInStatistics(game) && outcomeForUser(game))
     .sort((a, b) => b.endedAt.localeCompare(a.endedAt));
@@ -109,23 +129,23 @@ export const describeHome = (data: HomeData): HomeView => {
     ...describeRatings(accounts, games, stats.timeClass, now),
     // While games come in, the kinds would change under the player's hands.
     kinds:
-      checks.phase === "collecting"
+      checks.phase === "collecting" && !batch
         ? undefined
-        : describeKinds(played, stats, data.period),
+        : describeKinds(played, stats, checks, data.period),
   };
 
-  if (isReading(stats, checks, played.length)) {
+  // Just after opening the app, the job itself hasn't counted yet.
+  const counted =
+    checks.phase === "idle" || checks.phase === "collecting"
+      ? { ...checks, ...countChecked(played, measures, stats) }
+      : checks;
+
+  if (isReading(stats, checks, batch, played.length)) {
     return {
       ...base,
       kind: "reading",
       card: {
-        ...describeReading(
-          checks.phase === "idle"
-            ? { ...checks, ...countChecked(played, measures, stats) }
-            : checks,
-          games.length,
-          stats.timeClass
-        ),
+        ...describeReading(counted, games.length, stats.timeClass),
         badge: describeBadge(checks),
         wait: describeWait(checks, data.isMobile ?? false),
         action: games.length
@@ -178,14 +198,17 @@ export const describeHome = (data: HomeData): HomeView => {
       stats.coverage,
       stats.timeClass,
       checks,
+      batch !== undefined,
       data.period
     ),
+    more: batch && describeMore({ ...counted, batch }, data.isMobile ?? false),
   };
 };
 
 const describeKinds = (
   played: GameRecord[],
   stats: HomeStats,
+  { toCheck }: GameChecksState,
   period: Period = "all"
 ): KindChoice | undefined => {
   if (!played.length) return undefined;
@@ -209,7 +232,9 @@ const describeKinds = (
         ? stats.games
           ? few
           : none
-        : `Your ${timeClass} games show here once they are checked.`,
+        : toCheck > BATCH_GAMES
+          ? `Your ${timeClass} games show here once the first ${BATCH_GAMES} are checked.`
+          : `Your ${timeClass} games show here once they are checked.`,
   };
 };
 
@@ -217,12 +242,14 @@ const describeCoverage = (
   { checked, played, since }: HomePatterns["coverage"],
   timeClass: string,
   checks: GameChecksState,
+  /** The rest is said elsewhere then. */
+  hasBatch: boolean,
   period: Period = "all"
 ): string => {
   const total = Math.min(played, MOST_IN_PATTERNS);
   if (checked < total) {
     const some = `From ${checked} of your ${total} ${total < played ? "newest " : ""}${timeClass} games.`;
-    return isRunning(checks)
+    return isRunning(checks) && !hasBatch
       ? `${some} The rest are still being checked.`
       : some;
   }
@@ -251,26 +278,23 @@ const COUNTS = [
   "Nine",
 ];
 
-const isRunning = ({ phase }: GameChecksState) =>
-  phase === "idle" ||
-  phase === "collecting" ||
-  phase === "checking" ||
-  phase === "finishing";
-
 const hasStopped = ({ phase }: GameChecksState) =>
   phase === "not-answering" || phase === "failed";
 
 /**
- * The patterns wait for a big check to finish, so they don't change under the
+ * In a big check the patterns wait for the first 100 games, or for all of them
+ * if there are fewer. After that they change once per 100, so not under the
  * player's eyes. When only a few games are new, they are added quietly.
  */
 const isReading = (
   stats: HomeStats,
   checks: GameChecksState,
+  batch: Batch | undefined,
   gamesPlayed: number
 ): boolean => {
   if (!isRunning(checks)) return false;
   if (gamesPlayed === 0 || stats.status === "checking") return true;
+  if (batch) return false;
   if (checks.phase === "collecting") return true;
   if (stats.status !== "ready") return false;
   // By how many there were, or the patterns would come before the last few.
