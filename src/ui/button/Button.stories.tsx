@@ -54,5 +54,5 @@ export const Loading: Story = {
 };
 
 export const AsLink: Story = {
-  args: { label: "See all games", variant: "secondary", href: "/games" },
+  args: { label: "Review games", variant: "secondary", href: "/games" },
 };
