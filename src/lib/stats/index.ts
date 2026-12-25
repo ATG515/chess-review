@@ -1,5 +1,10 @@
 export type { BlunderCause } from "./blunderCause";
-export type { BlunderGroup, BlunderNode, EndgameKind } from "./blunderTree";
+export type {
+  BlunderGroup,
+  BlunderNode,
+  EndgameKind,
+  ThinkingTime,
+} from "./blunderTree";
 export type { Fault } from "./fault";
 export type { Finding, HabitKind, MoveInGame } from "./findings";
 export type { Headline, HeadlineFacts, HeadlinePattern } from "./headline";

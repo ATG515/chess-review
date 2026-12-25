@@ -7,6 +7,7 @@ import {
   type MovedPiece,
   type StageDetails,
   type StageSet,
+  type ThinkingTime,
 } from "@/lib/stats";
 import {
   type ChartView,
@@ -142,7 +143,14 @@ const TAKEN = {
   opened: "Opened to attack",
 };
 
-/** Under a bar. What the bars above it say doesn't need saying again. */
+const TIMES: Record<ThinkingTime, string> = {
+  "under-5": "Thought for under 5 seconds",
+  "5-to-10": "Thought for 5 to 10 seconds",
+  "10-to-30": "Thought for 10 to 30 seconds",
+  "30-or-more": "Thought for 30 seconds or more",
+};
+
+/** Beside a bar. What the bars above it say doesn't need saying again. */
 const nameBar = (group: BlunderGroup): string => {
   switch (group.kind) {
     case "lost":
@@ -177,6 +185,8 @@ const nameGroup = (group: BlunderGroup): string => {
       return `Missed a win with your ${group.piece}`;
     case "moved":
       return `Weakened by a ${group.piece} move`;
+    case "time":
+      return TIMES[group.time];
   }
 };
 
