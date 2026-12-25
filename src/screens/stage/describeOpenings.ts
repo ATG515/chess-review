@@ -3,7 +3,7 @@ import { routes } from "@/config/routes";
 import type { Side } from "@/core";
 import {
   canPractise,
-  findOpening,
+  findTrail,
   type OpeningLevel,
   type OpeningNode,
   type StageDetails,
@@ -16,6 +16,7 @@ import {
   type EmptyView,
   type StageChoice,
 } from "./describeStage";
+import { openTrail, toPath } from "./openTrail";
 
 /** Everything here only puts numbers from `src/lib/stats` into words. */
 
@@ -32,12 +33,10 @@ export const describeOpenings = (
     choice.filter === "white" || choice.filter === "black"
       ? choice.filter
       : (worst?.side ?? (sides.white.games ? "white" : "black"));
-  const trail = findOpening(sides[side], choice.group);
-  const current = trail[trail.length - 1];
-  // Something that can't be split stays a bar among its siblings.
-  const above =
-    current.children.length || trail.length === 1 ? trail : trail.slice(0, -1);
-  const shown = above[above.length - 1];
+  const { trail, current, steps, bars, selected } = openTrail(
+    sides[side],
+    choice.group
+  );
 
   return {
     headline: describeHeadline(sides, worst),
@@ -46,22 +45,24 @@ export const describeOpenings = (
       .filter((id) => sides[id].games)
       .map((id) => ({ value: id, label: `${SIDES[id]} ${sides[id].games}` })),
     filter: side,
-    openings: shown.children.length
+    chart: bars.length
       ? {
-          trail: above.map((node, index) => ({
-            id: toPath(above.slice(0, index + 1)),
-            label: index ? nameNode(node) : "All first moves",
+          unit: "game",
+          moment: "After move 10",
+          trail: steps.map(({ id, node }) => ({
+            id,
+            label: node.kind === "side" ? "All first moves" : nameNode(node),
           })),
-          bars: shown.children.map((node) => ({
-            id: toPath([...above, node]),
+          bars: bars.map(({ id, node }) => ({
+            id,
             label: nameNode(node),
-            games: node.games,
+            count: node.games,
             ahead: node.standings.better,
             level: node.standings.level,
             behind: node.standings.worse,
             opens: node.children.length > 0,
           })),
-          selected: shown === current ? undefined : toPath(trail),
+          selected,
         }
       : undefined,
     empty: describeEmpty(trail, side, sides),
@@ -171,13 +172,6 @@ const findNext = (
   return undefined;
 };
 
-/** The ids on the way down, without the side. */
-const toPath = (nodes: OpeningNode[]) =>
-  nodes
-    .slice(1)
-    .map(({ id }) => id)
-    .join("/");
-
 /** The first move that left the player behind most often, on either side. */
 const findWorst = (sides: OpeningDetails["sides"]) =>
   (["white", "black"] as const)
@@ -244,6 +238,6 @@ export const nameOpeningSet = (
 ): string => {
   const side = filter === "white" || filter === "black" ? filter : undefined;
   return side
-    ? `Behind ${describeWhere(findOpening(sides[side], group), side)}`
+    ? `Behind ${describeWhere(findTrail(sides[side], group), side)}`
     : "Moves to practise";
 };

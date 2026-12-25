@@ -85,14 +85,13 @@ export {
   type AllClearCardProps,
 } from "./all-clear-card/AllClearCard";
 export { MistakeCard, type MistakeCardProps } from "./mistake-card/MistakeCard";
-export {
-  OpeningChart,
-  type OpeningBar,
-  type OpeningChartProps,
-} from "./opening-chart/OpeningChart";
 export { type Stage, StageCard } from "./stage-card/StageCard";
 export { StageList } from "./stage-card/StageList";
-export { type ChartBar, StageChart } from "./stage-chart/StageChart";
+export {
+  type StageBar,
+  StageChart,
+  type StageChartProps,
+} from "./stage-chart/StageChart";
 export { TaskCard, type TaskCardProps } from "./task-card/TaskCard";
 export { AnswerNote } from "./answer-note/AnswerNote";
 export { BoardActions } from "./board-actions/BoardActions";

@@ -6,51 +6,60 @@ import * as Stories from "./StageChart.stories";
 # Stage chart
 
 <Canvas of={Stories.Default} />
-<Canvas of={Stories.Few} />
+<Canvas of={Stories.Selected} />
+<Canvas of={Stories.Blunders} />
+<Canvas of={Stories.FewGames} />
 
 ## Purpose
 
-- **Use when:** Comparing two to four groups of blunders, each with something to open.
-- **Use instead:** Opening chart for games that can be split again. Stage card for counts that don’t open anything.
+- **Use when:** Showing where a stage of the game goes wrong: openings from first moves down to variations, and blunders from their reason down to the piece.
+- **Use instead:** Stage card for one number on Home.
 
 ## Anatomy
 
-- For each group: a big number, one solid bar and a name.
+- The way down to this layer, up to six bars, and what the colours mean. Each bar has its number, its coloured parts and a name.
 
 ## States
 
-- **Selected bar:** Its number is darker, and its bar is coral.
-- **Nothing to open:** The bar is not a button.
+- **Opens:** A chevron beside the name.
+- **Selected:** A bar that can’t be split further. The others are fainter.
 
 ## Behaviour
 
-- Pressing a bar opens what is behind it.
-- The highest bar fills the chart, unless it stands for fewer than six.
+- Pressing a bar shows what it is made of. Every step of the way down leads back.
+- “Other” only holds what is too rare to show, and opens like any bar.
+- On phones the bars lie down, so that names have room.
 
 ## Content
 
-- One name under each bar and nothing else. Give a short form for phones and tablets.
+- One number centred on each bar and one name under it. No numbers inside the bars.
+- Never put White’s first moves and Black’s answers in one row.
 
 ## Accessibility
 
-- Each bar is one button that says whether it is chosen.
+- Each bar is one button that says its name and all its numbers.
+- After opening a bar, the keyboard goes on from the way down.
 
 ## Tokens
 
-- **Colour & size:** `result/loss`, `border/default`, `icon/primary`, `radius/xs`
-- **Text:** Numeral/M, Numeral/S, Title/M, Label/S
+- **Colour & size:** `result/win`, `result/draw`, `result/loss`, `radius/xs`
+- **Text:** Numeral/S, Numeral/XS, Label/M, Label/S, Body/S
 
 ## Do and don’t
 
-- **Do:** Count everything, even when only a few can be practised
-- **Don’t:** Split a bar into a block for each blunder. A year of games has hundreds.
-- **Don’t:** Add a second line of numbers under a bar
-- **Don’t:** Use lines to compare before and after
+- **Do:** Put the biggest first
+- **Don’t:** Let “Other” be the biggest bar when its parts have names
 
 ## Code
 
 ```tsx
-<StageChart bars={bars} selected="better" onSelect={open} />
+<StageChart
+  trail={trail}
+  bars={bars}
+  unit="game"
+  moment="After move 10"
+  onSelect={open}
+/>
 ```
 
 <Controls />

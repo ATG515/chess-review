@@ -10,11 +10,10 @@ import {
   Menu,
   AllClearCard,
   MistakeCard,
-  OpeningChart,
   StageChart,
   TaskCard,
 } from "@/ui";
-import { ALL, describeStage, type StageChoice } from "./describeStage";
+import { describeStage, type StageChoice } from "./describeStage";
 import { STAGES } from "./stages";
 
 export interface StageScreenProps {
@@ -27,7 +26,7 @@ export interface StageScreenProps {
 export function StageScreen({ details, solved }: StageScreenProps) {
   const [choice, setChoice] = useState<StageChoice>({});
   const view = describeStage(details, choice, solved);
-  const { headline, filters, chart, openings, mistake, tasks } = view;
+  const { headline, filters, chart, mistake, tasks } = view;
   const { next } = view.empty;
 
   return (
@@ -35,39 +34,24 @@ export function StageScreen({ details, solved }: StageScreenProps) {
       <StageHeader title={view.title} current={details.stage} />
       <Headline size="screen" first={headline.first} second={headline.second} />
 
-      {(chart ?? openings) && (
+      {chart && (
         <div className="grid gap-16 desktop:grid-cols-3">
           <section
             aria-label={view.title}
             className="flex min-w-0 flex-col gap-16 rounded-2xl bg-surface p-16 shadow-elevation-1 tablet:gap-24 tablet:px-28 tablet:py-24 desktop:col-span-2"
           >
-            {filters.length > 0 && (
+            {view.filter && filters.length > 0 && (
               <FilterChips
                 label="Show"
                 chips={filters}
                 value={view.filter}
-                onChange={(value) =>
-                  setChoice({ filter: value === ALL ? undefined : value })
-                }
+                onChange={(filter) => setChoice({ filter })}
               />
             )}
-            {openings && (
-              <OpeningChart
-                {...openings}
-                onSelect={(group) => setChoice({ filter: view.filter, group })}
-              />
-            )}
-            {chart && (
-              <div className="mt-auto">
-                <StageChart
-                  bars={chart.bars}
-                  selected={chart.selected}
-                  onSelect={(group) =>
-                    setChoice({ filter: choice.filter, group })
-                  }
-                />
-              </div>
-            )}
+            <StageChart
+              {...chart}
+              onSelect={(group) => setChoice({ filter: view.filter, group })}
+            />
           </section>
           {mistake ? (
             <MistakeCard

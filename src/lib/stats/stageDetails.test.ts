@@ -7,12 +7,8 @@ import {
   type MeasuredMove,
   measureGame,
 } from "./measureGame";
-import {
-  getEndgameKind,
-  getStageDetails,
-  getTaskId,
-  pickSet,
-} from "./stageDetails";
+import { getEndgameKind } from "./blunderTree";
+import { getStageDetails, getTaskId, pickSet } from "./stageDetails";
 
 const ROOKS = "4k3/8/8/8/8/8/4R3/4K2r w - - 0 40";
 
@@ -190,27 +186,89 @@ describe("getStageDetails", () => {
     expect(getStageDetails("middlegame", [], new Map())).toBeUndefined();
   });
 
-  it("groups middlegame blunders by how the player stood", () => {
+  it("splits middlegame blunders by reason, with how the player stood", () => {
+    const left = (standing: number, was: "moved" | "attacked") =>
+      blunder(standing, taken("queen", was));
     const details = read("middlegame", [
-      { moves: [blunder(80), blunder(90, { winChanceAfter: 5 })] },
-      { moves: [blunder(50), createMove({ winChanceBefore: 80 })] },
+      { moves: [left(80, "attacked"), left(90, "attacked")] },
+      { moves: [left(50, "attacked"), left(30, "moved")] },
+      { moves: [blunder(80), createMove({ winChanceBefore: 80 })] },
       { moves: [blunder(80, { stage: "endgame" })] },
     ]);
-    if (details.stage !== "middlegame") throw new Error("Another stage");
-    expect(details.items.map(({ group }) => group)).toEqual([
-      "better",
-      "better",
-      "level",
+    expect(details).toMatchObject({
+      played: 6,
+      blunders: {
+        count: 5,
+        children: [
+          {
+            id: "left-something-to-take",
+            count: 4,
+            standings: { better: 2, level: 1, worse: 1 },
+            children: [
+              { id: "attacked", count: 3 },
+              { id: "moved", count: 1, children: [] },
+            ],
+          },
+          // Too few to split again.
+          { id: "weakened-position", count: 1, children: [] },
+        ],
+      },
+    });
+    const count = (group?: string) => pickSet(details, { group }).length;
+    expect(count()).toBe(5);
+    expect(count("left-something-to-take")).toBe(4);
+    expect(count("left-something-to-take/attacked")).toBe(3);
+    // An old address leads to all of them.
+    expect(count("better")).toBe(5);
+  });
+
+  it("skips a level that holds only one thing", () => {
+    const lost = (piece: "rook" | "pawn") =>
+      blunder(70, {
+        fault: {
+          cause: "left-something-to-take",
+          reply: {
+            from: "a8",
+            to: "a1",
+            piece: "queen",
+            isCheck: false,
+            takes: { piece, was: "attacked" },
+          },
+        },
+      });
+    const details = read("middlegame", [
+      { moves: [lost("rook"), lost("pawn"), lost("pawn"), lost("pawn")] },
     ]);
-    expect(details.items[0].move?.winChanceAfter).toBe(5);
-    expect(details.groups).toEqual([
-      { id: "better", moves: 3 },
-      { id: "level", moves: 1 },
-      { id: "worse", moves: 0 },
+    expect(details).toMatchObject({
+      blunders: {
+        children: [{ children: [{ id: "pawn" }, { id: "rook" }] }],
+      },
+    });
+  });
+
+  it("splits by the piece that could have won material", () => {
+    const missed = (bestMove: string) =>
+      blunder(70, {
+        fen: "4k3/8/8/8/8/8/8/Q3K2R w - - 0 1",
+        bestMove,
+        fault: { cause: "missed-winning-material" },
+      });
+    const details = read("middlegame", [
+      { moves: ["a1a5", "a1b1", "h1h5", "e1e2"].map(missed) },
     ]);
-    expect(pickSet(details, { group: "better" })).toHaveLength(2);
-    expect(pickSet(details, { group: "worse" })).toEqual([]);
-    expect(pickSet(details, { filter: "weakened-position" })).toHaveLength(3);
+    expect(details).toMatchObject({
+      blunders: {
+        children: [
+          {
+            children: [
+              { group: { kind: "winner", piece: "queen" }, count: 2 },
+              { group: { piece: "rook" } },
+              { group: { piece: "king" } },
+            ],
+          },
+        ],
+      },
+    });
   });
 
   it("lets nobody practise a hundred moves", () => {
@@ -221,8 +279,8 @@ describe("getStageDetails", () => {
       "middlegame",
       boards.map((move) => ({ moves: [move] }))
     );
-    expect(details).toHaveProperty("items.length", 30);
-    expect(pickSet(details, { group: "better" })).toHaveLength(20);
+    expect(details).toHaveProperty("blunders.count", 30);
+    expect(pickSet(details, { group: "weakened-position" })).toHaveLength(20);
     expect(details.tasks[0].moves).toHaveLength(30);
     expect(details.tasks[0].picked).toHaveLength(10);
   });
@@ -248,8 +306,8 @@ describe("getStageDetails", () => {
     const details = read("middlegame", [
       { moves: [blunder(70, { bestMove: undefined }), blunder(70)] },
     ]);
-    expect(details).toHaveProperty("items.length", 2);
-    expect(pickSet(details, { group: "better" })).toHaveLength(1);
+    expect(details).toHaveProperty("blunders.count", 2);
+    expect(pickSet(details, { group: "weakened-position" })).toHaveLength(1);
     expect(details.tasks).toEqual([]);
   });
 
@@ -288,7 +346,7 @@ describe("getStageDetails", () => {
     expect(pickSet(details, { filter: "white" })).toEqual([]);
   });
 
-  it("groups endgame blunders by the pieces left", () => {
+  it("splits endgame blunders by reason, then by the pieces left", () => {
     expect(getEndgameKind(ROOKS)).toBe("rooks");
     expect(getEndgameKind("4k3/8/8/8/8/8/8/N3K2q b - - 0 1")).toBe("queens");
     // The turn and castling rights hold letters too.
@@ -308,12 +366,25 @@ describe("getStageDetails", () => {
       { moves: [check], won: false },
       { moves: [check], won: false },
       { moves: [check] },
+      { moves: [{ ...check, fen: "4k3/8/8/8/8/8/8/N3K2q w - - 0 1" }] },
     ]);
-    expect(details).toHaveProperty("groups", [{ id: "rooks", moves: 3 }]);
+    expect(details).toMatchObject({
+      blunders: {
+        children: [
+          {
+            id: "walked-into-tactic",
+            children: [
+              { id: "rooks", count: 3 },
+              { id: "queens", count: 1 },
+            ],
+          },
+        ],
+      },
+    });
     expect(details.tasks).toMatchObject([
       { kind: "allowed-check", byRooks: true, of: 3, moves: { length: 3 } },
       { kind: "lost-from-ahead", of: 2, moves: { length: 2 } },
-      { kind: "cause", cause: "walked-into-tactic", of: 3 },
+      { kind: "cause", cause: "walked-into-tactic", of: 4 },
     ]);
     expect(details.tasks.map(getTaskId)).toEqual([
       "allowed-check",

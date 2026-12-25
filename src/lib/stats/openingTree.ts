@@ -1,6 +1,7 @@
 import type { GameId, GameRecord, Side } from "@/core";
 import type { MoveInGame } from "./findings";
 import type { Standing } from "./measureGame";
+import type { TreeNode } from "./tree";
 
 /** One game's opening, as far as a statistic needs it. */
 export interface OpeningStart {
@@ -16,9 +17,7 @@ export interface OpeningStart {
 export type OpeningLevel = "first-move" | "opening" | "variation";
 
 /** Games that began alike, and what they can be split into. */
-export interface OpeningNode {
-  /** Unique among its siblings. */
-  id: string;
+export interface OpeningNode extends TreeNode<OpeningNode> {
   /**
    * "line" has no name of its own, so it is called by the first move that
    * tells it from its siblings. "other" holds what was too rare to show.
@@ -38,7 +37,7 @@ export interface OpeningNode {
   onlyGame?: GameId;
   /** From the games that left the player behind. */
   moves: MoveInGame[];
-  /** Most played first, others last. Empty when there is nothing to split. */
+  /** Most played first, others last. */
   children: OpeningNode[];
 }
 
@@ -207,19 +206,3 @@ const findTurn = (starts: OpeningStart[]): number => {
 /** "1 e4" or "1…d5" */
 const nameMove = (moves: string[], ply: number): string =>
   `${Math.floor(ply / 2) + 1}${ply % 2 ? "…" : " "}${moves[ply] ?? ""}`;
-
-/** The way down to what an address or a click asks for, as far as it exists. */
-export const findOpening = (
-  root: OpeningNode,
-  path: string | undefined
-): OpeningNode[] => {
-  const trail = [root];
-  for (const id of path?.split("/") ?? []) {
-    const next = trail[trail.length - 1].children.find(
-      (node) => node.id === id
-    );
-    if (!next) break;
-    trail.push(next);
-  }
-  return trail;
-};

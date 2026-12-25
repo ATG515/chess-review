@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
 import {
   buildOpeningTree,
-  findOpening,
   type OpeningNode,
   type OpeningStart,
 } from "./openingTree";
+import { findTrail } from "./tree";
 
 const repeat = <T>(count: number, create: (index: number) => T): T[] =>
   Array.from({ length: count }, (_, index) => create(index));
@@ -123,14 +123,14 @@ describe("buildOpeningTree", () => {
   });
 });
 
-describe("findOpening", () => {
+describe("findTrail", () => {
   const tree = buildOpeningTree(
     ["Exchange", "Exchange", "Advance", "Advance", "Advance"].map((name) =>
       createStart("e4 c6", `Caro-Kann Defense: ${name} Variation`)
     ),
     "black"
   );
-  const pathTo = (path?: string) => findOpening(tree, path).map(({ id }) => id);
+  const pathTo = (path?: string) => findTrail(tree, path).map(({ id }) => id);
 
   it("follows a path, as far as it exists", () => {
     expect(pathTo("1…c6/Advance")).toEqual(["black", "1…c6", "Advance"]);
