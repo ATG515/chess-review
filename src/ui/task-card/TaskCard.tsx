@@ -1,7 +1,9 @@
 import { Button } from "../button/Button";
-import { CountUp } from "../lib/CountUp";
+import { CardFrame } from "../lib/CardFrame";
 
 export interface TaskCardProps {
+  /** What went wrong, in a few words: "Moved into attack". */
+  title: string;
   /** Everything counted, also when only a few are practised. */
   count: number;
   /** Goes on from the count: "of their 11 blunders went past you." */
@@ -13,23 +15,23 @@ export interface TaskCardProps {
 }
 
 /** One thing to work on, with the moves to practise it on. */
-export function TaskCard({ count, fact, advice, practise }: TaskCardProps) {
+export function TaskCard({
+  title,
+  count,
+  fact,
+  advice,
+  practise,
+}: TaskCardProps) {
   return (
-    <section className="flex h-full flex-col gap-20 rounded-2xl bg-surface p-20 text-primary shadow-elevation-1 tablet:p-24">
-      <p className="flex min-h-52 items-center gap-16 type-body-m">
-        <span className="type-numeral-m">
-          <CountUp value={count} />
-        </span>{" "}
-        <span className="min-w-0 flex-1">{fact}</span>
-      </p>
+    <CardFrame title={title} count={count} caption={fact}>
       <div className="flex flex-1 flex-col items-start justify-between gap-16">
-        <h3 className="type-title-l">{advice}</h3>
+        <p className="type-body-m">{advice}</p>
         <Button
           label={practise.label}
           trailingIcon="arrow-right"
           href={practise.href}
         />
       </div>
-    </section>
+    </CardFrame>
   );
 }

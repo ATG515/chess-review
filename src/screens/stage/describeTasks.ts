@@ -18,6 +18,7 @@ export const describeTasks = ({
       const count = task.moves.length;
       return {
         id,
+        title: nameTask(task),
         count,
         ...describeTask(task),
         practise: {

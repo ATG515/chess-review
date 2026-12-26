@@ -1,10 +1,8 @@
-import Link from "next/link";
 import type { Side } from "@/core";
 import type { Square } from "../board/position";
 import { Button } from "../button/Button";
-import { Icon } from "../icon/Icon";
 import { IconButton } from "../icon-button/IconButton";
-import { CountUp } from "../lib/CountUp";
+import { CardFrame } from "../lib/CardFrame";
 import { PlayedAndBetter } from "../lib/PlayedAndBetter";
 import { InsightBoard } from "./InsightBoard";
 
@@ -24,7 +22,7 @@ export interface InsightCardProps {
   /** "20", with "of 54 chances missed" beside it. */
   count: number;
   countLabel: string;
-  /** The habit, in one sentence. */
+  /** The habit, in one short sentence that fits on a line. */
   title: string;
   /** One case at a time, from the player's own games. */
   example?: InsightExample;
@@ -50,32 +48,16 @@ export function InsightCard({
   all,
 }: InsightCardProps) {
   return (
-    <section className="group relative isolate flex h-full flex-col rounded-2xl bg-surface p-8 text-primary shadow-elevation-1">
-      <div className="flex flex-1 flex-col gap-16 px-16 pt-16 pb-24">
-        <div className="flex items-center justify-between gap-8">
-          <p className="flex items-center gap-12 type-body-s text-secondary">
-            <span className="type-numeral-m text-primary">
-              <CountUp value={count} />
-            </span>{" "}
-            {countLabel}
-          </p>
-          <span className="transition-transform motion-fast group-hover:translate-x-2">
-            <Icon name="chevron-right" size={16} />
-          </span>
-        </div>
-        <h3 className="type-h4">
-          {/* The link's own area covers the card, the board too. */}
-          <Link
-            href={all.href}
-            className="rounded-sm focus-ring after:absolute after:inset-0 after:z-1 after:rounded-2xl"
-          >
-            {title}
-            <span className="sr-only"> {all.label}</span>
-          </Link>
-        </h3>
-      </div>
+    <CardFrame
+      title={title}
+      href={all.href}
+      hrefNote={all.label}
+      count={count}
+      caption={countLabel}
+      grows="top"
+    >
       {example && (
-        <div className="flex flex-col gap-16 rounded-lg bg-inset p-16">
+        <div className="flex flex-col gap-16">
           <div className="flex gap-16">
             <div className="w-128 shrink-0">
               <InsightBoard {...example} />
@@ -130,6 +112,6 @@ export function InsightCard({
           </div>
         </div>
       )}
-    </section>
+    </CardFrame>
   );
 }

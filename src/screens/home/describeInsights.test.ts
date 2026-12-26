@@ -40,9 +40,9 @@ describe("describeFinding", () => {
   });
 
   it.each([
-    [1.7, "Your rook moves go wrong 1.7 times as often as the rest."],
-    [2.18, "Your rook moves go wrong twice as often as the rest."],
-    [3.2, "Your rook moves go wrong 3 times as often as the rest."],
+    [1.7, "Your rook slips 1.7 times as often"],
+    [2.18, "Your rook slips twice as often"],
+    [3.2, "Your rook slips 3 times as often"],
   ])("puts a rate of %s into words", (rate, title) => {
     const finding: Finding = {
       kind: "piece",

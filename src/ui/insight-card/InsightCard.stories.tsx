@@ -30,7 +30,7 @@ const meta = {
   args: {
     count: 20,
     countLabel: "of 54 chances missed",
-    title: "Your opponents slip, and you often let them off.",
+    title: "You often let opponents off",
     example: CASES[0],
     number: 1,
     of: 2,

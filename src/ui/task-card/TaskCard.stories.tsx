@@ -6,6 +6,7 @@ const meta = {
   title: "Cards/Task card",
   component: TaskCard,
   args: {
+    title: "Blunders that went past you",
     count: 5,
     fact: "of their 11 blunders went past you.",
     advice: "After each of their moves, look for what it left behind.",
