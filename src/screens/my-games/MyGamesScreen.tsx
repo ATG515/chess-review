@@ -35,6 +35,8 @@ export interface MyGamesScreenProps {
   /** Games being checked on request. */
   checking: ReadonlySet<GameId>;
   onCheck: (id: GameId) => void;
+  /** Asks the chess sites for new games. */
+  onRefresh: () => void;
 }
 
 const RESULTS: { value: GameOutcome | "all"; label: string }[] = [
@@ -54,6 +56,7 @@ export function MyGamesScreen({
   accountItems,
   checking,
   onCheck,
+  onRefresh,
 }: MyGamesScreenProps) {
   const router = useRouter();
   const [isPasting, setPasting] = useState(false);
@@ -66,6 +69,15 @@ export function MyGamesScreen({
       onChange({ ...filters, month: value === "all" ? undefined : value }),
   }));
 
+  const refresh = (
+    <IconButton
+      icon="refresh"
+      label="Get new games"
+      variant="secondary"
+      onClick={onRefresh}
+    />
+  );
+
   return (
     <div className="flex flex-col gap-16 desktop:gap-24">
       <header className="flex items-center gap-16">
@@ -75,13 +87,14 @@ export function MyGamesScreen({
         <div className="min-w-0 flex-1 px-4 desktop:px-0">
           <ScreenTitle first="Pick a game" second="to learn from" />
         </div>
-        <span className="desktop:hidden">
+        <span className="flex items-center gap-8 desktop:hidden">
           <IconButton
             icon="plus"
             label="Paste a game"
             variant="secondary"
             onClick={() => setPasting(true)}
           />
+          {refresh}
         </span>
         <span className="hidden items-center gap-8 desktop:flex">
           <Button
@@ -96,6 +109,7 @@ export function MyGamesScreen({
               <Button label={accountLabel} trailingIcon="chevron-down" />
             }
           />
+          {refresh}
         </span>
       </header>
       <PasteGame

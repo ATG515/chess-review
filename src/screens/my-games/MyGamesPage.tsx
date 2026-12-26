@@ -2,7 +2,7 @@ import { useRouter } from "next/router";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import type { GameId } from "@/core";
 import { routes } from "@/config/routes";
-import { useAccountChoices } from "../account";
+import { getNewGames, useAccountChoices } from "../account";
 import {
   useCurrentAccount,
   useGameChecks,
@@ -92,6 +92,7 @@ function Games() {
       accountItems={choices}
       checking={checking}
       onCheck={check}
+      onRefresh={() => getNewGames(shown)}
     />
   );
 }
