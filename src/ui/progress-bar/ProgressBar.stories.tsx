@@ -17,4 +17,6 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+/** Cut where something happens on the way. The parts can differ in width. */
+export const WithMarks: Story = { args: { marks: [20, 40, 60, 80] } };
 export const Done: Story = { args: { value: 100 } };

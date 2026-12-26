@@ -6,6 +6,7 @@ import * as Stories from "./MoreGamesCard.stories";
 # More games card
 
 <Canvas of={Stories.Default} />
+<Canvas of={Stories.UnevenTotal} />
 <Canvas of={Stories.Updating} />
 
 ## Purpose
@@ -15,15 +16,16 @@ import * as Stories from "./MoreGamesCard.stories";
 
 ## Anatomy
 
-- White card over the full width, above the other cards: title, count, progress bar, and when the next update comes.
+- White card over the full width, above the other cards: title, count, progress bar with a mark and a number at each step, and when the next update comes.
 
 ## States
 
-- Default · Updating
+- Default · Uneven total · Updating
 
 ## Behaviour
 
 - The bar and the count move with every game. The title changes only with the statistics.
+- The number under a mark gets darker when that many games are read.
 - The card goes away when every game is read.
 
 ## Content
@@ -37,7 +39,7 @@ import * as Stories from "./MoreGamesCard.stories";
 ## Tokens
 
 - **Colour & size:** `bg/surface`, `bg/inset`, `bg/signal`, `text/primary`, `text/secondary`, `radius/2xl`, `elevation/1`
-- **Text:** Title/L, Body/M
+- **Text:** Title/L, Body/M, Label/S
 
 ## Do and don’t
 
@@ -52,6 +54,7 @@ import * as Stories from "./MoreGamesCard.stories";
   body="Next update at 200 games, in about 9 minutes. Keep this tab open."
   done={110}
   total={500}
+  step={100}
 />
 ```
 
