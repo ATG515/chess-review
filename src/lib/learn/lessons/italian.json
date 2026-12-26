@@ -1,0 +1,202 @@
+{
+  "id": "italian",
+  "name": "Italian Game",
+  "side": "white",
+  "goal": {
+    "text": "Develop quickly, aim at f7, and prepare a pawn centre with c3 and d4.",
+    "sources": [
+      {
+        "source": "chessbase-italian"
+      },
+      {
+        "source": "moret-white",
+        "page": 4
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "d4",
+      "text": "The pawn on c3 is there so that you can push d4 and take the centre.",
+      "sources": [
+        {
+          "source": "moret-white",
+          "page": 4
+        },
+        {
+          "source": "chessbase-italian"
+        }
+      ]
+    },
+    {
+      "square": "f7",
+      "text": "The weakest point next to the black king. The bishop on c4 looks straight at it.",
+      "sources": [
+        {
+          "source": "chessbase-italian"
+        }
+      ]
+    },
+    {
+      "square": "f5",
+      "text": "A good square for the knight that travels from b1 through d2, f1 and g3.",
+      "sources": [
+        {
+          "source": "chessable-italian"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["Bc4", "Nf3", "e4", "c3", "d3", "O-O", "Re1", "Nd2", "h3"],
+    "sources": [
+      {
+        "source": "chessable-italian"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "Takes the centre and frees the bishop and queen."
+      },
+      {
+        "san": "e5",
+        "why": "Black claims an equal share of the centre."
+      },
+      {
+        "san": "Nf3",
+        "why": "Develops a knight and attacks e5."
+      },
+      {
+        "san": "Nc6",
+        "why": "Defends e5 with a developing move."
+      },
+      {
+        "san": "Bc4",
+        "why": "The bishop aims at f7."
+      },
+      {
+        "san": "Bc5",
+        "why": "Black's bishop takes an active post and stops an early knight jump to g5."
+      },
+      {
+        "san": "c3",
+        "why": "Prepares d4."
+      },
+      {
+        "san": "Nf6",
+        "why": "Develops and attacks e4."
+      },
+      {
+        "san": "d3",
+        "why": "Protects e4 and keeps d4 for later."
+      },
+      {
+        "san": "d6",
+        "why": "Protects e5 and lets the other bishop out."
+      },
+      {
+        "san": "O-O",
+        "why": "The king is safe and the rook can join in."
+      },
+      {
+        "san": "O-O",
+        "why": "Black castles too, which also protects f7."
+      },
+      {
+        "san": "Re1",
+        "why": "Supports e4, so that d4 will work later."
+      },
+      {
+        "san": "a6",
+        "why": "Gives the bishop a square to step back to on a7."
+      },
+      {
+        "san": "Bb3",
+        "why": "The bishop steps back before Black can chase it with the a5 knight."
+      },
+      {
+        "san": "Ba7",
+        "why": "Black's bishop steps out of the way of your d4 push."
+      },
+      {
+        "san": "h3",
+        "why": "Stops a black piece from coming to g4."
+      },
+      {
+        "san": "h6",
+        "why": "Stops a white piece from coming to g5."
+      },
+      {
+        "san": "Nbd2",
+        "why": "The last knight starts its trip to the kingside."
+      },
+      {
+        "san": "Re8",
+        "why": "Black adds support to e5."
+      },
+      {
+        "san": "Nf1",
+        "why": "The knight heads for g3, and then f5."
+      }
+    ],
+    "sources": [
+      {
+        "source": "chessbase-italian"
+      },
+      {
+        "source": "chessable-italian"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Finish the setup first, with the knight going from d2 to f1 and g3.",
+      "sources": [
+        {
+          "source": "chessable-italian"
+        }
+      ]
+    },
+    {
+      "text": "Push d4 once e4 is well protected.",
+      "sources": [
+        {
+          "source": "chessbase-italian"
+        },
+        {
+          "source": "moret-white",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "text": "Keep the c4 bishop by stepping back when Black threatens to trade it.",
+      "sources": [
+        {
+          "source": "chessable-italian"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "Black tries to trade your best bishop with the knight on a5.",
+      "sources": [
+        {
+          "source": "chessable-italian"
+        }
+      ]
+    },
+    {
+      "text": "Black looks for the right moment to push d5.",
+      "sources": [
+        {
+          "source": "chessable-italian"
+        }
+      ]
+    }
+  ]
+}

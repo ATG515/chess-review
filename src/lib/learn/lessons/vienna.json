@@ -1,0 +1,156 @@
+{
+  "id": "vienna",
+  "name": "Vienna Game",
+  "side": "white",
+  "goal": {
+    "text": "Bring out the queen's knight first, so that the f-pawn is still free to attack e5.",
+    "sources": [
+      {
+        "source": "serper-vienna"
+      },
+      {
+        "source": "chessable-vienna"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "f4",
+      "text": "The push that the whole opening prepares. It attacks e5 and opens the f-file.",
+      "sources": [
+        {
+          "source": "serper-vienna"
+        },
+        {
+          "source": "chessable-vienna"
+        },
+        {
+          "source": "martin-vienna"
+        }
+      ]
+    },
+    {
+      "square": "e5",
+      "text": "After the pawns are traded, your pawn here takes the f6 square away from Black.",
+      "sources": [
+        {
+          "source": "chessable-vienna"
+        }
+      ]
+    },
+    {
+      "square": "d5",
+      "text": "Black's best answer to f4 is a pawn push here.",
+      "sources": [
+        {
+          "source": "chessable-vienna"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["Nc3", "Nf3", "d4", "Bd3", "O-O"],
+    "sources": [
+      {
+        "source": "chessable-vienna"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "Takes the centre and frees the bishop and queen."
+      },
+      {
+        "san": "e5",
+        "why": "Black claims an equal share of the centre."
+      },
+      {
+        "san": "Nc3",
+        "why": "Protects e4 first and keeps the f-pawn free."
+      },
+      {
+        "san": "Nf6",
+        "why": "Develops and attacks e4."
+      },
+      {
+        "san": "f4",
+        "why": "Attacks e5, like a King's Gambit with a knight already out."
+      },
+      {
+        "san": "d5",
+        "why": "Black hits back in the centre. Taking on f4 lets you chase the knight with e5."
+      },
+      {
+        "san": "fxe5",
+        "why": "Takes the pawn and gains space."
+      },
+      {
+        "san": "Nxe4",
+        "why": "Black's knight jumps into the centre."
+      },
+      {
+        "san": "Nf3",
+        "why": "Develops and stops a queen check on h4."
+      },
+      {
+        "san": "Be7",
+        "why": "Black gets ready to castle."
+      },
+      {
+        "san": "d4",
+        "why": "Supports e5 and lets the bishop out."
+      },
+      {
+        "san": "O-O",
+        "why": "Black's king is safe."
+      },
+      {
+        "san": "Bd3",
+        "why": "Attacks the knight on e4 and aims at h7."
+      }
+    ],
+    "sources": [
+      {
+        "source": "chessable-vienna"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Castle quickly so that the rook uses the half-open f-file.",
+      "sources": [
+        {
+          "source": "chessable-vienna"
+        }
+      ]
+    },
+    {
+      "text": "Trade or chase away the knight on e4.",
+      "sources": [
+        {
+          "source": "chessable-vienna"
+        }
+      ]
+    },
+    {
+      "text": "Attack on the kingside. The h-pawn can join in.",
+      "sources": [
+        {
+          "source": "serper-vienna"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "Black breaks with d5 at once instead of taking on f4.",
+      "sources": [
+        {
+          "source": "chessable-vienna"
+        }
+      ]
+    }
+  ]
+}

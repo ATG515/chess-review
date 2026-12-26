@@ -1,0 +1,188 @@
+{
+  "id": "open-game",
+  "name": "1...e5",
+  "side": "black",
+  "goal": {
+    "text": "Take an equal share of the centre, develop quickly and castle early.",
+    "sources": [
+      {
+        "source": "emms-e4e5",
+        "page": 16
+      },
+      {
+        "source": "lasker-strategy"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "e5",
+      "text": "Your centre pawn. White attacks it again and again, so keep it protected.",
+      "sources": [
+        {
+          "source": "lasker-strategy"
+        }
+      ]
+    },
+    {
+      "square": "f7",
+      "text": "The weakest point next to your king. Castling protects it.",
+      "sources": [
+        {
+          "source": "emms-e4e5",
+          "page": 16
+        }
+      ]
+    },
+    {
+      "square": "d5",
+      "text": "The push that frees your game when the moment is right.",
+      "sources": [
+        {
+          "source": "chessable-italian"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["e5", "Nc6", "Bc5", "Nf6", "d6", "O-O"],
+    "sources": [
+      {
+        "source": "emms-e4e5",
+        "page": 16
+      },
+      {
+        "source": "chessable-italian"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "White takes the centre."
+      },
+      {
+        "san": "e5",
+        "why": "You take an equal share and free your bishop and queen."
+      },
+      {
+        "san": "Nf3",
+        "why": "White attacks e5."
+      },
+      {
+        "san": "Nc6",
+        "why": "Protects e5 with a developing move."
+      },
+      {
+        "san": "Bc4",
+        "why": "White aims at f7."
+      },
+      {
+        "san": "Bc5",
+        "why": "The bishop goes first, which stops an early knight jump to g5."
+      },
+      {
+        "san": "c3",
+        "why": "White prepares d4."
+      },
+      {
+        "san": "Nf6",
+        "why": "Develops and attacks e4."
+      },
+      {
+        "san": "d3",
+        "why": "White protects e4."
+      },
+      {
+        "san": "d6",
+        "why": "Protects e5 and lets the other bishop out."
+      },
+      {
+        "san": "O-O",
+        "why": "White castles."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe and the rook protects f7."
+      },
+      {
+        "san": "Re1",
+        "why": "White supports e4."
+      },
+      {
+        "san": "a6",
+        "why": "Gives the bishop a square on a7 and takes b5 away from White."
+      },
+      {
+        "san": "Nbd2",
+        "why": "White brings out the last knight."
+      },
+      {
+        "san": "Ba7",
+        "why": "The bishop steps back before White can push d4."
+      }
+    ],
+    "sources": [
+      {
+        "source": "emms-e4e5",
+        "page": 16
+      },
+      {
+        "source": "chessbase-italian"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Develop every piece and castle before you attack.",
+      "sources": [
+        {
+          "source": "emms-e4e5",
+          "page": 16
+        },
+        {
+          "source": "lasker-strategy"
+        }
+      ]
+    },
+    {
+      "text": "Offer to trade White's c4 bishop with the knight on a5.",
+      "sources": [
+        {
+          "source": "chessable-italian"
+        }
+      ]
+    },
+    {
+      "text": "Look for the push to d5 once your pieces are ready.",
+      "sources": [
+        {
+          "source": "chessable-italian"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "White prepares d4 with a pawn on c3.",
+      "sources": [
+        {
+          "source": "moret-white",
+          "page": 4
+        },
+        {
+          "source": "lasker-strategy"
+        }
+      ]
+    },
+    {
+      "text": "White brings the b1 knight round to the kingside.",
+      "sources": [
+        {
+          "source": "chessable-italian"
+        }
+      ]
+    }
+  ]
+}

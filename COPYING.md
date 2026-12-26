@@ -21,6 +21,7 @@ Files | Author(s) | License
 --- | --- | ---
 public/piece/cburnett | [Colin M.L. Burnett](https://en.wikipedia.org/wiki/User:Cburnett) | [GPLv2+](https://www.gnu.org/licenses/gpl-2.0.txt)
 public/engines/stockfish-19.0.2 | [Stockfish.js](https://github.com/nmrugg/stockfish.js) by Nathan Rugg and Chess.com, from [Stockfish](https://github.com/official-stockfish/Stockfish) | [GPLv3](https://www.gnu.org/licenses/gpl-3.0.txt)
+src/lib/learn/lines | Counted from the [Lichess database](https://database.lichess.org) | Games and names CC0, broadcast games [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
 
 ## Logo
 

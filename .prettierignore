@@ -4,6 +4,7 @@ package-lock.json
 .next
 storybook-static
 src/data/openings.ts
+src/lib/learn/lines
 public/catalogue
 .catalogue
 .storybook/storybook.lock

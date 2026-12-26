@@ -1,0 +1,205 @@
+{
+  "id": "queens-gambit",
+  "name": "Queen's Gambit",
+  "side": "white",
+  "goal": {
+    "text": "Offer the c-pawn to pull Black's pawn off d5, so that you can control the centre.",
+    "sources": [
+      {
+        "source": "konikowski-qg",
+        "page": 11
+      },
+      {
+        "source": "chessbase-qgd"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "d5",
+      "text": "Black's centre pawn stands here. The whole opening puts pressure on it.",
+      "sources": [
+        {
+          "source": "konikowski-qg",
+          "page": 11
+        },
+        {
+          "source": "lasker-strategy"
+        }
+      ]
+    },
+    {
+      "square": "e4",
+      "text": "If Black's d-pawn leaves, you can put a second pawn here.",
+      "sources": [
+        {
+          "source": "konikowski-qg",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "square": "c6",
+      "text": "After the trade on d5, a pawn attack with b4 and b5 makes this pawn weak.",
+      "sources": [
+        {
+          "source": "chessbase-qgd"
+        },
+        {
+          "source": "chessable-qgd"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["d4", "e3", "Nc3", "Bg5", "Bd3", "Qc2", "Nf3", "O-O"],
+    "sources": [
+      {
+        "source": "chessbase-qgd"
+      },
+      {
+        "source": "chessable-qgd"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "d4",
+        "why": "Takes the centre with a pawn the queen already protects."
+      },
+      {
+        "san": "d5",
+        "why": "Black stops you from taking the whole centre."
+      },
+      {
+        "san": "c4",
+        "why": "Offers a pawn to pull Black's pawn away from d5."
+      },
+      {
+        "san": "e6",
+        "why": "Black protects d5 and keeps the centre."
+      },
+      {
+        "san": "Nc3",
+        "why": "Develops and adds pressure on d5."
+      },
+      {
+        "san": "Nf6",
+        "why": "Black protects d5 again."
+      },
+      {
+        "san": "cxd5",
+        "why": "Trades pawns and fixes the shape of the position."
+      },
+      {
+        "san": "exd5",
+        "why": "Black keeps a pawn in the centre."
+      },
+      {
+        "san": "Bg5",
+        "why": "Pins the knight that protects d5."
+      },
+      {
+        "san": "Be7",
+        "why": "Breaks the pin."
+      },
+      {
+        "san": "e3",
+        "why": "Supports d4 and lets the bishop out."
+      },
+      {
+        "san": "c6",
+        "why": "Black makes d5 solid."
+      },
+      {
+        "san": "Bd3",
+        "why": "The bishop takes the open diagonal and stops Black's bishop from using f5."
+      },
+      {
+        "san": "O-O",
+        "why": "Black's king moves to safety."
+      },
+      {
+        "san": "Qc2",
+        "why": "Lines up with the bishop against h7."
+      },
+      {
+        "san": "Nbd7",
+        "why": "Black develops the last knight."
+      },
+      {
+        "san": "Nf3",
+        "why": "Your last knight comes out."
+      },
+      {
+        "san": "Re8",
+        "why": "The rook takes the half-open file."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe and you can choose a plan."
+      }
+    ],
+    "sources": [
+      {
+        "source": "chessbase-qgd"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Push b4 and then b5 to attack c6. This is called the minority attack.",
+      "sources": [
+        {
+          "source": "chessbase-qgd"
+        },
+        {
+          "source": "chessable-qgd"
+        },
+        {
+          "source": "konikowski-qg",
+          "page": 10
+        }
+      ]
+    },
+    {
+      "text": "Or play f3 and push e4 to take the centre.",
+      "sources": [
+        {
+          "source": "chessable-qgd"
+        }
+      ]
+    },
+    {
+      "text": "Put rooks on the open c-file once the pawns are traded.",
+      "sources": [
+        {
+          "source": "lasker-strategy"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "Black attacks on the kingside with a knight on e4 and the f-pawn.",
+      "sources": [
+        {
+          "source": "chessbase-qgd"
+        }
+      ]
+    },
+    {
+      "text": "Black puts a knight on c4 to block your pressure.",
+      "sources": [
+        {
+          "source": "chessable-qgd"
+        },
+        {
+          "source": "davies-qgd",
+          "page": 8
+        }
+      ]
+    }
+  ]
+}

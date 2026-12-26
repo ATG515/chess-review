@@ -1,0 +1,175 @@
+{
+  "id": "pirc-modern",
+  "name": "Pirc and Modern Defence",
+  "side": "black",
+  "goal": {
+    "text": "Let White build a big centre, then attack it from a distance once your king is safe.",
+    "sources": [
+      {
+        "source": "moskalenko-pirc",
+        "page": 5
+      },
+      {
+        "source": "panchanathan-modern"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "e5",
+      "text": "You control this square early, and you often push a pawn here later.",
+      "sources": [
+        {
+          "source": "chessbase-pirc"
+        }
+      ]
+    },
+    {
+      "square": "d4",
+      "text": "The g7 bishop looks at this pawn. Both e5 and c5 attack it.",
+      "sources": [
+        {
+          "source": "chessbase-pirc"
+        }
+      ]
+    },
+    {
+      "square": "e4",
+      "text": "White wants to push from here to e5. Be ready for it.",
+      "sources": [
+        {
+          "source": "moskalenko-pirc",
+          "page": 10
+        },
+        {
+          "source": "chessbase-pirc"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["d6", "Nf6", "g6", "Bg7", "O-O"],
+    "sources": [
+      {
+        "source": "chessbase-pirc"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "White takes the centre."
+      },
+      {
+        "san": "d6",
+        "why": "Controls e5 and lets the bishop out."
+      },
+      {
+        "san": "d4",
+        "why": "White takes the full centre."
+      },
+      {
+        "san": "Nf6",
+        "why": "Develops and attacks e4."
+      },
+      {
+        "san": "Nc3",
+        "why": "White protects e4."
+      },
+      {
+        "san": "g6",
+        "why": "Makes a place for the bishop."
+      },
+      {
+        "san": "Nf3",
+        "why": "White develops calmly."
+      },
+      {
+        "san": "Bg7",
+        "why": "The bishop takes the long diagonal."
+      },
+      {
+        "san": "Be2",
+        "why": "White prepares to castle."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe."
+      },
+      {
+        "san": "O-O",
+        "why": "White castles."
+      },
+      {
+        "san": "Bg4",
+        "why": "Pins the knight that protects d4."
+      },
+      {
+        "san": "Be3",
+        "why": "White protects d4 again."
+      },
+      {
+        "san": "Nc6",
+        "why": "Adds pressure on d4 and prepares e5."
+      }
+    ],
+    "sources": [
+      {
+        "source": "chessbase-pirc"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Attack the centre with e5 or c5.",
+      "sources": [
+        {
+          "source": "chessbase-pirc"
+        }
+      ]
+    },
+    {
+      "text": "Put pressure on d4 with the knight and both bishops.",
+      "sources": [
+        {
+          "source": "chessbase-pirc"
+        }
+      ]
+    },
+    {
+      "text": "If White castles queenside, push pawns with c6 and b5.",
+      "sources": [
+        {
+          "source": "chessbase-pirc"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "White pushes e5 and attacks your king.",
+      "sources": [
+        {
+          "source": "moskalenko-pirc",
+          "page": 10
+        },
+        {
+          "source": "chessbase-pirc"
+        }
+      ]
+    },
+    {
+      "text": "White lines up the bishop and queen and castles queenside.",
+      "sources": [
+        {
+          "source": "chessbase-pirc"
+        },
+        {
+          "source": "lakdawala-modern",
+          "page": 6
+        }
+      ]
+    }
+  ]
+}

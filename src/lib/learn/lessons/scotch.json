@@ -1,0 +1,189 @@
+{
+  "id": "scotch",
+  "name": "Scotch Game",
+  "side": "white",
+  "goal": {
+    "text": "Trade off Black's e5 pawn straight away, so that yours is the only pawn in the centre.",
+    "sources": [
+      {
+        "source": "bezgodov-scotch",
+        "page": 9
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "d4",
+      "text": "You push here on move three to remove the pawn on e5.",
+      "sources": [
+        {
+          "source": "bezgodov-scotch",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "square": "e4",
+      "text": "Your pawn here gives you more space once Black's centre pawn is gone.",
+      "sources": [
+        {
+          "source": "bezgodov-scotch",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "square": "d5",
+      "text": "Black's best answer is usually to push a pawn here.",
+      "sources": [
+        {
+          "source": "bezgodov-scotch",
+          "page": 14
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["Nc3", "Bd3", "Bg5", "O-O"],
+    "sources": [
+      {
+        "source": "sielecki-e4",
+        "page": 2
+      },
+      {
+        "source": "bezgodov-scotch",
+        "page": 9
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "Takes the centre and frees the bishop and queen."
+      },
+      {
+        "san": "e5",
+        "why": "Black claims an equal share of the centre."
+      },
+      {
+        "san": "Nf3",
+        "why": "Develops a knight and attacks e5."
+      },
+      {
+        "san": "Nc6",
+        "why": "Defends e5."
+      },
+      {
+        "san": "d4",
+        "why": "Opens the centre at once."
+      },
+      {
+        "san": "exd4",
+        "why": "Black takes, because the pawn on e5 was attacked twice."
+      },
+      {
+        "san": "Nxd4",
+        "why": "The knight takes a strong square in the centre."
+      },
+      {
+        "san": "Nf6",
+        "why": "Develops and attacks e4."
+      },
+      {
+        "san": "Nc3",
+        "why": "Protects e4 with a developing move."
+      },
+      {
+        "san": "Bb4",
+        "why": "Pins the knight, so e4 is under threat again."
+      },
+      {
+        "san": "Nxc6",
+        "why": "Trades the knight that was about to lose its protection."
+      },
+      {
+        "san": "bxc6",
+        "why": "Black takes towards the centre."
+      },
+      {
+        "san": "Bd3",
+        "why": "Protects e4 and gets ready to castle."
+      },
+      {
+        "san": "d5",
+        "why": "Black hits your centre straight away."
+      },
+      {
+        "san": "exd5",
+        "why": "Trades pawns and opens the centre."
+      },
+      {
+        "san": "cxd5",
+        "why": "Black keeps a pawn in the centre."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe."
+      },
+      {
+        "san": "O-O",
+        "why": "Black's king is safe too."
+      },
+      {
+        "san": "Bg5",
+        "why": "Pins the knight that protects d5."
+      }
+    ],
+    "sources": [
+      {
+        "source": "sielecki-e4",
+        "page": 2
+      },
+      {
+        "source": "pavlovic-scotch",
+        "page": 6
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Develop both bishops quickly. The open diagonals are the point of the opening.",
+      "sources": [
+        {
+          "source": "bezgodov-scotch",
+          "page": 9
+        }
+      ]
+    },
+    {
+      "text": "Use your lead in development to start an attack early.",
+      "sources": [
+        {
+          "source": "pavlovic-scotch",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "text": "Put pressure on Black's centre pawns after the trade on c6.",
+      "sources": [
+        {
+          "source": "bezgodov-scotch",
+          "page": 14
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "Black breaks with d5, or plays d6 and later c5.",
+      "sources": [
+        {
+          "source": "bezgodov-scotch",
+          "page": 14
+        }
+      ]
+    }
+  ]
+}

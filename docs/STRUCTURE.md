@@ -19,6 +19,7 @@ shared, and what each part is for.
 | `src/lib/explain`                                              | Sentences about moves, and the AI's wording                                                        |
 | `src/lib/feedback`                                             | Sending feedback and its screenshots                                                               |
 | `src/lib/play`                                                 | Playing the computer: levels, the game in progress, resigning, resuming                            |
+| `src/lib/learn`                                                | 20 openings to learn: ideas with their sources, lines, mistakes. See [OPENINGS.md](OPENINGS.md)    |
 | `src/lib/chess.ts`, `src/lib/math.ts`, `src/types`, `src/data` | Small parts from Chesskit that the engine uses                                                     |
 
 Server routes belong to the part that needs them: `src/pages/api/explain` to
@@ -28,8 +29,8 @@ Server routes belong to the part that needs them: `src/pages/api/explain` to
 
 - Everything may use `src/core`. Only `src/screens` and `src/pages` may join
   parts together.
-- `games`, `progress`, `explain`, `feedback` and `play` don't import from each other, from
-  `ui` or from `screens`. If two parts need the same thing, it goes in
+- `games`, `progress`, `explain`, `feedback`, `play` and `learn` don't import from
+  each other, from `ui` or from `screens`. If two parts need the same thing, it goes in
   `src/core`.
 - Each part has an `index.ts` that exports what screens may use. Nothing
   outside the part imports deeper than that.

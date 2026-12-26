@@ -1,0 +1,168 @@
+{
+  "id": "english",
+  "name": "English Opening",
+  "side": "white",
+  "goal": {
+    "text": "Control d5 from the side with the c-pawn and the bishop on g2, then push pawns on either wing.",
+    "sources": [
+      {
+        "source": "williams-english",
+        "page": 5
+      },
+      {
+        "source": "chessbase-english"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "d5",
+      "text": "The c-pawn, the e-pawn, the knight and the g2 bishop all watch this square.",
+      "sources": [
+        {
+          "source": "williams-english",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "square": "d4",
+      "text": "The one weak square in your setup. Keep an eye on black knights that want it.",
+      "sources": [
+        {
+          "source": "williams-english",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "square": "f4",
+      "text": "The push that starts your play on the kingside.",
+      "sources": [
+        {
+          "source": "williams-english",
+          "page": 5
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["c4", "Nc3", "g3", "Bg2", "e4", "d3", "Ne2", "O-O"],
+    "sources": [
+      {
+        "source": "williams-english",
+        "page": 5
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "c4",
+        "why": "Takes hold of d5 without showing your plan."
+      },
+      {
+        "san": "e5",
+        "why": "Black takes the centre."
+      },
+      {
+        "san": "Nc3",
+        "why": "Develops and watches d5."
+      },
+      {
+        "san": "Nc6",
+        "why": "Black develops and watches d4."
+      },
+      {
+        "san": "g3",
+        "why": "Makes a place for the bishop."
+      },
+      {
+        "san": "g6",
+        "why": "Black copies your setup."
+      },
+      {
+        "san": "Bg2",
+        "why": "The bishop looks down the long diagonal at d5."
+      },
+      {
+        "san": "Bg7",
+        "why": "Black's bishop does the same towards d4."
+      },
+      {
+        "san": "e4",
+        "why": "Locks down d5. This setup is named after world champion Mikhail Botvinnik."
+      },
+      {
+        "san": "d6",
+        "why": "Supports e5 and lets the bishop out."
+      },
+      {
+        "san": "Nge2",
+        "why": "The knight leaves the f-pawn free to move."
+      },
+      {
+        "san": "Nf6",
+        "why": "Black develops the last knight."
+      },
+      {
+        "san": "d3",
+        "why": "Supports e4 and opens the way for the last bishop."
+      },
+      {
+        "san": "O-O",
+        "why": "Black's king is safe."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe and you can choose a wing."
+      }
+    ],
+    "sources": [
+      {
+        "source": "williams-english",
+        "page": 3
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Push f4 to gain space and open the kingside.",
+      "sources": [
+        {
+          "source": "williams-english",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "text": "Or push b4 to gain space on the queenside.",
+      "sources": [
+        {
+          "source": "williams-english",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "text": "Keep d4 guarded the whole time.",
+      "sources": [
+        {
+          "source": "williams-english",
+          "page": 5
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "Black puts a knight on d4, the one hole in your setup.",
+      "sources": [
+        {
+          "source": "williams-english",
+          "page": 5
+        }
+      ]
+    }
+  ]
+}

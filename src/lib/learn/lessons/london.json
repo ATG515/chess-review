@@ -1,0 +1,167 @@
+{
+  "id": "london",
+  "name": "London System",
+  "side": "white",
+  "goal": {
+    "text": "Build the same solid setup against almost anything, then use the knight on e5 to start an attack on the king.",
+    "sources": [
+      {
+        "source": "chessbase-london"
+      },
+      {
+        "source": "lakdawala-london",
+        "page": 6
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "e5",
+      "text": "The home for your knight. From here it leads the attack on the king.",
+      "sources": [
+        {
+          "source": "chessbase-london"
+        },
+        {
+          "source": "lakdawala-london",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "square": "e4",
+      "text": "The square both sides fight over. Pushing the pawn from e3 to e4 opens the centre when you are ready.",
+      "sources": [
+        {
+          "source": "mueller-london"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["Bf4", "e3", "d4", "c3", "Nd2", "Nf3", "Bd3", "O-O"],
+    "sources": [
+      {
+        "source": "chessbase-london"
+      },
+      {
+        "source": "mueller-london"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "d4",
+        "why": "Takes space in the centre and opens the way for the bishop."
+      },
+      {
+        "san": "d5",
+        "why": "Black takes the same share of the centre."
+      },
+      {
+        "san": "Bf4",
+        "why": "The bishop comes out before the pawn on e3 can lock it in."
+      },
+      {
+        "san": "Nf6",
+        "why": "Develops a knight and watches e4."
+      },
+      {
+        "san": "e3",
+        "why": "Supports d4 and opens a path for the other bishop."
+      },
+      {
+        "san": "c5",
+        "why": "Black attacks your centre pawn."
+      },
+      {
+        "san": "c3",
+        "why": "Holds d4, so a trade leaves you with a pawn there."
+      },
+      {
+        "san": "Nc6",
+        "why": "Adds another attacker against d4."
+      },
+      {
+        "san": "Nd2",
+        "why": "The knight supports e4 and leaves the c-pawn free to hold d4."
+      },
+      {
+        "san": "e6",
+        "why": "Opens the way for Black's other bishop."
+      },
+      {
+        "san": "Ngf3",
+        "why": "The second knight comes out and eyes e5."
+      },
+      {
+        "san": "Bd6",
+        "why": "Black offers to trade your best bishop."
+      },
+      {
+        "san": "Bg3",
+        "why": "Keeps the bishop. If Black takes, your rook gets an open file."
+      },
+      {
+        "san": "O-O",
+        "why": "Black's king moves to safety."
+      },
+      {
+        "san": "Bd3",
+        "why": "The bishop aims at h7, next to the black king."
+      },
+      {
+        "san": "b6",
+        "why": "Black makes room for the last bishop."
+      },
+      {
+        "san": "Ne5",
+        "why": "The knight lands on its best square and the attack can begin."
+      }
+    ],
+    "sources": [
+      {
+        "source": "chessbase-london"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Put a knight on e5 and support it with the f-pawn.",
+      "sources": [
+        {
+          "source": "chessbase-london"
+        }
+      ]
+    },
+    {
+      "text": "Bring the queen and rook to the kingside. Your attack is usually faster than Black's pawns on the other side.",
+      "sources": [
+        {
+          "source": "lakdawala-london",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "text": "If the attack is not there, prepare e4 with the queen on e2 and open the centre.",
+      "sources": [
+        {
+          "source": "mueller-london"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "Black pushes pawns on the queenside, often with an early c4.",
+      "sources": [
+        {
+          "source": "lakdawala-london",
+          "page": 14
+        }
+      ]
+    }
+  ]
+}
