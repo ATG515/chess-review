@@ -59,17 +59,30 @@ function Hero() {
         startAt={1}
       />
       <div className="flex flex-col items-center gap-16">
-        <div className="settle" style={inOrder(4)}>
-          <Button
-            {...START}
-            trailingIcon="arrow-right"
-            variant="primary"
-            size="huge"
-          />
+        {/* One under the other, as wide as the wider one. */}
+        <div className="flex flex-col gap-12">
+          <div className="settle" style={inOrder(4)}>
+            <Button
+              {...START}
+              trailingIcon="arrow-right"
+              variant="primary"
+              size="huge"
+              fullWidth
+            />
+          </div>
+          <div className="settle" style={inOrder(5)}>
+            <Button
+              label="View on GitHub"
+              href={APP.sourceUrl}
+              leadingIcon="github"
+              size="huge"
+              fullWidth
+            />
+          </div>
         </div>
         <p
           className="flex items-center gap-8 rounded-round border border-default bg-raised px-12 py-8 type-label-s text-secondary settle"
-          style={inOrder(5)}
+          style={inOrder(6)}
         >
           <span aria-hidden className="size-6 rounded-round bg-signal" />
           Free, with your Chess.com or Lichess username
