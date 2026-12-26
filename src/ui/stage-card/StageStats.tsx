@@ -26,11 +26,8 @@ export function StageStats({
   onInk = false,
 }: StageStatsProps) {
   return (
-    <div
-      // The dark values, whatever the app's theme is.
-      data-theme={onInk ? "dark" : undefined}
-      className="flex-1 rounded-lg bg-inset px-16 pt-16 pb-4 text-primary"
-    >
+    // The rows have room of their own, so the panel needs less below them.
+    <div className="-mb-12">
       <h4
         className={cx(
           "type-label-s",

@@ -16,7 +16,8 @@ import * as Stories from "./InsightCard.stories";
 
 ## Anatomy
 
-- Big count, what it counts, the habit in one sentence, and one case at a time: a small board, both moves, “See the move”, and chevrons to a few more. A chevron in the corner shows that the card opens.
+- The habit in one sentence with a chevron, the big count and what it counts, then a panel with one case at a time: a small board, both moves, “See the move”, and chevrons to a few more.
+- The same structure as a Stage card. Only the panel differs.
 
 ## States
 
@@ -31,7 +32,7 @@ import * as Stories from "./InsightCard.stories";
 ## Content
 
 - The count is always counted from the player’s games, never estimated.
-- The habit is a fact. No advice.
+- The habit is a fact that fits on one line. No advice.
 - The board shows the position before the move, with the better move marked.
 - Beside it the better move leads, what was played comes under it, and the game is one quiet line at the bottom. A long name is cut, never the move number.
 
@@ -43,7 +44,7 @@ import * as Stories from "./InsightCard.stories";
 ## Tokens
 
 - **Colour & size:** `bg/surface`, `bg/inset`, `board/highlight/last-move`, `radius/2xl`, `elevation/1`
-- **Text:** Numeral/M, Heading/H3, Heading/H4, Body/S, Caption
+- **Text:** Heading/H4, Numeral/M, Title/M, Body/S, Caption
 
 ## Do and don’t
 
@@ -58,7 +59,7 @@ import * as Stories from "./InsightCard.stories";
 <InsightCard
   count={20}
   countLabel="of 54 chances missed"
-  title="Your opponents slip, and you often let them off."
+  title="You often let opponents off"
   example={cases[index]}
   number={index + 1}
   of={cases.length}

@@ -33,38 +33,38 @@ const describeHabit = (
     case "missed-chances":
       return {
         countLabel: `of ${of} chances missed`,
-        title: "Your opponents slip, and you often let them off.",
+        title: "You often let opponents off",
       };
     case "rushed":
       return {
         countLabel: `of ${of} blunders in under ${finding.seconds} ${
           finding.seconds === 1 ? "second" : "seconds"
         }`,
-        title: "You rush with time to spare.",
+        title: "You rush with time to spare",
       };
     case "while-ahead":
       return {
         countLabel: `of ${of} blunders while ahead`,
-        title: "You slip most when you’re better.",
+        title: "You slip most when you’re better",
       };
     case "piece": {
       const { piece } = finding;
       return {
         countLabel: `of ${of} blunders with a ${piece}`,
-        title: `Your ${piece} moves go wrong ${describeTimes(
+        title: `Your ${piece} slips ${describeTimes(
           finding.rate / finding.otherRate
-        )} as the rest.`,
+        )}`,
       };
     }
     case "one-after-another":
       return {
         countLabel: `of ${of} blunders right after another`,
-        title: "One slip often brings the next.",
+        title: "One slip often brings the next",
       };
     case "short-of-time":
       return {
         countLabel: `of ${of} blunders short of time`,
-        title: "You blunder when the clock runs low.",
+        title: "You blunder when the clock runs low",
       };
   }
 };

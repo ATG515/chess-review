@@ -14,7 +14,8 @@ import * as Stories from "./TaskCard.stories";
 
 ## Anatomy
 
-- Big count, what it counts, one sentence of advice, and a button that starts practice.
+- What went wrong in a few words, the big count and what it counts, then a panel with one sentence of advice and a button that starts practice.
+- The same structure as a Stage card. It has no chevron, because the card itself doesn’t open anything.
 
 ## States
 
@@ -35,8 +36,8 @@ import * as Stories from "./TaskCard.stories";
 
 ## Tokens
 
-- **Colour & size:** `bg/surface`, `radius/2xl`, `elevation/1`
-- **Text:** Numeral/M, Body/M, Title/L
+- **Colour & size:** `bg/surface`, `bg/inset`, `radius/2xl`, `radius/lg`, `elevation/1`
+- **Text:** Heading/H4, Numeral/M, Title/M, Body/M
 
 ## Do and don’t
 
@@ -47,6 +48,7 @@ import * as Stories from "./TaskCard.stories";
 
 ```tsx
 <TaskCard
+  title="Blunders that went past you"
   count={123}
   fact="of their 288 blunders went past you."
   advice="After each of their moves, look for what it left behind."
