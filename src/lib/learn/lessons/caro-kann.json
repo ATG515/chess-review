@@ -1,0 +1,209 @@
+{
+  "id": "caro-kann",
+  "name": "Caro-Kann Defence",
+  "side": "black",
+  "goal": {
+    "text": "Challenge the centre with d5 while keeping the c8 bishop free to come out.",
+    "sources": [
+      {
+        "source": "chessbase-caro"
+      },
+      {
+        "source": "martin-caro",
+        "page": 4
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "f5",
+      "text": "Your light-squared bishop belongs here, before you play e6.",
+      "sources": [
+        {
+          "source": "martin-caro",
+          "page": 6
+        },
+        {
+          "source": "chessbase-caro"
+        }
+      ]
+    },
+    {
+      "square": "d5",
+      "text": "Your first two moves are about putting a pawn here with support.",
+      "sources": [
+        {
+          "source": "chessbase-caro"
+        }
+      ]
+    },
+    {
+      "square": "c5",
+      "text": "The push that hits White's centre later on.",
+      "sources": [
+        {
+          "source": "martin-caro",
+          "page": 12
+        },
+        {
+          "source": "chessbase-caro"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["c6", "Bf5", "Nd7", "Nf6", "e6"],
+    "sources": [
+      {
+        "source": "chessbase-caro"
+      },
+      {
+        "source": "martin-caro",
+        "page": 4
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "White takes the centre."
+      },
+      {
+        "san": "c6",
+        "why": "Prepares d5 with a pawn behind it."
+      },
+      {
+        "san": "d4",
+        "why": "White takes the full centre."
+      },
+      {
+        "san": "d5",
+        "why": "Challenges the pawn on e4."
+      },
+      {
+        "san": "Nc3",
+        "why": "White protects e4."
+      },
+      {
+        "san": "dxe4",
+        "why": "Trades pawns, which opens the way for your bishop."
+      },
+      {
+        "san": "Nxe4",
+        "why": "White takes back."
+      },
+      {
+        "san": "Bf5",
+        "why": "The bishop comes out and attacks the knight."
+      },
+      {
+        "san": "Ng3",
+        "why": "White chases the bishop."
+      },
+      {
+        "san": "Bg6",
+        "why": "The bishop steps back and stays active."
+      },
+      {
+        "san": "h4",
+        "why": "White threatens to trap the bishop with h5."
+      },
+      {
+        "san": "h6",
+        "why": "Gives the bishop a square on h7."
+      },
+      {
+        "san": "Nf3",
+        "why": "White wants to put the knight on e5."
+      },
+      {
+        "san": "Nd7",
+        "why": "Stops the knight from landing on e5."
+      },
+      {
+        "san": "h5",
+        "why": "White gains space on the kingside."
+      },
+      {
+        "san": "Bh7",
+        "why": "The bishop steps back."
+      },
+      {
+        "san": "Bd3",
+        "why": "White offers to trade bishops."
+      },
+      {
+        "san": "Bxd3",
+        "why": "Trades off White's best attacking piece."
+      },
+      {
+        "san": "Qxd3",
+        "why": "White takes back."
+      },
+      {
+        "san": "e6",
+        "why": "Your setup is solid and the other bishop can come out."
+      }
+    ],
+    "sources": [
+      {
+        "source": "chessbase-caro"
+      },
+      {
+        "source": "martin-caro",
+        "page": 3
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Finish developing with the knight on f6 and the bishop on e7 or d6.",
+      "sources": [
+        {
+          "source": "martin-caro",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "text": "Push c5 to hit White's centre, above all when White attacks on the kingside.",
+      "sources": [
+        {
+          "source": "martin-caro",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "text": "Hold the light squares, above all f5.",
+      "sources": [
+        {
+          "source": "martin-caro",
+          "page": 9
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "White castles queenside and attacks on the kingside.",
+      "sources": [
+        {
+          "source": "chessbase-caro"
+        }
+      ]
+    },
+    {
+      "text": "White can also push e5 and take more space.",
+      "sources": [
+        {
+          "source": "chessbase-caro"
+        },
+        {
+          "source": "lasker-strategy"
+        }
+      ]
+    }
+  ]
+}

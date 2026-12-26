@@ -1,0 +1,345 @@
+{
+  "emms-e4e5": {
+    "title": "First Steps: 1 e4 e5",
+    "author": "John Emms",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/7790.pdf"
+  },
+  "moret-white": {
+    "title": "My First Chess Opening Repertoire for White",
+    "author": "Vincent Moret",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/9033.pdf"
+  },
+  "caruana-ruy": {
+    "title": "Caruana's Ruy Lopez",
+    "author": "Fabiano Caruana",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/9116.pdf"
+  },
+  "lakdawala-london": {
+    "title": "Opening Repertoire: The London System",
+    "author": "Cyrus Lakdawala",
+    "authorTitle": "IM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/8992.pdf"
+  },
+  "konikowski-qg": {
+    "title": "Openings: The Queen's Gambit",
+    "author": "Jerzy Konikowski and Uwe Bekemann",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/8361.pdf"
+  },
+  "bezgodov-scotch": {
+    "title": "The Scotch Game",
+    "author": "Alexey Bezgodov and Vladimir Barsky",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/3772.pdf"
+  },
+  "pavlovic-scotch": {
+    "title": "The Modernized Scotch Game",
+    "author": "Milos Pavlovic",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/8217.pdf"
+  },
+  "williams-english": {
+    "title": "The Iron English",
+    "author": "Simon Williams and Richard Palliser",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/8371.pdf"
+  },
+  "shaw-kg": {
+    "title": "The King's Gambit",
+    "author": "John Shaw",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/7093.pdf"
+  },
+  "mcdonald-kia": {
+    "title": "The King's Indian Attack: Move by Move",
+    "author": "Neil McDonald",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/7277.pdf"
+  },
+  "giri-dragon": {
+    "title": "The Dragon Sicilian",
+    "author": "Anish Giri",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/9149.pdf"
+  },
+  "hansen-dragon": {
+    "title": "The Sicilian Dragon: Move by Move",
+    "author": "Carsten Hansen",
+    "authorTitle": "FM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/7618.pdf"
+  },
+  "willemze-scandinavian": {
+    "title": "The Scandinavian for Club Players",
+    "author": "Thomas Willemze",
+    "authorTitle": "IM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/9118.pdf"
+  },
+  "martin-caro": {
+    "title": "First Steps: The Caro-Kann",
+    "author": "Andrew Martin",
+    "authorTitle": "IM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/7800.pdf"
+  },
+  "lakdawala-french": {
+    "title": "First Steps: The French",
+    "author": "Cyrus Lakdawala",
+    "authorTitle": "IM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/7611.pdf"
+  },
+  "collins-kid": {
+    "title": "The King's Indian Defence: Move by Move",
+    "author": "Sam Collins",
+    "authorTitle": "IM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/7736.pdf"
+  },
+  "martin-kid": {
+    "title": "First Steps: King's Indian Defence",
+    "author": "Andrew Martin",
+    "authorTitle": "IM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/7969.pdf"
+  },
+  "moskalenko-pirc": {
+    "title": "The Perfect Pirc-Modern",
+    "author": "Viktor Moskalenko",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/9132.pdf"
+  },
+  "lakdawala-modern": {
+    "title": "First Steps: The Modern",
+    "author": "Cyrus Lakdawala",
+    "authorTitle": "IM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/7700.pdf"
+  },
+  "dlugy-qga": {
+    "title": "The Queen's Gambit Accepted",
+    "author": "Maxim Dlugy",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/3774.pdf"
+  },
+  "davies-qgd": {
+    "title": "The Queen's Gambit Declined: Move by Move",
+    "author": "Nigel Davies",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/7743.pdf"
+  },
+  "lakdawala-slav": {
+    "title": "Opening Repertoire: The Slav",
+    "author": "Cyrus Lakdawala",
+    "authorTitle": "IM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/8830.pdf"
+  },
+  "lakdawala-b3": {
+    "title": "The Nimzo-Larsen Attack: Move by Move",
+    "author": "Cyrus Lakdawala",
+    "authorTitle": "IM",
+    "kind": "book",
+    "url": "https://www.schachversand.de/media/leseproben/lolaktnla.pdf"
+  },
+  "lasker-strategy": {
+    "title": "Chess Strategy",
+    "author": "Edward Lasker",
+    "authorTitle": "IM",
+    "kind": "book",
+    "url": "https://www.gutenberg.org/ebooks/5614"
+  },
+  "chessbase-london": {
+    "title": "Queen's Pawn Games",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/queens-pawn-games"
+  },
+  "chessbase-italian": {
+    "title": "The Italian Game",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/the-italian-game"
+  },
+  "chessbase-ruy": {
+    "title": "The Ruy Lopez",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/the-ruy-lopez"
+  },
+  "chessbase-kg": {
+    "title": "The King's Gambit",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/the-king's-gambit"
+  },
+  "chessbase-english": {
+    "title": "The English Opening",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/english-opening"
+  },
+  "chessbase-larsen": {
+    "title": "Larsen",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/larsen"
+  },
+  "chessbase-sicilian": {
+    "title": "The Sicilian Defence",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/the-sicilian-defence"
+  },
+  "chessbase-scandinavian": {
+    "title": "The Scandinavian Defence",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/the-scandinavian-defence"
+  },
+  "chessbase-caro": {
+    "title": "The Caro-Kann Defence",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/the-caro-kann-defence"
+  },
+  "chessbase-french": {
+    "title": "The French Defence",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/the-french-defence"
+  },
+  "chessbase-pirc": {
+    "title": "The Pirc-Ufimtsev Defence",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/the-pirc-ufimtsev-defence"
+  },
+  "chessbase-kid": {
+    "title": "The King's Indian",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/kings-indian"
+  },
+  "chessbase-qga": {
+    "title": "The Queen's Gambit Accepted",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/queens-gambit-accepted"
+  },
+  "chessbase-qgd": {
+    "title": "The Queen's Gambit Declined",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/queens-gambit-declined"
+  },
+  "chessbase-slav": {
+    "title": "The Slav Defence",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/slav-defence"
+  },
+  "serper-vienna": {
+    "title": "Openings for Tactical Players: The Vienna Game",
+    "author": "Gregory Serper",
+    "authorTitle": "GM",
+    "kind": "article",
+    "url": "https://www.chess.com/article/view/openings-for-tactical-players-vienna-game"
+  },
+  "serper-kid": {
+    "title": "Openings for Tactical Players: King's Indian Defense",
+    "author": "Gregory Serper",
+    "authorTitle": "GM",
+    "kind": "article",
+    "url": "https://www.chess.com/article/view/openings-for-tactical-players-kings-indian-defense"
+  },
+  "serper-kia": {
+    "title": "Openings for Tactical Players: King's Indian Attack",
+    "author": "Gregory Serper",
+    "authorTitle": "GM",
+    "kind": "article",
+    "url": "https://www.chess.com/article/view/openings-for-tactical-players-kings-indian-attack"
+  },
+  "panchanathan-kia": {
+    "title": "Fischer's King's Indian Attack",
+    "author": "Magesh Panchanathan and Arun Prasad",
+    "authorTitle": "GM",
+    "kind": "article",
+    "url": "https://www.chess.com/article/view/fischers-kings-indian-attack-by-gm-magesh-and-gm-arun"
+  },
+  "panchanathan-modern": {
+    "title": "The Modern Defense",
+    "author": "Magesh Panchanathan and Arun Prasad",
+    "authorTitle": "GM",
+    "kind": "article",
+    "url": "https://www.chess.com/article/view/the-modern-defense"
+  },
+  "panchanathan-slav": {
+    "title": "The Chebanenko Slav",
+    "author": "Magesh Panchanathan and Arun Prasad",
+    "authorTitle": "GM",
+    "kind": "article",
+    "url": "https://www.chess.com/article/view/the-chebanenko-system-by-gm-magesh-and-gm-arun"
+  },
+  "chessable-vienna": {
+    "title": "The Vienna Game: A How to Play Guide for White and Black",
+    "author": "Chessable",
+    "kind": "article",
+    "url": "https://www.chessable.com/blog/vienna-game/"
+  },
+  "martin-vienna": {
+    "title": "The Vienna Game: Dynamic, Flexible and Deeply Underestimated",
+    "author": "Andrew Martin",
+    "authorTitle": "IM",
+    "kind": "article",
+    "url": "https://en.chessbase.com/post/andrew-martin-the-vienna-game-dynamic-flexible-and-deeply-underestimated"
+  },
+  "mueller-london": {
+    "title": "Learn to play the London System",
+    "author": "Karsten Müller",
+    "authorTitle": "GM",
+    "kind": "article",
+    "url": "https://en.chessbase.com/post/learn-to-play-the-london-system-opening"
+  },
+  "chessable-qgd": {
+    "title": "The Queen's Gambit Declined",
+    "author": "Chessable",
+    "kind": "article",
+    "url": "https://www.chessable.com/blog/queens-gambit-declined/"
+  },
+  "chessable-ruy": {
+    "title": "The Ruy Lopez: How to Play It as White and Black",
+    "author": "Chessable",
+    "kind": "article",
+    "url": "https://www.chessable.com/blog/the-ruy-lopez-opening-how-to-play-it-as-white-and-black/"
+  },
+  "chessable-italian": {
+    "title": "The Italian Game",
+    "author": "Chessable",
+    "kind": "article",
+    "url": "https://www.chessable.com/blog/the-italian-game/"
+  },
+  "sielecki-e4": {
+    "title": "Keep It Simple: 1.e4",
+    "author": "Christof Sielecki",
+    "authorTitle": "IM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/9068.pdf"
+  }
+}

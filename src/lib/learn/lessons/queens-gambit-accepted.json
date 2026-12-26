@@ -1,0 +1,159 @@
+{
+  "id": "queens-gambit-accepted",
+  "name": "Queen's Gambit Accepted",
+  "side": "black",
+  "goal": {
+    "text": "Take the pawn, give it back, and use the time to attack White's centre with c5.",
+    "sources": [
+      {
+        "source": "chessbase-qga"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "c5",
+      "text": "The push that attacks White's centre pawn.",
+      "sources": [
+        {
+          "source": "chessbase-qga"
+        }
+      ]
+    },
+    {
+      "square": "b5",
+      "text": "Gains time on the bishop and makes room for yours on b7.",
+      "sources": [
+        {
+          "source": "chessbase-qga"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["Nf6", "e6", "c5", "a6", "b5", "Bb7"],
+    "sources": [
+      {
+        "source": "chessbase-qga"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "d4",
+        "why": "White takes the centre."
+      },
+      {
+        "san": "d5",
+        "why": "You take an equal share."
+      },
+      {
+        "san": "c4",
+        "why": "White offers a pawn."
+      },
+      {
+        "san": "dxc4",
+        "why": "You take it. White's centre has lost a helper."
+      },
+      {
+        "san": "Nf3",
+        "why": "White stops you from pushing e5."
+      },
+      {
+        "san": "Nf6",
+        "why": "Develops and controls e4."
+      },
+      {
+        "san": "e3",
+        "why": "White gets ready to win the pawn back."
+      },
+      {
+        "san": "e6",
+        "why": "Lets the bishop out. Trying to keep the extra pawn only causes trouble."
+      },
+      {
+        "san": "Bxc4",
+        "why": "White wins the pawn back."
+      },
+      {
+        "san": "c5",
+        "why": "Attacks d4 straight away."
+      },
+      {
+        "san": "O-O",
+        "why": "White castles."
+      },
+      {
+        "san": "a6",
+        "why": "Prepares b5."
+      },
+      {
+        "san": "Qe2",
+        "why": "White supports a push to e4."
+      },
+      {
+        "san": "b5",
+        "why": "Gains time by chasing the bishop."
+      },
+      {
+        "san": "Bb3",
+        "why": "The bishop steps back."
+      },
+      {
+        "san": "Bb7",
+        "why": "Your bishop takes a strong diagonal."
+      }
+    ],
+    "sources": [
+      {
+        "source": "chessbase-qga"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Attack d4 with c5.",
+      "sources": [
+        {
+          "source": "chessbase-qga"
+        }
+      ]
+    },
+    {
+      "text": "Expand with a6 and b5, and put the bishop on b7.",
+      "sources": [
+        {
+          "source": "chessbase-qga"
+        }
+      ]
+    },
+    {
+      "text": "Trade rooks and head for an endgame, where your extra queenside pawn helps.",
+      "sources": [
+        {
+          "source": "dlugy-qga",
+          "page": 16
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "White takes the centre and tries to push e4.",
+      "sources": [
+        {
+          "source": "chessbase-qga"
+        }
+      ]
+    },
+    {
+      "text": "White steps back with the bishop to b3 to slow down b5.",
+      "sources": [
+        {
+          "source": "chessbase-qga"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "id": "slav",
+  "name": "Slav Defence",
+  "side": "black",
+  "goal": {
+    "text": "Protect d5 with the c-pawn, so that your c8 bishop can come out.",
+    "sources": [
+      {
+        "source": "chessbase-slav"
+      },
+      {
+        "source": "lakdawala-slav",
+        "page": 5
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "f5",
+      "text": "The square for your bishop, outside the pawns on e6 and c6.",
+      "sources": [
+        {
+          "source": "lakdawala-slav",
+          "page": 5
+        },
+        {
+          "source": "chessbase-slav"
+        }
+      ]
+    },
+    {
+      "square": "b4",
+      "text": "After White plays a4, this square is a home for your bishop.",
+      "sources": [
+        {
+          "source": "lakdawala-slav",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "square": "e5",
+      "text": "The pawn push that attacks White's centre later on.",
+      "sources": [
+        {
+          "source": "chessbase-slav"
+        },
+        {
+          "source": "panchanathan-slav"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["c6", "Nf6", "Bf5", "e6", "Bb4", "O-O"],
+    "sources": [
+      {
+        "source": "lakdawala-slav",
+        "page": 5
+      },
+      {
+        "source": "chessbase-slav"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "d4",
+        "why": "White takes the centre."
+      },
+      {
+        "san": "d5",
+        "why": "You take an equal share."
+      },
+      {
+        "san": "c4",
+        "why": "White tries to pull your pawn off d5."
+      },
+      {
+        "san": "c6",
+        "why": "Protects d5 and leaves the c8 bishop free."
+      },
+      {
+        "san": "Nf3",
+        "why": "White develops."
+      },
+      {
+        "san": "Nf6",
+        "why": "Protects d5 again."
+      },
+      {
+        "san": "Nc3",
+        "why": "White adds pressure on d5."
+      },
+      {
+        "san": "dxc4",
+        "why": "Takes, now that White cannot win the pawn back at once."
+      },
+      {
+        "san": "a4",
+        "why": "White stops you from protecting the pawn with b5."
+      },
+      {
+        "san": "Bf5",
+        "why": "The bishop comes out and controls e4."
+      },
+      {
+        "san": "e3",
+        "why": "White gets ready to win the pawn back."
+      },
+      {
+        "san": "e6",
+        "why": "Lets the other bishop out."
+      },
+      {
+        "san": "Bxc4",
+        "why": "White wins the pawn back."
+      },
+      {
+        "san": "Bb4",
+        "why": "The bishop uses the square that a4 left weak."
+      },
+      {
+        "san": "O-O",
+        "why": "White castles."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe and every piece has a good square."
+      }
+    ],
+    "sources": [
+      {
+        "source": "chessbase-slav"
+      },
+      {
+        "source": "lakdawala-slav",
+        "page": 5
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Develop the bishop first and only then play e6.",
+      "sources": [
+        {
+          "source": "lakdawala-slav",
+          "page": 5
+        },
+        {
+          "source": "chessbase-slav"
+        }
+      ]
+    },
+    {
+      "text": "Attack the centre with e5 when your pieces are ready, or with c5.",
+      "sources": [
+        {
+          "source": "chessbase-slav"
+        },
+        {
+          "source": "panchanathan-slav"
+        },
+        {
+          "source": "lakdawala-slav",
+          "page": 12
+        }
+      ]
+    },
+    {
+      "text": "Stay solid. When White opens the position too early, you get the chances.",
+      "sources": [
+        {
+          "source": "panchanathan-slav"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "White has more space and wants to push e4.",
+      "sources": [
+        {
+          "source": "chessbase-slav"
+        },
+        {
+          "source": "lakdawala-slav",
+          "page": 5
+        }
+      ]
+    },
+    {
+      "text": "White can put a knight on e5 to win back the pawn on c4.",
+      "sources": [
+        {
+          "source": "chessbase-slav"
+        }
+      ]
+    }
+  ]
+}

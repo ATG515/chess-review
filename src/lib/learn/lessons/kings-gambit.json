@@ -1,0 +1,177 @@
+{
+  "id": "kings-gambit",
+  "name": "King's Gambit",
+  "side": "white",
+  "goal": {
+    "text": "Give up the f-pawn to pull Black's pawn off e5, then take the centre and attack down the f-file.",
+    "sources": [
+      {
+        "source": "chessbase-kg"
+      },
+      {
+        "source": "shaw-kg",
+        "page": 4
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "f7",
+      "text": "The target at the end of the open f-file.",
+      "sources": [
+        {
+          "source": "chessbase-kg"
+        }
+      ]
+    },
+    {
+      "square": "d4",
+      "text": "With Black's e-pawn gone, you can take the full centre by pushing here.",
+      "sources": [
+        {
+          "source": "chessbase-kg"
+        },
+        {
+          "source": "shaw-kg",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "square": "e5",
+      "text": "Your knight jumps here when Black chases it.",
+      "sources": [
+        {
+          "source": "shaw-kg",
+          "page": 2
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["e4", "d4", "Ne5", "Bc4", "O-O"],
+    "sources": [
+      {
+        "source": "shaw-kg",
+        "page": 2
+      },
+      {
+        "source": "chessbase-kg"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "Takes the centre and frees the bishop and queen."
+      },
+      {
+        "san": "e5",
+        "why": "Black claims an equal share of the centre."
+      },
+      {
+        "san": "f4",
+        "why": "Offers a pawn to open lines and win the centre."
+      },
+      {
+        "san": "exf4",
+        "why": "Black takes the pawn."
+      },
+      {
+        "san": "Nf3",
+        "why": "Develops and stops a queen check on h4."
+      },
+      {
+        "san": "g5",
+        "why": "Black holds on to the extra pawn."
+      },
+      {
+        "san": "h4",
+        "why": "Attacks the pawn chain before Black can make it solid."
+      },
+      {
+        "san": "g4",
+        "why": "Black pushes past and attacks your knight."
+      },
+      {
+        "san": "Ne5",
+        "why": "The knight takes a strong square and looks at f7 and g4."
+      },
+      {
+        "san": "Nf6",
+        "why": "Develops and attacks e4."
+      },
+      {
+        "san": "Bc4",
+        "why": "The bishop joins the attack on f7."
+      },
+      {
+        "san": "d5",
+        "why": "Black gives back a pawn to block the bishop."
+      },
+      {
+        "san": "exd5",
+        "why": "Takes back a pawn."
+      },
+      {
+        "san": "Bd6",
+        "why": "Black develops and attacks the knight."
+      },
+      {
+        "san": "d4",
+        "why": "Protects the knight and builds the centre."
+      }
+    ],
+    "sources": [
+      {
+        "source": "shaw-kg",
+        "page": 2
+      },
+      {
+        "source": "chessbase-kg"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Take the centre with the d-pawn while Black spends moves on the f4 pawn.",
+      "sources": [
+        {
+          "source": "chessbase-kg"
+        },
+        {
+          "source": "shaw-kg",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "text": "If Black leaves the pawn on e5, take it as soon as the queen check on h4 is no longer a problem.",
+      "sources": [
+        {
+          "source": "shaw-kg",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "text": "Castle and attack down the f-file towards f7.",
+      "sources": [
+        {
+          "source": "chessbase-kg"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "Black keeps the extra pawn with g5 and hopes your king becomes exposed.",
+      "sources": [
+        {
+          "source": "chessbase-kg"
+        }
+      ]
+    }
+  ]
+}

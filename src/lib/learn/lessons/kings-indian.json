@@ -1,0 +1,219 @@
+{
+  "id": "kings-indian",
+  "name": "King's Indian Defence",
+  "side": "black",
+  "goal": {
+    "text": "Give White the centre, castle, then attack the white king with your kingside pawns.",
+    "sources": [
+      {
+        "source": "collins-kid",
+        "page": 5
+      },
+      {
+        "source": "serper-kid"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "e5",
+      "text": "The pawn push that challenges White's centre.",
+      "sources": [
+        {
+          "source": "chessbase-kid"
+        },
+        {
+          "source": "collins-kid",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "square": "f5",
+      "text": "The push that starts your attack once the centre is closed.",
+      "sources": [
+        {
+          "source": "collins-kid",
+          "page": 11
+        },
+        {
+          "source": "chessbase-kid"
+        }
+      ]
+    },
+    {
+      "square": "g4",
+      "text": "Where your pawns are heading to open lines at the white king.",
+      "sources": [
+        {
+          "source": "collins-kid",
+          "page": 11
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["Nf6", "g6", "Bg7", "d6", "O-O", "e5"],
+    "sources": [
+      {
+        "source": "collins-kid",
+        "page": 11
+      },
+      {
+        "source": "chessbase-kid"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "d4",
+        "why": "White takes the centre."
+      },
+      {
+        "san": "Nf6",
+        "why": "Controls e4 without showing your plan."
+      },
+      {
+        "san": "c4",
+        "why": "White takes more space."
+      },
+      {
+        "san": "g6",
+        "why": "Makes a place for the bishop."
+      },
+      {
+        "san": "Nc3",
+        "why": "White prepares e4."
+      },
+      {
+        "san": "Bg7",
+        "why": "The bishop takes the long diagonal."
+      },
+      {
+        "san": "e4",
+        "why": "White takes the full centre."
+      },
+      {
+        "san": "d6",
+        "why": "Stops White from pushing to e5."
+      },
+      {
+        "san": "Nf3",
+        "why": "White develops."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe."
+      },
+      {
+        "san": "Be2",
+        "why": "White prepares to castle."
+      },
+      {
+        "san": "e5",
+        "why": "Challenges the centre."
+      },
+      {
+        "san": "O-O",
+        "why": "White castles."
+      },
+      {
+        "san": "Nc6",
+        "why": "Attacks d4 and asks White to decide."
+      },
+      {
+        "san": "d5",
+        "why": "White closes the centre."
+      },
+      {
+        "san": "Ne7",
+        "why": "The knight heads for the kingside."
+      },
+      {
+        "san": "Ne1",
+        "why": "White makes room for the f-pawn."
+      },
+      {
+        "san": "Nd7",
+        "why": "Clears the way for your f-pawn."
+      },
+      {
+        "san": "f3",
+        "why": "White makes e4 solid."
+      },
+      {
+        "san": "f5",
+        "why": "The attack begins."
+      },
+      {
+        "san": "Be3",
+        "why": "White develops the bishop."
+      },
+      {
+        "san": "f4",
+        "why": "Gains space and chases the bishop."
+      },
+      {
+        "san": "Bf2",
+        "why": "White's bishop steps back."
+      },
+      {
+        "san": "g5",
+        "why": "The pawns march towards the king."
+      }
+    ],
+    "sources": [
+      {
+        "source": "collins-kid",
+        "page": 11
+      },
+      {
+        "source": "chessbase-kid"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "When the centre is closed, push f5, f4 and g5, and then g4.",
+      "sources": [
+        {
+          "source": "collins-kid",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "text": "Bring the rook to f7 and the bishop to f8. They defend d6 and join the attack.",
+      "sources": [
+        {
+          "source": "collins-kid",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "text": "Do not sit still. Without an attack your position is worse.",
+      "sources": [
+        {
+          "source": "martin-kid",
+          "page": 10
+        },
+        {
+          "source": "serper-kid"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "White breaks through on the queenside, often with c5.",
+      "sources": [
+        {
+          "source": "collins-kid",
+          "page": 5
+        }
+      ]
+    }
+  ]
+}

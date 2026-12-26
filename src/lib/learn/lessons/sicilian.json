@@ -1,0 +1,183 @@
+{
+  "id": "sicilian",
+  "name": "Sicilian Defence",
+  "side": "black",
+  "goal": {
+    "text": "Fight for the centre from the side with the c-pawn, then attack on the c-file.",
+    "sources": [
+      {
+        "source": "giri-dragon",
+        "page": 3
+      },
+      {
+        "source": "chessbase-sicilian"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "d4",
+      "text": "Trading your c-pawn for the pawn here gives you the extra centre pawn.",
+      "sources": [
+        {
+          "source": "chessbase-sicilian"
+        }
+      ]
+    },
+    {
+      "square": "d5",
+      "text": "The push that frees your game in most Sicilians.",
+      "sources": [
+        {
+          "source": "hansen-dragon",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "square": "c4",
+      "text": "Pressure on the half-open c-file often lands here.",
+      "sources": [
+        {
+          "source": "giri-dragon",
+          "page": 7
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["d6", "Nf6", "g6", "Bg7", "O-O", "Nc6", "Rc8"],
+    "sources": [
+      {
+        "source": "giri-dragon",
+        "page": 3
+      },
+      {
+        "source": "chessbase-sicilian"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "White takes the centre."
+      },
+      {
+        "san": "c5",
+        "why": "You fight for d4 from the side."
+      },
+      {
+        "san": "Nf3",
+        "why": "White prepares d4."
+      },
+      {
+        "san": "d6",
+        "why": "Controls e5 and lets the bishop out."
+      },
+      {
+        "san": "d4",
+        "why": "White opens the centre."
+      },
+      {
+        "san": "cxd4",
+        "why": "Trades a side pawn for a centre pawn."
+      },
+      {
+        "san": "Nxd4",
+        "why": "White's knight takes the centre."
+      },
+      {
+        "san": "Nf6",
+        "why": "Develops and attacks e4, so White has to protect it."
+      },
+      {
+        "san": "Nc3",
+        "why": "White protects e4."
+      },
+      {
+        "san": "g6",
+        "why": "Makes a place for the bishop. This is the Dragon."
+      },
+      {
+        "san": "Be3",
+        "why": "White starts a common attacking setup."
+      },
+      {
+        "san": "Bg7",
+        "why": "The bishop takes the long diagonal."
+      },
+      {
+        "san": "f3",
+        "why": "White protects e4 and stops a knight on g4."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe for now."
+      },
+      {
+        "san": "Qd2",
+        "why": "White lines up to trade your bishop with Bh6."
+      },
+      {
+        "san": "Nc6",
+        "why": "Develops and attacks the knight on d4."
+      }
+    ],
+    "sources": [
+      {
+        "source": "giri-dragon",
+        "page": 2
+      },
+      {
+        "source": "chessbase-sicilian"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Use the c-file for your rook.",
+      "sources": [
+        {
+          "source": "giri-dragon",
+          "page": 7
+        },
+        {
+          "source": "chessbase-sicilian"
+        }
+      ]
+    },
+    {
+      "text": "Keep the g7 bishop. It attacks and defends at the same time.",
+      "sources": [
+        {
+          "source": "giri-dragon",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "text": "Push d5 when White is not ready for it.",
+      "sources": [
+        {
+          "source": "hansen-dragon",
+          "page": 7
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "White castles queenside, trades your bishop with Bh6 and pushes the h-pawn.",
+      "sources": [
+        {
+          "source": "giri-dragon",
+          "page": 4
+        },
+        {
+          "source": "chessbase-sicilian"
+        }
+      ]
+    }
+  ]
+}

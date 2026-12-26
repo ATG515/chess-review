@@ -1,0 +1,185 @@
+{
+  "id": "scandinavian",
+  "name": "Scandinavian Defence",
+  "side": "black",
+  "goal": {
+    "text": "Attack e4 on move one, then build a solid setup with few lines to remember.",
+    "sources": [
+      {
+        "source": "willemze-scandinavian",
+        "page": 6
+      },
+      {
+        "source": "chessbase-scandinavian"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "c6",
+      "text": "A pawn here gives the queen a way back and makes your position solid.",
+      "sources": [
+        {
+          "source": "willemze-scandinavian",
+          "page": 13
+        },
+        {
+          "source": "chessbase-scandinavian"
+        }
+      ]
+    },
+    {
+      "square": "d4",
+      "text": "White's centre pawn becomes your target.",
+      "sources": [
+        {
+          "source": "willemze-scandinavian",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "square": "f5",
+      "text": "The best square for your light-squared bishop, before you play e6.",
+      "sources": [
+        {
+          "source": "chessbase-scandinavian"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["Qa5", "Nf6", "c6", "Bf5", "e6"],
+    "sources": [
+      {
+        "source": "willemze-scandinavian",
+        "page": 13
+      },
+      {
+        "source": "chessbase-scandinavian"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "White takes the centre."
+      },
+      {
+        "san": "d5",
+        "why": "You challenge it at once."
+      },
+      {
+        "san": "exd5",
+        "why": "White trades pawns."
+      },
+      {
+        "san": "Qxd5",
+        "why": "Takes back the pawn."
+      },
+      {
+        "san": "Nc3",
+        "why": "White develops and attacks your queen."
+      },
+      {
+        "san": "Qa5",
+        "why": "The queen steps to a square where it stays active."
+      },
+      {
+        "san": "d4",
+        "why": "White takes the centre."
+      },
+      {
+        "san": "Nf6",
+        "why": "Develops and stops White from expanding."
+      },
+      {
+        "san": "Nf3",
+        "why": "White develops."
+      },
+      {
+        "san": "c6",
+        "why": "Gives the queen a way back to c7 or d8."
+      },
+      {
+        "san": "Bc4",
+        "why": "White aims at f7."
+      },
+      {
+        "san": "Bf5",
+        "why": "The bishop comes out before the e-pawn closes the door."
+      },
+      {
+        "san": "O-O",
+        "why": "White castles."
+      },
+      {
+        "san": "e6",
+        "why": "Closes the diagonal towards f7 and lets the other bishop out."
+      }
+    ],
+    "sources": [
+      {
+        "source": "willemze-scandinavian",
+        "page": 6
+      },
+      {
+        "source": "chessbase-scandinavian"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Finish developing and castle.",
+      "sources": [
+        {
+          "source": "willemze-scandinavian",
+          "page": 13
+        }
+      ]
+    },
+    {
+      "text": "Put pressure on d4.",
+      "sources": [
+        {
+          "source": "willemze-scandinavian",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "Move the queen back to c7 when it gets chased.",
+      "sources": [
+        {
+          "source": "chessbase-scandinavian"
+        },
+        {
+          "source": "willemze-scandinavian",
+          "page": 13
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "White develops the kingside and castles short.",
+      "sources": [
+        {
+          "source": "chessbase-scandinavian"
+        }
+      ]
+    },
+    {
+      "text": "White gains time by attacking your queen.",
+      "sources": [
+        {
+          "source": "chessbase-scandinavian"
+        },
+        {
+          "source": "lasker-strategy"
+        }
+      ]
+    }
+  ]
+}

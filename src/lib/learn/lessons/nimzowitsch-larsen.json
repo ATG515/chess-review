@@ -1,0 +1,144 @@
+{
+  "id": "nimzowitsch-larsen",
+  "name": "Nimzowitsch-Larsen Attack",
+  "side": "white",
+  "goal": {
+    "text": "Let Black take the centre, then attack it from the side with the bishop on b2.",
+    "sources": [
+      {
+        "source": "lakdawala-b3"
+      },
+      {
+        "source": "chessbase-larsen"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "e5",
+      "text": "The bishop on b2 looks straight at this square.",
+      "sources": [
+        {
+          "source": "lakdawala-b3"
+        }
+      ]
+    },
+    {
+      "square": "d4",
+      "text": "Part of the same diagonal. You want to control the dark squares in the centre.",
+      "sources": [
+        {
+          "source": "lakdawala-b3"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["b3", "Bb2", "e3", "Bb5", "f4", "Nf3", "O-O"],
+    "sources": [
+      {
+        "source": "lakdawala-b3"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "b3",
+        "why": "Makes a place for the bishop on b2."
+      },
+      {
+        "san": "e5",
+        "why": "Black accepts the centre."
+      },
+      {
+        "san": "Bb2",
+        "why": "The bishop attacks e5."
+      },
+      {
+        "san": "Nc6",
+        "why": "Defends e5."
+      },
+      {
+        "san": "e3",
+        "why": "Opens a path for the other bishop."
+      },
+      {
+        "san": "d5",
+        "why": "Black takes the full centre."
+      },
+      {
+        "san": "Bb5",
+        "why": "Pins the knight that protects e5."
+      },
+      {
+        "san": "Bd6",
+        "why": "Protects e5 again."
+      },
+      {
+        "san": "f4",
+        "why": "Attacks e5 a third time."
+      },
+      {
+        "san": "Qh4+",
+        "why": "A check that tries to disturb your setup."
+      },
+      {
+        "san": "g3",
+        "why": "Blocks the check and chases the queen."
+      },
+      {
+        "san": "Qe7",
+        "why": "The queen steps back and protects e5."
+      },
+      {
+        "san": "Nf3",
+        "why": "Develops and attacks e5 once more."
+      }
+    ],
+    "sources": [
+      {
+        "source": "lakdawala-b3"
+      },
+      {
+        "source": "chessbase-larsen"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Keep adding pressure on e5 until Black has to trade or push past.",
+      "sources": [
+        {
+          "source": "lakdawala-b3"
+        }
+      ]
+    },
+    {
+      "text": "Trade the b5 bishop for the knight when that weakens Black's hold on e5.",
+      "sources": [
+        {
+          "source": "lakdawala-b3"
+        }
+      ]
+    },
+    {
+      "text": "Open lines with a pawn push to f4 or c3.",
+      "sources": [
+        {
+          "source": "lakdawala-b3"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "Black takes the centre with pawns on e5 and d5.",
+      "sources": [
+        {
+          "source": "chessbase-larsen"
+        }
+      ]
+    }
+  ]
+}

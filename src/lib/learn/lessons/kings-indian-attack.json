@@ -1,0 +1,186 @@
+{
+  "id": "kings-indian-attack",
+  "name": "King's Indian Attack",
+  "side": "white",
+  "goal": {
+    "text": "Build one setup against almost anything, push e5, and attack the black king.",
+    "sources": [
+      {
+        "source": "serper-kia"
+      },
+      {
+        "source": "panchanathan-kia"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "e4",
+      "text": "The strong point of the setup. The rook, bishop and knight all support it.",
+      "sources": [
+        {
+          "source": "mcdonald-kia",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "square": "e5",
+      "text": "Pushing the pawn here chases the knight from f6 and gives you space near the king.",
+      "sources": [
+        {
+          "source": "mcdonald-kia",
+          "page": 13
+        },
+        {
+          "source": "serper-kia"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["e4", "d3", "Nd2", "Nf3", "g3", "Bg2", "O-O", "Re1"],
+    "sources": [
+      {
+        "source": "serper-kia"
+      },
+      {
+        "source": "mcdonald-kia",
+        "page": 11
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "Takes the centre and frees the bishop and queen."
+      },
+      {
+        "san": "e6",
+        "why": "Black prepares d5."
+      },
+      {
+        "san": "d3",
+        "why": "Protects e4 early. This setup works well when Black has already played e6."
+      },
+      {
+        "san": "d5",
+        "why": "Black attacks e4."
+      },
+      {
+        "san": "Nd2",
+        "why": "Protects e4 and avoids a queen trade."
+      },
+      {
+        "san": "Nf6",
+        "why": "Black attacks e4 again."
+      },
+      {
+        "san": "Ngf3",
+        "why": "The second knight comes out and watches e5."
+      },
+      {
+        "san": "c5",
+        "why": "Black takes space on the queenside."
+      },
+      {
+        "san": "g3",
+        "why": "Makes a place for the bishop."
+      },
+      {
+        "san": "Nc6",
+        "why": "Black develops the second knight."
+      },
+      {
+        "san": "Bg2",
+        "why": "The bishop supports e4 and guards your king."
+      },
+      {
+        "san": "Be7",
+        "why": "Black prepares to castle."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe."
+      },
+      {
+        "san": "O-O",
+        "why": "Black's king is safe, and now it is your target."
+      },
+      {
+        "san": "Re1",
+        "why": "Supports the push to e5."
+      },
+      {
+        "san": "b5",
+        "why": "Black starts to attack on the queenside."
+      },
+      {
+        "san": "e5",
+        "why": "Gains space and chases away the best defender."
+      },
+      {
+        "san": "Nd7",
+        "why": "The knight has to step back."
+      },
+      {
+        "san": "Nf1",
+        "why": "The knight heads for the kingside."
+      }
+    ],
+    "sources": [
+      {
+        "source": "serper-kia"
+      },
+      {
+        "source": "mcdonald-kia",
+        "page": 6
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Push e5 to close the centre and chase away the f6 knight.",
+      "sources": [
+        {
+          "source": "mcdonald-kia",
+          "page": 13
+        },
+        {
+          "source": "serper-kia"
+        }
+      ]
+    },
+    {
+      "text": "Push the h-pawn to h4, h5 and h6.",
+      "sources": [
+        {
+          "source": "mcdonald-kia",
+          "page": 14
+        }
+      ]
+    },
+    {
+      "text": "Bring the pieces over to the king and hold the queenside for as long as you can.",
+      "sources": [
+        {
+          "source": "panchanathan-kia"
+        },
+        {
+          "source": "serper-kia"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "Black pushes pawns on the queenside and tries to break through first.",
+      "sources": [
+        {
+          "source": "panchanathan-kia"
+        }
+      ]
+    }
+  ]
+}

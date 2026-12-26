@@ -1,0 +1,190 @@
+{
+  "id": "ruy-lopez",
+  "name": "Ruy Lopez",
+  "side": "white",
+  "goal": {
+    "text": "Put pressure on the knight that protects e5, then build a pawn centre with c3 and d4.",
+    "sources": [
+      {
+        "source": "chessbase-ruy"
+      },
+      {
+        "source": "lasker-strategy"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "d4",
+      "text": "Everything in the first nine moves prepares this push.",
+      "sources": [
+        {
+          "source": "chessbase-ruy"
+        }
+      ]
+    },
+    {
+      "square": "e5",
+      "text": "Your bishop pressures this pawn by attacking the knight that protects it.",
+      "sources": [
+        {
+          "source": "chessbase-ruy"
+        },
+        {
+          "source": "lasker-strategy"
+        }
+      ]
+    },
+    {
+      "square": "f5",
+      "text": "The goal of the knight that travels from b1 through d2, f1 and g3.",
+      "sources": [
+        {
+          "source": "chessable-ruy"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["Bb3", "Nf3", "e4", "c3", "d4", "O-O", "Re1", "h3", "Nd2"],
+    "sources": [
+      {
+        "source": "chessbase-ruy"
+      },
+      {
+        "source": "lasker-strategy"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "Takes the centre and frees the bishop and queen."
+      },
+      {
+        "san": "e5",
+        "why": "Black claims an equal share of the centre."
+      },
+      {
+        "san": "Nf3",
+        "why": "Develops a knight and attacks e5."
+      },
+      {
+        "san": "Nc6",
+        "why": "Defends e5."
+      },
+      {
+        "san": "Bb5",
+        "why": "Pressures the knight that protects e5."
+      },
+      {
+        "san": "a6",
+        "why": "Asks the bishop to decide."
+      },
+      {
+        "san": "Ba4",
+        "why": "Keeps the bishop and the pressure."
+      },
+      {
+        "san": "Nf6",
+        "why": "Develops and attacks e4."
+      },
+      {
+        "san": "O-O",
+        "why": "Castles and leaves e4 as bait, because you can win the pawn back."
+      },
+      {
+        "san": "Be7",
+        "why": "Black prepares to castle."
+      },
+      {
+        "san": "Re1",
+        "why": "Protects e4, so Bxc6 followed by taking on e5 is now a threat."
+      },
+      {
+        "san": "b5",
+        "why": "Chases the bishop and ends that threat."
+      },
+      {
+        "san": "Bb3",
+        "why": "The bishop takes a strong diagonal towards f7."
+      },
+      {
+        "san": "d6",
+        "why": "Black makes e5 solid."
+      },
+      {
+        "san": "c3",
+        "why": "Prepares d4 and gives the bishop a square on c2."
+      },
+      {
+        "san": "O-O",
+        "why": "Black's king moves to safety."
+      },
+      {
+        "san": "h3",
+        "why": "Stops a pin on g4 before you push d4."
+      }
+    ],
+    "sources": [
+      {
+        "source": "chessbase-ruy"
+      },
+      {
+        "source": "caruana-ruy",
+        "page": 2
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Push d4 and keep the pawns side by side.",
+      "sources": [
+        {
+          "source": "chessbase-ruy"
+        },
+        {
+          "source": "lasker-strategy"
+        }
+      ]
+    },
+    {
+      "text": "Bring the b1 knight to f1 and then g3 or e3.",
+      "sources": [
+        {
+          "source": "lasker-strategy"
+        },
+        {
+          "source": "chessable-ruy"
+        }
+      ]
+    },
+    {
+      "text": "Gather your pieces on the kingside for an attack.",
+      "sources": [
+        {
+          "source": "chessable-ruy"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "Black chases your bishop with the knight on a5, then plays c5 and puts the queen on c7.",
+      "sources": [
+        {
+          "source": "lasker-strategy"
+        }
+      ]
+    },
+    {
+      "text": "Black can give up a pawn with d5 for an attack, which is called the Marshall Attack.",
+      "sources": [
+        {
+          "source": "chessbase-ruy"
+        }
+      ]
+    }
+  ]
+}

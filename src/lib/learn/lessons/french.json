@@ -1,0 +1,195 @@
+{
+  "id": "french",
+  "name": "French Defence",
+  "side": "black",
+  "goal": {
+    "text": "Let White take space, then attack the pawn on d4 with everything you have.",
+    "sources": [
+      {
+        "source": "lakdawala-french",
+        "page": 17
+      },
+      {
+        "source": "chessbase-french"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "d4",
+      "text": "The base of White's centre and your main target.",
+      "sources": [
+        {
+          "source": "lakdawala-french",
+          "page": 17
+        },
+        {
+          "source": "chessbase-french"
+        },
+        {
+          "source": "lasker-strategy"
+        }
+      ]
+    },
+    {
+      "square": "c5",
+      "text": "The pawn push that starts your play.",
+      "sources": [
+        {
+          "source": "chessbase-french"
+        },
+        {
+          "source": "lasker-strategy"
+        }
+      ]
+    },
+    {
+      "square": "f6",
+      "text": "A second pawn push that attacks White's pawn on e5.",
+      "sources": [
+        {
+          "source": "chessbase-french"
+        },
+        {
+          "source": "lasker-strategy"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["e6", "d5", "c5", "Nc6", "Qb6", "Nf5"],
+    "sources": [
+      {
+        "source": "lakdawala-french",
+        "page": 17
+      },
+      {
+        "source": "chessbase-french"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "White takes the centre."
+      },
+      {
+        "san": "e6",
+        "why": "Prepares d5 with a pawn behind it."
+      },
+      {
+        "san": "d4",
+        "why": "White takes the full centre."
+      },
+      {
+        "san": "d5",
+        "why": "Challenges the pawn on e4."
+      },
+      {
+        "san": "e5",
+        "why": "White gains space and closes the centre."
+      },
+      {
+        "san": "c5",
+        "why": "Attacks d4 straight away."
+      },
+      {
+        "san": "c3",
+        "why": "White supports d4."
+      },
+      {
+        "san": "Nc6",
+        "why": "Adds a second attacker against d4."
+      },
+      {
+        "san": "Nf3",
+        "why": "White protects d4 again."
+      },
+      {
+        "san": "Qb6",
+        "why": "Adds a third attacker and also looks at b2."
+      },
+      {
+        "san": "a3",
+        "why": "White prepares b4."
+      },
+      {
+        "san": "Nh6",
+        "why": "The knight is on its way to f5, where it attacks d4."
+      },
+      {
+        "san": "b4",
+        "why": "White gains space on the queenside."
+      },
+      {
+        "san": "cxd4",
+        "why": "Trades pawns so that d4 stays a target."
+      },
+      {
+        "san": "cxd4",
+        "why": "White takes back."
+      },
+      {
+        "san": "Nf5",
+        "why": "Now the knight joins the attack on d4."
+      }
+    ],
+    "sources": [
+      {
+        "source": "chessbase-french"
+      },
+      {
+        "source": "lakdawala-french",
+        "page": 3
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Attack d4 with the pawn on c5, the knight on c6 and the queen on b6.",
+      "sources": [
+        {
+          "source": "lakdawala-french",
+          "page": 17
+        },
+        {
+          "source": "chessbase-french"
+        }
+      ]
+    },
+    {
+      "text": "Break up the centre with f6.",
+      "sources": [
+        {
+          "source": "chessbase-french"
+        },
+        {
+          "source": "lasker-strategy"
+        }
+      ]
+    },
+    {
+      "text": "Find a job for the c8 bishop, which is your problem piece.",
+      "sources": [
+        {
+          "source": "lakdawala-french",
+          "page": 18
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "White has more space and attacks on the kingside.",
+      "sources": [
+        {
+          "source": "lasker-strategy"
+        },
+        {
+          "source": "chessbase-french"
+        }
+      ]
+    }
+  ]
+}

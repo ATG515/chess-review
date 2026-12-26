@@ -1,0 +1,224 @@
+{
+  "id": "queens-gambit-declined",
+  "name": "Queen's Gambit Declined",
+  "side": "black",
+  "goal": {
+    "text": "Hold d5 with a solid setup, develop calmly, and free your game with c5 or e5.",
+    "sources": [
+      {
+        "source": "davies-qgd",
+        "page": 4
+      },
+      {
+        "source": "chessbase-qgd"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "d5",
+      "text": "Your centre pawn. Everything starts with keeping it solid.",
+      "sources": [
+        {
+          "source": "chessbase-qgd"
+        }
+      ]
+    },
+    {
+      "square": "e5",
+      "text": "The push that frees your c8 bishop.",
+      "sources": [
+        {
+          "source": "chessbase-qgd"
+        }
+      ]
+    },
+    {
+      "square": "c5",
+      "text": "The other push that frees your game.",
+      "sources": [
+        {
+          "source": "lasker-strategy"
+        },
+        {
+          "source": "davies-qgd",
+          "page": 8
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["Nf6", "e6", "d5", "Be7", "Nbd7", "O-O"],
+    "sources": [
+      {
+        "source": "davies-qgd",
+        "page": 4
+      },
+      {
+        "source": "chessbase-qgd"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "d4",
+        "why": "White takes the centre."
+      },
+      {
+        "san": "d5",
+        "why": "You take an equal share."
+      },
+      {
+        "san": "c4",
+        "why": "White tries to pull your pawn off d5."
+      },
+      {
+        "san": "e6",
+        "why": "Protects d5, so you can take back with a pawn."
+      },
+      {
+        "san": "Nc3",
+        "why": "White adds pressure on d5."
+      },
+      {
+        "san": "Nf6",
+        "why": "Protects d5 again."
+      },
+      {
+        "san": "Bg5",
+        "why": "White pins the knight."
+      },
+      {
+        "san": "Be7",
+        "why": "Breaks the pin and prepares to castle."
+      },
+      {
+        "san": "e3",
+        "why": "White supports the centre."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe."
+      },
+      {
+        "san": "Nf3",
+        "why": "White develops."
+      },
+      {
+        "san": "Nbd7",
+        "why": "Supports f6 and gets ready for c5 or e5."
+      },
+      {
+        "san": "Rc1",
+        "why": "White's rook takes the c-file."
+      },
+      {
+        "san": "c6",
+        "why": "Makes d5 solid."
+      },
+      {
+        "san": "Bd3",
+        "why": "White develops the last bishop."
+      },
+      {
+        "san": "dxc4",
+        "why": "Takes now, so that the bishop has to move twice."
+      },
+      {
+        "san": "Bxc4",
+        "why": "White takes back."
+      },
+      {
+        "san": "Nd5",
+        "why": "Offers to trade pieces, which gives you more room."
+      },
+      {
+        "san": "Bxe7",
+        "why": "White trades bishops."
+      },
+      {
+        "san": "Qxe7",
+        "why": "Takes back and connects your pieces."
+      },
+      {
+        "san": "O-O",
+        "why": "White castles."
+      },
+      {
+        "san": "Nxc3",
+        "why": "Trades another pair of pieces."
+      },
+      {
+        "san": "Rxc3",
+        "why": "White takes back."
+      },
+      {
+        "san": "e5",
+        "why": "The freeing push. Now the c8 bishop can come out."
+      }
+    ],
+    "sources": [
+      {
+        "source": "chessbase-qgd"
+      },
+      {
+        "source": "davies-qgd",
+        "page": 4
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Trade a pair or two of pieces, because you have less space.",
+      "sources": [
+        {
+          "source": "chessbase-qgd"
+        }
+      ]
+    },
+    {
+      "text": "Free the c8 bishop with e5, or put it on b7.",
+      "sources": [
+        {
+          "source": "chessbase-qgd"
+        }
+      ]
+    },
+    {
+      "text": "Against the pawn attack with b4 and b5, bring a knight to c4 or e4.",
+      "sources": [
+        {
+          "source": "davies-qgd",
+          "page": 8
+        },
+        {
+          "source": "chessbase-qgd"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "White trades on d5 and attacks c6 with b4 and b5.",
+      "sources": [
+        {
+          "source": "chessbase-qgd"
+        },
+        {
+          "source": "davies-qgd",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "text": "White puts a knight on e5 and pushes the f-pawn.",
+      "sources": [
+        {
+          "source": "davies-qgd",
+          "page": 13
+        }
+      ]
+    }
+  ]
+}
