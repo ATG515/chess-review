@@ -1,4 +1,8 @@
-import { type GameChecksState, getNextBatch } from "../game-checks";
+import {
+  BATCH_GAMES,
+  type GameChecksState,
+  getNextBatch,
+} from "../game-checks";
 import { nameWait } from "../waits";
 
 const MINUTE = 60_000;
@@ -67,6 +71,8 @@ export interface MoreToCome {
   body: string;
   done: number;
   total: number;
+  /** After how many games the statistics change. */
+  step: number;
 }
 
 /** Once the first statistics are up, while the rest is still being checked. */
@@ -87,6 +93,7 @@ export const describeMore = (
     }`,
     done: checked,
     total: toCheck,
+    step: BATCH_GAMES,
   };
 };
 

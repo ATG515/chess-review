@@ -78,6 +78,7 @@ describe("describeMore", () => {
       body: "Next update at 200 games, in about 6 minutes. Keep this tab open.",
       done: 150,
       total: 500,
+      step: 100,
     });
     expect(more(150, { msLeft: undefined }).body).toContain(
       "at 200 games. Keep"

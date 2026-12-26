@@ -10,6 +10,7 @@ const meta = {
     body: "Next update at 200 games, in about 9 minutes. Keep this tab open.",
     done: 110,
     total: 500,
+    step: 100,
   },
 } satisfies Meta<typeof MoreGamesCard>;
 export default meta;
@@ -24,6 +25,9 @@ export const Default: Story = {
     await expect(canvas.getByText("110 of 500 games read")).toBeInTheDocument();
   },
 };
+
+/** The parts are as wide as their games, so the last one can be narrow. */
+export const UnevenTotal: Story = { args: { total: 219 } };
 
 /** The next statistics are being worked out. */
 export const Updating: Story = {
