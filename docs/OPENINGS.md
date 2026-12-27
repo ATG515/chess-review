@@ -26,7 +26,8 @@ those can be learnt in the app.
 - **Moves in a course never change.** Players' progress is saved by the moves
   after `start`. Adding a branch is fine. The words may change freely.
 - **The player's moves in a course** are checked with the engine: none gives away
-  more than a third of a pawn.
+  more than about 0.4 pawns, except 4.h4 in the King's Gambit, whose text says
+  that Black is a little better.
 - `page` is the page of the linked file, not the page printed in the book.
 - Lines, scores and test positions never replace an idea. They show how often
   something is played and whether it works.

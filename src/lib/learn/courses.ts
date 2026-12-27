@@ -66,6 +66,12 @@ export const COURSES: CourseSummary[] = [
     replies: ["e5", "d5", "Nf6", "c5", "e6"],
   },
   {
+    id: "kings-indian-attack",
+    tagline: "One setup, then attack the king",
+    start: "e4 e6 d3",
+    replies: ["d5", "c5", "Nc6", "e5", "b6"],
+  },
+  {
     id: "open-game",
     tagline: "Meet e4 in the centre",
     start: "e4 e5",
@@ -78,9 +84,51 @@ export const COURSES: CourseSummary[] = [
     replies: ["Nf3", "Bc4", "d4", "Nc3", "c3", "f4"],
   },
   {
+    id: "scandinavian",
+    tagline: "Hit e4 on the very first move",
+    start: "e4 d5",
+    replies: ["exd5", "e5", "Nf3", "Nc3", "d3"],
+  },
+  {
     id: "caro-kann",
     tagline: "A solid centre, and a free bishop",
     start: "e4 c6",
     replies: ["d4", "Nf3", "Bc4", "Nc3", "d3", "c4"],
+  },
+  {
+    id: "french",
+    tagline: "Let White build, then attack d4",
+    start: "e4 e6",
+    replies: ["d4", "Nf3", "Bc4", "e5", "Nc3"],
+  },
+  {
+    id: "pirc-modern",
+    tagline: "Give them the centre, then hit it",
+    start: "e4 d6",
+    replies: ["d4", "Nf3", "Bc4", "Nc3", "f4"],
+  },
+  {
+    id: "kings-indian",
+    tagline: "Close the centre, attack the king",
+    start: "d4 Nf6 c4 g6",
+    replies: ["Nc3", "Nf3", "g3", "e3", "Bg5"],
+  },
+  {
+    id: "queens-gambit-accepted",
+    tagline: "Take the pawn, then hit d4",
+    start: "d4 d5 c4 dxc4",
+    replies: ["e4", "Nc3", "e3", "Nf3", "Qa4+"],
+  },
+  {
+    id: "queens-gambit-declined",
+    tagline: "Hold d5, then free your game",
+    start: "d4 d5 c4 e6",
+    replies: ["Nc3", "cxd5", "Nf3", "e3", "a3", "Bf4"],
+  },
+  {
+    id: "slav",
+    tagline: "Hold d5 and free your bishop",
+    start: "d4 d5 c4 c6",
+    replies: ["Nc3", "Nf3", "e3", "cxd5", "Bf4"],
   },
 ];
