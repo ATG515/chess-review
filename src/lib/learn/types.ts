@@ -126,3 +126,91 @@ export interface OpeningLines {
   /** Never part of the lesson, so they show whether it was understood. */
   tests: TestPosition[];
 }
+
+/** Named as on the board. */
+type Square =
+  `${"a" | "b" | "c" | "d" | "e" | "f" | "g" | "h"}${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8}`;
+
+export interface BoardMarks {
+  arrows?: {
+    from: Square;
+    to: Square;
+    kind: "best" | "alternative" | "threat";
+  }[];
+  rings?: { square: Square; kind: "hint" | "danger" }[];
+}
+
+/** A plain line, a line that carries the feeling, and one or two sentences. */
+export interface Words {
+  first: string; // "Aim at f7,"          at most about 28 characters
+  second: string; // "then take the centre."
+  text: string; // at most about 190 characters
+}
+
+/** A row that can be pressed to see it on the board. */
+export interface ShownIdea {
+  /** "f7", "e4, e5", or a piece. Left out in the plans, which are numbered. */
+  mark?:
+    | string
+    | {
+        piece: "king" | "queen" | "rook" | "bishop" | "knight" | "pawn";
+        side: Side;
+      };
+  title: string; // at most about 34 characters
+  text: string; // at most about 90 characters
+  /** Moves from the starting board. Left out: the end of the listed main line. */
+  moves?: string;
+  marks?: BoardMarks;
+}
+
+export interface CourseMove {
+  san: string;
+  /** Row in the list of moves, no full stop: "Develops and attacks e4". At most about 45 characters. */
+  why: string;
+  /** On the map: "Attacks e4". At most 20 characters. Needed in the first four plies after `start`. */
+  short?: string;
+  /** The black card once the move is on the board. */
+  say: Words;
+  marks?: BoardMarks;
+  /** What can follow. The first one is the main line. Several only where the choice matters. */
+  next?: CourseMove[];
+}
+
+/** One reply of the opponent to `start`, and everything after it. */
+export interface CourseLine extends CourseMove {
+  /** Card "When Black plays 3…Bc5," + second + text, before it is learnt. */
+  invite: { second: string; text: string };
+  /** Said when the line is learnt: what to do from here. */
+  after: string;
+}
+
+/** Everything the Learn Openings screens say about an opening. Our own words. */
+export interface OpeningCourse {
+  id: OpeningId;
+  /** On the opening's card: "Aim at f7, then build a centre". At most 34 characters. */
+  tagline: string;
+  /** Moves that define the opening. Always ends with the player's own move. */
+  start: string; // "e4 e5 Nf3 Nc6 Bc4", or "e4 c6" for Black
+  /** Reading step 1. */
+  about: Words & {
+    why: {
+      icon: "shield" | "repeat" | "trending-up" | "target" | "swords" | "clock";
+      title: string;
+      text: string;
+    }[];
+    marks?: BoardMarks;
+  };
+  /** Reading step 2. The moves and reasons come from the lesson's own mainLine. `upTo` = how many plies are listed (12 at most). */
+  mainLine: Words & { upTo: number };
+  /** Reading step 3. `moves` gives the structure; the screen takes the pieces off, all but the kings. */
+  pawns: Words & { moves: string; items: ShownIdea[]; sources?: Citation[] }; // 3 items, all with a mark
+  /** Reading step 4: squares and pieces, 3 or 4 items, all with a mark. */
+  keys: Words & { items: ShownIdea[] };
+  /** Reading step 5. 2 or 3 items each. */
+  plans: {
+    mine: Words & { items: ShownIdea[] };
+    theirs: Words & { items: ShownIdea[] };
+  };
+  /** 5 to 7 replies of the opponent, most played first. Every branch ends with the player's move. */
+  lines: CourseLine[];
+}
