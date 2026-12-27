@@ -92,19 +92,7 @@ function Choose({ known }: { known: OpeningProgress[] }) {
 
   return (
     <>
-      <div className="flex flex-col items-start gap-16 tablet:flex-row tablet:items-end tablet:justify-between">
-        <Headline
-          first="Which opening will"
-          second="you learn?"
-          size="screen"
-        />
-        <SegmentedControl
-          label="You play"
-          items={SIDES}
-          value={side}
-          onChange={setSide}
-        />
-      </div>
+      <Headline first="Which opening will" second="you learn?" size="screen" />
       <div className="flex flex-col gap-16 desktop:flex-row-reverse desktop:items-start">
         {(going || due) && (
           <aside className="flex flex-col gap-16 desktop:w-panel-side desktop:shrink-0">
@@ -113,19 +101,27 @@ function Choose({ known }: { known: OpeningProgress[] }) {
           </aside>
         )}
         <section className="flex min-w-0 flex-1 flex-col gap-20 rounded-2xl bg-surface p-12 shadow-elevation-1 tablet:p-16 desktop:p-28">
-          <div className="flex flex-col gap-8 tablet:flex-row tablet:items-center tablet:gap-16">
-            <p className="shrink-0 type-body-s text-secondary">
-              Your first move
-            </p>
-            <FilterChips
-              label="Your first move"
-              chips={[
-                { value: ALL, label: "All" },
-                ...firsts.map((move) => ({ value: move, label: move })),
-              ]}
-              value={first}
-              onChange={setPicked}
+          <div className="flex flex-col items-start gap-16 tablet:flex-row-reverse tablet:items-center tablet:justify-between">
+            <SegmentedControl
+              label="You play"
+              items={SIDES}
+              value={side}
+              onChange={setSide}
             />
+            <div className="flex flex-col gap-8 tablet:flex-row tablet:items-center tablet:gap-16">
+              <p className="shrink-0 type-body-s text-secondary">
+                Your first move
+              </p>
+              <FilterChips
+                label="Your first move"
+                chips={[
+                  { value: ALL, label: "All" },
+                  ...firsts.map((move) => ({ value: move, label: move })),
+                ]}
+                value={first}
+                onChange={setPicked}
+              />
+            </div>
           </div>
           <ul className="board-cards">
             {shown.map(({ id, name, start, replies }) => {
