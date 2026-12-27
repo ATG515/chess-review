@@ -42,15 +42,19 @@ const SIDES = [
   { value: "black" as const, label: "Black" },
 ];
 
-/** "1…e5 2.Nf3 Nc6 3.Bc4", without White's first move when it is the filter. */
-const printMoves = ({ start, side }: Choice) =>
-  splitMoves(start)
-    .map((san, index) => (index % 2 ? san : labelOf(index, san)))
-    .slice(side === "white" ? 1 : 0)
+/** The filter that leaves every first move in. */
+const ALL = "all";
+
+/** "1.e4 e5 2.Nf3", or "1…e5 2.Nf3" when the filter already says 1.e4. */
+const printMoves = ({ start, side }: Choice, filter: string) => {
+  const skipsFirst = side === "white" && filter !== ALL;
+  return splitMoves(start)
     .map((san, index) =>
-      side === "white" && index === 0 ? labelOf(1, san) : san
+      index % 2 && !(skipsFirst && index === 1) ? san : labelOf(index, san)
     )
+    .slice(skipsFirst ? 1 : 0)
     .join(" ");
+};
 
 export function OpeningsScreen() {
   const known = useOpeningProgress();
@@ -81,12 +85,14 @@ function Choose({ known }: { known: OpeningProgress[] }) {
   const due = findDue(known, new Date());
   // Comes back to where the player was busy last.
   const [side, setSide] = useState<Side>(latest[0]?.side ?? "white");
-  const [picked, setPicked] = useState(latest[0]?.first);
+  const [picked, setPicked] = useState(ALL);
 
   const forSide = CHOICES.filter((choice) => choice.side === side);
   const firsts = [...new Set(forSide.map(({ first }) => first))];
-  const first = picked && firsts.includes(picked) ? picked : firsts[0];
-  const shown = forSide.filter((choice) => choice.first === first);
+  const first = firsts.includes(picked) ? picked : ALL;
+  const shown = forSide.filter(
+    (choice) => first === ALL || choice.first === first
+  );
 
   return (
     <>
@@ -120,7 +126,10 @@ function Choose({ known }: { known: OpeningProgress[] }) {
               </p>
               <FilterChips
                 label="Your first move"
-                chips={firsts.map((move) => ({ value: move, label: move }))}
+                chips={[
+                  { value: ALL, label: "All" },
+                  ...firsts.map((move) => ({ value: move, label: move })),
+                ]}
                 value={first}
                 onChange={setPicked}
               />
@@ -135,7 +144,7 @@ function Choose({ known }: { known: OpeningProgress[] }) {
                   <li key={id} className="grid">
                     <OpeningCard
                       name={name}
-                      moves={printMoves(choice)}
+                      moves={printMoves(choice, first)}
                       tagline={tagline}
                       fen={replayMoves(splitMoves(start)).fens.at(-1)!}
                       side={choice.side}
