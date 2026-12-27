@@ -3,7 +3,7 @@
   "about": {
     "first": "Hit e4",
     "second": "on the very first move.",
-    "text": "You don't wait. White usually takes, your queen takes back, and you build a small, solid setup around her.",
+    "text": "You don’t wait. White usually takes, your queen takes back, and you build a small, solid setup around her.",
     "why": [
       {
         "icon": "repeat",
@@ -41,7 +41,7 @@
       "say": {
         "first": "White takes.",
         "second": "You take back.",
-        "text": "Your queen comes out, and you know exactly where she'll go."
+        "text": "Your queen comes out, and you know exactly where she’ll go."
       },
       "marks": {
         "arrows": [
@@ -65,7 +65,7 @@
           "say": {
             "first": "The queen",
             "second": "is out early.",
-            "text": "That's fine here, because you have a good square ready for her."
+            "text": "That’s fine here, because you have a good square ready for her."
           },
           "next": [
             {
@@ -93,7 +93,7 @@
                   "short": "Steps aside",
                   "say": {
                     "first": "Go to a5.",
-                    "second": "She's safe there.",
+                    "second": "She’s safe there.",
                     "text": "From here she looks at c3 and keeps White from moving freely."
                   },
                   "marks": {
@@ -139,7 +139,7 @@
                                 {
                                   "san": "c6",
                                   "why": "Gives the queen a way home",
-                                  "short": "Queen's way home",
+                                  "short": "Queen’s way home",
                                   "say": {
                                     "first": "A small move",
                                     "second": "with a big job.",
@@ -276,7 +276,7 @@
               "why": "Develops and leaves the queen alone",
               "short": "Develops",
               "say": {
-                "first": "White doesn't",
+                "first": "White doesn’t",
                 "second": "attack her yet.",
                 "text": "You get a free move for your bishop."
               },
@@ -317,7 +317,7 @@
                           "say": {
                             "first": "Develop fast.",
                             "second": "You can castle long.",
-                            "text": "Your rook then stands on the d-file, looking at White's centre."
+                            "text": "Your rook then stands on the d-file, looking at White’s centre."
                           },
                           "marks": {
                             "arrows": [
@@ -548,7 +548,7 @@
               "next": [
                 {
                   "san": "e5",
-                  "why": "Opens your queen's line to the knight",
+                  "why": "Opens your queen’s line to the knight",
                   "short": "Attacks the knight",
                   "say": {
                     "first": "Open the line",
@@ -660,7 +660,7 @@
       },
       "invite": {
         "second": "trade and be equal.",
-        "text": "A shy reply. After the trades White can't castle any more."
+        "text": "A shy reply. After the trades White can’t castle any more."
       },
       "after": "The game is quiet and even. Develop your pieces and bring your king to c7.",
       "next": [
@@ -700,7 +700,7 @@
                   "say": {
                     "first": "Trade,",
                     "second": "and the king must take.",
-                    "text": "White can't castle any more."
+                    "text": "White can’t castle any more."
                   },
                   "next": [
                     {
@@ -708,9 +708,9 @@
                       "why": "Takes back",
                       "short": "Takes back",
                       "say": {
-                        "first": "White's king",
+                        "first": "White’s king",
                         "second": "is in the middle.",
-                        "text": "Without queens that isn't dangerous, but White has lost the right to castle."
+                        "text": "Without queens that isn’t dangerous, but White has lost the right to castle."
                       },
                       "next": [
                         {
@@ -767,7 +767,7 @@
       {
         "mark": "c6, e6",
         "title": "Your shell",
-        "text": "Both guard d5, so White can't break through there easily.",
+        "text": "Both guard d5, so White can’t break through there easily.",
         "marks": {
           "arrows": [
             {
@@ -785,7 +785,7 @@
       },
       {
         "mark": "d4",
-        "title": "White's centre pawn",
+        "title": "White’s centre pawn",
         "text": "It is the one to attack. White has no e-pawn to help it.",
         "marks": {
           "rings": [
@@ -819,7 +819,7 @@
     "items": [
       {
         "mark": "c7",
-        "title": "The queen's way home",
+        "title": "The queen’s way home",
         "text": "The c6 pawn opened this square for her.",
         "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 O-O e6",
         "marks": {
@@ -883,7 +883,7 @@
           "side": "black"
         },
         "title": "The bishop on f5",
-        "text": "It is out before e6. If it's attacked, g6 is a good square.",
+        "text": "It is out before e6. If it’s attacked, g6 is a good square.",
         "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 O-O e6",
         "marks": {
           "arrows": [
@@ -901,7 +901,7 @@
     "mine": {
       "first": "Finish developing,",
       "second": "then press on d4.",
-      "text": "Your position is healthy. Get your king safe and White's extra space means less.",
+      "text": "Your position is healthy. Get your king safe and White’s extra space means less.",
       "items": [
         {
           "title": "Develop and castle",
@@ -954,7 +954,7 @@
     "theirs": {
       "first": "White wins time",
       "second": "on your queen.",
-      "text": "White is a little faster in development. Know where your queen goes and it won't hurt.",
+      "text": "White is a little faster in development. Know where your queen goes and it won’t hurt.",
       "items": [
         {
           "title": "Attack the queen",

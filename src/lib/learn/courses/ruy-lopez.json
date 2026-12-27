@@ -46,7 +46,7 @@
       "say": {
         "first": "Black counts on",
         "second": "a counter-attack.",
-        "text": "The knight goes for e4 and doesn't mind the bishop. This is called the Berlin."
+        "text": "The knight goes for e4 and doesn’t mind the bishop. This is called the Berlin."
       },
       "marks": {
         "arrows": [
@@ -166,7 +166,7 @@
                                   "say": {
                                     "first": "Home again,",
                                     "second": "but not lost time.",
-                                    "text": "The bishop is safe on f1. Black's d6 knight is in the way of its own pawn."
+                                    "text": "The bishop is safe on f1. Black’s d6 knight is in the way of its own pawn."
                                   },
                                   "next": [
                                     {
@@ -316,7 +316,7 @@
       "say": {
         "first": "Solid,",
         "second": "but a little tight.",
-        "text": "The pawn protects e5 and shuts in the f8 bishop. The c6 knight can't move now because of your bishop."
+        "text": "The pawn protects e5 and shuts in the f8 bishop. The c6 knight can’t move now because of your bishop."
       },
       "invite": {
         "second": "open the centre.",
@@ -331,7 +331,7 @@
           "say": {
             "first": "Push d4",
             "second": "right away.",
-            "text": "The c6 knight is pinned to the king, so it can't help in the centre."
+            "text": "The c6 knight is pinned to the king, so it can’t help in the centre."
           },
           "marks": {
             "arrows": [
@@ -365,7 +365,7 @@
                   "say": {
                     "first": "Keep the centre",
                     "second": "and develop.",
-                    "text": "Your pawns stay side by side, and you're ready to castle."
+                    "text": "Your pawns stay side by side, and you’re ready to castle."
                   },
                   "next": [
                     {
@@ -512,7 +512,7 @@
               "say": {
                 "first": "Black attacks",
                 "second": "your centre.",
-                "text": "You don't have to protect the pawn yet."
+                "text": "You don’t have to protect the pawn yet."
               },
               "marks": {
                 "arrows": [
@@ -691,7 +691,7 @@
                       "say": {
                         "first": "Black takes",
                         "second": "and opens the game.",
-                        "text": "You'll get the pawn back. First, open more lines."
+                        "text": "You’ll get the pawn back. First, open more lines."
                       },
                       "next": [
                         {
@@ -750,7 +750,7 @@
                                           "say": {
                                             "first": "The pawns",
                                             "second": "are level again.",
-                                            "text": "Your e5 pawn takes f6 away from Black's pieces. The knight on e4 can be chased later."
+                                            "text": "Your e5 pawn takes f6 away from Black’s pieces. The knight on e4 can be chased later."
                                           },
                                           "marks": {
                                             "rings": [
@@ -792,7 +792,7 @@
                   "say": {
                     "first": "The bishop is happy",
                     "second": "on b3.",
-                    "text": "It looks at f7 and can't be chased by a pawn."
+                    "text": "It looks at f7 and can’t be chased by a pawn."
                   },
                   "marks": {
                     "arrows": [
@@ -912,8 +912,8 @@
                       "short": "Attacks e4",
                       "say": {
                         "first": "Natural,",
-                        "second": "but it's a mistake.",
-                        "text": "The c6 knight still can't move. Black had to put the bishop on d7 first."
+                        "second": "but it’s a mistake.",
+                        "text": "The c6 knight still can’t move. Black had to put the bishop on d7 first."
                       },
                       "marks": {
                         "rings": [
@@ -1133,7 +1133,7 @@
       "say": {
         "first": "The knight moves",
         "second": "a second time.",
-        "text": "It attacks your bishop. This is called Bird's Defence."
+        "text": "It attacks your bishop. This is called Bird’s Defence."
       },
       "marks": {
         "arrows": [
@@ -1148,7 +1148,7 @@
         "second": "trade and castle.",
         "text": "One in twelve players jump into the centre. You take, and gain time to develop."
       },
-      "after": "Black's d4 pawn takes space but needs care. Attack it with c3 when you're ready.",
+      "after": "Black’s d4 pawn takes space but needs care. Attack it with c3 when you’re ready.",
       "next": [
         {
           "san": "Nxd4",
@@ -1176,7 +1176,7 @@
                   "short": "Castles",
                   "say": {
                     "first": "Castle,",
-                    "second": "you're ahead.",
+                    "second": "you’re ahead.",
                     "text": "You have a safe king and a bishop out. Black has only a pawn on d4."
                   },
                   "next": [
@@ -1187,7 +1187,7 @@
                       "say": {
                         "first": "Black protects",
                         "second": "the far pawn.",
-                        "text": "The bishop does a pawn's job here."
+                        "text": "The bishop does a pawn’s job here."
                       },
                       "next": [
                         {
@@ -1226,13 +1226,13 @@
       "say": {
         "first": "Black attacks",
         "second": "with the f-pawn.",
-        "text": "It is sharp, and it opens lines near Black's own king."
+        "text": "It is sharp, and it opens lines near Black’s own king."
       },
       "invite": {
         "second": "stay calm and develop.",
         "text": "A rare and sharp reply. You protect e4 and use the open lines yourself."
       },
-      "after": "Black's king has no good cover. Develop quickly and look along the d-file and the a2 to g8 diagonal.",
+      "after": "Black’s king has no good cover. Develop quickly and look along the d-file and the a2 to g8 diagonal.",
       "next": [
         {
           "san": "d3",
@@ -1241,7 +1241,7 @@
           "say": {
             "first": "Protect e4",
             "second": "and stay solid.",
-            "text": "You don't need to win a pawn. Black's king will be weaker than yours."
+            "text": "You don’t need to win a pawn. Black’s king will be weaker than yours."
           },
           "next": [
             {
@@ -1289,7 +1289,7 @@
                           "short": "Castles",
                           "say": {
                             "first": "Your king is safe,",
-                            "second": "theirs isn't.",
+                            "second": "theirs isn’t.",
                             "text": "If Black takes on e4, the open centre helps you more."
                           },
                           "marks": {
@@ -1379,7 +1379,7 @@
       },
       {
         "mark": "a6, b5",
-        "title": "Black's pawns on the side",
+        "title": "Black’s pawns on the side",
         "text": "They chased your bishop, and a4 can attack them later.",
         "marks": {
           "arrows": [
@@ -1400,7 +1400,7 @@
     "items": [
       {
         "mark": "e5",
-        "title": "Black's centre pawn",
+        "title": "Black’s centre pawn",
         "text": "Everything you do adds pressure here.",
         "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3",
         "marks": {
@@ -1482,7 +1482,7 @@
     "mine": {
       "first": "Centre first,",
       "second": "then the kingside.",
-      "text": "Once d4 is in, your pieces have more room than Black's. Bring them over to the king.",
+      "text": "Once d4 is in, your pieces have more room than Black’s. Bring them over to the king.",
       "items": [
         {
           "title": "Push d4",
@@ -1560,7 +1560,7 @@
         },
         {
           "title": "Push d5",
-          "text": "Black can give a pawn for an attack. With h3 and d4 in, you're ready.",
+          "text": "Black can give a pawn for an attack. With h3 and d4 in, you’re ready.",
           "moves": "e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3",
           "marks": {
             "arrows": [

@@ -18,7 +18,7 @@
       {
         "icon": "swords",
         "title": "You hit back",
-        "text": "It looks quiet, but Black's counter-attack comes fast."
+        "text": "It looks quiet, but Black’s counter-attack comes fast."
       }
     ],
     "marks": {
@@ -122,7 +122,7 @@
                       "say": {
                         "first": "White supports",
                         "second": "the base.",
-                        "text": "The pawn takes c3 from White's own knight."
+                        "text": "The pawn takes c3 from White’s own knight."
                       },
                       "next": [
                         {
@@ -537,7 +537,7 @@
                   "say": {
                     "first": "Strike",
                     "second": "right away.",
-                    "text": "White's d2 knight blocks the queen's protection of d4."
+                    "text": "White’s d2 knight blocks the queen’s protection of d4."
                   },
                   "marks": {
                     "arrows": [
@@ -562,7 +562,7 @@
       "say": {
         "first": "White develops",
         "second": "first.",
-        "text": "Your plan doesn't change."
+        "text": "Your plan doesn’t change."
       },
       "marks": {
         "arrows": [
@@ -952,7 +952,7 @@
   "pawns": {
     "first": "Two chains",
     "second": "that lock together.",
-    "text": "White's chain points at your king, so White plays there. Yours points at the queenside, so you attack d4.",
+    "text": "White’s chain points at your king, so White plays there. Yours points at the queenside, so you attack d4.",
     "moves": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3",
     "sources": [
       {
@@ -992,7 +992,7 @@
       {
         "mark": "c5",
         "title": "Your first lever",
-        "text": "It attacks d4 right away. Don't wait with it.",
+        "text": "It attacks d4 right away. Don’t wait with it.",
         "marks": {
           "arrows": [
             {
@@ -1146,7 +1146,7 @@
         },
         {
           "title": "Break with f6",
-          "text": "It attacks the other end of White's centre.",
+          "text": "It attacks the other end of White’s centre.",
           "moves": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6 b4 cxd4 cxd4 Nf5",
           "marks": {
             "arrows": [
@@ -1177,7 +1177,7 @@
     "theirs": {
       "first": "White has space",
       "second": "and looks at your king.",
-      "text": "The e5 pawn keeps your knight away from f6. Don't let White get comfortable.",
+      "text": "The e5 pawn keeps your knight away from f6. Don’t let White get comfortable.",
       "items": [
         {
           "title": "Attack on the kingside",
@@ -1195,7 +1195,7 @@
         },
         {
           "title": "Push g4",
-          "text": "It chases your f5 knight. It also opens White's own king.",
+          "text": "It chases your f5 knight. It also opens White’s own king.",
           "moves": "e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 Nh6 b4 cxd4 cxd4 Nf5",
           "marks": {
             "arrows": [

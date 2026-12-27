@@ -122,7 +122,7 @@
                           "say": {
                             "first": "Pin",
                             "second": "the defender.",
-                            "text": "The knight can't protect e5 properly any more. Now e5 is attacked for real."
+                            "text": "The knight can’t protect e5 properly any more. Now e5 is attacked for real."
                           },
                           "marks": {
                             "arrows": [
@@ -165,7 +165,7 @@
                                   "say": {
                                     "first": "Bring",
                                     "second": "the f-pawn.",
-                                    "text": "If it trades on e5, your bishop's line opens. Know the check that follows."
+                                    "text": "If it trades on e5, your bishop’s line opens. Know the check that follows."
                                   },
                                   "marks": {
                                     "arrows": [
@@ -340,7 +340,7 @@
       "say": {
         "first": "Black takes",
         "second": "the other centre square.",
-        "text": "Your bishop's line is free."
+        "text": "Your bishop’s line is free."
       },
       "invite": {
         "second": "develop towards e5.",
@@ -491,7 +491,7 @@
           "say": {
             "first": "The bishop looks",
             "second": "at f6.",
-            "text": "Black's kingside is on the same line."
+            "text": "Black’s kingside is on the same line."
           },
           "marks": {
             "arrows": [
@@ -629,7 +629,7 @@
           "say": {
             "first": "Your bishop",
             "second": "has a free view.",
-            "text": "Black can't move the f8 bishop yet without losing g7."
+            "text": "Black can’t move the f8 bishop yet without losing g7."
           },
           "marks": {
             "arrows": [
@@ -647,11 +647,11 @@
   "mainLine": {
     "first": "Press on e5",
     "second": "with every move.",
-    "text": "You attack the pawn, pin the knight that protects it, and add your f-pawn. It's a sound opening, though it asks for care.",
+    "text": "You attack the pawn, pin the knight that protects it, and add your f-pawn. It’s a sound opening, though it asks for care.",
     "upTo": 12
   },
   "pawns": {
-    "first": "Black's centre",
+    "first": "Black’s centre",
     "second": "is your target.",
     "text": "Black has pawns on d5 and e5. Yours stay back and attack them from the sides.",
     "moves": "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qh4+ g3 Qe7 Nf3",
@@ -697,7 +697,7 @@
       {
         "mark": "f4",
         "title": "Your lever",
-        "text": "It trades itself for e5 and opens your bishop's line.",
+        "text": "It trades itself for e5 and opens your bishop’s line.",
         "marks": {
           "arrows": [
             {
@@ -711,7 +711,7 @@
       {
         "mark": "e3",
         "title": "Your quiet pawn",
-        "text": "It opens the f1 bishop's way and keeps the d4 square covered.",
+        "text": "It opens the f1 bishop’s way and keeps the d4 square covered.",
         "marks": {
           "arrows": [
             {
@@ -895,7 +895,7 @@
         },
         {
           "title": "Push d4",
-          "text": "It closes your bishop's line. Attack that pawn at once.",
+          "text": "It closes your bishop’s line. Attack that pawn at once.",
           "moves": "b3 e5 Bb2 Nc6 e3 d5 Bb5 Bd6 f4 Qh4+ g3 Qe7 Nf3",
           "marks": {
             "arrows": [

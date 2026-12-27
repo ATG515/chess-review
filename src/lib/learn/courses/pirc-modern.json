@@ -80,7 +80,7 @@
               "say": {
                 "first": "White protects",
                 "second": "the pawn.",
-                "text": "The knight blocks White's c-pawn."
+                "text": "The knight blocks White’s c-pawn."
               },
               "next": [
                 {
@@ -129,7 +129,7 @@
                               "say": {
                                 "first": "A quiet setup.",
                                 "second": "White castles next.",
-                                "text": "It's a solid choice for White."
+                                "text": "It’s a solid choice for White."
                               },
                               "next": [
                                 {
@@ -139,7 +139,7 @@
                                   "say": {
                                     "first": "King first.",
                                     "second": "The centre comes next.",
-                                    "text": "Now you're ready for e5 or c5."
+                                    "text": "Now you’re ready for e5 or c5."
                                   },
                                   "next": [
                                     {
@@ -149,7 +149,7 @@
                                       "say": {
                                         "first": "Both kings",
                                         "second": "are safe.",
-                                        "text": "It's time to work on d4."
+                                        "text": "It’s time to work on d4."
                                       },
                                       "next": [
                                         {
@@ -349,8 +349,8 @@
               "short": "Protects e4",
               "say": {
                 "first": "The bishop blocks",
-                "second": "the d-pawn's help.",
-                "text": "White's queen no longer protects d4."
+                "second": "the d-pawn’s help.",
+                "text": "White’s queen no longer protects d4."
               },
               "marks": {
                 "rings": [
@@ -397,7 +397,7 @@
       },
       "invite": {
         "second": "keep your setup.",
-        "text": "One in three players develop the knight first. Your moves don't change."
+        "text": "One in three players develop the knight first. Your moves don’t change."
       },
       "after": "Castle and choose between e5 and c5.",
       "next": [
@@ -505,7 +505,7 @@
               "say": {
                 "first": "A slow setup.",
                 "second": "You have time.",
-                "text": "White isn't taking the whole centre."
+                "text": "White isn’t taking the whole centre."
               },
               "next": [
                 {
@@ -618,7 +618,7 @@
       "say": {
         "first": "White starts",
         "second": "with the f-pawn.",
-        "text": "It opens White's own king a little."
+        "text": "It opens White’s own king a little."
       },
       "invite": {
         "second": "develop and castle.",
@@ -690,7 +690,7 @@
   "pawns": {
     "first": "White has two pawns,",
     "second": "you have two levers.",
-    "text": "White's pawns on d4 and e4 look strong. You attack them with e5 or c5 once you have castled.",
+    "text": "White’s pawns on d4 and e4 look strong. You attack them with e5 or c5 once you have castled.",
     "moves": "e4 d6 d4 Nf6 Nc3 g6 Nf3 Bg7 Be2 O-O O-O",
     "sources": [
       {
@@ -705,7 +705,7 @@
       {
         "mark": "e5",
         "title": "Your first lever",
-        "text": "It attacks d4 and opens your bishop's line later.",
+        "text": "It attacks d4 and opens your bishop’s line later.",
         "marks": {
           "arrows": [
             {
@@ -886,7 +886,7 @@
     "theirs": {
       "first": "White uses the space",
       "second": "to attack.",
-      "text": "White's pawns can roll forward. You know both dangerous plans.",
+      "text": "White’s pawns can roll forward. You know both dangerous plans.",
       "items": [
         {
           "title": "Trade your bishop",

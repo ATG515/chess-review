@@ -122,7 +122,7 @@
                       "say": {
                         "first": "Black gains space",
                         "second": "on the queenside.",
-                        "text": "That's where Black will play later."
+                        "text": "That’s where Black will play later."
                       },
                       "next": [
                         {
@@ -198,7 +198,7 @@
                                               "why": "Makes the king safe",
                                               "short": "Castles",
                                               "say": {
-                                                "first": "Black's king",
+                                                "first": "Black’s king",
                                                 "second": "has shown its address.",
                                                 "text": "Now you know where to attack."
                                               },
@@ -408,7 +408,7 @@
         "second": "keep your setup.",
         "text": "Black waits with the pawns. Your next moves stay the same."
       },
-      "after": "Bring the bishop to g2, castle and push e5 when it's ready.",
+      "after": "Bring the bishop to g2, castle and push e5 when it’s ready.",
       "next": [
         {
           "san": "Nf3",
@@ -544,9 +544,9 @@
       },
       "invite": {
         "second": "keep e4 protected.",
-        "text": "A rare reply. Black's bishop will look at e4, so protect it well."
+        "text": "A rare reply. Black’s bishop will look at e4, so protect it well."
       },
-      "after": "Put the bishop on g2 opposite Black's, and castle.",
+      "after": "Put the bishop on g2 opposite Black’s, and castle.",
       "next": [
         {
           "san": "Nf3",
@@ -584,7 +584,7 @@
                   "say": {
                     "first": "Face it",
                     "second": "with your bishop.",
-                    "text": "On g2 your bishop meets Black's on the same line."
+                    "text": "On g2 your bishop meets Black’s on the same line."
                   },
                   "marks": {
                     "arrows": [
@@ -606,13 +606,13 @@
   "mainLine": {
     "first": "Finish your setup,",
     "second": "then push e5.",
-    "text": "You let Black take space. When your rook stands on e1, the e-pawn moves up and shuts Black's pieces out of the kingside.",
+    "text": "You let Black take space. When your rook stands on e1, the e-pawn moves up and shuts Black’s pieces out of the kingside.",
     "upTo": 12
   },
   "pawns": {
     "first": "The e5 pawn",
     "second": "splits the board.",
-    "text": "Once your pawn is on e5, you play on the kingside and Black plays on the queenside. It's a race.",
+    "text": "Once your pawn is on e5, you play on the kingside and Black plays on the queenside. It’s a race.",
     "moves": "e4 e6 d3 d5 Nd2 Nf6 Ngf3 c5 g3 Nc6 Bg2 Be7 O-O O-O Re1 b5 e5 Nd7",
     "sources": [
       {
@@ -627,7 +627,7 @@
       {
         "mark": "e5",
         "title": "Your spearhead",
-        "text": "It takes f6 away from Black's knight. Keep it protected.",
+        "text": "It takes f6 away from Black’s knight. Keep it protected.",
         "marks": {
           "arrows": [
             {
@@ -664,8 +664,8 @@
       },
       {
         "mark": "b5, c5",
-        "title": "Black's race",
-        "text": "Black's pawns come down the other side. Be faster.",
+        "title": "Black’s race",
+        "text": "Black’s pawns come down the other side. Be faster.",
         "marks": {
           "arrows": [
             {
@@ -829,7 +829,7 @@
     "theirs": {
       "first": "Black races",
       "second": "on the other side.",
-      "text": "Black's pawns move down the queenside. You don't need to stop them, only to be quicker.",
+      "text": "Black’s pawns move down the queenside. You don’t need to stop them, only to be quicker.",
       "items": [
         {
           "title": "Push b4 and c4",

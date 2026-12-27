@@ -8,7 +8,7 @@
       {
         "icon": "swords",
         "title": "A direct attack",
-        "text": "Your pawns run at White's king while the centre is closed."
+        "text": "Your pawns run at White’s king while the centre is closed."
       },
       {
         "icon": "repeat",
@@ -114,7 +114,7 @@
                           "say": {
                             "first": "King first.",
                             "second": "Then the centre.",
-                            "text": "You're ready to push e5."
+                            "text": "You’re ready to push e5."
                           },
                           "next": [
                             {
@@ -324,7 +324,7 @@
                   "say": {
                     "first": "Keep",
                     "second": "your setup.",
-                    "text": "Next comes d6. If e4 follows, you're back in the main line."
+                    "text": "Next comes d6. If e4 follows, you’re back in the main line."
                   },
                   "marks": {
                     "arrows": [
@@ -355,7 +355,7 @@
         "second": "keep your setup.",
         "text": "One in four players develop this knight first. Your moves stay the same."
       },
-      "after": "Play d6 and push e5 when it's ready.",
+      "after": "Play d6 and push e5 when it’s ready.",
       "next": [
         {
           "san": "Bg7",
@@ -374,7 +374,7 @@
               "say": {
                 "first": "White copies",
                 "second": "your bishop.",
-                "text": "It will guard White's king well."
+                "text": "It will guard White’s king well."
               },
               "marks": {
                 "arrows": [
@@ -507,7 +507,7 @@
       "say": {
         "first": "A small centre.",
         "second": "You have more freedom.",
-        "text": "White's c1 bishop is shut in for now."
+        "text": "White’s c1 bishop is shut in for now."
       },
       "invite": {
         "second": "take your share.",
@@ -621,7 +621,7 @@
   "pawns": {
     "first": "The centre locks,",
     "second": "and the race begins.",
-    "text": "White's chain points at the queenside, and yours points at the kingside. Each side attacks where its pawns point.",
+    "text": "White’s chain points at the queenside, and yours points at the kingside. Each side attacks where its pawns point.",
     "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7",
     "sources": [
       {
@@ -636,7 +636,7 @@
       {
         "mark": "d6, e5",
         "title": "Your chain",
-        "text": "It points at White's king. That's where you play.",
+        "text": "It points at White’s king. That’s where you play.",
         "marks": {
           "arrows": [
             {
@@ -663,7 +663,7 @@
       },
       {
         "mark": "c5",
-        "title": "White's lever",
+        "title": "White’s lever",
         "text": "White attacks d6, the base of your chain.",
         "marks": {
           "arrows": [
@@ -691,7 +691,7 @@
       {
         "mark": "g4",
         "title": "Where the attack opens",
-        "text": "The push to g4 opens lines towards White's king.",
+        "text": "The push to g4 opens lines towards White’s king.",
         "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 f3 f5 Be3 f4 Bf2 g5",
         "marks": {
           "arrows": [
@@ -772,7 +772,7 @@
     "mine": {
       "first": "Push the pawns",
       "second": "at the king.",
-      "text": "Without an attack your position is worse, so don't sit still.",
+      "text": "Without an attack your position is worse, so don’t sit still.",
       "items": [
         {
           "title": "Push g4",
@@ -830,7 +830,7 @@
       "items": [
         {
           "title": "Push c5",
-          "text": "Your d7 knight makes that harder. Don't take without need.",
+          "text": "Your d7 knight makes that harder. Don’t take without need.",
           "moves": "d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 f3 f5 Be3 f4 Bf2 g5",
           "marks": {
             "arrows": [

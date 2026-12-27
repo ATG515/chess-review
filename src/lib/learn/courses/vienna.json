@@ -8,12 +8,12 @@
       {
         "icon": "swords",
         "title": "An attack with less risk",
-        "text": "You get King's Gambit ideas, and e4 is already protected."
+        "text": "You get King’s Gambit ideas, and e4 is already protected."
       },
       {
         "icon": "target",
         "title": "An open line for your rook",
-        "text": "After you castle, the f-file points at Black's king."
+        "text": "After you castle, the f-file points at Black’s king."
       },
       {
         "icon": "repeat",
@@ -46,7 +46,7 @@
       "say": {
         "first": "Black develops",
         "second": "and looks at e4.",
-        "text": "Your knight protects the pawn, so you're free to go forward."
+        "text": "Your knight protects the pawn, so you’re free to go forward."
       },
       "invite": {
         "second": "push the f-pawn.",
@@ -181,9 +181,9 @@
                                       "why": "Makes the king safe",
                                       "short": "Castles",
                                       "say": {
-                                        "first": "Black's king",
+                                        "first": "Black’s king",
                                         "second": "stands on the f-file side.",
-                                        "text": "That's where your rook will be looking."
+                                        "text": "That’s where your rook will be looking."
                                       },
                                       "next": [
                                         {
@@ -225,7 +225,7 @@
               "short": "Takes the pawn",
               "say": {
                 "first": "Black takes,",
-                "second": "and it's a mistake.",
+                "second": "and it’s a mistake.",
                 "text": "Nothing holds back your e-pawn now."
               },
               "next": [
@@ -255,7 +255,7 @@
                       "say": {
                         "first": "All that work",
                         "second": "for nothing.",
-                        "text": "Black has no piece out, and you have two pawns' worth of space."
+                        "text": "Black has no piece out, and you have two pawns’ worth of space."
                       },
                       "next": [
                         {
@@ -507,7 +507,7 @@
       "short": "Aims at f2",
       "say": {
         "first": "The bishop",
-        "second": "takes your f-pawn's freedom.",
+        "second": "takes your f-pawn’s freedom.",
         "text": "With f4 you would open the line to your own king."
       },
       "marks": {
@@ -615,7 +615,7 @@
       "say": {
         "first": "Black protects",
         "second": "with a pawn.",
-        "text": "It's solid, but it shuts in the f8 bishop."
+        "text": "It’s solid, but it shuts in the f8 bishop."
       },
       "invite": {
         "second": "open the centre.",
@@ -669,7 +669,7 @@
                       "say": {
                         "first": "The knight",
                         "second": "attacks her.",
-                        "text": "You don't have to move her."
+                        "text": "You don’t have to move her."
                       },
                       "marks": {
                         "arrows": [
@@ -688,7 +688,7 @@
                           "say": {
                             "first": "Pin it,",
                             "second": "and she can stay.",
-                            "text": "The knight can't take your queen, because its king would be in check."
+                            "text": "The knight can’t take your queen, because its king would be in check."
                           },
                           "marks": {
                             "arrows": [
@@ -741,7 +741,7 @@
           "say": {
             "first": "Be faster",
             "second": "in the centre.",
-            "text": "The c-pawn took the knight's best square, so e5 is hard to protect."
+            "text": "The c-pawn took the knight’s best square, so e5 is hard to protect."
           },
           "marks": {
             "arrows": [
@@ -791,7 +791,7 @@
   "mainLine": {
     "first": "Push f4,",
     "second": "then castle fast.",
-    "text": "Your f-pawn trades itself for Black's e-pawn. You develop quickly and the rook gets the half-open f-file.",
+    "text": "Your f-pawn trades itself for Black’s e-pawn. You develop quickly and the rook gets the half-open f-file.",
     "upTo": 12
   },
   "pawns": {
@@ -811,7 +811,7 @@
       {
         "mark": "d4, e5",
         "title": "Your chain",
-        "text": "The e5 pawn keeps Black's knight away from f6.",
+        "text": "The e5 pawn keeps Black’s knight away from f6.",
         "marks": {
           "arrows": [
             {
@@ -842,7 +842,7 @@
       },
       {
         "mark": "d5",
-        "title": "Black's centre pawn",
+        "title": "Black’s centre pawn",
         "text": "It supports the knight on e4. Attack it with the c-pawn later.",
         "marks": {
           "arrows": [
@@ -863,7 +863,7 @@
     "items": [
       {
         "mark": "e4",
-        "title": "Where Black's knight stands",
+        "title": "Where Black’s knight stands",
         "text": "Trade it or chase it away and your attack gets easier.",
         "moves": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 O-O Bd3",
         "marks": {
@@ -931,7 +931,7 @@
           "side": "white"
         },
         "title": "The pawn on e5",
-        "text": "It takes f6 from Black's pieces, so the king has fewer guards.",
+        "text": "It takes f6 from Black’s pieces, so the king has fewer guards.",
         "moves": "e4 e5 Nc3 Nf6 f4 d5 fxe5 Nxe4 Nf3 Be7 d4 O-O Bd3",
         "marks": {
           "arrows": [
@@ -949,7 +949,7 @@
     "mine": {
       "first": "Castle, trade,",
       "second": "and go for the king.",
-      "text": "Every plan starts with castling. Then your pieces point at Black's king.",
+      "text": "Every plan starts with castling. Then your pieces point at Black’s king.",
       "items": [
         {
           "title": "Castle short",
@@ -1003,7 +1003,7 @@
     "theirs": {
       "first": "Black hits back",
       "second": "with d5.",
-      "text": "Black's best plan is quick and in the centre. You already know how to meet it.",
+      "text": "Black’s best plan is quick and in the centre. You already know how to meet it.",
       "items": [
         {
           "title": "Hold the knight on e4",

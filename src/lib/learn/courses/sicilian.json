@@ -3,7 +3,7 @@
   "about": {
     "first": "Fight for d4",
     "second": "from the side.",
-    "text": "You don't copy White. You trade a side pawn for a centre pawn, and your bishop on g7 looks across the whole board.",
+    "text": "You don’t copy White. You trade a side pawn for a centre pawn, and your bishop on g7 looks across the whole board.",
     "why": [
       {
         "icon": "swords",
@@ -13,7 +13,7 @@
       {
         "icon": "target",
         "title": "A strong bishop",
-        "text": "From g7 it looks at the centre and at White's queenside."
+        "text": "From g7 it looks at the centre and at White’s queenside."
       },
       {
         "icon": "trending-up",
@@ -111,7 +111,7 @@
                       "why": "Takes back in the centre",
                       "short": "Takes back",
                       "say": {
-                        "first": "White's knight",
+                        "first": "White’s knight",
                         "second": "takes the middle.",
                         "text": "White has more room for now. The e4 pawn has no protection."
                       },
@@ -181,7 +181,7 @@
                                           "say": {
                                             "first": "Your best piece",
                                             "second": "is in place.",
-                                            "text": "Keep this bishop for as long as you can. Don't play Ng4 yet, because White has a check on b5."
+                                            "text": "Keep this bishop for as long as you can. Don’t play Ng4 yet, because White has a check on b5."
                                           },
                                           "next": [
                                             {
@@ -350,7 +350,7 @@
                   "say": {
                     "first": "Keep",
                     "second": "your setup.",
-                    "text": "If White pushes d4 now, take it and you're back in the main line."
+                    "text": "If White pushes d4 now, take it and you’re back in the main line."
                   }
                 }
               ]
@@ -512,7 +512,7 @@
                               "say": {
                                 "first": "White checks",
                                 "second": "to save time.",
-                                "text": "Your king is in the middle, but you're well prepared."
+                                "text": "Your king is in the middle, but you’re well prepared."
                               },
                               "marks": {
                                 "arrows": [
@@ -918,7 +918,7 @@
               "say": {
                 "first": "White may",
                 "second": "still push d4.",
-                "text": "If that comes, you're back in the main line."
+                "text": "If that comes, you’re back in the main line."
               },
               "next": [
                 {
@@ -966,9 +966,9 @@
           "why": "Attacks e4",
           "short": "Attacks e4",
           "say": {
-            "first": "The knight can't",
+            "first": "The knight can’t",
             "second": "protect e4 now.",
-            "text": "White's own pawn is on c3, so there is no easy way to protect e4."
+            "text": "White’s own pawn is on c3, so there is no easy way to protect e4."
           },
           "marks": {
             "arrows": [
@@ -1094,7 +1094,7 @@
         "second": "strike with d5.",
         "text": "A rare try to attack fast. You open the centre before White is ready."
       },
-      "after": "Take on d5 with the knight and develop quickly. White's king has less cover.",
+      "after": "Take on d5 with the knight and develop quickly. White’s king has less cover.",
       "next": [
         {
           "san": "d5",
@@ -1121,7 +1121,7 @@
               "short": "Takes on d5",
               "say": {
                 "first": "White takes.",
-                "second": "Don't hurry to take back.",
+                "second": "Don’t hurry to take back.",
                 "text": "Your queen would be chased by a knight."
               },
               "next": [
@@ -1160,7 +1160,7 @@
   "pawns": {
     "first": "You keep",
     "second": "both centre pawns.",
-    "text": "You gave a c-pawn for White's d-pawn. So you have d6 and e7 against one white pawn on e4, and an open c-file.",
+    "text": "You gave a c-pawn for White’s d-pawn. So you have d6 and e7 against one white pawn on e4, and an open c-file.",
     "moves": "e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O",
     "sources": [
       {
@@ -1192,7 +1192,7 @@
       {
         "mark": "d5",
         "title": "Your push for later",
-        "text": "If White isn't ready for it, d5 frees all your pieces.",
+        "text": "If White isn’t ready for it, d5 frees all your pieces.",
         "marks": {
           "arrows": [
             {
@@ -1300,7 +1300,7 @@
     "mine": {
       "first": "Use the c-file",
       "second": "and the long line.",
-      "text": "Your play is on the queenside, where White's king often goes. Be quick, because White attacks too.",
+      "text": "Your play is on the queenside, where White’s king often goes. Be quick, because White attacks too.",
       "items": [
         {
           "title": "Rook to c8",

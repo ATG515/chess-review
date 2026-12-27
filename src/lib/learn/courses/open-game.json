@@ -3,7 +3,7 @@
   "about": {
     "first": "Take your share",
     "second": "of the centre.",
-    "text": "You answer the king's pawn with your own. Your bishops and queen get open lines, and nobody has more space than the other.",
+    "text": "You answer the king’s pawn with your own. Your bishops and queen get open lines, and nobody has more space than the other.",
     "why": [
       {
         "icon": "shield",
@@ -94,7 +94,7 @@
                   "say": {
                     "first": "Your bishop",
                     "second": "looks at f2.",
-                    "text": "It also keeps the queen's way to g5 open, so a knight there would be lost."
+                    "text": "It also keeps the queen’s way to g5 open, so a knight there would be lost."
                   },
                   "marks": {
                     "arrows": [
@@ -427,7 +427,7 @@
                   "short": "Takes the pawn",
                   "say": {
                     "first": "Take it,",
-                    "second": "it's safe.",
+                    "second": "it’s safe.",
                     "text": "White has to spend a move to take back."
                   },
                   "next": [
@@ -508,7 +508,7 @@
       "say": {
         "first": "The bishop",
         "second": "comes out first.",
-        "text": "White doesn't attack e5 yet. That gives you a free move."
+        "text": "White doesn’t attack e5 yet. That gives you a free move."
       },
       "marks": {
         "arrows": [
@@ -580,7 +580,7 @@
                       "say": {
                         "first": "White attacks",
                         "second": "your pawn.",
-                        "text": "You don't have to protect it. You have a stronger move."
+                        "text": "You don’t have to protect it. You have a stronger move."
                       },
                       "marks": {
                         "arrows": [
@@ -683,7 +683,7 @@
         "second": "take, then chase the queen.",
         "text": "One in sixteen players do this. The queen comes out early, and you win time against her."
       },
-      "after": "You're ahead in development. Castle and put a rook on the e-file.",
+      "after": "You’re ahead in development. Castle and put a rook on the e-file.",
       "next": [
         {
           "san": "exd4",
@@ -776,7 +776,7 @@
                   "say": {
                     "first": "Strike back",
                     "second": "in the centre.",
-                    "text": "You open lines for your own pieces and White's lead disappears."
+                    "text": "You open lines for your own pieces and White’s lead disappears."
                   },
                   "marks": {
                     "arrows": [
@@ -825,7 +825,7 @@
           "say": {
             "first": "Your knight helps",
             "second": "with d5.",
-            "text": "That push is the answer to most of White's ideas here."
+            "text": "That push is the answer to most of White’s ideas here."
           },
           "marks": {
             "arrows": [
@@ -844,7 +844,7 @@
               "say": {
                 "first": "White attacks",
                 "second": "with the f-pawn.",
-                "text": "Don't take it. Your knight would be chased away by the e-pawn."
+                "text": "Don’t take it. Your knight would be chased away by the e-pawn."
               },
               "marks": {
                 "arrows": [
@@ -901,7 +901,7 @@
                           "say": {
                             "first": "The knight",
                             "second": "lands in the middle.",
-                            "text": "The d5 pawn supports it, and White's king has lost some cover."
+                            "text": "The d5 pawn supports it, and White’s king has lost some cover."
                           },
                           "marks": {
                             "rings": [
@@ -969,7 +969,7 @@
       "say": {
         "first": "White offers",
         "second": "the f-pawn.",
-        "text": "This is the King's Gambit. White gives a pawn for an attack, and loosens the king."
+        "text": "This is the King’s Gambit. White gives a pawn for an attack, and loosens the king."
       },
       "marks": {
         "arrows": [
@@ -982,7 +982,7 @@
       },
       "invite": {
         "second": "take it and hit back.",
-        "text": "Few players choose this gambit. You take the pawn and open the centre against White's king."
+        "text": "Few players choose this gambit. You take the pawn and open the centre against White’s king."
       },
       "after": "Develop fast. Give the pawn back if it helps you castle.",
       "next": [
@@ -992,8 +992,8 @@
           "short": "Takes the pawn",
           "say": {
             "first": "Take it,",
-            "second": "it's good for you.",
-            "text": "White's king now has an open line next to it."
+            "second": "it’s good for you.",
+            "text": "White’s king now has an open line next to it."
           },
           "marks": {
             "rings": [
@@ -1019,7 +1019,7 @@
                   "why": "Opens the centre",
                   "short": "Opens the centre",
                   "say": {
-                    "first": "Don't hold on,",
+                    "first": "Don’t hold on,",
                     "second": "open lines.",
                     "text": "You give back the chance to defend f4, and get quick development."
                   },
@@ -1040,7 +1040,7 @@
                       "say": {
                         "first": "White takes,",
                         "second": "and the e-file opens.",
-                        "text": "White's king is still in the middle."
+                        "text": "White’s king is still in the middle."
                       },
                       "next": [
                         {
@@ -1050,7 +1050,7 @@
                           "say": {
                             "first": "Develop",
                             "second": "and attack d5.",
-                            "text": "You don't need to take back with the queen. Next come the bishop to d6 and castling."
+                            "text": "You don’t need to take back with the queen. Next come the bishop to d6 and castling."
                           },
                           "marks": {
                             "arrows": [
@@ -1108,7 +1108,7 @@
           "say": {
             "first": "Protect e5",
             "second": "first.",
-            "text": "Don't push g6 yet. The queen would take on e5 with check and win your rook."
+            "text": "Don’t push g6 yet. The queen would take on e5 with check and win your rook."
           },
           "marks": {
             "arrows": [
@@ -1206,7 +1206,7 @@
                           "say": {
                             "first": "Block it",
                             "second": "and develop.",
-                            "text": "The attack is over, and you're ahead. Your knight can also jump to d4 to attack the queen."
+                            "text": "The attack is over, and you’re ahead. Your knight can also jump to d4 to attack the queen."
                           },
                           "marks": {
                             "arrows": [
@@ -1286,7 +1286,7 @@
       },
       {
         "mark": "c3, d4",
-        "title": "White's plan",
+        "title": "White’s plan",
         "text": "White wants to push d4 with the c3 pawn behind it.",
         "marks": {
           "arrows": [
@@ -1308,7 +1308,7 @@
       {
         "mark": "e5",
         "title": "Your pawn in the centre",
-        "text": "White's knight attacks it from move two. Always know what protects it.",
+        "text": "White’s knight attacks it from move two. Always know what protects it.",
         "marks": {
           "arrows": [
             {
@@ -1390,7 +1390,7 @@
     "mine": {
       "first": "Get ready,",
       "second": "then open the centre.",
-      "text": "You are equal, so there's no need to hurry. Finish your development and choose the right moment.",
+      "text": "You are equal, so there’s no need to hurry. Finish your development and choose the right moment.",
       "items": [
         {
           "title": "Develop every piece",
@@ -1408,7 +1408,7 @@
         },
         {
           "title": "Trade the c4 bishop",
-          "text": "A knight on a5 attacks it. It's White's best attacker.",
+          "text": "A knight on a5 attacks it. It’s White’s best attacker.",
           "moves": "e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 Nbd2 Ba7",
           "marks": {
             "arrows": [

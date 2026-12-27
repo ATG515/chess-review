@@ -3,7 +3,7 @@
   "about": {
     "first": "Hold d5,",
     "second": "then free your game.",
-    "text": "You protect the centre with a pawn and castle early. Your one problem is the c8 bishop, and you'll learn how to free it.",
+    "text": "You protect the centre with a pawn and castle early. Your one problem is the c8 bishop, and you’ll learn how to free it.",
     "why": [
       {
         "icon": "shield",
@@ -106,7 +106,7 @@
               "say": {
                 "first": "White pins",
                 "second": "a defender of d5.",
-                "text": "The knight can't move without losing the queen."
+                "text": "The knight can’t move without losing the queen."
               },
               "marks": {
                 "arrows": [
@@ -203,7 +203,7 @@
                                           "say": {
                                             "first": "Make d5",
                                             "second": "solid for good.",
-                                            "text": "Next, take on c4 when White's bishop has already moved."
+                                            "text": "Next, take on c4 when White’s bishop has already moved."
                                           },
                                           "marks": {
                                             "arrows": [
@@ -236,7 +236,7 @@
               "say": {
                 "first": "A quiet setup.",
                 "second": "No pin this time.",
-                "text": "White's c1 bishop is shut in."
+                "text": "White’s c1 bishop is shut in."
               },
               "next": [
                 {
@@ -420,7 +420,7 @@
               "why": "Prepares Bg2",
               "short": "Prepares Bg2",
               "say": {
-                "first": "White's bishop",
+                "first": "White’s bishop",
                 "second": "goes to g2.",
                 "text": "It will press on d5 from far away."
               },
@@ -466,7 +466,7 @@
       "say": {
         "first": "White protects",
         "second": "c4.",
-        "text": "White's c1 bishop is now as shut in as yours."
+        "text": "White’s c1 bishop is now as shut in as yours."
       },
       "invite": {
         "second": "keep your setup.",
@@ -550,7 +550,7 @@
         "second": "take on c4.",
         "text": "A slow reply. You take the pawn and win a move."
       },
-      "after": "Play c5, then a6 and b5, as in the Queen's Gambit Accepted.",
+      "after": "Play c5, then a6 and b5, as in the Queen’s Gambit Accepted.",
       "next": [
         {
           "san": "dxc4",
@@ -693,7 +693,7 @@
   "pawns": {
     "first": "A strong point",
     "second": "on d5.",
-    "text": "The e6 pawn holds d5 and shuts in your c8 bishop. You free the game with e5 or c5 when you're ready.",
+    "text": "The e6 pawn holds d5 and shuts in your c8 bishop. You free the game with e5 or c5 when you’re ready.",
     "moves": "d4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3",
     "sources": [
       {
@@ -907,7 +907,7 @@
     "theirs": {
       "first": "White presses",
       "second": "on the queenside.",
-      "text": "White's space gives two plans. Both take time, so you can prepare.",
+      "text": "White’s space gives two plans. Both take time, so you can prepare.",
       "items": [
         {
           "title": "Push b4 and b5",

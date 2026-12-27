@@ -65,7 +65,7 @@
           "say": {
             "first": "Nobody can",
             "second": "chase her.",
-            "text": "Black's queen's knight is gone, so your queen stands safely in the middle."
+            "text": "Black’s queen’s knight is gone, so your queen stands safely in the middle."
           },
           "next": [
             {
@@ -238,7 +238,7 @@
               "say": {
                 "first": "The pin",
                 "second": "attacks e4 again.",
-                "text": "Your c3 knight can't protect the pawn any more."
+                "text": "Your c3 knight can’t protect the pawn any more."
               },
               "marks": {
                 "arrows": [
@@ -270,7 +270,7 @@
                       "why": "Takes back",
                       "short": "Takes back",
                       "say": {
-                        "first": "Black's pawns",
+                        "first": "Black’s pawns",
                         "second": "are split.",
                         "text": "The a-pawn is on its own now."
                       },
@@ -455,7 +455,7 @@
           "say": {
             "first": "Protect it",
             "second": "and set a small trap.",
-            "text": "If your knight takes on c6, your bishop attacks Black's bishop too."
+            "text": "If your knight takes on c6, your bishop attacks Black’s bishop too."
           },
           "marks": {
             "arrows": [
@@ -759,7 +759,7 @@
     "upTo": 12
   },
   "pawns": {
-    "first": "Black's pawns",
+    "first": "Black’s pawns",
     "second": "get broken up.",
     "text": "After the trade on c6 Black takes back with the b-pawn. The centre opens soon after, and those pawns need care.",
     "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3",
@@ -795,8 +795,8 @@
       },
       {
         "mark": "a7, c6, c7",
-        "title": "Black's split pawns",
-        "text": "The a-pawn has no neighbour any more, so it can't be protected by a pawn.",
+        "title": "Black’s split pawns",
+        "text": "The a-pawn has no neighbour any more, so it can’t be protected by a pawn.",
         "marks": {
           "rings": [
             {
@@ -816,7 +816,7 @@
       },
       {
         "mark": "d5",
-        "title": "Black's push",
+        "title": "Black’s push",
         "text": "It comes soon. Trade there and open lines for your bishops.",
         "marks": {
           "arrows": [
@@ -842,7 +842,7 @@
     "items": [
       {
         "mark": "d5",
-        "title": "Black's centre pawn",
+        "title": "Black’s centre pawn",
         "text": "Put pressure on it with your knight and later the c-pawn.",
         "moves": "e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nc3 Bb4 Nxc6 bxc6 Bd3 d5 exd5 cxd5 O-O O-O Bg5",
         "marks": {

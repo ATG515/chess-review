@@ -51,12 +51,12 @@
       "next": [
         {
           "san": "e3",
-          "why": "Opens the bishop's way to c4",
+          "why": "Opens the bishop’s way to c4",
           "short": "Attacks c4",
           "say": {
             "first": "Now the bishop",
             "second": "attacks c4.",
-            "text": "The pawn on c4 has no friend nearby. You'll take it with the bishop and develop at the same time."
+            "text": "The pawn on c4 has no friend nearby. You’ll take it with the bishop and develop at the same time."
           },
           "marks": {
             "arrows": [
@@ -80,7 +80,7 @@
               "short": "Protects c4",
               "say": {
                 "first": "Black holds on,",
-                "second": "and it's a mistake.",
+                "second": "and it’s a mistake.",
                 "text": "The pawns look safe, but the queenside falls apart when you attack it."
               },
               "marks": {
@@ -99,7 +99,7 @@
                   "say": {
                     "first": "Hit the chain",
                     "second": "at its base.",
-                    "text": "Black can't keep everything. If b5 falls, c4 falls too."
+                    "text": "Black can’t keep everything. If b5 falls, c4 falls too."
                   },
                   "marks": {
                     "arrows": [
@@ -381,7 +381,7 @@
                       "why": "Takes back and frees the bishop",
                       "short": "Takes back",
                       "say": {
-                        "first": "Black's bishop",
+                        "first": "Black’s bishop",
                         "second": "can breathe.",
                         "text": "The c8 bishop is open again. In return you get a queenside target."
                       },
@@ -432,7 +432,7 @@
                                       "say": {
                                         "first": "Black makes",
                                         "second": "d5 solid.",
-                                        "text": "This pawn on c6 is what you'll attack later."
+                                        "text": "This pawn on c6 is what you’ll attack later."
                                       },
                                       "marks": {
                                         "rings": [
@@ -522,7 +522,7 @@
               "say": {
                 "first": "The bishop",
                 "second": "pins your knight.",
-                "text": "The c3 knight can't move while your king is behind it."
+                "text": "The c3 knight can’t move while your king is behind it."
               },
               "marks": {
                 "arrows": [
@@ -572,7 +572,7 @@
                   "say": {
                     "first": "Take",
                     "second": "the whole centre.",
-                    "text": "You have pawns on d4 and e4, and your bishop attacks c4. You'll get the pawn back."
+                    "text": "You have pawns on d4 and e4, and your bishop attacks c4. You’ll get the pawn back."
                   },
                   "marks": {
                     "arrows": [
@@ -612,7 +612,7 @@
           "say": {
             "first": "Take,",
             "second": "and make a piece come out.",
-            "text": "Black can't take back with a pawn. That is the drawback of the last move."
+            "text": "Black can’t take back with a pawn. That is the drawback of the last move."
           },
           "next": [
             {
@@ -780,7 +780,7 @@
                           "say": {
                             "first": "Trade first,",
                             "second": "then go to b7.",
-                            "text": "The c4 pawn was in the way of your queen's best trip."
+                            "text": "The c4 pawn was in the way of your queen’s best trip."
                           },
                           "next": [
                             {
@@ -879,7 +879,7 @@
                           "say": {
                             "first": "Stop b5",
                             "second": "before it happens.",
-                            "text": "Now Black can't hold the pawn, and you'll take it back with the bishop."
+                            "text": "Now Black can’t hold the pawn, and you’ll take it back with the bishop."
                           },
                           "marks": {
                             "arrows": [
@@ -908,7 +908,7 @@
       "say": {
         "first": "The bishop",
         "second": "leaves too soon.",
-        "text": "Black didn't protect d5, and the queenside has lost a defender."
+        "text": "Black didn’t protect d5, and the queenside has lost a defender."
       },
       "invite": {
         "second": "use the check.",
@@ -952,7 +952,7 @@
                   "say": {
                     "first": "Check",
                     "second": "before you take back.",
-                    "text": "The bishop on b1 can't run while the king is in check. You keep the extra pawn."
+                    "text": "The bishop on b1 can’t run while the king is in check. You keep the extra pawn."
                   },
                   "next": [
                     {
@@ -990,7 +990,7 @@
                               "short": "Takes back",
                               "say": {
                                 "first": "Black takes,",
-                                "second": "and it's your turn.",
+                                "second": "and it’s your turn.",
                                 "text": "Now you can collect the bishop."
                               },
                               "next": [
@@ -1149,7 +1149,7 @@
       },
       {
         "mark": "e4",
-        "title": "Black's strong point",
+        "title": "Black’s strong point",
         "text": "The d5 pawn guards this square, so a black knight likes it.",
         "marks": {
           "arrows": [
@@ -1172,7 +1172,7 @@
   "keys": {
     "first": "Two squares and two pieces",
     "second": "to keep in mind.",
-    "text": "If you forget the moves, remember what you're fighting for. It starts with d5.",
+    "text": "If you forget the moves, remember what you’re fighting for. It starts with d5.",
     "items": [
       {
         "mark": "d5",
@@ -1308,7 +1308,7 @@
     "theirs": {
       "first": "Black looks",
       "second": "at your king.",
-      "text": "While you push on the queenside, Black's pieces drift to the other side. Don't ignore them.",
+      "text": "While you push on the queenside, Black’s pieces drift to the other side. Don’t ignore them.",
       "items": [
         {
           "title": "A knight on e4",
