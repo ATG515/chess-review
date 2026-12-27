@@ -25,6 +25,8 @@ export const progress = new Progress({
   takeSignInError,
 });
 
+export { dueAt } from "./openings";
+export type { OpeningProgress, PractisedBranch } from "./openings";
 export type { Progress } from "./progress";
 export type {
   Account,

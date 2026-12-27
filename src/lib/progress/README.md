@@ -17,20 +17,21 @@ await progress.listGames({ account });
 progress.subscribe((ids) => reload(ids)); // An empty list means reload all.
 ```
 
-| Screen                              | What to call                                                                                                          |
-| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Is this you?                        | `saveChessAccount({ site, username, profile })`                                                                       |
-| Save your progress                  | `signInWithGoogle(returnTo)`. The page leaves for Google and comes back to `returnTo`, such as `/home`                |
-| Skipping that pop-up                | `saveSetting("savePromptSkipped", true)`                                                                              |
-| Progress saved                      | `getState().status` becomes `"saved"` after signing in                                                                |
-| Signing in was cancelled            | `getState().signInFailed`                                                                                             |
-| Settings, chess accounts            | `listChessAccounts()`, `removeChessAccount(account)`, which also removes its games                                    |
-| Settings, Google                    | `getState().account?.email`                                                                                           |
-| Log out                             | `signOut()`. If it returns `unsaved` above 0, nothing happened: ask first, then call `signOut({ loseUnsaved: true })` |
-| Delete my data                      | `deleteMyData()`. If it throws, nothing was deleted                                                                   |
-| Practice                            | `recordPractice(attempt)`, `savePractice(result)`, `listPractice()`                                                   |
-| "Wrong label?"                      | `saveLabelCorrection(correction)`, `removeLabelCorrection(move)`, `listLabelCorrections(gameId)`                      |
-| An unfinished game, or a preference | `saveSetting(name, value)`, `getSetting(name)`, up to 2,700 characters                                                |
+| Screen                              | What to call                                                                                                                                                                                                              |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Is this you?                        | `saveChessAccount({ site, username, profile })`                                                                                                                                                                           |
+| Save your progress                  | `signInWithGoogle(returnTo)`. The page leaves for Google and comes back to `returnTo`, such as `/home`                                                                                                                    |
+| Skipping that pop-up                | `saveSetting("savePromptSkipped", true)`                                                                                                                                                                                  |
+| Progress saved                      | `getState().status` becomes `"saved"` after signing in                                                                                                                                                                    |
+| Signing in was cancelled            | `getState().signInFailed`                                                                                                                                                                                                 |
+| Settings, chess accounts            | `listChessAccounts()`, `removeChessAccount(account)`, which also removes its games                                                                                                                                        |
+| Settings, Google                    | `getState().account?.email`                                                                                                                                                                                               |
+| Log out                             | `signOut()`. If it returns `unsaved` above 0, nothing happened: ask first, then call `signOut({ loseUnsaved: true })`                                                                                                     |
+| Delete my data                      | `deleteMyData()`. If it throws, nothing was deleted                                                                                                                                                                       |
+| Practice                            | `recordPractice(attempt)`, `savePractice(result)`, `listPractice()`                                                                                                                                                       |
+| "Wrong label?"                      | `saveLabelCorrection(correction)`, `removeLabelCorrection(move)`, `listLabelCorrections(gameId)`                                                                                                                          |
+| Learn Openings                      | `startOpening(id)`, `finishReading(id)`, `saveReachedBranch(id, moves)`, `saveLearntBranch(id, moves)`, `savePractisedBranch(id, moves, clean)`, `dueAt(opening, moves)`, `listOpenings()`, `subscribeOpenings(onChange)` |
+| An unfinished game, or a preference | `saveSetting(name, value)`, `getSetting(name)`, up to 2,700 characters                                                                                                                                                    |
 
 In React, `useSyncExternalStore(progress.watchState, progress.getState,
 progress.getState)` gives the current state. Hide the Google button while
@@ -57,6 +58,10 @@ progress is repeated.
   `saveOlderAnalyses()`. Another device downloads its own older games.
 - Label corrections are settings named `label <game id> <ply>`. They hold the
   board and the move, so they can test the label rules without the game.
+- Learn Openings is kept as settings named `opening <opening id> <part>`, and a
+  learnt branch has its moves in the name. Each is separate, so two devices can
+  learn different branches of one opening and both count. The moves start after
+  the opening's own, so those must not change once players have used them.
 - `saveNote()` is a setting that stays in this browser.
 - Two devices changing the same practice result or setting: the latest wins.
 

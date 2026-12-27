@@ -87,10 +87,11 @@ export class LocalProgress {
     }
   }
 
-  items(kind: ItemKind) {
+  /** All of a kind, or only those whose id begins with `prefix`. */
+  items(kind: ItemKind, prefix = "") {
     return this.db.getAll(
       "items",
-      IDBKeyRange.bound([kind, ""], [kind, "\uffff"])
+      IDBKeyRange.bound([kind, prefix], [kind, `${prefix}\uffff`])
     );
   }
 
