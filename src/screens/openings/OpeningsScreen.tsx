@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import type { Side } from "@/core";
 import { routes } from "@/config/routes";
 import { COURSES, type CourseSummary } from "@/lib/learn";
@@ -7,10 +7,10 @@ import {
   Button,
   FilterChips,
   Headline,
-  MiniBoard,
   OpeningCard,
   SegmentedControl,
 } from "@/ui";
+import { cx } from "../cx";
 import {
   countLearnt,
   findNextReply,
@@ -45,16 +45,11 @@ const SIDES = [
 /** The filter that leaves every first move in. */
 const ALL = "all";
 
-/** "1.e4 e5 2.Nf3", or "1…e5 2.Nf3" when the filter already says 1.e4. */
-const printMoves = ({ start, side }: Choice, filter: string) => {
-  const skipsFirst = side === "white" && filter !== ALL;
-  return splitMoves(start)
-    .map((san, index) =>
-      index % 2 && !(skipsFirst && index === 1) ? san : labelOf(index, san)
-    )
-    .slice(skipsFirst ? 1 : 0)
+/** "1.e4 e5 2.Nf3". */
+const printMoves = (start: string) =>
+  splitMoves(start)
+    .map((san, index) => (index % 2 ? san : labelOf(index, san)))
     .join(" ");
-};
 
 export function OpeningsScreen() {
   const known = useOpeningProgress();
@@ -79,9 +74,10 @@ function Choose({ known }: { known: OpeningProgress[] }) {
   const latest = known.flatMap(
     ({ opening }) => CHOICES.find(({ id }) => id === opening) ?? []
   );
-  const going = latest.find(({ id, replies }) =>
-    findNextReply(replies, progressOf(id))
-  );
+  const going = latest.flatMap((opening) => {
+    const reply = findNextReply(opening.replies, progressOf(opening.id));
+    return reply ? [{ opening, reply }] : [];
+  })[0];
   const due = findDue(known, new Date());
   // Comes back to where the player was busy last.
   const [side, setSide] = useState<Side>(latest[0]?.side ?? "white");
@@ -109,62 +105,63 @@ function Choose({ known }: { known: OpeningProgress[] }) {
           onChange={setSide}
         />
       </div>
-      <div className="flex flex-col gap-16 desktop:flex-row-reverse desktop:items-start">
+      <div className="flex flex-col gap-16">
         {(going || due) && (
-          <aside className="flex flex-col gap-16 desktop:w-panel-side desktop:shrink-0">
+          <div className="grid gap-12 tablet:gap-16 desktop:grid-cols-3">
             {going && (
-              <CarryOn opening={going} progress={progressOf(going.id)!} />
+              <div
+                className={cx(
+                  "grid",
+                  due ? "desktop:col-span-2" : "desktop:col-span-3"
+                )}
+              >
+                <CarryOn {...going} />
+              </div>
             )}
-            {due && <Due {...due} />}
-          </aside>
+            {due && (
+              <div className={cx("grid", !going && "desktop:col-span-3")}>
+                <Due {...due} />
+              </div>
+            )}
+          </div>
         )}
-        <section className="flex min-w-0 flex-1 flex-col gap-20 rounded-2xl bg-surface p-16 shadow-elevation-1 desktop:p-28">
-          {firsts.length > 0 && (
-            <div className="flex flex-col gap-8 tablet:flex-row tablet:items-center tablet:gap-16">
-              <p className="shrink-0 type-body-s text-secondary">
-                Your first move
-              </p>
-              <FilterChips
-                label="Your first move"
-                chips={[
-                  { value: ALL, label: "All" },
-                  ...firsts.map((move) => ({ value: move, label: move })),
-                ]}
-                value={first}
-                onChange={setPicked}
-              />
-            </div>
-          )}
-          {shown.length ? (
-            <ul className="grid gap-12 tablet:grid-cols-2">
-              {shown.map((choice) => {
-                const { id, name, tagline, start, replies } = choice;
-                const progress = progressOf(id);
-                return (
-                  <li key={id} className="grid">
-                    <OpeningCard
-                      name={name}
-                      moves={printMoves(choice, first)}
-                      tagline={tagline}
-                      fen={replayMoves(splitMoves(start)).fens.at(-1)!}
-                      side={choice.side}
-                      lines={replies.length}
-                      learnt={countLearnt(replies, progress)}
-                      href={
-                        progress
-                          ? routes.opening(id)
-                          : routes.openingReading(id)
-                      }
-                    />
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            <p className="type-body-m text-secondary">
-              Openings for {nameOf(side)} are on the way.
+        <section className="flex flex-col gap-20 rounded-2xl bg-surface p-12 shadow-elevation-1 tablet:p-16 desktop:p-28">
+          <div className="flex flex-col gap-8 tablet:flex-row tablet:items-center tablet:gap-16">
+            <p className="shrink-0 type-body-s text-secondary">
+              Your first move
             </p>
-          )}
+            <FilterChips
+              label="Your first move"
+              chips={[
+                { value: ALL, label: "All" },
+                ...firsts.map((move) => ({ value: move, label: move })),
+              ]}
+              value={first}
+              onChange={setPicked}
+            />
+          </div>
+          <ul className="grid grid-cols-2 gap-12 tablet:gap-16 desktop:grid-cols-3">
+            {shown.map(({ id, name, start, replies }) => {
+              const progress = progressOf(id);
+              const { fens, moves } = replayMoves(splitMoves(start));
+              return (
+                <li key={id} className="grid">
+                  <OpeningCard
+                    name={name}
+                    moves={printMoves(start)}
+                    fen={fens.at(-1)!}
+                    lastMove={moves.at(-1)}
+                    side={side}
+                    lines={replies.length}
+                    learnt={progress && countLearnt(replies, progress)}
+                    href={
+                      progress ? routes.opening(id) : routes.openingReading(id)
+                    }
+                  />
+                </li>
+              );
+            })}
+          </ul>
         </section>
       </div>
     </>
@@ -185,60 +182,73 @@ const findDue = (known: OpeningProgress[], now: Date) =>
     .sort((a, b) => b.count - a.count)[0];
 
 function Due({ opening, count }: { opening: Choice; count: number }) {
-  const one = count === 1;
+  const { id, name } = opening;
   return (
-    <section className="flex flex-col items-start gap-16 rounded-2xl bg-surface p-24 shadow-elevation-1">
-      <div className="flex items-center gap-16">
-        <span className="type-numeral-l text-primary">{count}</span>
-        <p className="type-body-m text-secondary">
-          {one ? "line" : "lines"} you’ve learnt in {opening.name}{" "}
-          {one ? "is" : "are"} due for another go today.
-        </p>
-      </div>
-      <Button
-        label={one ? "Practise it" : `Practise these ${count}`}
-        trailingIcon="arrow-right"
-        href={routes.openingPractice(opening.id)}
-      />
-    </section>
+    <Strip
+      title={count === 1 ? "1 line is due" : `${count} lines are due`}
+      // The opening called "1…e5" goes without "the".
+      text={`Learnt in ${/^\d/.test(name) ? "" : "the "}${name}.`}
+    >
+      <Button label="Practise" href={routes.openingPractice(id)} />
+    </Strip>
   );
 }
 
 function CarryOn({
-  opening: { id, name, side, start, replies },
-  progress,
+  opening: { id, name, side, start },
+  reply,
 }: {
   opening: Choice;
-  progress: OpeningProgress;
+  reply: string;
 }) {
-  const reply = findNextReply(replies, progress)!;
-  const moves = splitMoves(start);
-  const { fens, moves: played } = replayMoves([...moves, reply]);
+  const move = labelOf(splitMoves(start).length, reply);
   return (
-    <div className="flex flex-col gap-20 rounded-2xl bg-ink p-24 text-on-ink shadow-elevation-1">
-      <h2 className="type-title-m">{name}</h2>
-      <div className="flex items-center gap-16">
-        <span className="w-128 shrink-0">
-          <MiniBoard
-            fen={fens.at(-1)!}
-            lastMove={played.at(-1)}
-            orientation={side}
-          />
-        </span>
-        <p className="type-title-l">
-          Next, what to do when {nameOf(otherSide(side))} plays{" "}
-          <span className="whitespace-nowrap">
-            {labelOf(moves.length, reply)}.
-          </span>
-        </p>
-      </div>
+    <Strip
+      onInk
+      title={name}
+      text={`Next, what to do when ${nameOf(otherSide(side))} plays ${move}.`}
+    >
       <Button
         label="Carry on"
         variant="primary"
         trailingIcon="arrow-right"
-        fullWidth
         href={routes.opening(id)}
       />
-    </div>
+    </Strip>
+  );
+}
+
+function Strip({
+  title,
+  text,
+  onInk = false,
+  children,
+}: {
+  title: string;
+  text: string;
+  onInk?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <section
+      className={cx(
+        "flex items-center justify-between gap-16 rounded-2xl p-16 pl-20 shadow-elevation-1 tablet:pr-20 tablet:pl-24",
+        onInk ? "bg-ink text-on-ink" : "bg-surface text-primary"
+      )}
+    >
+      <div className="flex min-w-0 flex-col gap-4">
+        <h2 className={onInk ? "type-title-l" : "type-title-m"}>{title}</h2>
+        <p
+          className={
+            onInk
+              ? "type-body-m text-on-ink-muted"
+              : "type-body-s text-secondary"
+          }
+        >
+          {text}
+        </p>
+      </div>
+      <span className="shrink-0">{children}</span>
+    </section>
   );
 }

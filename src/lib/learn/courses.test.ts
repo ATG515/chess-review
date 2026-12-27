@@ -54,9 +54,9 @@ describe.each(COURSES)("the course for $id", ({ id, ...summary }) => {
   const side = OPENINGS.find((opening) => opening.id === id)!.side;
 
   it("says the same as the list", async () => {
-    const { start, tagline, lines } = await load(id);
+    const { start, lines } = await load(id);
     const replies = lines.map(({ san }) => san);
-    expect({ start, tagline, replies }).toEqual(summary);
+    expect({ start, replies }).toEqual(summary);
   });
 
   it("starts and ends every line with the player's own move", async () => {
