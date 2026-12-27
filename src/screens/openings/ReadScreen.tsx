@@ -275,7 +275,7 @@ function Results({
   const share = (won: number) => Math.round((100 * won) / total);
   const white = side === "white";
   return (
-    <div className="flex items-center gap-20">
+    <div className="flex items-center gap-20 pt-16">
       <span className="type-numeral-l text-primary">
         {share(white ? whiteWins : blackWins)}%
       </span>
