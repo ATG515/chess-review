@@ -1,19 +1,20 @@
 import Link from "next/link";
 import type { Side } from "@/core";
+import type { Square } from "../board/position";
 import { MiniBoard } from "../mini-board/MiniBoard";
-import { ProgressBar } from "../progress-bar/ProgressBar";
+import { StepBar } from "../step-bar/StepBar";
 
 export interface OpeningCardProps {
   name: string;
-  /** The moves after the first one: "1…e5 2.Nf3 Nc6 3.Bc4". */
+  /** The moves that make it: "1.e4 e5 2.Nf3 Nc6 3.Bc4". */
   moves: string;
-  /** What it aims for, in a few words. */
-  tagline: string;
   fen: string;
+  lastMove?: { from: Square; to: Square };
   /** The side the player learns it for. */
   side?: Side;
   lines: number;
-  learnt: number;
+  /** Lines learnt so far. Leave it out until the player has started. */
+  learnt?: number;
   href: string;
 }
 
@@ -21,40 +22,40 @@ export interface OpeningCardProps {
 export function OpeningCard({
   name,
   moves,
-  tagline,
   fen,
+  lastMove,
   side = "white",
   lines,
   learnt,
   href,
 }: OpeningCardProps) {
+  const started = learnt !== undefined;
   return (
     <Link
       href={href}
-      className="flex gap-16 rounded-lg bg-inset p-12 focus-ring wash"
+      className="flex flex-col gap-8 rounded-lg bg-inset p-8 pb-12 focus-ring wash tablet:gap-16 tablet:p-12 tablet:pb-16"
     >
-      <span className="w-96 shrink-0 self-start tablet:w-128">
-        <MiniBoard fen={fen} orientation={side} />
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col">
-        <span className="type-title-m text-primary">{name}</span>
-        <span className="type-mono-notation-s text-secondary">{moves}</span>
-        <span className="mt-8 type-body-s text-secondary">{tagline}</span>
-        <span className="mt-auto flex flex-col gap-6 pt-8">
-          {learnt > 0 ? (
-            <>
-              <span className="type-label-s text-primary">
-                {learnt} of {lines} lines
-              </span>
-              <ProgressBar
-                label={`${name}, lines learnt`}
-                value={(learnt / lines) * 100}
-              />
-            </>
-          ) : (
-            <span className="type-label-s text-secondary">{lines} lines</span>
-          )}
+      <MiniBoard fen={fen} lastMove={lastMove} orientation={side} />
+      <span className="flex flex-wrap items-baseline gap-x-12 gap-y-4 px-2 tablet:px-4">
+        <span className="w-full type-title-m text-primary tablet:w-auto tablet:flex-1">
+          {name}
         </span>
+        <span className="order-1 w-full type-label-s text-secondary tablet:order-none tablet:w-auto">
+          {started ? `${learnt} of ${lines} lines learnt` : `${lines} lines`}
+        </span>
+        <span className="w-full type-mono-notation-s text-secondary">
+          {moves}
+        </span>
+        {started && (
+          <span className="order-1 w-full pt-6">
+            <StepBar
+              label="Lines learnt"
+              steps={Array.from({ length: lines }, (_, index) =>
+                index < learnt ? "done" : "waiting"
+              )}
+            />
+          </span>
+        )}
       </span>
     </Link>
   );

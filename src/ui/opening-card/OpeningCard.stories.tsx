@@ -7,11 +7,10 @@ const meta = {
   component: OpeningCard,
   args: {
     name: "Italian Game",
-    moves: "1…e5 2.Nf3 Nc6 3.Bc4",
-    tagline: "Aim at f7, then build a centre",
+    moves: "1.e4 e5 2.Nf3 Nc6 3.Bc4",
     fen: "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+    lastMove: { from: "f1", to: "c4" },
     lines: 7,
-    learnt: 0,
     href: "/openings/italian",
   },
   decorators: [
@@ -32,7 +31,17 @@ export const Default: Story = {
       "href",
       "/openings/italian"
     );
+    await expect(canvas.getByText("7 lines")).toBeVisible();
+    await expect(canvas.queryByRole("img")).toBeNull();
   },
 };
 
-export const Started: Story = { args: { learnt: 3 } };
+export const Started: Story = {
+  args: { learnt: 3 },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("3 of 7 lines learnt")).toBeVisible();
+    await expect(
+      canvas.getByRole("img", { name: "Lines learnt: 3 of 7 done" })
+    ).toBeVisible();
+  },
+};

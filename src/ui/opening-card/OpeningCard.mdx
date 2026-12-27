@@ -14,11 +14,11 @@ import * as Stories from "./OpeningCard.stories";
 
 ## Anatomy
 
-- The position on a small board, the name, the moves, what it aims for, and the number of lines.
+- The position on a board as wide as the card, then the name, the moves and the number of lines.
 
 ## States
 
-- Not started, or with the lines learnt so far and a bar.
+- Not started, or with the lines learnt so far and a bar with one part per line.
 
 ## Behaviour
 
@@ -26,7 +26,7 @@ import * as Stories from "./OpeningCard.stories";
 
 ## Content
 
-- The aim is a few words, without a full stop.
+- The moves in full. The name, without a description.
 
 ## Accessibility
 
@@ -35,10 +35,11 @@ import * as Stories from "./OpeningCard.stories";
 ## Tokens
 
 - **Colour & size:** `bg/inset`, `radius/lg`
-- **Text:** Title/M, Mono/Notation S, Body/S, Label/S
+- **Text:** Title/M, Mono/Notation S, Label/S
 
 ## Do and don’t
 
+- **Do:** Leave out `learnt` until the opening is started
 - **Do:** Turn the board to the side the player learns
 - **Don’t:** Add a second link
 
@@ -47,9 +48,9 @@ import * as Stories from "./OpeningCard.stories";
 ```tsx
 <OpeningCard
   name="Italian Game"
-  moves="1…e5 2.Nf3 Nc6 3.Bc4"
-  tagline="Aim at f7, then build a centre"
+  moves="1.e4 e5 2.Nf3 Nc6 3.Bc4"
   fen={fen}
+  lastMove={lastMove}
   lines={7}
   learnt={3}
   href={href}

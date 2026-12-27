@@ -187,8 +187,6 @@ export interface CourseLine extends CourseMove {
 /** Everything the Learn Openings screens say about an opening. Our own words. */
 export interface OpeningCourse {
   id: OpeningId;
-  /** On the opening's card: "Aim at f7, then build a centre". At most 34 characters. */
-  tagline: string;
   /** Moves that define the opening. Always ends with the player's own move. */
   start: string; // "e4 e5 Nf3 Nc6 Bc4", or "e4 c6" for Black
   /** Reading step 1. */
