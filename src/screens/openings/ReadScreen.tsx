@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { routes } from "@/config/routes";
 import type { BoardMarks, ShownIdea, Words } from "@/lib/learn";
@@ -32,6 +32,15 @@ export const ReadScreen = () => (
     {(props) => <Reading key={props.opening.id} {...props} />}
   </WithOpening>
 );
+
+/** What each step teaches. */
+const HEADINGS = [
+  "Why play it",
+  "The main line",
+  "The pawn structure",
+  "Key squares and pieces",
+  "Plans for both sides",
+];
 
 /** What is on the board: the moves to it, and what to point at. */
 interface Shown {
@@ -149,9 +158,16 @@ function Reading({
       />
       <section className="flex flex-col gap-32 rounded-2xl bg-surface p-20 shadow-elevation-1 desktop:p-28">
         <div className="flex flex-col gap-20">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-16 gap-y-4">
+            <h2 className="type-h3 text-primary">{HEADINGS[step]}</h2>
+            {step > 0 && (
+              <p className="type-body-s text-secondary">
+                Press one to see it on the board
+              </p>
+            )}
+          </div>
           {step === 0 && (
             <>
-              <h2 className="type-title-l text-primary">Why play it</h2>
               <ul className="flex flex-col gap-20">
                 {course.about.why.map(({ icon, title, text }) => (
                   <li key={title} className="flex items-start gap-16">
@@ -169,7 +185,6 @@ function Reading({
           )}
           {step === 1 && (
             <>
-              <Press />
               <ol className="-mx-12 -my-8 flex flex-col">
                 {listed.map(({ san, why }, index) => (
                   <li key={index}>
@@ -195,17 +210,9 @@ function Reading({
               </ol>
             </>
           )}
-          {step === 2 && (
-            <>
-              <Press />
-              {list(course.pawns.items, "The pawns")}
-            </>
-          )}
+          {step === 2 && <>{list(course.pawns.items, "The pawns")}</>}
           {step === 3 && (
-            <>
-              <Press />
-              {list(course.keys.items, "Key squares and pieces")}
-            </>
+            <>{list(course.keys.items, "Key squares and pieces")}</>
           )}
           {step === 4 && (
             <>
@@ -261,10 +268,6 @@ function Reading({
     </OpeningBoard>
   );
 }
-
-const Press = (): ReactNode => (
-  <p className="type-body-s text-secondary">Press one to see it on the board</p>
-);
 
 function Results({
   side,
