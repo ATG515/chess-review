@@ -153,7 +153,7 @@ function Reading({
     >
       <section className="flex flex-1 flex-col justify-between gap-32 rounded-2xl bg-surface p-20 shadow-elevation-1 desktop:p-28">
         <div className="flex flex-col gap-20">
-          <div className="flex flex-col gap-12">
+          <div className="flex flex-col gap-12 pb-16">
             <div className="flex flex-col gap-4">
               <h2 className="type-h2 text-primary">{HEADINGS[step]}</h2>
               <p className="type-accent-quote text-accent">
