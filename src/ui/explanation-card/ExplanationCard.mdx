@@ -1,0 +1,58 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./ExplanationCard.stories";
+
+<Meta of={Stories} />
+
+# Explanation card
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** Saying what the move on the board does, or what a step of reading is about.
+- **Use instead:** Mistake card when a move cost something in a game.
+
+## Anatomy
+
+- The move and its side, a tag, a Headline, one or two sentences, and one button at most.
+- `steady` keeps one height beside a board.
+
+## States
+
+- With or without a move, a tag and a button.
+
+## Behaviour
+
+- The words fade in when the move changes.
+
+## Content
+
+- The first line is plain and the second carries the feeling. Two sentences at most.
+
+## Accessibility
+
+- The words are read aloud when they change.
+
+## Tokens
+
+- **Colour & size:** `bg/ink`, `radius/2xl`, `elevation/1`
+- **Text:** Heading/H2, Accent/S, Body/L, Mono/Notation
+
+## Do and don’t
+
+- **Do:** Keep it in the same place on every step
+- **Don’t:** Put more than one button on it
+
+## Code
+
+```tsx
+<ExplanationCard
+  steady
+  move={{ label: "3…Bc5", side: "black" }}
+  first="Black’s bishop"
+  second="eyes f2."
+  text="Nothing is attacked yet, so you have a free move."
+/>
+```
+
+<Controls />

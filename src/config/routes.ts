@@ -15,6 +15,9 @@ export const routes = {
       ply && habit ? `&habit=${habit}` : ""
     }`,
   openings: "/openings",
+  opening: (id: string) => `/openings/${id}`,
+  /** The opening's lines from memory, in a mixed order. */
+  openingPractice: (id: string) => `/openings/${id}/practice`,
   play: "/play",
   /** "opening", "middlegame" or "endgame", up close. */
   stage: (stage: string) => `/home/${stage}`,
