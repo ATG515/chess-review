@@ -1,0 +1,1000 @@
+{
+  "id": "scandinavian",
+  "about": {
+    "first": "Hit e4",
+    "second": "on the very first move.",
+    "text": "You don't wait. White usually takes, your queen takes back, and you build a small, solid setup around her.",
+    "why": [
+      {
+        "icon": "repeat",
+        "title": "You choose the opening",
+        "text": "White can hardly avoid it after 1.e4."
+      },
+      {
+        "icon": "shield",
+        "title": "A solid structure",
+        "text": "Pawns on c6 and e6 give you few weak points."
+      },
+      {
+        "icon": "target",
+        "title": "No bad bishop",
+        "text": "Your c8 bishop gets out before the pawns close."
+      }
+    ],
+    "marks": {
+      "arrows": [
+        {
+          "from": "d5",
+          "to": "e4",
+          "kind": "best"
+        }
+      ]
+    }
+  },
+  "tagline": "Hit e4 on the very first move",
+  "start": "e4 d5",
+  "lines": [
+    {
+      "san": "exd5",
+      "why": "Takes the pawn",
+      "short": "Takes on d5",
+      "say": {
+        "first": "White takes.",
+        "second": "You take back.",
+        "text": "Your queen comes out, and you know exactly where she'll go."
+      },
+      "marks": {
+        "arrows": [
+          {
+            "from": "d8",
+            "to": "d5",
+            "kind": "best"
+          }
+        ]
+      },
+      "invite": {
+        "second": "take with the queen.",
+        "text": "Six in ten players take. Your queen takes back and moves to a5."
+      },
+      "after": "Finish with e6, develop and castle. The queen can go home to c7.",
+      "next": [
+        {
+          "san": "Qxd5",
+          "why": "Takes back",
+          "short": "Takes back",
+          "say": {
+            "first": "The queen",
+            "second": "is out early.",
+            "text": "That's fine here, because you have a good square ready for her."
+          },
+          "next": [
+            {
+              "san": "Nc3",
+              "why": "Attacks the queen",
+              "short": "Attacks the queen",
+              "say": {
+                "first": "White wins",
+                "second": "a move.",
+                "text": "The knight attacks your queen."
+              },
+              "marks": {
+                "arrows": [
+                  {
+                    "from": "c3",
+                    "to": "d5",
+                    "kind": "threat"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "Qa5",
+                  "why": "Steps aside and stays active",
+                  "short": "Steps aside",
+                  "say": {
+                    "first": "Go to a5.",
+                    "second": "She's safe there.",
+                    "text": "From here she looks at c3 and keeps White from moving freely."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "a5",
+                        "to": "c3",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "d4",
+                      "why": "Takes the centre",
+                      "short": "Takes the centre",
+                      "say": {
+                        "first": "White takes",
+                        "second": "the centre.",
+                        "text": "The pawn also frees the c1 bishop."
+                      },
+                      "next": [
+                        {
+                          "san": "Nf6",
+                          "why": "Develops",
+                          "short": "Develops",
+                          "say": {
+                            "first": "Develop",
+                            "second": "and control e4.",
+                            "text": "You keep the centre pawns from moving on."
+                          },
+                          "next": [
+                            {
+                              "san": "Nf3",
+                              "why": "Develops",
+                              "short": "Develops",
+                              "say": {
+                                "first": "White builds",
+                                "second": "normally.",
+                                "text": "There is no threat yet."
+                              },
+                              "next": [
+                                {
+                                  "san": "c6",
+                                  "why": "Gives the queen a way home",
+                                  "short": "Queen's way home",
+                                  "say": {
+                                    "first": "A small move",
+                                    "second": "with a big job.",
+                                    "text": "It opens c7 for your queen and guards d5."
+                                  },
+                                  "marks": {
+                                    "arrows": [
+                                      {
+                                        "from": "a5",
+                                        "to": "c7",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  },
+                                  "next": [
+                                    {
+                                      "san": "Bc4",
+                                      "why": "Aims at f7",
+                                      "short": "Aims at f7",
+                                      "say": {
+                                        "first": "The bishop looks",
+                                        "second": "at f7.",
+                                        "text": "Your e-pawn will close that line soon."
+                                      },
+                                      "marks": {
+                                        "arrows": [
+                                          {
+                                            "from": "c4",
+                                            "to": "f7",
+                                            "kind": "threat"
+                                          }
+                                        ]
+                                      },
+                                      "next": [
+                                        {
+                                          "san": "Bf5",
+                                          "why": "Brings the bishop out before e6",
+                                          "short": "Bishop out",
+                                          "say": {
+                                            "first": "First the bishop,",
+                                            "second": "then the door.",
+                                            "text": "It gets outside the pawns and looks at c2."
+                                          },
+                                          "marks": {
+                                            "arrows": [
+                                              {
+                                                "from": "f5",
+                                                "to": "c2",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          },
+                                          "next": [
+                                            {
+                                              "san": "O-O",
+                                              "why": "Makes the king safe",
+                                              "short": "Castles",
+                                              "say": {
+                                                "first": "White castles.",
+                                                "second": "You close up.",
+                                                "text": "Everything is ready for your last pawn move."
+                                              },
+                                              "next": [
+                                                {
+                                                  "san": "e6",
+                                                  "why": "Blocks the c4 bishop",
+                                                  "short": "Blocks the bishop",
+                                                  "say": {
+                                                    "first": "Close the door.",
+                                                    "second": "Your shell is ready.",
+                                                    "text": "The c4 bishop looks at a wall now. Next come Be7 or Bb4, Nbd7 and castling."
+                                                  },
+                                                  "marks": {
+                                                    "arrows": [
+                                                      {
+                                                        "from": "b8",
+                                                        "to": "d7",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "Nf3",
+                      "why": "Develops first",
+                      "short": "Develops",
+                      "say": {
+                        "first": "White waits",
+                        "second": "with d4.",
+                        "text": "It usually comes next move."
+                      },
+                      "next": [
+                        {
+                          "san": "Nf6",
+                          "why": "Develops",
+                          "short": "Develops",
+                          "say": {
+                            "first": "Keep",
+                            "second": "your setup.",
+                            "text": "Next come c6 and Bf5, as always."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "c7",
+                                "to": "c6",
+                                "kind": "best"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "Nf3",
+              "why": "Develops and leaves the queen alone",
+              "short": "Develops",
+              "say": {
+                "first": "White doesn't",
+                "second": "attack her yet.",
+                "text": "You get a free move for your bishop."
+              },
+              "next": [
+                {
+                  "san": "Bg4",
+                  "why": "Pins the knight",
+                  "short": "Pins the knight",
+                  "say": {
+                    "first": "Pin the knight",
+                    "second": "right away.",
+                    "text": "Your bishop is out and White has to react."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "g4",
+                        "to": "d1",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Be2",
+                      "why": "Ends the pin",
+                      "short": "Ends the pin",
+                      "say": {
+                        "first": "White steps",
+                        "second": "between.",
+                        "text": "The knight can move again."
+                      },
+                      "next": [
+                        {
+                          "san": "Nc6",
+                          "why": "Develops and prepares to castle",
+                          "short": "Develops",
+                          "say": {
+                            "first": "Develop fast.",
+                            "second": "You can castle long.",
+                            "text": "Your rook then stands on the d-file, looking at White's centre."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "e8",
+                                "to": "c8",
+                                "kind": "best"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "d4",
+              "why": "Takes the centre",
+              "short": "Takes the centre",
+              "say": {
+                "first": "The pawn",
+                "second": "needs protection.",
+                "text": "Your queen looks at it already."
+              },
+              "marks": {
+                "arrows": [
+                  {
+                    "from": "d5",
+                    "to": "d4",
+                    "kind": "best"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "Nc6",
+                  "why": "Attacks d4 again",
+                  "short": "Attacks d4",
+                  "say": {
+                    "first": "Add",
+                    "second": "an attacker.",
+                    "text": "White has to protect the pawn before chasing your queen."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "c6",
+                        "to": "d4",
+                        "kind": "best"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "san": "e5",
+      "why": "Pushes past",
+      "short": "Pushes past",
+      "say": {
+        "first": "White avoids",
+        "second": "the trade.",
+        "text": "You get a better version of other openings, because your bishop is free."
+      },
+      "marks": {
+        "rings": [
+          {
+            "square": "f5",
+            "kind": "hint"
+          }
+        ]
+      },
+      "invite": {
+        "second": "bring the bishop out.",
+        "text": "One in five players push past. Your c8 bishop comes out before you play e6."
+      },
+      "after": "Attack the centre with c5 and develop your knights to c6 and e7.",
+      "next": [
+        {
+          "san": "Bf5",
+          "why": "Brings the bishop out first",
+          "short": "Bishop out",
+          "say": {
+            "first": "Bishop first,",
+            "second": "e6 second.",
+            "text": "This is what French players dream of."
+          },
+          "next": [
+            {
+              "san": "d4",
+              "why": "Supports e5",
+              "short": "Supports e5",
+              "say": {
+                "first": "White protects",
+                "second": "the front pawn.",
+                "text": "The base of the chain is d4."
+              },
+              "next": [
+                {
+                  "san": "e6",
+                  "why": "Makes d5 solid",
+                  "short": "Protects d5",
+                  "say": {
+                    "first": "Now close",
+                    "second": "the door.",
+                    "text": "Your bishop is outside. The next step is c5."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "c7",
+                        "to": "c5",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Nf3",
+                      "why": "Develops",
+                      "short": "Develops",
+                      "say": {
+                        "first": "White develops.",
+                        "second": "You attack.",
+                        "text": "The centre is closed, so you have time to hit it."
+                      },
+                      "next": [
+                        {
+                          "san": "c5",
+                          "why": "Attacks d4",
+                          "short": "Attacks d4",
+                          "say": {
+                            "first": "Hit the base",
+                            "second": "of the chain.",
+                            "text": "Next comes Nc6 with more pressure on d4."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "c5",
+                                "to": "d4",
+                                "kind": "best"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "san": "Nf3",
+      "why": "Leaves e4 to be taken",
+      "short": "Leaves e4",
+      "say": {
+        "first": "White gives",
+        "second": "a pawn.",
+        "text": "The knight protects nothing in the centre."
+      },
+      "marks": {
+        "rings": [
+          {
+            "square": "e4",
+            "kind": "hint"
+          }
+        ]
+      },
+      "invite": {
+        "second": "take the free pawn.",
+        "text": "One in twenty players do this by mistake or as a trick. Take the pawn."
+      },
+      "after": "You are a pawn up. Develop, and give it back only for something good.",
+      "next": [
+        {
+          "san": "dxe4",
+          "why": "Takes the pawn",
+          "short": "Takes the pawn",
+          "say": {
+            "first": "Take it,",
+            "second": "and chase the knight.",
+            "text": "Your pawn attacks the knight on f3."
+          },
+          "marks": {
+            "arrows": [
+              {
+                "from": "e4",
+                "to": "f3",
+                "kind": "best"
+              }
+            ]
+          },
+          "next": [
+            {
+              "san": "Ng5",
+              "why": "Attacks e4",
+              "short": "Attacks e4",
+              "say": {
+                "first": "The knight",
+                "second": "goes after the pawn.",
+                "text": "It also looks at f7."
+              },
+              "marks": {
+                "arrows": [
+                  {
+                    "from": "g5",
+                    "to": "e4",
+                    "kind": "threat"
+                  },
+                  {
+                    "from": "g5",
+                    "to": "f7",
+                    "kind": "threat"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "e5",
+                  "why": "Opens your queen's line to the knight",
+                  "short": "Attacks the knight",
+                  "say": {
+                    "first": "Open the line",
+                    "second": "for your queen.",
+                    "text": "Your queen attacks the knight on g5. If it takes on e4, the f-pawn comes to f5 and chases it."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "d8",
+                        "to": "g5",
+                        "kind": "best"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "san": "Nc3",
+      "why": "Protects e4 with a knight",
+      "short": "Protects e4",
+      "say": {
+        "first": "White protects e4",
+        "second": "with a knight.",
+        "text": "The knight can be chased."
+      },
+      "marks": {
+        "arrows": [
+          {
+            "from": "c3",
+            "to": "d5",
+            "kind": "threat"
+          }
+        ]
+      },
+      "invite": {
+        "second": "chase the knight.",
+        "text": "One in twenty players do this. Your d-pawn moves on and wins time."
+      },
+      "after": "You have more space. Support d4 and develop behind it.",
+      "next": [
+        {
+          "san": "d4",
+          "why": "Attacks the knight",
+          "short": "Attacks the knight",
+          "say": {
+            "first": "Push past",
+            "second": "and win time.",
+            "text": "The knight has to move, and you gain space."
+          },
+          "marks": {
+            "arrows": [
+              {
+                "from": "d4",
+                "to": "c3",
+                "kind": "best"
+              }
+            ]
+          },
+          "next": [
+            {
+              "san": "Nce2",
+              "why": "Steps back",
+              "short": "Steps back",
+              "say": {
+                "first": "The knight",
+                "second": "blocks its own bishop.",
+                "text": "White needs time to untangle."
+              },
+              "next": [
+                {
+                  "san": "e5",
+                  "why": "Supports d4",
+                  "short": "Supports d4",
+                  "say": {
+                    "first": "Take",
+                    "second": "the whole centre.",
+                    "text": "You have the space that White usually gets."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "e5",
+                        "to": "d4",
+                        "kind": "best"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "san": "d3",
+      "why": "Protects e4",
+      "short": "Protects e4",
+      "say": {
+        "first": "White stays",
+        "second": "quiet.",
+        "text": "You can trade queens if you like."
+      },
+      "invite": {
+        "second": "trade and be equal.",
+        "text": "A shy reply. After the trades White can't castle any more."
+      },
+      "after": "The game is quiet and even. Develop your pieces and bring your king to c7.",
+      "next": [
+        {
+          "san": "dxe4",
+          "why": "Trades a pawn",
+          "short": "Trades on e4",
+          "say": {
+            "first": "Trade first.",
+            "second": "The d-file opens.",
+            "text": "White takes back with the pawn."
+          },
+          "next": [
+            {
+              "san": "dxe4",
+              "why": "Takes back",
+              "short": "Takes back",
+              "say": {
+                "first": "Now the queens",
+                "second": "face each other.",
+                "text": "You move first."
+              },
+              "marks": {
+                "arrows": [
+                  {
+                    "from": "d8",
+                    "to": "d1",
+                    "kind": "best"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "Qxd1+",
+                  "why": "Trades queens",
+                  "short": "Trades queens",
+                  "say": {
+                    "first": "Trade,",
+                    "second": "and the king must take.",
+                    "text": "White can't castle any more."
+                  },
+                  "next": [
+                    {
+                      "san": "Kxd1",
+                      "why": "Takes back",
+                      "short": "Takes back",
+                      "say": {
+                        "first": "White's king",
+                        "second": "is in the middle.",
+                        "text": "Without queens that isn't dangerous, but White has lost the right to castle."
+                      },
+                      "next": [
+                        {
+                          "san": "e5",
+                          "why": "Takes space and frees the bishop",
+                          "short": "Takes space",
+                          "say": {
+                            "first": "Take space",
+                            "second": "and develop.",
+                            "text": "Next come Nf6, Be6 and a safe square for your king."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "c8",
+                                "to": "e6",
+                                "kind": "best"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mainLine": {
+    "first": "Queen to a5,",
+    "second": "then a solid shell.",
+    "text": "Your queen steps aside to a5. Then you play Nf6, c6 and Bf5, and only after that e6.",
+    "upTo": 12
+  },
+  "pawns": {
+    "first": "Two small pawns",
+    "second": "hold the light squares.",
+    "text": "Your pawns on c6 and e6 guard d5. White has the d4 pawn and more room, so you put pressure on it.",
+    "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 O-O e6",
+    "sources": [
+      {
+        "source": "chessbase-scandinavian"
+      },
+      {
+        "source": "willemze-scandinavian",
+        "page": 13
+      }
+    ],
+    "items": [
+      {
+        "mark": "c6, e6",
+        "title": "Your shell",
+        "text": "Both guard d5, so White can't break through there easily.",
+        "marks": {
+          "arrows": [
+            {
+              "from": "c6",
+              "to": "d5",
+              "kind": "best"
+            },
+            {
+              "from": "e6",
+              "to": "d5",
+              "kind": "best"
+            }
+          ]
+        }
+      },
+      {
+        "mark": "d4",
+        "title": "White's centre pawn",
+        "text": "It is the one to attack. White has no e-pawn to help it.",
+        "marks": {
+          "rings": [
+            {
+              "square": "d4",
+              "kind": "hint"
+            }
+          ]
+        }
+      },
+      {
+        "mark": "c5",
+        "title": "Your push for later",
+        "text": "It hits d4 when your king is safe.",
+        "marks": {
+          "arrows": [
+            {
+              "from": "c6",
+              "to": "c5",
+              "kind": "best"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "keys": {
+    "first": "Two squares and two pieces",
+    "second": "to keep in mind.",
+    "text": "If you forget the moves, remember these. Your queen needs a way home.",
+    "items": [
+      {
+        "mark": "c7",
+        "title": "The queen's way home",
+        "text": "The c6 pawn opened this square for her.",
+        "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 O-O e6",
+        "marks": {
+          "arrows": [
+            {
+              "from": "a5",
+              "to": "c7",
+              "kind": "best"
+            }
+          ],
+          "rings": [
+            {
+              "square": "c7",
+              "kind": "hint"
+            }
+          ]
+        }
+      },
+      {
+        "mark": "d5",
+        "title": "The square you hold",
+        "text": "Two pawns and a knight guard it.",
+        "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 O-O e6",
+        "marks": {
+          "arrows": [
+            {
+              "from": "f6",
+              "to": "d5",
+              "kind": "best"
+            }
+          ],
+          "rings": [
+            {
+              "square": "d5",
+              "kind": "hint"
+            }
+          ]
+        }
+      },
+      {
+        "mark": {
+          "piece": "queen",
+          "side": "black"
+        },
+        "title": "The queen on a5",
+        "text": "She looks at c3 and along the row to the kingside.",
+        "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 O-O e6",
+        "marks": {
+          "arrows": [
+            {
+              "from": "a5",
+              "to": "c3",
+              "kind": "best"
+            }
+          ]
+        }
+      },
+      {
+        "mark": {
+          "piece": "bishop",
+          "side": "black"
+        },
+        "title": "The bishop on f5",
+        "text": "It is out before e6. If it's attacked, g6 is a good square.",
+        "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 O-O e6",
+        "marks": {
+          "arrows": [
+            {
+              "from": "f5",
+              "to": "g6",
+              "kind": "best"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "plans": {
+    "mine": {
+      "first": "Finish developing,",
+      "second": "then press on d4.",
+      "text": "Your position is healthy. Get your king safe and White's extra space means less.",
+      "items": [
+        {
+          "title": "Develop and castle",
+          "text": "The bishop goes to e7 or b4, and the knight to d7.",
+          "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 O-O e6",
+          "marks": {
+            "arrows": [
+              {
+                "from": "f8",
+                "to": "b4",
+                "kind": "best"
+              },
+              {
+                "from": "b8",
+                "to": "d7",
+                "kind": "best"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Press on d4",
+          "text": "Trade a piece or two and the pawn gets harder to hold.",
+          "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 O-O e6",
+          "marks": {
+            "rings": [
+              {
+                "square": "d4",
+                "kind": "hint"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Bring the queen back",
+          "text": "Step back to c7 when she is chased.",
+          "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 O-O e6",
+          "marks": {
+            "arrows": [
+              {
+                "from": "a5",
+                "to": "c7",
+                "kind": "best"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "theirs": {
+      "first": "White wins time",
+      "second": "on your queen.",
+      "text": "White is a little faster in development. Know where your queen goes and it won't hurt.",
+      "items": [
+        {
+          "title": "Attack the queen",
+          "text": "The bishop comes to d2 and the c3 knight moves. Go to c7.",
+          "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 O-O e6",
+          "marks": {
+            "arrows": [
+              {
+                "from": "c1",
+                "to": "d2",
+                "kind": "threat"
+              },
+              {
+                "from": "a5",
+                "to": "c7",
+                "kind": "best"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Use the extra space",
+          "text": "White puts a knight on e5. Trade it with a knight on d7.",
+          "moves": "e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 O-O e6",
+          "marks": {
+            "arrows": [
+              {
+                "from": "f3",
+                "to": "e5",
+                "kind": "threat"
+              },
+              {
+                "from": "b8",
+                "to": "d7",
+                "kind": "best"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
