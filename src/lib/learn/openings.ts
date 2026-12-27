@@ -1,6 +1,13 @@
 import type { Side } from "@/core";
+import { COURSES } from "./courses";
 import sources from "./sources.json";
-import type { OpeningId, OpeningLesson, OpeningLines, Source } from "./types";
+import type {
+  OpeningCourse,
+  OpeningId,
+  OpeningLesson,
+  OpeningLines,
+  Source,
+} from "./types";
 
 export interface OpeningSummary {
   id: OpeningId;
@@ -48,6 +55,18 @@ export const OPENINGS: OpeningSummary[] = [
 export async function loadOpeningLesson(id: OpeningId): Promise<OpeningLesson> {
   const file = await import(`./lessons/${id}.json`);
   return file.default as OpeningLesson;
+}
+
+/**
+ * What the Learn Openings screens say: the reading steps, and a reason for
+ * every move of every line. Undefined while it isn't written yet.
+ */
+export async function loadOpeningCourse(
+  id: OpeningId
+): Promise<OpeningCourse | undefined> {
+  if (!COURSES.some((course) => course.id === id)) return undefined;
+  const file = await import(`./courses/${id}.json`);
+  return file.default as OpeningCourse;
 }
 
 /** What people play in an opening. About 100 KB, loaded when it is needed. */

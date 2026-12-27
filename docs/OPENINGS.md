@@ -6,10 +6,13 @@ for Black. They are the ones played most by players rated 1200 to 1600.
 | Part           | What is in it                                                                                                       | Made by                    |
 | -------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------- |
 | `lessons/`     | The goal, key squares, setup, main line, plan and the other side's plan                                             | Hand, from trusted sources |
+| `courses/`     | What the Learn Openings screens say: five reading steps, and a reason for every move of every line                  | Hand                       |
 | `sources.json` | The books and articles, with author, title and link                                                                 | Hand                       |
 | `lines/`       | Named variations, positions with what people play there and the engine's score, common mistakes, and test positions | Counting real games        |
 
-Load them with `loadOpeningLesson(id)` and `loadOpeningLines(id)`.
+Load them with `loadOpeningLesson(id)`, `loadOpeningCourse(id)` and
+`loadOpeningLines(id)`. `COURSES` lists the openings that have a course, and only
+those can be learnt in the app.
 
 ## Rules
 
@@ -20,6 +23,10 @@ Load them with `loadOpeningLesson(id)` and `loadOpeningLines(id)`.
   your own words and link to the publisher's free sample. Don't copy sentences.
 - **The reason beside each move** of a main line is our own short explanation.
   The source is for the line itself.
+- **Moves in a course never change.** Players' progress is saved by the moves
+  after `start`. Adding a branch is fine. The words may change freely.
+- **The player's moves in a course** are checked with the engine: none gives away
+  more than a third of a pawn.
 - `page` is the page of the linked file, not the page printed in the book.
 - Lines, scores and test positions never replace an idea. They show how often
   something is played and whether it works.
