@@ -98,6 +98,10 @@ export {
   type StageChartProps,
 } from "./stage-chart/StageChart";
 export { TaskCard, type TaskCardProps } from "./task-card/TaskCard";
+export {
+  ExplanationCard,
+  type ExplanationCardProps,
+} from "./explanation-card/ExplanationCard";
 export { AnswerNote } from "./answer-note/AnswerNote";
 export { BoardActions } from "./board-actions/BoardActions";
 export {

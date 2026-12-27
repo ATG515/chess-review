@@ -65,7 +65,7 @@ const play = (fen: string, uci: string) => {
   return { fen: chess.fen(), san };
 };
 
-const legalMovesFrom = (fen: string) => {
+export const legalMovesFrom = (fen: string) => {
   const moves = new Map<Square, Square[]>();
   for (const { from, to } of new Chess(fen).moves({ verbose: true })) {
     const known = moves.get(from) ?? [];

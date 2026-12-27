@@ -89,6 +89,10 @@ your own branch and say so in the commit message. Don't rename or remove one.
   close. `/practice?stage=middlegame&group=walked-into-tactic` practises a set
   from there. The group is the way down through the bars, such as
   `1…d5/Scandinavian`. In the opening, the filter is the side.
+- `/openings/italian/practice` plays the lines a player has learnt, or partly
+  learnt, from memory. Nothing there names a line before it ends. A sound move
+  that isn't in the line is never called wrong. `linesToPractise()` and
+  `pickLines()` in `src/screens/opening-practice` choose the lines.
 - `/home/habits/missed-chances` lists every move behind one card of "What costs
   you games", and `/practice?habit=missed-chances` practises the best of them.
 - Statistics count every checked game. Anything to practise or step through is
