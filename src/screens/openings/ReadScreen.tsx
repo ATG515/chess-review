@@ -1,11 +1,10 @@
-import { type ReactNode, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import { routes } from "@/config/routes";
 import type { BoardMarks, ShownIdea, Words } from "@/lib/learn";
 import { progress as saved } from "@/lib/progress";
 import {
   Button,
-  ExplanationCard,
   Icon,
   IdeaList,
   SegmentedControl,
@@ -32,6 +31,15 @@ export const ReadScreen = () => (
     {(props) => <Reading key={props.opening.id} {...props} />}
   </WithOpening>
 );
+
+/** What each step teaches. */
+const HEADINGS = [
+  "Why play it",
+  "The main line",
+  "The pawn structure",
+  "Key squares and pieces",
+  "Plans for both sides",
+];
 
 /** What is on the board: the moves to it, and what to point at. */
 interface Shown {
@@ -141,17 +149,26 @@ function Reading({
       ply={ply}
       onStep={(next) => setBack(moves.length - next)}
       onFlip={() => setFlipped(!flipped)}
+      fill
     >
-      <ExplanationCard
-        first={words.first}
-        second={words.second}
-        text={words.text}
-      />
-      <section className="flex flex-col gap-32 rounded-2xl bg-surface p-20 shadow-elevation-1 desktop:p-28">
+      <section className="flex flex-1 flex-col justify-between gap-32 rounded-2xl bg-surface p-20 shadow-elevation-1 desktop:p-28">
         <div className="flex flex-col gap-20">
+          <div className="flex flex-col gap-12">
+            <div className="flex flex-col gap-4">
+              <h2 className="type-h2 text-primary">{HEADINGS[step]}</h2>
+              <p className="type-accent-quote text-accent">
+                {words.first} {words.second}
+              </p>
+            </div>
+            <p className="type-body-l text-secondary">{words.text}</p>
+          </div>
+          {step > 0 && (
+            <p className="type-body-s text-secondary">
+              Press one to see it on the board
+            </p>
+          )}
           {step === 0 && (
             <>
-              <h2 className="type-title-l text-primary">Why play it</h2>
               <ul className="flex flex-col gap-20">
                 {course.about.why.map(({ icon, title, text }) => (
                   <li key={title} className="flex items-start gap-16">
@@ -169,7 +186,6 @@ function Reading({
           )}
           {step === 1 && (
             <>
-              <Press />
               <ol className="-mx-12 -my-8 flex flex-col">
                 {listed.map(({ san, why }, index) => (
                   <li key={index}>
@@ -195,17 +211,9 @@ function Reading({
               </ol>
             </>
           )}
-          {step === 2 && (
-            <>
-              <Press />
-              {list(course.pawns.items, "The pawns")}
-            </>
-          )}
+          {step === 2 && <>{list(course.pawns.items, "The pawns")}</>}
           {step === 3 && (
-            <>
-              <Press />
-              {list(course.keys.items, "Key squares and pieces")}
-            </>
+            <>{list(course.keys.items, "Key squares and pieces")}</>
           )}
           {step === 4 && (
             <>
@@ -225,8 +233,8 @@ function Reading({
               )}
             </>
           )}
+          {step === 0 && <Results side={side} club={lines.games.club} />}
         </div>
-        {step === 0 && <Results side={side} club={lines.games.club} />}
         <div className="flex flex-col gap-20">
           <StepBar
             label="Reading"
@@ -261,10 +269,6 @@ function Reading({
     </OpeningBoard>
   );
 }
-
-const Press = (): ReactNode => (
-  <p className="type-body-s text-secondary">Press one to see it on the board</p>
-);
 
 function Results({
   side,
