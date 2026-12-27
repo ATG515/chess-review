@@ -3,7 +3,7 @@ import type { Progress } from "@/lib/progress";
 import type { GameMeasures, measureGames } from "@/lib/stats";
 
 interface Remembered {
-  /** What the measures were made from, and by which version of the app. */
+  /** What the measures were made from, and by which way of measuring. */
   stamp: string;
   measures: GameMeasures;
 }
@@ -53,19 +53,22 @@ export const rememberMeasures = (
     );
     if (!missing.length) return measures;
 
-    const measured = await measure(missing.map(({ item }) => item));
-    for (const { item, stamp } of missing) {
-      const id = item.game.id;
-      const result = measured.get(id);
-      if (!result) continue;
-      measures.set(id, result);
-      const remembered = { stamp, measures: result };
-      known.set(id, remembered);
-      // Nobody waits for this, and without it they are only measured again.
-      void notes
-        .saveNote(toNote(id), JSON.stringify(remembered))
-        .catch(console.error);
-    }
+    // Each is kept as soon as it is there. Someone who leaves halfway then only
+    // waits for the rest the next time.
+    await Promise.all(
+      missing.map(async ({ item, stamp }) => {
+        const id = item.game.id;
+        const result = (await measure([item])).get(id);
+        if (!result) return;
+        measures.set(id, result);
+        const remembered = { stamp, measures: result };
+        known.set(id, remembered);
+        // Nobody waits for this, and without it they are only measured again.
+        void notes
+          .saveNote(toNote(id), JSON.stringify(remembered))
+          .catch(console.error);
+      })
+    );
     return measures;
   };
 };

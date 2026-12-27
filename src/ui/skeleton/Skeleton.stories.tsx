@@ -29,3 +29,17 @@ export const Default: Story = {
     </div>
   ),
 };
+
+/** Straight on the page, such as while Home loads. */
+export const OnPage: Story = {
+  render: () => (
+    <div aria-busy className="flex w-field flex-col gap-16 app-surface p-16">
+      <span className="h-32">
+        <Skeleton on="page" />
+      </span>
+      <span className="h-128">
+        <Skeleton shape="block" on="page" />
+      </span>
+    </div>
+  ),
+};

@@ -73,6 +73,9 @@ your own branch and say so in the commit message. Don't rename or remove one.
   `currentAccount` says which one is shown, or `all`. Screens read the `shown`
   accounts from `useCurrentAccount()`. Games are counted together, but each
   account keeps its own ratings.
+- What a checked game says is kept in the browser. All games are measured again
+  only when the code behind the statistics worker changes
+  (`scripts/measures-version.ts`), not with every new version of the app.
 - The setting `period` says how far back the app looks: it loads, shows and
   counts only the games from then on. `useSavedGames()` leaves out the others.
 - The setting `timeClass` says which kind of games Home and the pages behind it

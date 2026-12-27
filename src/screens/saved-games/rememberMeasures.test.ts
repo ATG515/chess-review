@@ -38,17 +38,33 @@ it("measures each game once, also after opening the app again", async () => {
   const first = open("a");
   const result = await first.remembered([item(1), item(2)]);
   await first.remembered([item(1), item(2)]);
-  expect(first.measure).toHaveBeenCalledTimes(1);
+  expect(first.measure).toHaveBeenCalledTimes(2);
 
   const second = open("a");
   expect(await second.remembered([item(1), item(2)])).toEqual(result);
   expect(second.measure).not.toHaveBeenCalled();
 
   await second.remembered([item(1), item(3)]);
-  expect(second.measure.mock.calls[0][0]).toHaveLength(1);
+  expect(second.measure.mock.calls).toEqual([[[item(3)]]]);
 });
 
-it("measures again after a new check or a new version of the app", async () => {
+it("keeps what was measured before the app was closed", async () => {
+  const open = createBrowser();
+  const first = open("a");
+  first.measure.mockImplementation(async ([{ game }]) =>
+    game.id === item(2).game.id
+      ? new Promise(() => {})
+      : new Map([[game.id, { gameId: game.id } as GameMeasures]])
+  );
+  void first.remembered([item(1), item(2)]);
+  await new Promise((resolve) => setTimeout(resolve, 10));
+
+  const second = open("a");
+  await second.remembered([item(1), item(2)]);
+  expect(second.measure.mock.calls).toEqual([[[item(2)]]]);
+});
+
+it("measures again after a new check or a new way of measuring", async () => {
   const open = createBrowser();
   await open("a").remembered([item(1)]);
 
