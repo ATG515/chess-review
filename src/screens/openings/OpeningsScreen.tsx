@@ -1,4 +1,4 @@
-import { type ReactNode, useState } from "react";
+import { useState } from "react";
 import type { Side } from "@/core";
 import { routes } from "@/config/routes";
 import { COURSES, type CourseSummary } from "@/lib/learn";
@@ -7,10 +7,10 @@ import {
   Button,
   FilterChips,
   Headline,
+  MiniBoard,
   OpeningCard,
   SegmentedControl,
 } from "@/ui";
-import { cx } from "../cx";
 import {
   countLearnt,
   findNextReply,
@@ -105,27 +105,14 @@ function Choose({ known }: { known: OpeningProgress[] }) {
           onChange={setSide}
         />
       </div>
-      <div className="flex flex-col gap-16">
+      <div className="flex flex-col gap-16 desktop:flex-row-reverse desktop:items-start">
         {(going || due) && (
-          <div className="grid gap-12 tablet:gap-16 desktop:grid-cols-3">
-            {going && (
-              <div
-                className={cx(
-                  "grid",
-                  due ? "desktop:col-span-2" : "desktop:col-span-3"
-                )}
-              >
-                <CarryOn {...going} />
-              </div>
-            )}
-            {due && (
-              <div className={cx("grid", !going && "desktop:col-span-3")}>
-                <Due {...due} />
-              </div>
-            )}
-          </div>
+          <aside className="flex flex-col gap-16 desktop:w-panel-side desktop:shrink-0">
+            {going && <CarryOn {...going} />}
+            {due && <Due {...due} />}
+          </aside>
         )}
-        <section className="flex flex-col gap-20 rounded-2xl bg-surface p-12 shadow-elevation-1 tablet:p-16 desktop:p-28">
+        <section className="flex min-w-0 flex-1 flex-col gap-20 rounded-2xl bg-surface p-12 shadow-elevation-1 tablet:p-16 desktop:p-28">
           <div className="flex flex-col gap-8 tablet:flex-row tablet:items-center tablet:gap-16">
             <p className="shrink-0 type-body-s text-secondary">
               Your first move
@@ -140,7 +127,7 @@ function Choose({ known }: { known: OpeningProgress[] }) {
               onChange={setPicked}
             />
           </div>
-          <ul className="grid grid-cols-2 gap-12 tablet:gap-16 desktop:grid-cols-3">
+          <ul className="board-cards">
             {shown.map(({ id, name, start, replies }) => {
               const progress = progressOf(id);
               const { fens, moves } = replayMoves(splitMoves(start));
@@ -182,15 +169,22 @@ const findDue = (known: OpeningProgress[], now: Date) =>
     .sort((a, b) => b.count - a.count)[0];
 
 function Due({ opening, count }: { opening: Choice; count: number }) {
-  const { id, name } = opening;
+  const one = count === 1;
   return (
-    <Strip
-      title={count === 1 ? "1 line is due" : `${count} lines are due`}
-      // The opening called "1…e5" goes without "the".
-      text={`Learnt in ${/^\d/.test(name) ? "" : "the "}${name}.`}
-    >
-      <Button label="Practise" href={routes.openingPractice(id)} />
-    </Strip>
+    <section className="flex flex-col items-start gap-16 rounded-2xl bg-surface p-24 shadow-elevation-1">
+      <div className="flex items-center gap-16">
+        <span className="type-numeral-l text-primary">{count}</span>
+        <p className="type-body-m text-secondary">
+          {one ? "line" : "lines"} you’ve learnt in {opening.name}{" "}
+          {one ? "is" : "are"} due for another go today.
+        </p>
+      </div>
+      <Button
+        label={one ? "Practise it" : `Practise these ${count}`}
+        trailingIcon="arrow-right"
+        href={routes.openingPractice(opening.id)}
+      />
+    </section>
   );
 }
 
@@ -201,54 +195,33 @@ function CarryOn({
   opening: Choice;
   reply: string;
 }) {
-  const move = labelOf(splitMoves(start).length, reply);
+  const moves = splitMoves(start);
+  const { fens, moves: played } = replayMoves([...moves, reply]);
   return (
-    <Strip
-      onInk
-      title={name}
-      text={`Next, what to do when ${nameOf(otherSide(side))} plays ${move}.`}
-    >
+    <div className="flex flex-col gap-20 rounded-2xl bg-ink p-24 text-on-ink shadow-elevation-1">
+      <h2 className="type-title-m">{name}</h2>
+      <div className="flex items-center gap-16">
+        <span className="w-128 shrink-0">
+          <MiniBoard
+            fen={fens.at(-1)!}
+            lastMove={played.at(-1)}
+            orientation={side}
+          />
+        </span>
+        <p className="type-title-l">
+          Next, what to do when {nameOf(otherSide(side))} plays{" "}
+          <span className="whitespace-nowrap">
+            {labelOf(moves.length, reply)}.
+          </span>
+        </p>
+      </div>
       <Button
         label="Carry on"
         variant="primary"
         trailingIcon="arrow-right"
+        fullWidth
         href={routes.opening(id)}
       />
-    </Strip>
-  );
-}
-
-function Strip({
-  title,
-  text,
-  onInk = false,
-  children,
-}: {
-  title: string;
-  text: string;
-  onInk?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <section
-      className={cx(
-        "flex items-center justify-between gap-16 rounded-2xl p-16 pl-20 shadow-elevation-1 tablet:pr-20 tablet:pl-24",
-        onInk ? "bg-ink text-on-ink" : "bg-surface text-primary"
-      )}
-    >
-      <div className="flex min-w-0 flex-col gap-4">
-        <h2 className={onInk ? "type-title-l" : "type-title-m"}>{title}</h2>
-        <p
-          className={
-            onInk
-              ? "type-body-m text-on-ink-muted"
-              : "type-body-s text-secondary"
-          }
-        >
-          {text}
-        </p>
-      </div>
-      <span className="shrink-0">{children}</span>
-    </section>
+    </div>
   );
 }

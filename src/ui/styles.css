@@ -406,6 +406,17 @@
   }
 }
 
+/* Cards with a board, as many beside each other as the room allows. */
+@utility board-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  @variant tablet {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+}
+
 /* What is beside the board. Too narrow for the text and the list of moves side
    by side, the list becomes a strip above the text. */
 @utility board-panel {
