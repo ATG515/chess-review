@@ -5,7 +5,6 @@ import type { BoardMarks, ShownIdea, Words } from "@/lib/learn";
 import { progress as saved } from "@/lib/progress";
 import {
   Button,
-  ExplanationCard,
   Icon,
   IdeaList,
   SegmentedControl,
@@ -150,22 +149,24 @@ function Reading({
       ply={ply}
       onStep={(next) => setBack(moves.length - next)}
       onFlip={() => setFlipped(!flipped)}
+      fill
     >
-      <ExplanationCard
-        first={words.first}
-        second={words.second}
-        text={words.text}
-      />
-      <section className="flex flex-col gap-32 rounded-2xl bg-surface p-20 shadow-elevation-1 desktop:p-28">
+      <section className="flex flex-1 flex-col justify-between gap-32 rounded-2xl bg-surface p-20 shadow-elevation-1 desktop:p-28">
         <div className="flex flex-col gap-20">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-16 gap-y-4">
-            <h2 className="type-h3 text-primary">{HEADINGS[step]}</h2>
-            {step > 0 && (
-              <p className="type-body-s text-secondary">
-                Press one to see it on the board
+          <div className="flex flex-col gap-12">
+            <div className="flex flex-col gap-4">
+              <h2 className="type-h2 text-primary">{HEADINGS[step]}</h2>
+              <p className="type-accent-quote text-accent">
+                {words.first} {words.second}
               </p>
-            )}
+            </div>
+            <p className="type-body-l text-secondary">{words.text}</p>
           </div>
+          {step > 0 && (
+            <p className="type-body-s text-secondary">
+              Press one to see it on the board
+            </p>
+          )}
           {step === 0 && (
             <>
               <ul className="flex flex-col gap-20">
@@ -232,8 +233,8 @@ function Reading({
               )}
             </>
           )}
+          {step === 0 && <Results side={side} club={lines.games.club} />}
         </div>
-        {step === 0 && <Results side={side} club={lines.games.club} />}
         <div className="flex flex-col gap-20">
           <StepBar
             label="Reading"
