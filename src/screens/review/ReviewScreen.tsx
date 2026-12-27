@@ -67,7 +67,8 @@ import {
   reviewReducer,
   START,
 } from "./reviewState";
-import { type Review, useGameAnalysis, useMoveJudge } from "./useGameAnalysis";
+import { useMoveJudge } from "../useMoveJudge";
+import { type Review, useGameAnalysis } from "./useGameAnalysis";
 import { useAnswer, useCommentary } from "./useCommentary";
 import { useLabelCorrections } from "./useLabelCorrections";
 import { ownMoveOn, useOwnMoves } from "./useOwnMoves";

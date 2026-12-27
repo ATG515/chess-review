@@ -1,0 +1,62 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./IdeaList.stories";
+
+<Meta of={Stories} />
+
+# Idea list
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** Ideas that can each be seen on the board.
+- **Use instead:** Plain text when there is nothing to press.
+
+## Anatomy
+
+- One box per idea: a square, a piece or a number, then a title and a sentence.
+
+## States
+
+- One is always pressed.
+
+## Behaviour
+
+- Pressing one shows it on the board beside the list.
+
+## Content
+
+- Three or four ideas. The sentence fits two lines.
+
+## Accessibility
+
+- Buttons that say which one is pressed.
+
+## Tokens
+
+- **Colour & size:** `bg/inset`, `bg/signal-subtle`, `radius/lg`
+- **Text:** Title/L, Title/M, Body/M
+
+## Do and don’t
+
+- **Do:** Say above it that the rows can be pressed
+- **Don’t:** Add an arrow or eye icon to the rows
+
+## Code
+
+```tsx
+<IdeaList
+  label="Key squares and pieces"
+  items={[
+    {
+      mark: "f7",
+      title: "Black’s weakest point",
+      text: "Only the king protects it.",
+    },
+  ]}
+  selected={0}
+  onSelect={setSelected}
+/>
+```
+
+<Controls />

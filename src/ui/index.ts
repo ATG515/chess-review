@@ -60,7 +60,6 @@ export { MiniBoard } from "./mini-board/MiniBoard";
 export { Piece, type PieceRole } from "./piece/Piece";
 export { ResultChip } from "./result-chip/ResultChip";
 export { GameRow, GameRowHeadings } from "./game-row/GameRow";
-export { OpeningBoards } from "./opening-boards/OpeningBoards";
 export {
   PracticeResult,
   type PracticeResultProps,
@@ -102,6 +101,10 @@ export {
   ExplanationCard,
   type ExplanationCardProps,
 } from "./explanation-card/ExplanationCard";
+export { IdeaList, type IdeaListItem } from "./idea-list/IdeaList";
+export { type MoveChoice, MoveChoices } from "./move-choices/MoveChoices";
+export { OpeningCard } from "./opening-card/OpeningCard";
+export { OpeningMap, type OpeningMapNode } from "./opening-map/OpeningMap";
 export { AnswerNote } from "./answer-note/AnswerNote";
 export { BoardActions } from "./board-actions/BoardActions";
 export {

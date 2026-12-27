@@ -1,0 +1,59 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./MoveChoices.stories";
+
+<Meta of={Stories} />
+
+# Move choices
+
+<Canvas of={Stories.Default} />
+
+## Purpose
+
+- **Use when:** Listing the moves that can be played now, with the reason for each.
+- **Use instead:** Line explorer for the engine’s lines in a game review.
+
+## Anatomy
+
+- A title, then one row per move: side, move, reason, a tag on the one to play, how often it is played and a check once it is learnt.
+
+## States
+
+- With shares, with a tag, with learnt moves, or empty with one sentence.
+
+## Behaviour
+
+- Pressing a row plays the move. Resting on it, or moving to it with the keyboard, shows it on the board.
+
+## Content
+
+- Reasons have no full stop and fit one line on a computer.
+
+## Accessibility
+
+- Each row is a button that reads the move and its reason.
+
+## Tokens
+
+- **Colour & size:** `bg/surface`, `radius/2xl`, `elevation/1`, `status/success`
+- **Text:** Title/M, Mono/Notation, Mono/Meta, Body/M
+
+## Do and don’t
+
+- **Do:** Use the same look for both sides
+- **Don’t:** Tag more than one move
+
+## Code
+
+```tsx
+<MoveChoices
+  title="Black’s moves"
+  side="black"
+  moves={[
+    { san: "Nf6", label: "3…Nf6", why: "Develops and attacks e4", share: 32 },
+  ]}
+  onPlay={play}
+  onPoint={point}
+/>
+```
+
+<Controls />

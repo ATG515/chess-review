@@ -85,6 +85,11 @@ your own branch and say so in the commit message. Don't rename or remove one.
 - During a big check, statistics come from the first 100 checked games, then 200
   and so on, so they don't change with every game. Screens with statistics take
   their games from `useCountedGames()`, not `useSavedGames()`.
+- `/openings` lists the openings to learn. `/openings/italian` shows how much of
+  one is learnt, `/read` its ideas, `/learn` its moves on a board and `/map`
+  every line. `?at=Bc5 c3` opens the last two at a position, counted from the
+  opening's own moves. A line is learnt once a branch of it is played to its
+  end. Moves that aren't in the course are judged by the engine on the spot.
 - `/home/opening`, `/home/middlegame` and `/home/endgame` show one stage up
   close. `/practice?stage=middlegame&group=walked-into-tactic` practises a set
   from there. The group is the way down through the bars, such as

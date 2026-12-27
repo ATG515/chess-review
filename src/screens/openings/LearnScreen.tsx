@@ -1,0 +1,441 @@
+import { useEffect, useMemo, useReducer, useState } from "react";
+import { Chess } from "chess.js";
+import { useRouter } from "next/router";
+import type { MoveQuality } from "@/core";
+import { routes } from "@/config/routes";
+import type { OpeningCourse } from "@/lib/learn";
+import { getLegalMoves } from "@/lib/play/legalMoves";
+import { type OpeningProgress, progress as saved } from "@/lib/progress";
+import {
+  type BoardMove,
+  type BoardProps,
+  Button,
+  ExplanationCard,
+  type ExplanationCardProps,
+  type MoveChoice,
+  MoveChoices,
+  MovesGrid,
+  type Square,
+} from "@/ui";
+import {
+  type BoardMoves,
+  isOff,
+  moveBoard,
+  shownMoves,
+  shownPly,
+} from "./boardMoves";
+import {
+  commonMoves,
+  countLearnt,
+  findNextPath,
+  isLearnt,
+  labelOf,
+  lineOf,
+  moveAt,
+  movesAfter,
+  nameOf,
+  otherSide,
+  print,
+  replayMoves,
+  shareOf,
+  sideAt,
+  splitMoves,
+} from "./course";
+import { OpeningBoard } from "./OpeningBoard";
+import { reasonFor } from "./offLine";
+import { useOffLine } from "./useOffLine";
+import { saveQuietly } from "./useOpenings";
+import { type OpeningPageProps, WithOpening } from "./WithOpening";
+
+const TAG: Partial<Record<MoveQuality, string>> = {
+  inaccuracy: "Inaccuracy",
+  mistake: "Mistake",
+  blunder: "Blunder",
+};
+
+/** More arrows than this hide the pieces. */
+const MOST_ARROWS = 3;
+
+export function LearnScreen() {
+  const { at } = useRouter().query;
+  const from = typeof at === "string" ? at : "";
+  return (
+    <WithOpening>
+      {(props) => (
+        <Learning key={`${props.opening.id} ${from}`} {...props} from={from} />
+      )}
+    </WithOpening>
+  );
+}
+
+/** A branch that ends here is learnt by playing its last move, not before. */
+const openAt = (course: OpeningCourse, path: string[]): BoardMoves => {
+  const known = movesAfter(course, path) ? path : [];
+  const line = [...splitMoves(course.start), ...known];
+  const isEnd = known.length > 0 && !movesAfter(course, known)?.length;
+  return { line, ply: line.length - (isEnd ? 1 : 0) };
+};
+
+function Learning({
+  opening: { id, name, side },
+  course,
+  lesson,
+  lines,
+  find,
+  progress,
+  from,
+}: OpeningPageProps & { from: string }) {
+  const [state, dispatch] = useReducer(moveBoard, undefined, () =>
+    openAt(course, splitMoves(from))
+  );
+  const [pointed, setPointed] = useState<string>();
+  const [flipped, setFlipped] = useState(false);
+
+  useEffect(() => saveQuietly(saved.startOpening(id)), [id]);
+
+  const start = splitMoves(course.start);
+  const moves = shownMoves(state);
+  const ply = shownPly(state);
+  const isAway = isOff(state);
+  const played = useMemo(() => replayMoves(moves), [moves]);
+  const fen = played.fens[ply];
+  const last = played.moves[ply - 1];
+  const turn = sideAt(ply);
+  const them = nameOf(otherSide(side));
+
+  // Only on the line: what comes after the opening's own moves.
+  const path = isAway ? undefined : state.line.slice(start.length, ply);
+  const inOpening = !isAway && ply < start.length;
+  const node = path?.length ? moveAt(course, path) : undefined;
+  const offLine = useOffLine(
+    isAway && last
+      ? {
+          fens: [played.fens[ply - 1], fen],
+          uci: last.uci,
+          index: ply - 1,
+        }
+      : undefined,
+    side
+  );
+  const judged = typeof offLine === "object" ? offLine : undefined;
+  const isDone = !!path?.length && !movesAfter(course, path)?.length;
+
+  const choices = ((): MoveChoice[] => {
+    if (isAway) return judged?.choices ?? [];
+    if (inOpening) {
+      const san = start[ply];
+      const listed = lesson.mainLine.moves[ply];
+      return [
+        {
+          san,
+          label: labelOf(ply, san),
+          why: (listed?.san === san
+            ? print(listed.why)
+            : `Leads to the ${name}`
+          )
+            // The rows have no full stop.
+            .replace(/\.$/, ""),
+          share: shareOf(find, fen, san),
+        },
+      ];
+    }
+    const next = movesAfter(course, path!) ?? [];
+    const common = commonMoves(find, lines, fen, turn === side)
+      .filter((san) => !next.some((move) => move.san === san))
+      .map((san) => ({ san, why: reasonFor(fen, san, side) }));
+    // A way through the course that is over needs no more moves.
+    if (!next.length) return [];
+    return [...next, ...common].map(({ san, why }, index) => ({
+      san,
+      label: labelOf(ply, san),
+      why,
+      share: shareOf(find, fen, san),
+      tag: turn === side && index === 0 ? "Main line" : undefined,
+      learnt: turn !== side && isLearnt(progress, [...path!, san]),
+    }));
+  })();
+
+  const play = (san: string) => {
+    setPointed(undefined);
+    const known =
+      !isAway &&
+      !inOpening &&
+      !!movesAfter(course, path!)?.some((move) => move.san === san);
+    dispatch({ type: "play", san, known });
+    if (!known) return;
+    const reached = [...path!, san];
+    // The player's own moves count. The other side's only lead to them.
+    if (turn !== side) return;
+    const moves = reached.join(" ");
+    saveQuietly(
+      movesAfter(course, reached)?.length
+        ? saved.saveReachedBranch(id, moves)
+        : saved.saveLearntBranch(id, moves)
+    );
+  };
+
+  const onMove = ({ from, to, promotion }: BoardMove) => {
+    const letter = promotion && (promotion === "knight" ? "n" : promotion[0]);
+    play(new Chess(fen).move({ from, to, promotion: letter }).san);
+  };
+
+  const card = ((): Omit<ExplanationCardProps, "steady"> => {
+    const move = ply
+      ? { label: labelOf(ply - 1, moves[ply - 1]), side: sideAt(ply - 1) }
+      : undefined;
+    if (isAway) {
+      if (offLine === "failed") {
+        return {
+          move,
+          first: "This move",
+          second: "couldn’t be checked.",
+          text: "Go back to the line, or try another move.",
+        };
+      }
+      if (!judged) {
+        return { move, first: "Let’s see", second: "what that does." };
+      }
+      return {
+        move,
+        ...judged.say,
+        tag: judged.isMistake
+          ? {
+              label: TAG[judged.quality]!,
+              tone: judged.quality === "blunder" ? "coral" : "amber",
+            }
+          : { label: "From the engine", icon: "engine", tone: "blue" },
+      };
+    }
+    if (isDone) {
+      return {
+        move,
+        first: "You’ve learnt",
+        second: "this line.",
+        text: lineOf(course, path!)!.after,
+      };
+    }
+    if (node) return { move, ...node.say };
+    const listed = lesson.mainLine.moves[ply - 1];
+    const why = listed?.san === start[ply - 1] ? print(listed.why) : undefined;
+    if (inOpening) {
+      return {
+        move,
+        first: "On the way to",
+        second: `the ${name}.`,
+        text: why,
+      };
+    }
+    return {
+      move,
+      first: course.about.first,
+      second: course.about.second,
+      text: [why, `Now see how ${them} can answer.`].filter(Boolean).join(" "),
+    };
+  })();
+
+  const marks = ((): Pick<BoardProps, "arrows" | "rings" | "quality"> => {
+    const arrowTo = (
+      san: string,
+      kind: "best" | "alternative" | "threat"
+    ): NonNullable<BoardProps["arrows"]> => {
+      const { from, to } = new Chess(fen).move(san);
+      return [{ from, to, kind }];
+    };
+    const isListed = choices.some(({ san }) => san === pointed);
+    if (pointed && isListed) return { arrows: arrowTo(pointed, "best") };
+    if (judged?.isMistake) {
+      return {
+        quality: judged.quality,
+        arrows: choices
+          .slice(0, 1)
+          .flatMap(({ san }) => arrowTo(san, "threat")),
+        rings: judged.squares.map((square) => ({
+          square: square as Square,
+          kind: "danger",
+        })),
+      };
+    }
+    // The first arrow is drawn last, on top of the others.
+    const arrows = choices
+      .slice(0, MOST_ARROWS)
+      .flatMap(({ san, tag }) => arrowTo(san, tag ? "best" : "alternative"))
+      .reverse();
+    const own = node?.marks;
+    return {
+      arrows: choices.length > 1 ? arrows : [...(own?.arrows ?? []), ...arrows],
+      rings: own?.rings,
+    };
+  })();
+
+  const position = state.off;
+  const base = position?.base ?? 0;
+  const learnt = countLearnt(
+    course.lines.map(({ san }) => san),
+    progress
+  );
+  const legalMoves = useMemo(() => getLegalMoves(new Chess(fen)), [fen]);
+
+  return (
+    <OpeningBoard
+      title={name}
+      subtitle={
+        isAway
+          ? "Off the line"
+          : isDone
+            ? `${learnt} of ${course.lines.length} lines learnt`
+            : `You play ${nameOf(side)}`
+      }
+      back={{ label: `Back to ${name}`, href: routes.opening(id) }}
+      links={[
+        {
+          label: "Read the ideas",
+          icon: "book",
+          href: routes.openingReading(id),
+        },
+        {
+          label: "Map",
+          icon: "grid",
+          href: routes.openingMap(
+            id,
+            state.line.slice(start.length, isAway ? base : ply).join(" ")
+          ),
+        },
+      ]}
+      board={{
+        fen,
+        orientation: flipped ? otherSide(side) : side,
+        lastMove: last,
+        legalMoves,
+        onMove,
+        ...marks,
+      }}
+      moves={moves}
+      ply={ply}
+      onStep={(next) => {
+        setPointed(undefined);
+        dispatch({ type: "step", ply: next });
+      }}
+      onFlip={() => setFlipped(!flipped)}
+      action={
+        isAway
+          ? {
+              label: base
+                ? `Back to ${labelOf(base - 1, state.line[base - 1])}`
+                : "Back to the start",
+              onSelect: () => dispatch({ type: "back" }),
+            }
+          : undefined
+      }
+      fill
+    >
+      <ExplanationCard steady {...card} />
+      {isDone ? (
+        <LineDone
+          course={course}
+          progress={progress}
+          path={path!}
+          openingHref={routes.opening(id)}
+          onLearn={(next) =>
+            dispatch({ type: "restart", ...openAt(course, next) })
+          }
+        />
+      ) : (
+        <MoveChoices
+          title={turn === side ? "Your moves" : `${them}’s moves`}
+          side={turn}
+          moves={choices}
+          empty={
+            judged
+              ? "The game ends here."
+              : offLine === "failed"
+                ? "No moves to show."
+                : "Looking for the best moves"
+          }
+          onPlay={play}
+          onPoint={setPointed}
+        />
+      )}
+      <section className="hidden min-h-moves-min flex-1 flex-col overflow-hidden rounded-2xl bg-surface shadow-elevation-1 desktop:flex">
+        <MovesGrid
+          white={side === "white" ? "You" : "White"}
+          black={side === "black" ? "You" : "Black"}
+          moves={state.line.map((san) => ({ san }))}
+          ply={state.ply}
+          onSelect={(next) => {
+            dispatch({ type: "back" });
+            dispatch({ type: "step", ply: next });
+          }}
+          sideLines={
+            position && [
+              {
+                base: position.base,
+                moves: position.sans.map((san) => ({ san })),
+                step: position.step || undefined,
+              },
+            ]
+          }
+          onSelectSide={(_, step) => dispatch({ type: "stepOff", step })}
+          onRemoveSide={() => dispatch({ type: "forget" })}
+        />
+      </section>
+    </OpeningBoard>
+  );
+}
+
+function LineDone({
+  course,
+  progress,
+  path,
+  openingHref,
+  onLearn,
+}: {
+  course: OpeningCourse;
+  progress: OpeningProgress | undefined;
+  path: string[];
+  openingHref: string;
+  onLearn: (path: string[]) => void;
+}) {
+  // Saving takes a moment, and this line shouldn't come up as the next one.
+  const branch = path.join(" ");
+  const now = new Date().toISOString();
+  const next = findNextPath(course, {
+    opening: course.id,
+    startedAt: now,
+    lastAt: now,
+    practised: [],
+    ...progress,
+    learnt: [...(progress?.learnt ?? []), { moves: branch, learntAt: now }],
+    halfway: (progress?.halfway ?? []).filter(
+      ({ moves }) => !`${branch} `.startsWith(`${moves} `)
+    ),
+  });
+  const line = next && lineOf(course, next);
+  const label =
+    next &&
+    labelOf(splitMoves(course.start).length + next.length - 1, next.at(-1)!);
+  return (
+    <section className="flex shrink-0 flex-col gap-20 rounded-2xl bg-surface p-20 shadow-elevation-1 desktop:p-24">
+      <div className="flex flex-col gap-4">
+        <h2 className="type-title-l text-primary">
+          {line ? `Next line: ${label}` : "That was the last one"}
+        </h2>
+        <p className="type-body-l text-secondary">
+          {line
+            ? line.invite.text
+            : "You’ve played every line of this opening to its end."}
+        </p>
+      </div>
+      <div className="flex flex-wrap gap-8">
+        <Button
+          label="Go to the opening"
+          variant="primary"
+          trailingIcon="arrow-right"
+          href={openingHref}
+        />
+        {next && (
+          <Button label="Learn the next line" onClick={() => onLearn(next)} />
+        )}
+      </div>
+    </section>
+  );
+}

@@ -3,7 +3,7 @@ import type { AnalysedPosition, MoveQuality } from "@/core";
 import type { MoveComment, OwnMove } from "./commentary";
 import type { Path } from "./reviewState";
 import type { Ask } from "./useCommentary";
-import type { Judge } from "./useGameAnalysis";
+import type { Judge } from "../useMoveJudge";
 
 /** What the engine found about a move that isn't in the game. */
 export type OwnVerdict =

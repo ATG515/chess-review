@@ -28,7 +28,7 @@ export const DESTINATIONS: {
   },
   {
     id: "openings",
-    label: "Openings",
+    label: "Learn Openings",
     shortLabel: "Openings",
     icon: "book",
     href: routes.openings,

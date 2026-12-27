@@ -516,8 +516,11 @@
   --spacing-sidebar-expanded: 15rem;
   --spacing-sidebar-collapsed: 4.5rem;
   --spacing-panel-analysis: 26.25rem;
+  --spacing-panel-side: 21rem;
+  --spacing-panel-lesson: 29.5rem;
   --spacing-board-min: 20rem;
   --spacing-board-preview: 15rem;
+  --spacing-moves-min: 9.75rem;
   --spacing-site-art: 12.125rem;
   --spacing-site-icon: 4.5rem;
   --spacing-site-pocket: 21.25rem;
