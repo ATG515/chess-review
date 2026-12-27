@@ -14,7 +14,7 @@ import * as Stories from "./Skeleton.stories";
 
 ## Anatomy
 
-- Shapes on `bg/inset-strong`.
+- Shapes in `bg/inset-strong` on a card, and in `bg/surface` straight on the page.
 
 ## States
 
@@ -34,12 +34,12 @@ import * as Stories from "./Skeleton.stories";
 
 ## Tokens
 
-- **Colour & size:** `bg/inset-strong`, `radius/lg`, `radius/sm`, `radius/xs`
+- **Colour & size:** `bg/inset-strong`, `bg/surface`, `radius/lg`, `radius/sm`, `radius/xs`
 
 ## Do and don’t
 
 - **Do:** Match the shape of the real content
-- **Don’t:** Show for less than 300 ms
+- **Don’t:** Show for less than 300 ms, or leave out `on="page"` on the page, where the grey can’t be seen
 
 ## Code
 

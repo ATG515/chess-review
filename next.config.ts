@@ -1,9 +1,11 @@
 import { NextConfig } from "next";
+import { getMeasuresVersion } from "./scripts/measures-version";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   agentRules: false,
   reactCompiler: true,
+  env: { MEASURES_VERSION: getMeasuresVersion(process.cwd()) },
   images: {
     unoptimized: true,
   },

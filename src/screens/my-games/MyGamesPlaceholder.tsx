@@ -22,7 +22,7 @@ export function MyGamesPlaceholder() {
       {isSlow && (
         <div className="flex flex-col gap-12">
           <div className="h-44 max-w-dialog">
-            <Skeleton shape="block" />
+            <Skeleton shape="block" on="page" />
           </div>
           <div className="flex flex-col gap-20 rounded-2xl bg-surface p-20">
             {[0, 1, 2, 3, 4, 5].map((row) => (

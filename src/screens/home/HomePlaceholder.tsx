@@ -3,12 +3,19 @@ import { Skeleton } from "@/ui";
 
 /** Reading saved games is nearly always quicker than this. */
 const PATIENCE_MS = 300;
+/** Longer means that games are being measured, after an update of the app. */
+const EXPLAIN_MS = 3000;
 
 export function HomePlaceholder() {
   const [isSlow, setSlow] = useState(false);
+  const [isVerySlow, setVerySlow] = useState(false);
   useEffect(() => {
-    const timer = setTimeout(() => setSlow(true), PATIENCE_MS);
-    return () => clearTimeout(timer);
+    const slow = setTimeout(() => setSlow(true), PATIENCE_MS);
+    const verySlow = setTimeout(() => setVerySlow(true), EXPLAIN_MS);
+    return () => {
+      clearTimeout(slow);
+      clearTimeout(verySlow);
+    };
   }, []);
 
   return (
@@ -16,16 +23,22 @@ export function HomePlaceholder() {
       {isSlow && (
         <div className="flex flex-col gap-16 desktop:gap-32">
           <div className="h-48 max-w-dialog">
-            <Skeleton />
+            <Skeleton on="page" />
           </div>
           <div className="grid gap-16 desktop:grid-cols-3">
             <div className="h-128 desktop:col-span-2">
-              <Skeleton shape="block" />
+              <Skeleton shape="block" on="page" />
             </div>
             <div className="h-128">
-              <Skeleton shape="block" />
+              <Skeleton shape="block" on="page" />
             </div>
           </div>
+          {isVerySlow && (
+            <p className="type-body-m text-secondary">
+              Working out your statistics. After an update of the app this can
+              take a minute or more.
+            </p>
+          )}
         </div>
       )}
     </div>
