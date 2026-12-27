@@ -2,7 +2,7 @@ import type { GameId } from "@/core";
 import { LocalProgress, StoreName } from "./local";
 import { mergeAnalysis, mergeGame, mergeItem } from "./merge";
 import { PAGE_SIZE, RemoteProgress } from "./remote";
-import { StoredAnalysis } from "./types";
+import { StoredAnalysis, StoredItem } from "./types";
 
 /** Games or analyses sent or fetched in one request. */
 const PER_REQUEST = 50;
@@ -22,6 +22,8 @@ interface SyncJob {
   signal: AbortSignal;
   /** Called with the games whose record or analysis arrived. */
   onGames: (ids: GameId[]) => void;
+  /** Called with the settings and other items that arrived. */
+  onItems?: (items: StoredItem[]) => void;
 }
 
 /**
@@ -172,7 +174,19 @@ const fetchItems = (job: SyncJob) =>
     job,
     "items",
     (since) => job.remote.changedItems(since),
-    (page) => job.local.merge("items", page, mergeItem)
+    async (page) => {
+      const have = new Map<string, string | undefined>();
+      for (const { kind, id } of page) {
+        const item = await job.local.get("items", [kind, id]);
+        have.set(`${kind} ${id}`, item?.syncedAt);
+      }
+      const written = await job.local.merge("items", page, mergeItem);
+      // Reading overlaps a little, so some of these were here already.
+      const arrived = written.filter(
+        ({ kind, id, syncedAt }) => have.get(`${kind} ${id}`) !== syncedAt
+      );
+      if (arrived.length) job.onItems?.(arrived);
+    }
   );
 
 /** Reads every change since last time, remembering how far it got. */

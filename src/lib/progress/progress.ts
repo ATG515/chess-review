@@ -8,6 +8,13 @@ import type {
 import { ANALYSIS_VERSIONS, AnalysisPreset } from "@/lib/engine/presets";
 import type { AccountService } from "./account";
 import { LocalProgress } from "./local";
+import {
+  afterPractice,
+  furthest,
+  OPENING_ITEMS,
+  openingItemId,
+  readOpenings,
+} from "./openings";
 import { isSame } from "./pack";
 import { sync } from "./sync";
 import {
@@ -49,6 +56,8 @@ export class Progress implements GameStore {
   private state: ProgressState;
   private readonly stateListeners = new Set<() => void>();
   private readonly gameListeners = new Set<(ids: GameId[]) => void>();
+
+  private readonly openingListeners = new Set<() => void>();
 
   private local?: Promise<LocalProgress>;
   private accounts?: Promise<AccountService>;
@@ -281,6 +290,11 @@ export class Progress implements GameStore {
           remote: accounts.progress,
           signal,
           onGames: (ids) => this.tellGames(ids),
+          onItems: (items) => {
+            if (items.some(({ id }) => id.startsWith(OPENING_ITEMS))) {
+              this.tellOpenings();
+            }
+          },
         });
       }, signal);
       this.setState({ status: "saved" });
@@ -480,6 +494,8 @@ export class Progress implements GameStore {
 
   private tellGames(ids: GameId[]) {
     this.gameListeners.forEach((listener) => listener(ids));
+    // Everything may have changed, such as after signing in or out.
+    if (ids.length === 0) this.tellOpenings();
   }
 
   // Linked chess accounts, practice and settings ------------------------------
@@ -563,6 +579,79 @@ export class Progress implements GameStore {
     await this.writeItem("setting", correctionId(move), undefined);
   }
 
+  // Learn Openings ------------------------------------------------------------
+
+  /** The openings the player has started, the latest first. */
+  async listOpenings() {
+    const local = await this.openLocal();
+    return readOpenings(await local.items("setting", OPENING_ITEMS));
+  }
+
+  /**
+   * Calls back when `listOpenings()` may have changed: here, on another device,
+   * or by signing in or out. Returns a function to stop.
+   */
+  subscribeOpenings(onChange: () => void) {
+    this.openingListeners.add(onChange);
+    return () => {
+      this.openingListeners.delete(onChange);
+    };
+  }
+
+  private tellOpenings() {
+    this.openingListeners.forEach((listener) => listener());
+  }
+
+  /** The player opened the lesson. Later calls keep the first date. */
+  async startOpening(opening: string) {
+    await this.saveOnce(openingItemId(opening, "started"));
+  }
+
+  /** The player finished or skipped the reading. */
+  async finishReading(opening: string) {
+    await this.saveOnce(openingItemId(opening, "read"));
+  }
+
+  /**
+   * The player played a branch to its end. `moves` starts after the opening's
+   * own moves, such as "Bc5 c3 Nf6 d3".
+   */
+  async saveLearntBranch(opening: string, moves: string) {
+    await this.saveOnce(openingItemId(opening, "learnt", moves));
+  }
+
+  /** How far the player is in a branch: its moves so far. */
+  async saveReachedBranch(opening: string, moves: string) {
+    const at = new Date().toISOString();
+    const [firstMove] = moves.split(" ");
+    await this.changeItem(
+      "setting",
+      openingItemId(opening, "halfway", firstMove),
+      (current) => furthest(current, moves, at)
+    );
+    this.tellOpenings();
+  }
+
+  /**
+   * The player went through a branch from memory. `clean` is false after a slip,
+   * a hint or a move that was shown. `dueAt` says when to play it again.
+   */
+  async savePractisedBranch(opening: string, moves: string, clean: boolean) {
+    const at = new Date().toISOString();
+    await this.changeItem(
+      "setting",
+      openingItemId(opening, "practised", moves),
+      (current) => afterPractice(current, clean, at)
+    );
+    this.tellOpenings();
+  }
+
+  private async saveOnce(id: string) {
+    const at = new Date().toISOString();
+    await this.changeItem("setting", id, (current) => current ?? { at });
+    this.tellOpenings();
+  }
+
   /** A small value kept under a name of your choice. Follows the player. */
   async getSetting<T extends Json>(name: string) {
     const item = await (await this.openLocal()).get("items", ["setting", name]);
@@ -593,20 +682,39 @@ export class Progress implements GameStore {
     id: string,
     value: unknown
   ) {
-    const data = value as Json | undefined;
-    if (data !== undefined && JSON.stringify(data).length > MAX_ITEM_LENGTH) {
-      throw new Error(`Too big to save: ${kind} ${id}`);
-    }
+    await this.changeItem(kind, id, () => value as Json | undefined);
+  }
+
+  /** In one step, so that a change made in another tab isn't lost. */
+  private async changeItem(
+    kind: StoredItem["kind"],
+    id: string,
+    change: (current: Json | undefined) => Json | undefined
+  ) {
+    const tooBig = (data: Json | undefined) =>
+      data !== undefined && JSON.stringify(data).length > MAX_ITEM_LENGTH;
+    let refused = false;
     const local = await this.openLocal();
     await local.edit(
       "items",
-      [{ kind, id, data, deleted: data === undefined, changedAt: Date.now() }],
-      (current, next) => ({
-        ...next,
-        // Two changes in the same millisecond still have an order.
-        changedAt: Math.max(next.changedAt, (current?.changedAt ?? 0) + 1),
-      })
+      [{ kind, id, deleted: false, changedAt: Date.now() }],
+      (current, next) => {
+        const data = change(current?.data);
+        refused = tooBig(data);
+        // The same object means there is nothing to change.
+        if (refused || (data !== undefined && data === current?.data)) {
+          return undefined;
+        }
+        return {
+          ...next,
+          data,
+          deleted: data === undefined,
+          // Two changes in the same millisecond still have an order.
+          changedAt: Math.max(next.changedAt, (current?.changedAt ?? 0) + 1),
+        };
+      }
     );
+    if (refused) throw new Error(`Too big to save: ${kind} ${id}`);
     this.syncSoon();
   }
 }
