@@ -162,11 +162,6 @@ function Reading({
             </div>
             <p className="type-body-l text-secondary">{words.text}</p>
           </div>
-          {step > 0 && (
-            <p className="type-body-s text-secondary">
-              Press one to see it on the board
-            </p>
-          )}
           {step === 0 && (
             <>
               <ul className="flex flex-col gap-20">
