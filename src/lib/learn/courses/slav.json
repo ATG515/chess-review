@@ -65,7 +65,7 @@
           "say": {
             "first": "Protect",
             "second": "and develop.",
-            "text": "Don't rush the bishop out yet, because b7 would be weak."
+            "text": "Don’t rush the bishop out yet, because b7 would be weak."
           },
           "marks": {
             "arrows": [
@@ -164,7 +164,7 @@
                               "next": [
                                 {
                                   "san": "e6",
-                                  "why": "Opens the f8 bishop's way",
+                                  "why": "Opens the f8 bishop’s way",
                                   "short": "Frees the bishop",
                                   "say": {
                                     "first": "Now close",
@@ -339,7 +339,7 @@
       "say": {
         "first": "White develops",
         "second": "first.",
-        "text": "The threat on d5 isn't serious yet."
+        "text": "The threat on d5 isn’t serious yet."
       },
       "invite": {
         "second": "keep your setup.",
@@ -364,7 +364,7 @@
               "say": {
                 "first": "White protects c4",
                 "second": "early.",
-                "text": "The b1 knight isn't out yet, so there is less pressure on d5."
+                "text": "The b1 knight isn’t out yet, so there is less pressure on d5."
               },
               "next": [
                 {
@@ -373,7 +373,7 @@
                   "short": "Bishop out",
                   "say": {
                     "first": "Out it goes.",
-                    "second": "This time it's safe.",
+                    "second": "This time it’s safe.",
                     "text": "If the queen comes to b3, yours can meet her on b6."
                   },
                   "marks": {
@@ -444,7 +444,7 @@
           "short": "Bishop out",
           "say": {
             "first": "Out it goes.",
-            "second": "White's stays home.",
+            "second": "White’s stays home.",
             "text": "You already have the better light bishop."
           },
           "next": [
@@ -503,7 +503,7 @@
       },
       "invite": {
         "second": "take with the c-pawn.",
-        "text": "One in twenty players trade. You copy White's moves for a while."
+        "text": "One in twenty players trade. You copy White’s moves for a while."
       },
       "after": "Develop, castle and put a rook on the open c-file.",
       "next": [
@@ -551,7 +551,7 @@
                   "say": {
                     "first": "Develop",
                     "second": "and protect.",
-                    "text": "You're one move behind, so stay careful."
+                    "text": "You’re one move behind, so stay careful."
                   },
                   "marks": {
                     "arrows": [
@@ -568,7 +568,7 @@
                       "why": "Develops outside the pawns",
                       "short": "Develops",
                       "say": {
-                        "first": "White's bishop",
+                        "first": "White’s bishop",
                         "second": "gets out first.",
                         "text": "It looks at b8 and c7."
                       },
@@ -789,7 +789,7 @@
       {
         "mark": "b4",
         "title": "Your square",
-        "text": "White's a4 left it for your bishop.",
+        "text": "White’s a4 left it for your bishop.",
         "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O",
         "marks": {
           "rings": [
@@ -806,7 +806,7 @@
           "side": "black"
         },
         "title": "The bishop on f5",
-        "text": "It's outside the pawns and watches e4.",
+        "text": "It’s outside the pawns and watches e4.",
         "moves": "d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O O-O",
         "marks": {
           "arrows": [

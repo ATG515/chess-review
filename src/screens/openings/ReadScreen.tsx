@@ -23,10 +23,9 @@ import {
   splitMoves,
 } from "./course";
 import { OpeningBoard } from "./OpeningBoard";
+import { pagesOf, STEPS } from "./readingPages";
 import { saveQuietly } from "./useOpenings";
 import { type OpeningPageProps, WithOpening } from "./WithOpening";
-
-const STEPS = 5;
 
 export const ReadScreen = () => (
   <WithOpening>
@@ -49,9 +48,10 @@ function Reading({
   progress,
 }: OpeningPageProps) {
   const router = useRouter();
-  const [step, setStep] = useState(0);
-  const [picked, setPicked] = useState(0);
-  const [plan, setPlan] = useState<"mine" | "theirs">("mine");
+  const pages = pagesOf(course);
+  const [page, setPage] = useState(0);
+  const { step, picked, plan } = pages[page];
+  const isLast = page === pages.length - 1;
   // Counted back from the last move, so a new board starts at its end.
   const [back, setBack] = useState(0);
   const [flipped, setFlipped] = useState(false);
@@ -92,19 +92,25 @@ function Reading({
   const fen = fens[ply];
 
   const show = (next: number) => {
-    setStep(next);
-    setPicked(0);
+    setPage(next);
     // The main line is read from its first move.
-    setBack(next === 1 ? mainLine.length - 1 : 0);
+    setBack(pages[next].step === 1 ? mainLine.length - 1 : 0);
   };
-  const pick = (index: number) => {
-    setPicked(index);
-    setBack(0);
-  };
+  const pick = (index: number, from = plan) =>
+    show(
+      pages.findIndex(
+        (one) => one.step === step && one.plan === from && one.picked === index
+      )
+    );
   const finish = () => saveQuietly(saved.finishReading(id));
 
   const list = (items: ShownIdea[], label: string) => (
-    <IdeaList label={label} items={items} selected={picked} onSelect={pick} />
+    <IdeaList
+      label={label}
+      items={items}
+      selected={picked}
+      onSelect={(index) => pick(index)}
+    />
   );
 
   return (
@@ -210,10 +216,7 @@ function Reading({
                   { value: "theirs", label: `${them}’s plan` },
                 ]}
                 value={plan}
-                onChange={(next) => {
-                  setPlan(next);
-                  pick(0);
-                }}
+                onChange={(next) => pick(0, next)}
                 fullWidth
               />
               {list(
@@ -233,20 +236,20 @@ function Reading({
           />
           <div className="flex items-center gap-8">
             <Button
-              label={step === STEPS - 1 ? "Learn it on the board" : "Next"}
+              label={isLast ? "Learn it on the board" : "Next"}
               variant="primary"
               trailingIcon="arrow-right"
               onClick={() => {
-                if (step < STEPS - 1) return show(step + 1);
+                if (!isLast) return show(page + 1);
                 finish();
                 void router.push(routes.openingBoard(id));
               }}
             />
-            {step > 0 && (
+            {page > 0 && (
               <Button
                 label="Back"
                 variant="ghost"
-                onClick={() => show(step - 1)}
+                onClick={() => show(page - 1)}
               />
             )}
             <p aria-hidden className="ml-auto type-body-s text-secondary">

@@ -3,7 +3,7 @@
   "about": {
     "first": "Give a pawn,",
     "second": "get the attack.",
-    "text": "You offer the f-pawn to pull Black's e-pawn away. Then you take the centre and open the f-file towards the king.",
+    "text": "You offer the f-pawn to pull Black’s e-pawn away. Then you take the centre and open the f-file towards the king.",
     "why": [
       {
         "icon": "swords",
@@ -13,7 +13,7 @@
       {
         "icon": "clock",
         "title": "Hard to meet unprepared",
-        "text": "Many players don't know what to do and lose time."
+        "text": "Many players don’t know what to do and lose time."
       },
       {
         "icon": "target",
@@ -56,7 +56,7 @@
           "say": {
             "first": "Stop the check,",
             "second": "then go.",
-            "text": "Without this knight, Black's queen checks on h4 and your king has to move."
+            "text": "Without this knight, Black’s queen checks on h4 and your king has to move."
           },
           "marks": {
             "rings": [
@@ -390,7 +390,7 @@
               "why": "Opens the centre",
               "short": "Hits e4",
               "say": {
-                "first": "Black doesn't",
+                "first": "Black doesn’t",
                 "second": "hold on.",
                 "text": "It is a sensible reply. Black wants quick development."
               },
@@ -421,7 +421,7 @@
                       "say": {
                         "first": "Black develops",
                         "second": "and attacks d5.",
-                        "text": "Don't hold the pawn at all costs."
+                        "text": "Don’t hold the pawn at all costs."
                       },
                       "marks": {
                         "arrows": [
@@ -523,7 +523,7 @@
                   "say": {
                     "first": "Develop",
                     "second": "and aim at f7.",
-                    "text": "Black's setup is a little tight. Castle next, and your rook gets the f-file."
+                    "text": "Black’s setup is a little tight. Castle next, and your rook gets the f-file."
                   },
                   "marks": {
                     "arrows": [
@@ -611,7 +611,7 @@
       "say": {
         "first": "A move",
         "second": "that loses.",
-        "text": "The pawn opens the line from h5 to Black's king."
+        "text": "The pawn opens the line from h5 to Black’s king."
       },
       "marks": {
         "rings": [
@@ -754,7 +754,7 @@
                   "say": {
                     "first": "Remove it",
                     "second": "right away.",
-                    "text": "When it's traded, your pieces come out."
+                    "text": "When it’s traded, your pieces come out."
                   },
                   "marks": {
                     "arrows": [
@@ -791,7 +791,7 @@
         ]
       },
       "invite": {
-        "second": "don't take on e5.",
+        "second": "don’t take on e5.",
         "text": "A clever way to refuse. You develop the knight first."
       },
       "after": "Chase the bishop with c3 and d4.",
@@ -846,7 +846,7 @@
                   "say": {
                     "first": "Get ready",
                     "second": "to chase it.",
-                    "text": "The push to d4 closes the bishop's line and takes the centre."
+                    "text": "The push to d4 closes the bishop’s line and takes the centre."
                   },
                   "marks": {
                     "arrows": [
@@ -868,13 +868,13 @@
   "mainLine": {
     "first": "Take the centre",
     "second": "while they take pawns.",
-    "text": "Black holds on to the extra pawn and loses time. It's risky for you too: with best play, Black is a little better.",
+    "text": "Black holds on to the extra pawn and loses time. It’s risky for you too: with best play, Black is a little better.",
     "upTo": 12
   },
   "pawns": {
     "first": "You own the centre,",
     "second": "Black owns a pawn.",
-    "text": "Your pawns on d4 and e4 stand alone in the middle. Black's f4 pawn is extra, but it needs help to survive.",
+    "text": "Your pawns on d4 and e4 stand alone in the middle. Black’s f4 pawn is extra, but it needs help to survive.",
     "moves": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 d4",
     "sources": [
       {
@@ -889,7 +889,7 @@
       {
         "mark": "d4, e4",
         "title": "Your centre",
-        "text": "It gives your pieces room and keeps Black's cramped.",
+        "text": "It gives your pieces room and keeps Black’s cramped.",
         "marks": {
           "rings": [
             {
@@ -925,7 +925,7 @@
       },
       {
         "mark": "g4",
-        "title": "Black's loose pawn",
+        "title": "Black’s loose pawn",
         "text": "It moved forward to protect f4. Now nothing solid protects it.",
         "marks": {
           "arrows": [
@@ -992,7 +992,7 @@
           "side": "white"
         },
         "title": "The knight on e5",
-        "text": "It's your best attacker. The d4 pawn supports it.",
+        "text": "It’s your best attacker. The d4 pawn supports it.",
         "moves": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bd6 d4",
         "marks": {
           "arrows": [
@@ -1010,7 +1010,7 @@
           "side": "white"
         },
         "title": "Your own king",
-        "text": "Without the f-pawn it's open. Castle as soon as you can.",
+        "text": "Without the f-pawn it’s open. Castle as soon as you can.",
         "moves": "e4 e5 f4 exf4 Nf3 g5 h4 g4 Ne5 Nf6 Bc4 d5 exd5 Bd6 d4",
         "marks": {
           "arrows": [
@@ -1028,7 +1028,7 @@
     "mine": {
       "first": "Centre, castle,",
       "second": "then the f-file.",
-      "text": "Don't chase pawns. Speed is what you paid for.",
+      "text": "Don’t chase pawns. Speed is what you paid for.",
       "items": [
         {
           "title": "Take the centre",

@@ -3,7 +3,7 @@
   "about": {
     "first": "One setup,",
     "second": "many games.",
-    "text": "Bring the bishop to f4 before you play e3, so it isn't shut in. Then the same few pawns and pieces go to the same squares against most replies.",
+    "text": "Bring the bishop to f4 before you play e3, so it isn’t shut in. Then the same few pawns and pieces go to the same squares against most replies.",
     "why": [
       {
         "icon": "repeat",
@@ -40,14 +40,14 @@
       "short": "Blocks the c-pawn",
       "say": {
         "first": "The knight stands",
-        "second": "in its pawn's way.",
-        "text": "Black can't push the c-pawn now, so there is less pressure on your centre. You can develop without hurry."
+        "second": "in its pawn’s way.",
+        "text": "Black can’t push the c-pawn now, so there is less pressure on your centre. You can develop without hurry."
       },
       "invite": {
         "second": "build in peace.",
-        "text": "One in three players choose this. Black's c-pawn is stuck behind the knight, so you develop as you like."
+        "text": "One in three players choose this. Black’s c-pawn is stuck behind the knight, so you develop as you like."
       },
-      "after": "Castle, then look for Ne5. The c4 push is also good here, because Black's c-pawn is blocked.",
+      "after": "Castle, then look for Ne5. The c4 push is also good here, because Black’s c-pawn is blocked.",
       "next": [
         {
           "san": "e3",
@@ -56,7 +56,7 @@
           "say": {
             "first": "The bishop is out,",
             "second": "now close the door.",
-            "text": "With the bishop on f4 first, this pawn doesn't shut it in. That is the whole trick of the London."
+            "text": "With the bishop on f4 first, this pawn doesn’t shut it in. That is the whole trick of the London."
           },
           "next": [
             {
@@ -105,7 +105,7 @@
                           "say": {
                             "first": "One quiet move",
                             "second": "ends the pin.",
-                            "text": "The bishop stands between your queen and Black's. Your knight can move again, and you can castle next."
+                            "text": "The bishop stands between your queen and Black’s. Your knight can move again, and you can castle next."
                           }
                         }
                       ]
@@ -182,7 +182,7 @@
                           "say": {
                             "first": "Pin the knight",
                             "second": "to the king.",
-                            "text": "The c6 knight can't move while your bishop stands here. That makes e5 an even better square for your knight."
+                            "text": "The c6 knight can’t move while your bishop stands here. That makes e5 an even better square for your knight."
                           },
                           "marks": {
                             "arrows": [
@@ -242,7 +242,7 @@
       "say": {
         "first": "The usual reply,",
         "second": "watching e4.",
-        "text": "The knight stops you from pushing e4 easily. You don't mind, because you build with e3."
+        "text": "The knight stops you from pushing e4 easily. You don’t mind, because you build with e3."
       },
       "invite": {
         "second": "make your pyramid.",
@@ -257,7 +257,7 @@
           "say": {
             "first": "The bishop is out,",
             "second": "now close the door.",
-            "text": "With the bishop on f4 first, this pawn doesn't shut it in. That is the whole trick of the London."
+            "text": "With the bishop on f4 first, this pawn doesn’t shut it in. That is the whole trick of the London."
           },
           "next": [
             {
@@ -286,7 +286,7 @@
                   "say": {
                     "first": "Now the pyramid",
                     "second": "is complete.",
-                    "text": "Whatever Black takes on d4, one of your pawns takes back. The centre isn't going anywhere."
+                    "text": "Whatever Black takes on d4, one of your pawns takes back. The centre isn’t going anywhere."
                   },
                   "next": [
                     {
@@ -563,7 +563,7 @@
           "say": {
             "first": "Get ready",
             "second": "to ask a question.",
-            "text": "Your own bishop can now go to d3 and face Black's."
+            "text": "Your own bishop can now go to d3 and face Black’s."
           },
           "next": [
             {
@@ -583,7 +583,7 @@
                   "say": {
                     "first": "Ask the bishop",
                     "second": "to trade.",
-                    "text": "Black's bishop does more than its neighbour on f8, so you are happy to swap it."
+                    "text": "Black’s bishop does more than its neighbour on f8, so you are happy to swap it."
                   },
                   "marks": {
                     "arrows": [
@@ -680,7 +680,7 @@
           "say": {
             "first": "The bishop is out,",
             "second": "now close the door.",
-            "text": "Compare the two sides. Your bishop is outside the pawns and Black's is stuck inside."
+            "text": "Compare the two sides. Your bishop is outside the pawns and Black’s is stuck inside."
           },
           "next": [
             {
@@ -749,7 +749,7 @@
                                   "say": {
                                     "first": "Your bishop",
                                     "second": "aims at h7.",
-                                    "text": "You're in the main setup. The plan is the same as always: castle, Nbd2 and Ne5."
+                                    "text": "You’re in the main setup. The plan is the same as always: castle, Nbd2 and Ne5."
                                   },
                                   "marks": {
                                     "arrows": [
@@ -833,7 +833,7 @@
           "say": {
             "first": "Hold d4",
             "second": "and stay calm.",
-            "text": "You don't take on c5, because that would hand the centre to Black."
+            "text": "You don’t take on c5, because that would hand the centre to Black."
           },
           "next": [
             {
@@ -1008,8 +1008,8 @@
       },
       {
         "mark": "c5",
-        "title": "Black's way to hit back",
-        "text": "The c5 pawn presses on d4. You don't need to take it.",
+        "title": "Black’s way to hit back",
+        "text": "The c5 pawn presses on d4. You don’t need to take it.",
         "marks": {
           "arrows": [
             {
@@ -1090,7 +1090,7 @@
           "side": "white"
         },
         "title": "The knight on f3",
-        "text": "It is the one that goes to e5. Don't trade it early.",
+        "text": "It is the one that goes to e5. Don’t trade it early.",
         "marks": {
           "arrows": [
             {

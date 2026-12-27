@@ -142,7 +142,7 @@
                                   "say": {
                                     "first": "Develop",
                                     "second": "and get ready for c5.",
-                                    "text": "The push hits the base of White's pawns on d4."
+                                    "text": "The push hits the base of White’s pawns on d4."
                                   },
                                   "marks": {
                                     "arrows": [
@@ -167,7 +167,7 @@
                       "say": {
                         "first": "White wants",
                         "second": "your bishop.",
-                        "text": "It's White's good bishop too, so you're happy to trade."
+                        "text": "It’s White’s good bishop too, so you’re happy to trade."
                       },
                       "marks": {
                         "arrows": [
@@ -186,7 +186,7 @@
                           "say": {
                             "first": "Take it.",
                             "second": "You like this trade.",
-                            "text": "White's pawns stand on dark squares, so the bishop on d3 was the better one."
+                            "text": "White’s pawns stand on dark squares, so the bishop on d3 was the better one."
                           },
                           "next": [
                             {
@@ -194,7 +194,7 @@
                               "why": "Takes back",
                               "short": "Takes back",
                               "say": {
-                                "first": "White's queen",
+                                "first": "White’s queen",
                                 "second": "takes back.",
                                 "text": "She stands well, but the light squares are easier for you now."
                               },
@@ -313,7 +313,7 @@
                       "why": "Takes back in the centre",
                       "short": "Takes back",
                       "say": {
-                        "first": "White's knight",
+                        "first": "White’s knight",
                         "second": "stands in the middle.",
                         "text": "It is strong, but it can be attacked at once."
                       },
@@ -485,7 +485,7 @@
       "say": {
         "first": "White develops",
         "second": "first.",
-        "text": "Your plan doesn't change."
+        "text": "Your plan doesn’t change."
       },
       "invite": {
         "second": "push d5 anyway.",
@@ -688,7 +688,7 @@
                       "say": {
                         "first": "White asks",
                         "second": "the bishop.",
-                        "text": "Don't step back to h5. You would get into trouble there."
+                        "text": "Don’t step back to h5. You would get into trouble there."
                       },
                       "marks": {
                         "arrows": [
@@ -717,7 +717,7 @@
                               "say": {
                                 "first": "White has",
                                 "second": "two bishops.",
-                                "text": "The position is closed, so that doesn't matter much yet."
+                                "text": "The position is closed, so that doesn’t matter much yet."
                               },
                               "next": [
                                 {
@@ -955,7 +955,7 @@
                       "say": {
                         "first": "White blocks",
                         "second": "your d-pawn.",
-                        "text": "But the c3 knight stands in the way of White's own c-pawn."
+                        "text": "But the c3 knight stands in the way of White’s own c-pawn."
                       },
                       "next": [
                         {
@@ -1069,7 +1069,7 @@
                   "say": {
                     "first": "Two pawns",
                     "second": "in the centre.",
-                    "text": "White didn't claim it, so you do."
+                    "text": "White didn’t claim it, so you do."
                   },
                   "marks": {
                     "rings": [
@@ -1145,7 +1145,7 @@
         "second": "push d5 and win it back.",
         "text": "A rare try. You allow White a pawn for a moment and take it back with pieces."
       },
-      "after": "Develop quickly. White's d-pawn is on its own, so press on it.",
+      "after": "Develop quickly. White’s d-pawn is on its own, so press on it.",
       "next": [
         {
           "san": "d5",
@@ -1154,7 +1154,7 @@
           "say": {
             "first": "Push",
             "second": "all the same.",
-            "text": "White can take twice, but can't keep the pawn."
+            "text": "White can take twice, but can’t keep the pawn."
           },
           "next": [
             {
@@ -1281,7 +1281,7 @@
       },
       {
         "mark": "d4",
-        "title": "White's only centre pawn",
+        "title": "White’s only centre pawn",
         "text": "Trade it off, or make White protect it.",
         "marks": {
           "rings": [
@@ -1301,7 +1301,7 @@
     "items": [
       {
         "mark": "f5",
-        "title": "Your bishop's way out",
+        "title": "Your bishop’s way out",
         "text": "Bring it out before e6. If the way is closed, it stays home.",
         "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7",
         "marks": {
@@ -1340,7 +1340,7 @@
           "side": "black"
         },
         "title": "The bishop on g6",
-        "text": "Keep a square on h7 ready, so White can't trap it.",
+        "text": "Keep a square on h7 ready, so White can’t trap it.",
         "moves": "e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7",
         "marks": {
           "arrows": [
@@ -1430,7 +1430,7 @@
     "theirs": {
       "first": "White has space",
       "second": "and wants more.",
-      "text": "White's extra room makes an attack easier. You know both ways it starts.",
+      "text": "White’s extra room makes an attack easier. You know both ways it starts.",
       "items": [
         {
           "title": "Attack on the kingside",

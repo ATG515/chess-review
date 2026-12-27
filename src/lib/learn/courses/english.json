@@ -132,7 +132,7 @@
                           "say": {
                             "first": "A side pawn",
                             "second": "for a centre pawn.",
-                            "text": "You're happy with that trade."
+                            "text": "You’re happy with that trade."
                           },
                           "next": [
                             {
@@ -141,7 +141,7 @@
                               "short": "Takes back",
                               "say": {
                                 "first": "The knight stands",
-                                "second": "on your bishop's line.",
+                                "second": "on your bishop’s line.",
                                 "text": "It will soon be under pressure."
                               },
                               "marks": {
@@ -254,7 +254,7 @@
                               "why": "Controls d4",
                               "short": "Controls d4",
                               "say": {
-                                "first": "Black's bishop",
+                                "first": "Black’s bishop",
                                 "second": "does the same.",
                                 "text": "It looks at d4 once the e-pawn moves."
                               },
@@ -414,7 +414,7 @@
         "second": "take and win time.",
         "text": "One in ten players push here. You take, and the queen comes out too early."
       },
-      "after": "You have an extra centre pawn. Use it: push d4 or e4 when it's safe.",
+      "after": "You have an extra centre pawn. Use it: push d4 or e4 when it’s safe.",
       "next": [
         {
           "san": "cxd5",
@@ -461,7 +461,7 @@
                       "short": "Moves the queen",
                       "say": {
                         "first": "She stays",
-                        "second": "on the board's edge.",
+                        "second": "on the board’s edge.",
                         "text": "You have a knight out and two centre pawns."
                       },
                       "next": [
@@ -501,7 +501,7 @@
       "say": {
         "first": "Black gets ready",
         "second": "for d5.",
-        "text": "It's a solid setup. The c8 bishop is shut in for now."
+        "text": "It’s a solid setup. The c8 bishop is shut in for now."
       },
       "marks": {
         "arrows": [
@@ -544,7 +544,7 @@
               "say": {
                 "first": "Black takes",
                 "second": "the centre.",
-                "text": "You could trade, but it's better to take your own share."
+                "text": "You could trade, but it’s better to take your own share."
               },
               "next": [
                 {
@@ -554,7 +554,7 @@
                   "say": {
                     "first": "Take your share",
                     "second": "of the centre.",
-                    "text": "This is now a Queen's Gambit, and a good one for you."
+                    "text": "This is now a Queen’s Gambit, and a good one for you."
                   },
                   "marks": {
                     "arrows": [
@@ -616,7 +616,7 @@
               "why": "Prepares Bg7",
               "short": "Prepares Bg7",
               "say": {
-                "first": "Black's bishop",
+                "first": "Black’s bishop",
                 "second": "goes to g7.",
                 "text": "Black lets you have the centre."
               },
@@ -746,7 +746,7 @@
                       "short": "Copies you",
                       "say": {
                         "first": "A mirror.",
-                        "second": "Don't worry about it.",
+                        "second": "Don’t worry about it.",
                         "text": "You are always one move ahead."
                       },
                       "next": [
@@ -845,7 +845,7 @@
       {
         "mark": "c4, e4",
         "title": "Your grip on d5",
-        "text": "Both pawns guard that square, so Black can't use it.",
+        "text": "Both pawns guard that square, so Black can’t use it.",
         "marks": {
           "arrows": [
             {
@@ -950,7 +950,7 @@
           "side": "white"
         },
         "title": "The bishop on g2",
-        "text": "It stands behind e4 and guards your king. Don't trade it early.",
+        "text": "It stands behind e4 and guards your king. Don’t trade it early.",
         "moves": "c4 e5 Nc3 Nc6 g3 g6 Bg2 Bg7 e4 d6 Nge2 Nf6 d3 O-O O-O",
         "marks": {
           "arrows": [
@@ -986,7 +986,7 @@
     "mine": {
       "first": "Gain space",
       "second": "on one side.",
-      "text": "Your centre is firm, so Black can't punish you. Pick a side and push.",
+      "text": "Your centre is firm, so Black can’t punish you. Pick a side and push.",
       "items": [
         {
           "title": "Push f4",
@@ -1045,7 +1045,7 @@
     "theirs": {
       "first": "Black jumps",
       "second": "to d4.",
-      "text": "There's one weak square in your setup, and Black will find it.",
+      "text": "There’s one weak square in your setup, and Black will find it.",
       "items": [
         {
           "title": "A knight on d4",
