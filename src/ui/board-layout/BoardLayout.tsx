@@ -17,7 +17,7 @@ export interface BoardLayoutProps {
 }
 
 /** The height that everything but the board takes, so the board gets the rest. */
-const ROOM = { base: 160, header: 72, controls: 76 };
+const ROOM = { base: 64, players: 96, header: 72, controls: 76 };
 
 /** What the Eval bar and its gap take. Without one, the board grows a little. */
 const SIDE = { bar: 44, none: 28 };
@@ -36,7 +36,10 @@ export function BoardLayout({
   panel,
 }: BoardLayoutProps) {
   const room =
-    ROOM.base + (header ? ROOM.header : 0) + (controls ? ROOM.controls : 0);
+    ROOM.base +
+    (above || below ? ROOM.players : 0) +
+    (header ? ROOM.header : 0) +
+    (controls ? ROOM.controls : 0);
   return (
     <div
       className="board-layout"

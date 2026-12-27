@@ -1,5 +1,8 @@
 import type { GameId } from "@/core";
 
+const at = (moves?: string) =>
+  moves ? `?at=${encodeURIComponent(moves)}` : "";
+
 /** Every address in the app. Link with these, never with a typed address. */
 export const routes = {
   /** What new visitors see. People who already use the app go on to Home. */
@@ -15,7 +18,13 @@ export const routes = {
       ply && habit ? `&habit=${habit}` : ""
     }`,
   openings: "/openings",
+  /** One opening: how much of it is learnt, and what comes next. */
   opening: (id: string) => `/openings/${id}`,
+  openingReading: (id: string) => `/openings/${id}/read`,
+  /** `moves` come after the opening's own: "Bc5 c3". */
+  openingBoard: (id: string, moves?: string) =>
+    `/openings/${id}/learn${at(moves)}`,
+  openingMap: (id: string, moves?: string) => `/openings/${id}/map${at(moves)}`,
   /** The opening's lines from memory, in a mixed order. */
   openingPractice: (id: string) => `/openings/${id}/practice`,
   play: "/play",
