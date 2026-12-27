@@ -21,7 +21,7 @@ interface Found {
   lines: PracticeLine[];
 }
 
-/** Opens straight on the board, with the lines the player has met so far. */
+/** Opens straight on the board, with the lines the player has seen so far. */
 export function OpeningPracticePage() {
   const { isReady, query } = useRouter();
   const id = String(query.opening ?? "");
@@ -53,7 +53,7 @@ export function OpeningPracticePage() {
           icon="target"
           title="Nothing to practise"
           accent="yet."
-          body="Learn a line first. Then you can play it here from memory."
+          body="See a line on the board first. Then play it here from memory to learn it."
           action={{
             label: opening ? "Go to the opening" : "Choose an opening",
             href: backTo,
@@ -86,13 +86,14 @@ const findLines = async (id: string): Promise<Omit<Found, "id" | "round">> => {
     const known = saved.find((one: OpeningProgress) => one.opening === id);
     if (!course || !known) return { course, lines: [] };
     const now = new Date();
-    const isFading = ({ moves }: PracticeLine) => {
+    const isNeeded = ({ moves }: PracticeLine) => {
       const due = dueAt(known, moves);
-      return due !== undefined && due <= now;
+      const isLearnt = known.learnt.some((line) => line.moves === moves);
+      return !isLearnt || (due !== undefined && due <= now);
     };
     return {
       course,
-      lines: pickLines(linesToPractise(course, known), isFading),
+      lines: pickLines(linesToPractise(course, known), isNeeded),
     };
   } catch (error) {
     console.error(error);

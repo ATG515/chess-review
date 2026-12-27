@@ -14,11 +14,11 @@ import { createTestClient } from "../../../supabase/tests/client";
 import { createDatabase, Database } from "../../../supabase/tests/database";
 import type { AccountService } from "./account";
 import { LocalProgress } from "./local";
-import { dueAt } from "./openings";
+import { dueAt, readOpenings } from "./openings";
 import { Progress, ProgressOptions } from "./progress";
 import { SupabaseProgress } from "./remote";
 import { makeAnalysis, makeGame } from "./testData";
-import { Account } from "./types";
+import type { Account, Json, StoredItem } from "./types";
 
 let db: Database;
 let playerId: string;
@@ -219,13 +219,13 @@ it("keeps the labels a player corrected, on every device", async () => {
 });
 
 describe("learning openings", () => {
-  it("remembers what was read, learnt and left halfway", async () => {
+  it("remembers what was read, seen and left halfway", async () => {
     const { progress } = await createDevice();
     expect(await progress.listOpenings()).toEqual([]);
 
     await progress.startOpening("italian");
     const [started] = await progress.listOpenings();
-    expect(started).toMatchObject({ opening: "italian", learnt: [] });
+    expect(started).toMatchObject({ opening: "italian", seen: [] });
     expect(started).not.toHaveProperty("readAt");
 
     await progress.finishReading("italian");
@@ -234,11 +234,11 @@ describe("learning openings", () => {
     // Starting the branch again doesn't lose the place.
     await progress.saveReachedBranch("italian", "Bc5 c3");
     await progress.saveReachedBranch("italian", "Nf6 d3");
-    await progress.saveLearntBranch("italian", "Nf6 d3 Bc5 c3");
+    await progress.saveSeenBranch("italian", "Nf6 d3 Bc5 c3");
 
     const [italian] = await progress.listOpenings();
     expect(italian.readAt).toBeDefined();
-    expect(italian.learnt.map(({ moves }) => moves)).toEqual(["Nf6 d3 Bc5 c3"]);
+    expect(italian.seen.map(({ moves }) => moves)).toEqual(["Nf6 d3 Bc5 c3"]);
     expect(italian.halfway.map(({ moves }) => moves)).toEqual([
       "Bc5 c3 Nf6 d3",
     ]);
@@ -248,11 +248,11 @@ describe("learning openings", () => {
     const { progress } = await createDevice();
     const wait = () => new Promise((resolve) => setTimeout(resolve, 5));
     await progress.startOpening("italian");
-    await progress.saveLearntBranch("italian", "Bc5 c3");
+    await progress.saveSeenBranch("italian", "Bc5 c3");
     const [before] = await progress.listOpenings();
     await wait();
     await progress.startOpening("italian");
-    await progress.saveLearntBranch("italian", "Bc5 c3");
+    await progress.saveSeenBranch("italian", "Bc5 c3");
     expect(await progress.listOpenings()).toEqual([before]);
 
     await progress.startOpening("sicilian");
@@ -264,7 +264,7 @@ describe("learning openings", () => {
     expect(await list()).toEqual(["italian", "sicilian"]);
   });
 
-  it("keeps what each of two devices learnt, and leaves the rest alone", async () => {
+  it("keeps what each of two devices saw, and leaves the rest alone", async () => {
     const phone = await createDevice();
     const laptop = await createDevice();
     await fill(phone);
@@ -272,9 +272,9 @@ describe("learning openings", () => {
     const before = await everything(phone);
     await laptop.signIn();
 
-    await phone.progress.saveLearntBranch("italian", "Bc5 c3");
-    await laptop.progress.saveLearntBranch("italian", "Nf6 d3");
-    // Later than the phone, but it must not undo what the phone learnt.
+    await phone.progress.saveSeenBranch("italian", "Bc5 c3");
+    await laptop.progress.saveSeenBranch("italian", "Nf6 d3");
+    // Later than the phone, but it must not undo what the phone saw.
     await laptop.progress.saveReachedBranch("italian", "Bc5");
     await phone.progress.syncNow();
     let calls = 0;
@@ -285,7 +285,7 @@ describe("learning openings", () => {
 
     for (const device of [phone, laptop]) {
       const [italian] = await device.progress.listOpenings();
-      expect(italian.learnt.map(({ moves }) => moves).sort()).toEqual([
+      expect(italian.seen.map(({ moves }) => moves).sort()).toEqual([
         "Bc5 c3",
         "Nf6 d3",
       ]);
@@ -302,7 +302,7 @@ describe("learning openings", () => {
       const last = italian.practised[0]?.practisedAt ?? italian.lastAt;
       return (dueAt(italian, moves)!.getTime() - Date.parse(last)) / 86_400_000;
     };
-    await progress.saveLearntBranch("italian", moves);
+    await progress.saveSeenBranch("italian", moves);
     expect(await daysUntilDue()).toBe(3);
     for (const days of [7, 16, 35, 90, 90]) {
       await progress.savePractisedBranch("italian", moves, true);
@@ -318,10 +318,49 @@ describe("learning openings", () => {
     expect(dueAt(italian, "Nf6 d3")).toBeUndefined();
   });
 
+  it("calls a seen branch learnt once it is passed in practice", async () => {
+    const { progress } = await createDevice();
+    const learnt = async () =>
+      (await progress.listOpenings())[0].learnt.map(({ moves }) => moves);
+    await progress.saveSeenBranch("italian", "Bc5 c3");
+    await progress.saveSeenBranch("italian", "Nf6 d3");
+    expect(await learnt()).toEqual([]);
+    await progress.savePractisedBranch("italian", "Bc5 c3", false);
+    expect(await learnt()).toEqual([]);
+    await progress.savePractisedBranch("italian", "Bc5 c3", true);
+    expect(await learnt()).toEqual(["Bc5 c3"]);
+    // A slip brings it back sooner, but it stays learnt.
+    await progress.savePractisedBranch("italian", "Bc5 c3", false);
+    expect(await learnt()).toEqual(["Bc5 c3"]);
+
+    // The first moves of a branch aren't the whole of it.
+    await progress.savePractisedBranch("italian", "h6 d4", true);
+    expect(await learnt()).toEqual(["Bc5 c3"]);
+  });
+
+  it("counts practice from before passing was saved", () => {
+    const at = "2026-01-01T00:00:00Z";
+    const item = (id: string, data: Json): StoredItem => ({
+      kind: "setting",
+      id: `opening italian ${id}`,
+      data,
+      deleted: false,
+      changedAt: 0,
+    });
+    const [italian] = readOpenings([
+      item("learnt Bc5 c3", { at }),
+      item("learnt Nf6 d3", { at }),
+      item("practised Bc5 c3", { at, cleanRuns: 2 }),
+      item("practised Nf6 d3", { at, cleanRuns: 0 }),
+    ]);
+    expect(italian.seen).toHaveLength(2);
+    expect(italian.learnt).toEqual([{ moves: "Bc5 c3" }]);
+  });
+
   it("refuses what the account wouldn't take", async () => {
     const { progress } = await createDevice();
     await expect(
-      progress.saveLearntBranch("italian", "Nf6 ".repeat(40).trim())
+      progress.saveSeenBranch("italian", "Nf6 ".repeat(40).trim())
     ).rejects.toThrow("Can't be saved");
     await expect(progress.startOpening("Italian Game")).rejects.toThrow();
   });

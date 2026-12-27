@@ -26,15 +26,15 @@ const NF6 = lineOf("Nf6");
 const practise = (moves: string, events: PracticeEvent[]) =>
   events.reduce(
     practiceReducer,
-    startPractice(linesToPractise(course, { learnt: [{ moves }] }))
+    startPractice(linesToPractise(course, { seen: [{ moves }] }))
   );
 const noEngine = () => Promise.reject(new Error("Not needed"));
 
 describe("the lines to practise", () => {
-  it("has learnt and half learnt lines", () => {
+  it("has seen and half seen lines", () => {
     const half = NF6.split(" ").slice(0, 2).join(" ");
     const lines = linesToPractise(course, {
-      learnt: [{ moves: BC5 }],
+      seen: [{ moves: BC5 }],
       halfway: [{ moves: half }],
     });
     expect(lines.map(({ moves }) => moves)).toEqual([BC5, half]);
@@ -43,7 +43,7 @@ describe("the lines to practise", () => {
   it("stops at the player's own move, and under its saved name", () => {
     const saved = BC5.split(" ").slice(0, 3).join(" ");
     const [line] = linesToPractise(course, {
-      learnt: [],
+      seen: [],
       halfway: [{ moves: saved }],
     });
     expect(line.moves).toBe(saved);
@@ -53,28 +53,28 @@ describe("the lines to practise", () => {
   it("leaves out the start of a line that is there in full, and lost moves", () => {
     const start = BC5.split(" ").slice(0, 2).join(" ");
     const lines = linesToPractise(course, {
-      learnt: [{ moves: start }, { moves: BC5 }, { moves: "a6 a4" }],
+      seen: [{ moves: start }, { moves: BC5 }, { moves: "a6 a4" }],
       halfway: [{ moves: BC5 }],
     });
     expect(lines.map(({ moves }) => moves)).toEqual([BC5]);
   });
 
-  it("brings fading lines up more often, and never too many", () => {
-    const [line] = linesToPractise(course, { learnt: [{ moves: BC5 }] });
+  it("brings needed lines up more often, and never too many", () => {
+    const [line] = linesToPractise(course, { seen: [{ moves: BC5 }] });
     const lines = Array.from({ length: 20 }, (_, i) => ({
       ...line,
       moves: String(i),
     }));
-    const isFading = ({ moves }: { moves: string }) => Number(moves) < 10;
+    const isNeeded = ({ moves }: { moves: string }) => Number(moves) < 10;
     let seed = 1;
     const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    let fading = 0;
+    let needed = 0;
     for (let i = 0; i < 200; i++) {
-      const picked = pickLines(lines, isFading, random);
+      const picked = pickLines(lines, isNeeded, random);
       expect(new Set(picked).size).toBe(MOST_LINES);
-      fading += picked.filter(isFading).length;
+      needed += picked.filter(isNeeded).length;
     }
-    expect(fading / (200 * MOST_LINES)).toBeGreaterThan(0.6);
+    expect(needed / (200 * MOST_LINES)).toBeGreaterThan(0.6);
   });
 
   it("knows the side and names moves for both colours", () => {
@@ -142,9 +142,25 @@ describe("a line from memory", () => {
     });
   });
 
+  it("says a line is learnt only when all of it came from memory", () => {
+    const play = (moves: string, slips: PracticeEvent[] = []) => {
+      let state = practise(moves, [{ type: "replied" }, ...slips]);
+      while (state.phase.name !== "ended") {
+        state = practiceReducer(state, {
+          type: state.phase.name === "reply" ? "replied" : "right",
+        });
+      }
+      return describePractice(course, state).tag?.label;
+    };
+    expect(play(BC5)).toBe("Line learnt");
+    expect(play(BC5, [{ type: "hint" }])).toBe("Line finished");
+    const half = BC5.split(" ").slice(0, 2).join(" ");
+    expect(play(half)).toBe("Line finished");
+  });
+
   it("goes on to the next line, and can stop early", () => {
     const lines = linesToPractise(course, {
-      learnt: [{ moves: BC5 }, { moves: NF6 }],
+      seen: [{ moves: BC5 }, { moves: NF6 }],
     });
     const first = startPractice(lines);
     const second = practiceReducer(first, { type: "next" });
@@ -156,7 +172,7 @@ describe("a line from memory", () => {
 
 describe("the end of practice", () => {
   const [bc5, nf6] = linesToPractise(course, {
-    learnt: [{ moves: BC5 }, { moves: NF6 }],
+    seen: [{ moves: BC5 }, { moves: NF6 }],
   });
 
   it("names the lines and what was missed", () => {
@@ -167,7 +183,7 @@ describe("the end of practice", () => {
     const missed = nameMove(course, 3, bc5.path[3].san);
     expect(describeResults(course, results)).toMatchObject([
       { name: "3…Bc5", text: `You missed ${missed}`, isClean: false },
-      { name: "3…Nf6", text: "All from memory", isClean: true },
+      { name: "3…Nf6", text: "Learnt, all from memory", isClean: true },
     ]);
     expect(describeEnd(results).first).toBe("1 of 2 lines");
   });
@@ -195,7 +211,7 @@ describe("judging a move", () => {
 
   it("plays every line of the course on a legal board", () => {
     const lines = linesToPractise(course, {
-      learnt: course.lines.map((line) => ({ moves: longest(line) })),
+      seen: course.lines.map((line) => ({ moves: longest(line) })),
     });
     for (const line of lines) {
       expect(() =>

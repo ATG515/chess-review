@@ -9,10 +9,11 @@ import {
   ExplanationCard,
   Headline,
   IconButton,
+  LineProgress,
   OpeningMap,
 } from "@/ui";
 import {
-  countLearnt,
+  countLines,
   findNextPath,
   isLearnt,
   labelOf,
@@ -47,11 +48,11 @@ function Opening({
 
   const start = splitMoves(course.start);
   const { fens } = replayMoves(start);
-  const total = course.lines.length;
-  const learnt = countLearnt(
+  const count = countLines(
     course.lines.map(({ san }) => san),
     progress
   );
+  const { lines: total, seen, learnt } = count;
   const answered = course.lines
     .filter(({ san }) => isLearnt(progress, [san]))
     .reduce((sum, { san }) => sum + (shareOf(find, fens.at(-1)!, san) ?? 0), 0);
@@ -108,7 +109,9 @@ function Opening({
               <p className="type-body-l text-on-ink-muted">
                 {learnt
                   ? `Enough to answer ${answered}% of what ${them} plays.`
-                  : "Play a line to its end, and it counts here."}
+                  : seen
+                    ? `You’ve seen ${seen}. Pass one in practice, and it counts here.`
+                    : "Play a line to its end to see it. Then pass it in practice to learn it."}
               </p>
             </div>
           </section>
@@ -123,10 +126,12 @@ function Opening({
                     {toPractise === 1 ? "line" : "lines"} to play from memory
                   </h2>
                   <p className="type-body-m text-secondary">
-                    {them} picks one each time. Fading ones come up more often.
+                    Get through one without a slip or a hint, and you’ve learnt
+                    it.
                   </p>
                 </div>
               </div>
+              <LineProgress {...count} detailed />
               <Button label="Practise" href={routes.openingPractice(id)} />
             </section>
           )}
@@ -150,12 +155,18 @@ function Opening({
               ) : (
                 <>
                   <Headline
-                    first="You know every line"
+                    first={
+                      learnt === total
+                        ? "You’ve learnt every line"
+                        : "You’ve seen every line"
+                    }
                     second="of this opening."
                     size="panel"
                   />
                   <p className="type-body-l text-secondary">
-                    Go back to the board to try your own ideas.
+                    {learnt === total
+                      ? "Go back to the board to try your own ideas."
+                      : "Practise the ones you haven’t learnt yet, or go back to the board."}
                   </p>
                 </>
               )}

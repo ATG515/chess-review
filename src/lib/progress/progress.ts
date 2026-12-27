@@ -613,10 +613,10 @@ export class Progress implements GameStore {
   }
 
   /**
-   * The player played a branch to its end. `moves` starts after the opening's
-   * own moves, such as "Bc5 c3 Nf6 d3".
+   * The player played a branch to its end on the learning board, so it is seen.
+   * `moves` starts after the opening's own moves, such as "Bc5 c3 Nf6 d3".
    */
-  async saveLearntBranch(opening: string, moves: string) {
+  async saveSeenBranch(opening: string, moves: string) {
     await this.saveOnce(openingItemId(opening, "learnt", moves));
   }
 
@@ -634,7 +634,8 @@ export class Progress implements GameStore {
 
   /**
    * The player went through a branch from memory. `clean` is false after a slip,
-   * a hint or a move that was shown. `dueAt` says when to play it again.
+   * a hint or a move that was shown. A clean run makes a seen branch learnt, for good.
+   * `dueAt` says when to play it again.
    */
   async savePractisedBranch(opening: string, moves: string, clean: boolean) {
     const at = new Date().toISOString();
@@ -643,7 +644,8 @@ export class Progress implements GameStore {
       openingItemId(opening, "practised", moves),
       (current) => afterPractice(current, clean, at)
     );
-    this.tellOpenings();
+    if (clean) await this.saveOnce(openingItemId(opening, "passed", moves));
+    else this.tellOpenings();
   }
 
   private async saveOnce(id: string) {

@@ -5,6 +5,7 @@ import type { OpeningMapNode } from "@/ui";
 import {
   type FindPosition,
   isLearnt,
+  isSeen,
   labelOf,
   nameOf,
   otherSide,
@@ -26,6 +27,16 @@ const isFading = (progress: OpeningProgress, path: string[], now: Date) =>
     const due = dueAt(progress, moves);
     return path.every((san, i) => branch[i] === san) && !!due && due <= now;
   });
+
+const stateOf = (
+  progress: OpeningProgress | undefined,
+  path: string[],
+  now: Date
+): OpeningMapNode["state"] => {
+  if (!progress || !isSeen(progress, path)) return "new";
+  if (!isLearnt(progress, path)) return "seen";
+  return isFading(progress, path, now) ? "fading" : "learnt";
+};
 
 /** The course as a map: the opponent's reply, the answer, and once more. */
 export function mapOf(
@@ -67,11 +78,7 @@ export function mapOf(
       note: move.short ?? move.why,
       share,
       weight,
-      state: !isLearnt(progress, path)
-        ? "new"
-        : progress && isFading(progress, path, now)
-          ? "fading"
-          : "learnt",
+      state: stateOf(progress, path, now),
       from: before.length ? before.join(" ") : undefined,
     });
   };

@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Side } from "@/core";
 import type { Square } from "../board/position";
 import { MiniBoard } from "../mini-board/MiniBoard";
-import { StepBar } from "../step-bar/StepBar";
+import { LineProgress } from "../line-progress/LineProgress";
 
 export interface OpeningCardProps {
   name: string;
@@ -12,9 +12,10 @@ export interface OpeningCardProps {
   lastMove?: { from: Square; to: Square };
   /** The side the player learns it for. */
   side?: Side;
-  lines: number;
-  /** Lines learnt so far. Leave it out until the player has started. */
-  learnt?: number;
+  /** How many there are, and how many of them are seen and learnt. */
+  lines: { lines: number; seen: number; learnt: number };
+  /** Shows the progress. */
+  isStarted?: boolean;
   href: string;
 }
 
@@ -26,10 +27,9 @@ export function OpeningCard({
   lastMove,
   side = "white",
   lines,
-  learnt,
+  isStarted = false,
   href,
 }: OpeningCardProps) {
-  const started = learnt !== undefined;
   return (
     <Link
       href={href}
@@ -41,19 +41,16 @@ export function OpeningCard({
           {name}
         </span>
         <span className="order-1 w-full type-label-s text-secondary tablet:order-none tablet:w-auto">
-          {started ? `${learnt} of ${lines} lines learnt` : `${lines} lines`}
+          {lines.seen
+            ? `${lines.seen} seen, ${lines.learnt} learnt`
+            : `${lines.lines} lines`}
         </span>
         <span className="w-full type-mono-notation-s text-secondary">
           {moves}
         </span>
-        {started && (
+        {isStarted && (
           <span className="order-1 w-full pt-6">
-            <StepBar
-              label="Lines learnt"
-              steps={Array.from({ length: lines }, (_, index) =>
-                index < learnt ? "done" : "waiting"
-              )}
-            />
+            <LineProgress {...lines} />
           </span>
         )}
       </span>

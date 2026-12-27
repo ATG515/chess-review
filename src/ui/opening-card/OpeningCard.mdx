@@ -18,7 +18,7 @@ import * as Stories from "./OpeningCard.stories";
 
 ## States
 
-- Not started, or with the lines learnt so far and a bar with one part per line.
+- Not started, or with the lines seen and learnt so far and a bar with one part per line.
 
 ## Behaviour
 
@@ -39,7 +39,6 @@ import * as Stories from "./OpeningCard.stories";
 
 ## Do and don’t
 
-- **Do:** Leave out `learnt` until the opening is started
 - **Do:** Turn the board to the side the player learns
 - **Don’t:** Add a second link
 
@@ -51,8 +50,8 @@ import * as Stories from "./OpeningCard.stories";
   moves="1.e4 e5 2.Nf3 Nc6 3.Bc4"
   fen={fen}
   lastMove={lastMove}
-  lines={7}
-  learnt={3}
+  lines={{ lines: 7, seen: 5, learnt: 3 }}
+  isStarted
   href={href}
 />
 ```

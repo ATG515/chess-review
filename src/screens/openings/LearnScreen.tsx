@@ -26,9 +26,10 @@ import {
 } from "./boardMoves";
 import {
   commonMoves,
-  countLearnt,
+  countLines,
   findNextPath,
   isLearnt,
+  isSeen,
   labelOf,
   lineOf,
   moveAt,
@@ -68,7 +69,7 @@ export function LearnScreen() {
   );
 }
 
-/** A branch that ends here is learnt by playing its last move, not before. */
+/** A branch that ends here is seen by playing its last move, not before. */
 const openAt = (course: OpeningCourse, path: string[]): BoardMoves => {
   const known = movesAfter(course, path) ? path : [];
   const line = [...splitMoves(course.start), ...known];
@@ -151,7 +152,12 @@ function Learning({
       why,
       share: shareOf(find, fen, san),
       tag: turn === side && index === 0 ? "Main line" : undefined,
-      learnt: turn !== side && isLearnt(progress, [...path!, san]),
+      progress:
+        turn === side || !isSeen(progress, [...path!, san])
+          ? undefined
+          : isLearnt(progress, [...path!, san])
+            ? "learnt"
+            : "seen",
     }));
   })();
 
@@ -170,7 +176,7 @@ function Learning({
     saveQuietly(
       movesAfter(course, reached)?.length
         ? saved.saveReachedBranch(id, moves)
-        : saved.saveLearntBranch(id, moves)
+        : saved.saveSeenBranch(id, moves)
     );
   };
 
@@ -207,12 +213,15 @@ function Learning({
       };
     }
     if (isDone) {
-      return {
-        move,
-        first: "You’ve learnt",
-        second: "this line.",
-        text: lineOf(course, path!)!.after,
-      };
+      const { after } = lineOf(course, path!)!;
+      return isLearnt(progress, path!)
+        ? { move, first: "You’ve learnt", second: "this line.", text: after }
+        : {
+            move,
+            first: "You’ve seen",
+            second: "this line.",
+            text: `${after} Pass it in practice, and you’ve learnt it.`,
+          };
     }
     if (node) return { move, ...node.say };
     const listed = lesson.mainLine.moves[ply - 1];
@@ -269,7 +278,7 @@ function Learning({
 
   const position = state.off;
   const base = position?.base ?? 0;
-  const learnt = countLearnt(
+  const { seen } = countLines(
     course.lines.map(({ san }) => san),
     progress
   );
@@ -282,7 +291,7 @@ function Learning({
         isAway
           ? "Off the line"
           : isDone
-            ? `${learnt} of ${course.lines.length} lines learnt`
+            ? `${seen} of ${course.lines.length} lines seen`
             : `You play ${nameOf(side)}`
       }
       back={{ label: `Back to ${name}`, href: routes.opening(id) }}
@@ -403,8 +412,9 @@ function LineDone({
     startedAt: now,
     lastAt: now,
     practised: [],
+    learnt: [],
     ...progress,
-    learnt: [...(progress?.learnt ?? []), { moves: branch, learntAt: now }],
+    seen: [...(progress?.seen ?? []), { moves: branch, seenAt: now }],
     halfway: (progress?.halfway ?? []).filter(
       ({ moves }) => !`${branch} `.startsWith(`${moves} `)
     ),
@@ -433,7 +443,7 @@ function LineDone({
           href={openingHref}
         />
         {next && (
-          <Button label="Learn the next line" onClick={() => onLearn(next)} />
+          <Button label="See the next line" onClick={() => onLearn(next)} />
         )}
       </div>
     </section>

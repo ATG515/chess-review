@@ -1,5 +1,6 @@
 import type { Side } from "@/core";
 import { Icon } from "../icon/Icon";
+import { cx } from "../lib/cx";
 import { SideDot } from "../player-row/PlayerRow";
 import { Tag } from "../tag/Tag";
 
@@ -13,7 +14,8 @@ export interface MoveChoice {
   tag?: string;
   /** How often it is played, 0 to 100. */
   share?: number;
-  learnt?: boolean;
+  /** Seen on the board, or also passed in practice. */
+  progress?: "seen" | "learnt";
 }
 
 export interface MoveChoicesProps {
@@ -38,7 +40,7 @@ export function MoveChoices({
   onPoint,
 }: MoveChoicesProps) {
   const hasShares = moves.some(({ share }) => share !== undefined);
-  const hasLearnt = moves.some(({ learnt }) => learnt);
+  const hasProgress = moves.some(({ progress }) => progress);
   return (
     <section
       aria-label={title}
@@ -56,7 +58,7 @@ export function MoveChoices({
         </p>
       )}
       <ul onPointerLeave={() => onPoint?.(undefined)}>
-        {moves.map(({ san, label, why, tag, share, learnt }) => (
+        {moves.map(({ san, label, why, tag, share, progress }) => (
           <li key={san}>
             <button
               type="button"
@@ -81,12 +83,24 @@ export function MoveChoices({
                   {share !== undefined && `${share}%`}
                 </span>
               )}
-              {hasLearnt && (
-                <span className="grid w-16 shrink-0 place-items-center text-status-success">
-                  {learnt && (
+              {hasProgress && (
+                <span
+                  className={cx(
+                    "grid w-16 shrink-0 place-items-center",
+                    progress === "learnt"
+                      ? "text-status-success"
+                      : "text-secondary"
+                  )}
+                >
+                  {progress && (
                     <>
-                      <Icon name="check" size={16} />
-                      <span className="sr-only">Learnt</span>
+                      <Icon
+                        name={progress === "learnt" ? "check" : "eye"}
+                        size={16}
+                      />
+                      <span className="sr-only">
+                        {progress === "learnt" ? "Learnt" : "Seen"}
+                      </span>
                     </>
                   )}
                 </span>

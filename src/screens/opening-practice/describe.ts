@@ -1,6 +1,6 @@
 import type { Side } from "@/core";
 import type { ExplanationCardProps } from "@/ui";
-import { type Course, nameMove, sideOf } from "./lines";
+import { type Course, isWhole, nameMove, sideOf } from "./lines";
 import { sayWhat } from "./judge";
 import { type LineResult, type PracticeState, wanted } from "./practice";
 
@@ -72,7 +72,14 @@ export const describePractice = (
       const met = `You were playing against ${nameMove(course, 0, path[0].san)}.`;
       return {
         move,
-        tag: { label: "Line finished", tone: "green", icon: "check" },
+        tag: {
+          label:
+            isWhole(result.line) && !missed.length
+              ? "Line learnt"
+              : "Line finished",
+          tone: "green",
+          icon: "check",
+        },
         first: missed.length
           ? missed.length === 1
             ? "One slip,"
@@ -129,7 +136,11 @@ export const describeResults = (course: Course, results: LineResult[]) =>
           ? nameMove(course, 0, path[0].san)
           : `${nameMove(course, 0, path[0].san)} and ${nameMove(course, 2, path[2].san)}`,
       isClean: !missed.length,
-      text: missed.length ? `You missed ${join(missed)}` : "All from memory",
+      text: missed.length
+        ? `You missed ${join(missed)}`
+        : isWhole(result.line)
+          ? "Learnt, all from memory"
+          : "All from memory so far",
     };
   });
 

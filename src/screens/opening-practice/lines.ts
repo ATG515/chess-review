@@ -14,15 +14,15 @@ export interface PracticeLine {
 
 /** What progress knows, as far as practice needs it. */
 export interface Known {
-  learnt: { moves: string }[];
+  seen: { moves: string }[];
   halfway?: { moves: string }[];
 }
 
 /** One sitting is never longer than this. */
 export const MOST_LINES = 10;
 
-/** Fading lines come up this much more often than the others. */
-const FADING_WEIGHT = 3;
+/** Lines that need it come up this much more often than the others. */
+const NEEDED_WEIGHT = 3;
 
 const split = (moves: string) => moves.split(" ").filter(Boolean);
 
@@ -42,12 +42,12 @@ const follow = (course: Course, moves: string): CourseMove[] => {
   return path.slice(0, path.length - (path.length % 2));
 };
 
-/** Every line the player has learnt, or learnt as far as the moves go. */
+/** Every line the player has seen, or seen as far as the moves go. */
 export const linesToPractise = (
   course: Course,
-  { learnt, halfway = [] }: Known
+  { seen, halfway = [] }: Known
 ): PracticeLine[] => {
-  const lines = [...learnt, ...halfway]
+  const lines = [...seen, ...halfway]
     .map(({ moves }) => ({ moves, path: follow(course, moves) }))
     .filter(({ path }) => path.length);
   // The first part of a longer line is practised with that line.
@@ -62,16 +62,19 @@ export const linesToPractise = (
   );
 };
 
-/** A mixed order. Fading lines are likelier to be in it, and to come early. */
+/** Whether all of it was played, and not only the moves seen so far. */
+export const isWhole = ({ path }: PracticeLine) => !path.at(-1)?.next?.length;
+
+/** A mixed order. Needed lines are likelier to be in it, and to come early. */
 export const pickLines = (
   lines: PracticeLine[],
-  isFading: (line: PracticeLine) => boolean,
+  isNeeded: (line: PracticeLine) => boolean,
   random: () => number = Math.random
 ): PracticeLine[] =>
   lines
     .map((line) => ({
       line,
-      rank: random() ** (1 / (isFading(line) ? FADING_WEIGHT : 1)),
+      rank: random() ** (1 / (isNeeded(line) ? NEEDED_WEIGHT : 1)),
     }))
     .sort((a, b) => b.rank - a.rank)
     .slice(0, MOST_LINES)

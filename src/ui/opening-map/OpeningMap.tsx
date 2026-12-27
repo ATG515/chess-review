@@ -14,8 +14,8 @@ export interface OpeningMapNode {
   share?: number;
   /** How thick the line that leads to it is, 0 to 100. */
   weight?: number;
-  /** "fading" was learnt, and is due for practice. */
-  state: "learnt" | "fading" | "new" | "current";
+  /** "seen" isn't learnt yet. "fading" was learnt, and is due for practice. */
+  state: "seen" | "learnt" | "fading" | "new" | "current";
   /** The move before it on the map. */
   from?: string;
 }
@@ -40,6 +40,7 @@ const placeOf = ({ column, row }: OpeningMapNode) => ({
 
 const NODE = {
   current: "bg-signal text-on-signal",
+  seen: "bg-inset-strong",
   learnt: "bg-signal-subtle",
   fading: "bg-status-warning-bg",
   new: "bg-inset",
@@ -51,6 +52,7 @@ const MARK: Partial<
     { icon: IconName; color: string; said: string }
   >
 > = {
+  seen: { icon: "eye", color: "text-secondary", said: "Seen" },
   learnt: { icon: "check", color: "text-status-success", said: "Learnt" },
   fading: {
     icon: "history",

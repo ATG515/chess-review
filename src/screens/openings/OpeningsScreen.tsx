@@ -12,7 +12,7 @@ import {
   SegmentedControl,
 } from "@/ui";
 import {
-  countLearnt,
+  countLines,
   findNextReply,
   findOpeningHead,
   labelOf,
@@ -139,8 +139,8 @@ function Choose({ known }: { known: OpeningProgress[] }) {
                     fen={fens.at(-1)!}
                     lastMove={moves.at(-1)}
                     side={side}
-                    lines={replies.length}
-                    learnt={progress && countLearnt(replies, progress)}
+                    lines={countLines(replies, progress)}
+                    isStarted={!!progress}
                     href={
                       progress ? routes.opening(id) : routes.openingReading(id)
                     }
@@ -155,12 +155,12 @@ function Choose({ known }: { known: OpeningProgress[] }) {
   );
 }
 
-/** The opening with the most lines that are fading. */
+/** The opening with the most lines to practise again, seen or learnt. */
 const findDue = (known: OpeningProgress[], now: Date) =>
   known
     .flatMap((progress) => {
       const opening = CHOICES.find(({ id }) => id === progress.opening);
-      const count = progress.learnt.filter(({ moves }) => {
+      const count = progress.seen.filter(({ moves }) => {
         const at = dueAt(progress, moves);
         return at && at <= now;
       }).length;
@@ -175,8 +175,8 @@ function Due({ opening, count }: { opening: Choice; count: number }) {
       <div className="flex items-center gap-16">
         <span className="type-numeral-l text-primary">{count}</span>
         <p className="type-body-m text-secondary">
-          {one ? "line" : "lines"} you’ve learnt in {opening.name}{" "}
-          {one ? "is" : "are"} due for another go today.
+          {one ? "line" : "lines"} you’ve seen in {opening.name}{" "}
+          {one ? "is" : "are"} due for practice today.
         </p>
       </div>
       <Button

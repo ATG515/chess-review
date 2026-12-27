@@ -88,14 +88,20 @@ your own branch and say so in the commit message. Don't rename or remove one.
 - `/openings` lists the openings to learn. `/openings/italian` shows how much of
   one is learnt, `/read` its ideas, `/learn` its moves on a board and `/map`
   every line. `?at=Bc5 c3` opens the last two at a position, counted from the
-  opening's own moves. A line is learnt once a branch of it is played to its
-  end. Moves that aren't in the course are judged by the engine on the spot.
+  opening's own moves. Moves that aren't in the course are judged by the engine
+  on the spot.
+- A line of an opening is **seen** once the player has played a branch of it to
+  its end on the board. It is **learnt** only once they pass a seen branch in
+  practice: the whole way from memory, without a wrong move, a hint or a move
+  that was shown. It then stays learnt. Screens never call a line learnt before
+  that. `countLines()`, `isSeen()` and `isLearnt()` in `src/screens/openings`
+  tell them apart.
 - `/home/opening`, `/home/middlegame` and `/home/endgame` show one stage up
   close. `/practice?stage=middlegame&group=walked-into-tactic` practises a set
   from there. The group is the way down through the bars, such as
   `1…d5/Scandinavian`. In the opening, the filter is the side.
-- `/openings/italian/practice` plays the lines a player has learnt, or partly
-  learnt, from memory. Nothing there names a line before it ends. A sound move
+- `/openings/italian/practice` plays the lines a player has seen, or partly
+  seen, from memory. Nothing there names a line before it ends. A sound move
   that isn't in the line is never called wrong. `linesToPractise()` and
   `pickLines()` in `src/screens/opening-practice` choose the lines.
 - `/home/habits/missed-chances` lists every move behind one card of "What costs

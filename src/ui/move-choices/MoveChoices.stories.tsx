@@ -14,13 +14,14 @@ const meta = {
         label: "3…Nf6",
         why: "Develops and attacks e4",
         share: 32,
-        learnt: true,
+        progress: "learnt",
       },
       {
         san: "Bc5",
         label: "3…Bc5",
         why: "Takes an active post and eyes f2",
         share: 29,
+        progress: "seen",
       },
       {
         san: "h6",

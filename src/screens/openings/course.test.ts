@@ -3,7 +3,7 @@ import { loadOpeningCourse, type OpeningCourse } from "@/lib/learn";
 import type { OpeningProgress } from "@/lib/progress";
 import {
   branchesOf,
-  countLearnt,
+  countLines,
   findNextPath,
   findNextReply,
   findOpeningHead,
@@ -16,14 +16,16 @@ import { mapOf } from "./mapOf";
 const course = (await loadOpeningCourse("italian")) as OpeningCourse;
 const at = "2026-01-01T00:00:00Z";
 const progress = (
-  learnt: string[],
-  halfway: string[] = []
+  seen: string[],
+  halfway: string[] = [],
+  learnt: string[] = []
 ): OpeningProgress => ({
   opening: "italian",
   startedAt: at,
   lastAt: at,
   practised: [],
-  learnt: learnt.map((moves) => ({ moves, learntAt: at })),
+  seen: seen.map((moves) => ({ moves, seenAt: at })),
+  learnt: learnt.map((moves) => ({ moves })),
   halfway: halfway.map((moves) => ({ moves, reachedAt: at })),
 });
 const branches = branchesOf(course).map((path) => path.join(" "));
@@ -63,13 +65,17 @@ describe("what comes next", () => {
     expect(findNextReply(replies, known)).toBe("Bc5");
   });
 
-  it("skips what is learnt", () => {
+  it("skips what is seen", () => {
     const known = progress([firstOf(replies[0])]);
     expect(findNextPath(course, known)).toEqual([replies[1]]);
-    expect(countLearnt(replies, known)).toBe(1);
+    expect(countLines(replies, known)).toEqual({
+      lines: replies.length,
+      seen: 1,
+      learnt: 0,
+    });
   });
 
-  it("offers the other branches once every line is known", () => {
+  it("offers the other branches once every line is seen", () => {
     const known = progress(replies.map(firstOf));
     const next = findNextPath(course, known)!;
     expect(branches.some((moves) => moves.startsWith(next.join(" ")))).toBe(
@@ -90,17 +96,18 @@ describe("the map", () => {
     );
   });
 
-  it("shows what is learnt, what fades and where the player is", () => {
+  it("shows what is seen, learnt and fading, and where the player is", () => {
     const { nodes } = mapOf(
       course,
       "white",
       () => undefined,
-      progress([firstOf("Bc5")]),
+      progress([firstOf("Bc5"), firstOf("d6")], [], [firstOf("Bc5")]),
       ["Nf6"],
       new Date("2026-02-01")
     );
     const stateOf = (id: string) => nodes.find((n) => n.id === id)?.state;
     expect(stateOf("Bc5")).toBe("fading");
+    expect(stateOf("d6")).toBe("seen");
     expect(stateOf("Nf6")).toBe("current");
     expect(stateOf("h6")).toBe("new");
   });
