@@ -7,6 +7,12 @@ rules every change follows.
   `npm test`, `npm run build`
 - Design values: change `src/ui/tokens/tokens.json`, then `npm run tokens`
 
+## Words
+
+- In Learn Openings, a line is **seen** once the player has gone through it on
+  the board, and **learnt** only once they have passed it in practice. Use the
+  two words this way on every screen. The details are in `docs/STRUCTURE.md`.
+
 ## Working in parallel
 
 - One branch per thread. Stay in your own part's folders, make small commits and

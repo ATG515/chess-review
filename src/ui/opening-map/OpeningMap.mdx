@@ -9,7 +9,7 @@ import * as Stories from "./OpeningMap.stories";
 
 ## Purpose
 
-- **Use when:** Showing every line of an opening, and which ones are learnt.
+- **Use when:** Showing every line of an opening, and which ones are seen and learnt.
 - **Use instead:** Moves grid for the moves of one game.
 
 ## Anatomy
@@ -19,7 +19,7 @@ import * as Stories from "./OpeningMap.stories";
 
 ## States
 
-- New, learnt, fading once it is due for practice, and the one that is on the board.
+- New, seen, learnt, fading once it is due for practice, and the one that is on the board.
 
 ## Behaviour
 
@@ -31,11 +31,11 @@ import * as Stories from "./OpeningMap.stories";
 
 ## Accessibility
 
-- Moves are buttons in reading order. A learnt move says so.
+- Moves are buttons in reading order. A seen or learnt move says so.
 
 ## Tokens
 
-- **Colour & size:** `bg/inset`, `bg/signal`, `bg/signal-subtle`, `radius/md`
+- **Colour & size:** `bg/inset`, `bg/inset-strong`, `bg/signal`, `bg/signal-subtle`, `radius/md`
 - **Text:** Mono/Notation, Mono/Meta, Body/S
 
 ## Do and don’t

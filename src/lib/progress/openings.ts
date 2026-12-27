@@ -9,10 +9,15 @@ export interface OpeningProgress {
   /** When they finished or skipped the reading. Missing until then. */
   readAt?: string;
   /**
-   * One per branch played to its end. `moves` starts after the opening's own
-   * moves, such as "Bc5 c3 Nf6 d3".
+   * One per branch played to its end on the learning board. `moves` starts
+   * after the opening's own moves, such as "Bc5 c3 Nf6 d3".
    */
-  learnt: { moves: string; learntAt: string }[];
+  seen: { moves: string; seenAt: string }[];
+  /**
+   * The seen branches that the player has also passed in practice: once from
+   * memory, without a slip or help. A later slip doesn't undo that.
+   */
+  learnt: { moves: string }[];
   /**
    * Branches the player is in the middle of, latest first, and how far they
    * got. At most one for each first move.
@@ -33,12 +38,15 @@ export interface PractisedBranch {
 
 /**
  * Each fact is an item of its own, so that two devices never undo each other:
- * getting halfway on one can't replace having learnt a branch on the other.
+ * getting halfway on one can't replace having seen a branch on the other.
  * They are settings, because the database takes no new kinds of item.
+ *
+ * A seen branch is saved as "learnt", and a learnt one as "passed". "Learnt"
+ * meant "seen" when players first saved it, and that can't be renamed.
  */
 export const OPENING_ITEMS = "opening ";
 
-type Part = "started" | "read" | "learnt" | "halfway" | "practised";
+type Part = "started" | "read" | "learnt" | "passed" | "halfway" | "practised";
 
 /** The database refuses longer ids, which would hold up everything after it. */
 const MAX_ID_LENGTH = 150;
@@ -77,12 +85,12 @@ export const afterPractice = (
 
 const DAY_MS = 86_400_000;
 const DAYS_AFTER_A_SLIP = 1;
-/** By how many times in a row the branch went well since it was learnt. */
+/** By how many times in a row the branch went well since it was seen. */
 const DAYS_TO_REMEMBER = [3, 7, 16, 35, 90];
 
 /**
  * When a branch should be played again. Past that, it is fading. `moves` is as
- * in `learnt` or `halfway`. Undefined if the player doesn't know the branch.
+ * in `seen` or `halfway`. Undefined if the player doesn't know the branch.
  */
 export const dueAt = (
   progress: OpeningProgress,
@@ -91,7 +99,7 @@ export const dueAt = (
   const isIt = (branch: { moves: string }) => branch.moves === moves;
   const practised = progress.practised.find(isIt);
   const times = [
-    progress.learnt.find(isIt)?.learntAt,
+    progress.seen.find(isIt)?.seenAt,
     progress.halfway.find(isIt)?.reachedAt,
     practised?.practisedAt,
   ].flatMap((at) => (at ? [Date.parse(at)] : []));
@@ -108,6 +116,7 @@ export const dueAt = (
 /** The opening the player was last busy with comes first. */
 export const readOpenings = (items: StoredItem[]): OpeningProgress[] => {
   const openings = new Map<string, OpeningProgress>();
+  const passed = new Set<string>();
   for (const item of items) {
     if (item.deleted) continue;
     const [opening, part, ...branch] = item.id
@@ -121,6 +130,7 @@ export const readOpenings = (items: StoredItem[]): OpeningProgress[] => {
     const progress = openings.get(opening) ?? {
       opening,
       startedAt: at,
+      seen: [],
       learnt: [],
       halfway: [],
       practised: [],
@@ -133,7 +143,11 @@ export const readOpenings = (items: StoredItem[]): OpeningProgress[] => {
     // A newer version of the app may have saved parts that this one ignores.
     if (part === "read") progress.readAt = at;
     if (part === "learnt") {
-      progress.learnt.push({ moves: branch.join(" "), learntAt: at });
+      progress.seen.push({ moves: branch.join(" "), seenAt: at });
+    }
+    // Practice saved before there was a "passed" shows only the latest run.
+    if (part === "passed" || (part === "practised" && cleanRuns > 0)) {
+      passed.add(`${opening} ${branch.join(" ")}`);
     }
     if (part === "practised") {
       progress.practised.push({
@@ -146,11 +160,12 @@ export const readOpenings = (items: StoredItem[]): OpeningProgress[] => {
   }
 
   for (const progress of openings.values()) {
-    progress.learnt.sort((a, b) => a.learntAt.localeCompare(b.learntAt));
+    progress.seen.sort((a, b) => a.seenAt.localeCompare(b.seenAt));
+    progress.learnt = progress.seen
+      .filter(({ moves }) => passed.has(`${progress.opening} ${moves}`))
+      .map(({ moves }) => ({ moves }));
     progress.halfway = progress.halfway
-      .filter(
-        ({ moves }) => !progress.learnt.some((l) => covers(l.moves, moves))
-      )
+      .filter(({ moves }) => !progress.seen.some((s) => covers(s.moves, moves)))
       .sort((a, b) => b.reachedAt.localeCompare(a.reachedAt));
   }
   return [...openings.values()].sort((a, b) =>

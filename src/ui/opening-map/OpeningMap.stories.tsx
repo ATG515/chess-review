@@ -63,7 +63,7 @@ const meta = {
         label: "3…h6",
         note: "Stops Ng5",
         share: 19,
-        state: "new",
+        state: "seen",
       },
       {
         id: "g",
@@ -72,7 +72,7 @@ const meta = {
         row: 2,
         label: "4.d4",
         note: "Opens the centre",
-        state: "new",
+        state: "seen",
       },
       {
         id: "h",

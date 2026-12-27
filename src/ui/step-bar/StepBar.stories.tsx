@@ -32,3 +32,9 @@ export const ManySteps: Story = {
   },
 };
 export const AllDone: Story = { args: { steps: ["done", "done", "done"] } };
+export const Started: Story = {
+  args: {
+    label: "Lines learnt",
+    steps: ["done", "started", "started", "waiting"],
+  },
+};

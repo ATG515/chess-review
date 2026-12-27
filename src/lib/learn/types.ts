@@ -178,9 +178,9 @@ export interface CourseMove {
 
 /** One reply of the opponent to `start`, and everything after it. */
 export interface CourseLine extends CourseMove {
-  /** Card "When Black plays 3…Bc5," + second + text, before it is learnt. */
+  /** Card "When Black plays 3…Bc5," + second + text, before it is seen. */
   invite: { second: string; text: string };
-  /** Said when the line is learnt: what to do from here. */
+  /** Said when the line is seen: what to do from here. */
   after: string;
 }
 

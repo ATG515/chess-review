@@ -103,21 +103,33 @@ export function branchesOf(course: OpeningCourse): string[][] {
 const startsWith = (moves: string[], first: string[]) =>
   first.every((san, index) => moves[index] === san);
 
-/** Whether a branch through `path` has been played to its end. */
+const isIn = (branches: { moves: string }[] | undefined, path: string[]) =>
+  !!branches?.some(({ moves }) => startsWith(splitMoves(moves), path));
+
+/** Whether a branch through `path` has been played to its end on the board. */
+export const isSeen = (progress: OpeningProgress | undefined, path: string[]) =>
+  isIn(progress?.seen, path);
+
+/** Whether a branch through `path` has also been passed in practice. */
 export const isLearnt = (
   progress: OpeningProgress | undefined,
   path: string[]
-) =>
-  !!progress?.learnt.some(({ moves }) => startsWith(splitMoves(moves), path));
+) => isIn(progress?.learnt, path);
 
-export const countLearnt = (
+/** How many lines, one per reply, are seen and learnt. Learnt ones are both. */
+export const countLines = (
   replies: string[],
   progress: OpeningProgress | undefined
-) => replies.filter((san) => isLearnt(progress, [san])).length;
+) => ({
+  lines: replies.length,
+  seen: replies.filter((san) => isSeen(progress, [san])).length,
+  learnt: replies.filter((san) => isLearnt(progress, [san])).length,
+});
 
 /**
  * Where to go on: the branch the player is in the middle of, then the first
- * line that is new, then the branches inside the lines. Undefined at the end.
+ * line that isn't seen, then the branches inside the lines. Undefined at the
+ * end.
  */
 export function findNextPath(
   course: OpeningCourse,
@@ -128,13 +140,13 @@ export function findNextPath(
     .find((path) => movesAfter(course, path));
   if (halfway) return halfway;
 
-  const line = course.lines.find(({ san }) => !isLearnt(progress, [san]));
+  const line = course.lines.find(({ san }) => !isSeen(progress, [san]));
   if (line) return [line.san];
 
-  const branch = branchesOf(course).find((path) => !isLearnt(progress, path));
+  const branch = branchesOf(course).find((path) => !isSeen(progress, path));
   if (!branch) return undefined;
   const isNew = branch.findIndex(
-    (_, index) => !isLearnt(progress, branch.slice(0, index + 1))
+    (_, index) => !isSeen(progress, branch.slice(0, index + 1))
   );
   // The opponent's move is played. The player's own is left to find.
   return branch.slice(0, isNew % 2 === 0 ? isNew + 1 : isNew);
@@ -148,7 +160,7 @@ export const findNextReply = (
   progress?.halfway
     .map(({ moves }) => splitMoves(moves)[0])
     .find((san) => replies.includes(san)) ??
-  replies.find((san) => !isLearnt(progress, [san]));
+  replies.find((san) => !isSeen(progress, [san]));
 
 const boardOf = (fen: string) => fen.split(" ").slice(0, 3).join(" ");
 

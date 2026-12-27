@@ -4,7 +4,8 @@ export interface StepBarProps {
   /** What the steps are, read aloud: "Moves to practise". */
   label: string;
   /** Many steps get thinner bars, so that they fit a phone. */
-  steps: ("done" | "current" | "waiting")[];
+  /** "started" is on the way to done, such as a line that is seen but not learnt. */
+  steps: ("done" | "started" | "current" | "waiting")[];
 }
 
 const getGap = (steps: number) => {
@@ -15,6 +16,7 @@ const getGap = (steps: number) => {
 
 const FILL = {
   done: "bg-signal opacity-100",
+  started: "bg-signal opacity-40",
   current: "bg-ink opacity-100",
   waiting: "opacity-0",
 };

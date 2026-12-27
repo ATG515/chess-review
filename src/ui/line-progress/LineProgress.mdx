@@ -1,0 +1,55 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./LineProgress.stories";
+
+<Meta of={Stories} />
+
+# Line progress
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.BarOnly} />
+
+## Purpose
+
+- **Use when:** Showing how many lines of an opening are learnt and seen.
+- **Use instead:** Step bar for the steps of a task.
+
+## Anatomy
+
+- A step bar with one part per line: learnt ones first, then seen, then new.
+- With `detailed`, how many there are of each.
+
+## States
+
+- **Learnt:** Lime. Passed in practice.
+- **Seen:** Pale lime. Gone through on the board, but not passed yet.
+- **New:** Grey.
+
+## Behaviour
+
+- For looking at only.
+
+## Content
+
+- A line is never called learnt before it is passed in practice.
+
+## Accessibility
+
+- The bar is one image: “Lines learnt: 1 of 7 done”. The counts are text.
+
+## Tokens
+
+- **Colour & size:** `bg/signal`, `border/default`
+- **Text:** Label/S
+
+## Do and don’t
+
+- **Do:** Count learnt lines as seen too
+- **Don’t:** Show a count of zero
+
+## Code
+
+```tsx
+<LineProgress lines={7} seen={3} learnt={1} detailed />
+```
+
+<Controls />
