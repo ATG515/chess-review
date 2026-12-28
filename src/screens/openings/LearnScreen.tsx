@@ -347,7 +347,7 @@ function Learning({
       }
       fill
     >
-      <ExplanationCard steady {...card} />
+      <ExplanationCard steady {...card} tone={isAway ? "danger" : "accent"} />
       {isDone ? (
         <LineDone
           course={course}

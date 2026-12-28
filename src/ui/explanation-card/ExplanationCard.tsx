@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Side } from "@/core";
-import { Headline } from "../headline/Headline";
+import { Headline, type HeadlineProps } from "../headline/Headline";
 import { cx } from "../lib/cx";
 import { Tag, type TagProps } from "../tag/Tag";
 
@@ -12,6 +12,8 @@ export interface ExplanationCardProps {
   /** The plain line, then the line that carries the feeling. */
   first: string;
   second?: string;
+  /** "danger" turns the second line red, such as off the line. */
+  tone?: HeadlineProps["tone"];
   text?: string;
   /** Keeps one height beside a board, so nothing jumps from move to move. */
   steady?: boolean;
@@ -25,6 +27,7 @@ export function ExplanationCard({
   tag,
   first,
   second,
+  tone,
   text,
   steady = false,
   children,
@@ -63,7 +66,13 @@ export function ExplanationCard({
         role="status"
         className="flex flex-col gap-12 transition-opacity motion-panel starting:opacity-0"
       >
-        <Headline first={first} second={second} size="popup" on="ink" />
+        <Headline
+          first={first}
+          second={second}
+          size="popup"
+          on="ink"
+          tone={tone}
+        />
         {(text || steady) && (
           <p
             className={cx(

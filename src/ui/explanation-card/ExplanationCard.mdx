@@ -6,6 +6,7 @@ import * as Stories from "./ExplanationCard.stories";
 # Explanation card
 
 <Canvas of={Stories.Default} />
+<Canvas of={Stories.OffTheLine} />
 
 ## Purpose
 
@@ -20,6 +21,7 @@ import * as Stories from "./ExplanationCard.stories";
 ## States
 
 - With or without a move, a tag and a button.
+- **Off the line:** `tone="danger"`. The second line is red.
 
 ## Behaviour
 
@@ -35,7 +37,7 @@ import * as Stories from "./ExplanationCard.stories";
 
 ## Tokens
 
-- **Colour & size:** `bg/ink`, `radius/2xl`, `elevation/1`
+- **Colour & size:** `bg/ink`, `status/danger`, `radius/2xl`, `elevation/1`
 - **Text:** Heading/H2, Accent/S, Body/L, Mono/Notation
 
 ## Do and don’t
