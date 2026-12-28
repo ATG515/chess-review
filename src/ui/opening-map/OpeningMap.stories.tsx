@@ -48,6 +48,15 @@ const meta = {
         state: "fading",
       },
       {
+        id: "i",
+        from: "d",
+        column: 3,
+        row: 1,
+        label: "5.O-O",
+        note: "King safe first",
+        state: "seen",
+      },
+      {
         id: "e",
         from: "c",
         column: 3,
@@ -63,7 +72,8 @@ const meta = {
         label: "3…h6",
         note: "Stops Ng5",
         share: 19,
-        state: "seen",
+        state: "new",
+        part: "1 of 3",
       },
       {
         id: "g",
@@ -72,7 +82,8 @@ const meta = {
         row: 2,
         label: "4.d4",
         note: "Opens the centre",
-        state: "seen",
+        state: "new",
+        part: "1 of 3",
       },
       {
         id: "h",
@@ -94,5 +105,6 @@ export const Default: Story = {
   play: async ({ canvas, args }) => {
     await userEvent.click(canvas.getByRole("button", { name: /4…h6/ }));
     await expect(args.onSelect).toHaveBeenCalledWith("d");
+    await expect(canvas.getAllByText("1 of 3 branches seen")).toHaveLength(2);
   },
 };

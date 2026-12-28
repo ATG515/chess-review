@@ -4,8 +4,7 @@ import { dueAt, type OpeningProgress } from "@/lib/progress";
 import type { OpeningMapNode } from "@/ui";
 import {
   type FindPosition,
-  isLearnt,
-  isSeen,
+  countBranches,
   labelOf,
   nameOf,
   otherSide,
@@ -28,14 +27,20 @@ const isFading = (progress: OpeningProgress, path: string[], now: Date) =>
     return path.every((san, i) => branch[i] === san) && !!due && due <= now;
   });
 
+/** A move is seen or learnt when every branch that goes through it is. */
 const stateOf = (
+  course: OpeningCourse,
   progress: OpeningProgress | undefined,
   path: string[],
   now: Date
-): OpeningMapNode["state"] => {
-  if (!progress || !isSeen(progress, path)) return "new";
-  if (!isLearnt(progress, path)) return "seen";
-  return isFading(progress, path, now) ? "fading" : "learnt";
+): Pick<OpeningMapNode, "state" | "part"> => {
+  const { branches, seen, learnt } = countBranches(course, progress, path);
+  if (!progress || !seen) return { state: "new" };
+  if (seen < branches) {
+    return { state: "new", part: `${seen} of ${branches}` };
+  }
+  if (learnt < branches) return { state: "seen" };
+  return { state: isFading(progress, path, now) ? "fading" : "learnt" };
 };
 
 /** The course as a map: the opponent's reply, the answer, and once more. */
@@ -78,7 +83,7 @@ export function mapOf(
       note: move.short ?? move.why,
       share,
       weight,
-      state: stateOf(progress, path, now),
+      ...stateOf(course, progress, path, now),
       from: before.length ? before.join(" ") : undefined,
     });
   };

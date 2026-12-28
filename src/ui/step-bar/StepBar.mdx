@@ -9,12 +9,11 @@ import * as Stories from "./StepBar.stories";
 <Canvas of={Stories.OneDone} />
 <Canvas of={Stories.AllDone} />
 <Canvas of={Stories.ManySteps} />
-<Canvas of={Stories.SeenAndLearnt} />
 
 ## Purpose
 
 - **Use when:** Progress through a set, such as moves to practise.
-- **Use instead:** Progress bar when the steps can’t be told apart.
+- **Use instead:** Line progress for the lines of an opening. Progress bar when the steps can’t be told apart.
 
 ## Anatomy
 
@@ -25,8 +24,6 @@ import * as Stories from "./StepBar.stories";
 
 - **Current:** Black.
 - **Done:** Lime.
-- **Seen:** Lime. For the lines of an opening.
-- **Learnt:** Dark green, the colour of the tick on the map.
 - **Waiting:** Grey.
 
 ## Behaviour
@@ -43,7 +40,7 @@ import * as Stories from "./StepBar.stories";
 
 ## Tokens
 
-- **Colour & size:** `bg/signal`, `status/success`, `bg/ink`, `border/default`
+- **Colour & size:** `bg/signal`, `bg/ink`, `border/default`
 
 ## Do and don’t
 

@@ -105,7 +105,7 @@ export { IdeaList, type IdeaListItem } from "./idea-list/IdeaList";
 export { type MoveChoice, MoveChoices } from "./move-choices/MoveChoices";
 export { OpeningCard } from "./opening-card/OpeningCard";
 export { OpeningMap, type OpeningMapNode } from "./opening-map/OpeningMap";
-export { LineProgress } from "./line-progress/LineProgress";
+export { LineProgress, type LineState } from "./line-progress/LineProgress";
 export { AnswerNote } from "./answer-note/AnswerNote";
 export { BoardActions } from "./board-actions/BoardActions";
 export {

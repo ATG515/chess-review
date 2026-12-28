@@ -11,7 +11,7 @@ import {
   type OpeningPosition,
 } from "@/lib/learn";
 import type { OpeningProgress } from "@/lib/progress";
-import type { Square } from "@/ui";
+import type { LineState, Square } from "@/ui";
 
 /** Fewer games than this say little about what people play. */
 const MIN_GAMES = 10;
@@ -104,33 +104,103 @@ export function branchesOf(course: OpeningCourse): string[][] {
 const startsWith = (moves: string[], first: string[]) =>
   first.every((san, index) => moves[index] === san);
 
-const isIn = (branches: { moves: string }[] | undefined, path: string[]) =>
-  !!branches?.some(({ moves }) => startsWith(splitMoves(moves), path));
-
-/** Whether a branch through `path` has been played to its end on the board. */
-export const isSeen = (progress: OpeningProgress | undefined, path: string[]) =>
-  isIn(progress?.seen, path);
-
-/** Whether a branch through `path` has also been passed in practice. */
-export const isLearnt = (
+/** How many branches go through `path`, and how many are seen and learnt. */
+export function countBranches(
+  course: OpeningCourse,
   progress: OpeningProgress | undefined,
   path: string[]
-) => isIn(progress?.learnt, path);
+) {
+  const branches = branchesOf(course)
+    .filter((branch) => startsWith(branch, path))
+    .map((branch) => branch.join(" "));
+  const isIn = (done: { moves: string }[] = []) => {
+    const known = new Set(done.map(({ moves }) => moves));
+    return branches.filter((moves) => known.has(moves)).length;
+  };
+  return {
+    branches: branches.length,
+    seen: isIn(progress?.seen),
+    learnt: isIn(progress?.learnt),
+  };
+}
 
-/** How many lines, one per reply, are seen and learnt. Learnt ones are both. */
-export const countLines = (
-  replies: string[],
-  progress: OpeningProgress | undefined
-) => ({
-  lines: replies.length,
-  seen: replies.filter((san) => isSeen(progress, [san])).length,
-  learnt: replies.filter((san) => isLearnt(progress, [san])).length,
-});
+/** Whether every branch through `path` has been played to its end on the board. */
+export const isSeen = (
+  course: OpeningCourse,
+  progress: OpeningProgress | undefined,
+  path: string[]
+) => {
+  const { branches, seen } = countBranches(course, progress, path);
+  return seen === branches;
+};
+
+/** Whether every branch through `path` has also been passed in practice. */
+export const isLearnt = (
+  course: OpeningCourse,
+  progress: OpeningProgress | undefined,
+  path: string[]
+) => {
+  const { branches, learnt } = countBranches(course, progress, path);
+  return learnt === branches;
+};
+
+/** Each reply, and how many branches the line that starts with it has. */
+export const repliesOf = (course: OpeningCourse): Record<string, number> =>
+  Object.fromEntries(
+    course.lines.map(({ san }) => [
+      san,
+      countBranches(course, undefined, [san]).branches,
+    ])
+  );
 
 /**
- * Where to go on: the branch the player is in the middle of, then the first
- * line that isn't seen, then the branches inside the lines. Undefined at the
- * end.
+ * How far the player is with each line. A line is only seen or learnt when all
+ * its branches are.
+ */
+export const lineStates = (
+  replies: Record<string, number>,
+  progress: OpeningProgress | undefined
+): LineState[] =>
+  Object.entries(replies).map(([san, branches]) => {
+    const amount = (done: { moves: string }[] = []) => {
+      const count = done.filter(
+        ({ moves }) => splitMoves(moves)[0] === san
+      ).length;
+      if (!count) return "none";
+      return count < branches ? "some" : "all";
+    };
+    return { seen: amount(progress?.seen), learnt: amount(progress?.learnt) };
+  });
+
+/** What progress will be once a branch that has just ended is saved. */
+export const withSeen = (
+  course: OpeningCourse,
+  progress: OpeningProgress | undefined,
+  path: string[]
+): OpeningProgress => {
+  const moves = path.join(" ");
+  const now = new Date().toISOString();
+  const seen = progress?.seen ?? [];
+  return {
+    opening: course.id,
+    startedAt: now,
+    lastAt: now,
+    practised: [],
+    learnt: [],
+    ...progress,
+    seen: seen.some((branch) => branch.moves === moves)
+      ? seen
+      : [...seen, { moves, seenAt: now }],
+    halfway: (progress?.halfway ?? []).filter(
+      (branch) => !`${moves} `.startsWith(`${branch.moves} `)
+    ),
+  };
+};
+
+/**
+ * Where to go on: the branch the player is in the middle of, then the first one
+ * that isn't seen. So a line is finished before the next one starts. Undefined
+ * at the end.
  */
 export function findNextPath(
   course: OpeningCourse,
@@ -141,13 +211,13 @@ export function findNextPath(
     .find((path) => movesAfter(course, path));
   if (halfway) return halfway;
 
-  const line = course.lines.find(({ san }) => !isSeen(progress, [san]));
-  if (line) return [line.san];
-
-  const branch = branchesOf(course).find((path) => !isSeen(progress, path));
+  const branch = branchesOf(course).find(
+    (path) => !isSeen(course, progress, path)
+  );
   if (!branch) return undefined;
   const isNew = branch.findIndex(
-    (_, index) => !isSeen(progress, branch.slice(0, index + 1))
+    (_, index) =>
+      !countBranches(course, progress, branch.slice(0, index + 1)).seen
   );
   // The opponent's move is played. The player's own is left to find.
   return branch.slice(0, isNew % 2 === 0 ? isNew + 1 : isNew);
@@ -162,13 +232,15 @@ export const nextOnTheWay = (
 
 /** The same without the course, for the list of openings. */
 export const findNextReply = (
-  replies: string[],
+  replies: Record<string, number>,
   progress: OpeningProgress | undefined
 ) =>
   progress?.halfway
     .map(({ moves }) => splitMoves(moves)[0])
-    .find((san) => replies.includes(san)) ??
-  replies.find((san) => !isSeen(progress, [san]));
+    .find((san) => san in replies) ??
+  Object.keys(replies).find(
+    (_, index) => lineStates(replies, progress)[index].seen !== "all"
+  );
 
 const boardOf = (fen: string) => fen.split(" ").slice(0, 3).join(" ");
 

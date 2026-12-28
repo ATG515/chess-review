@@ -103,7 +103,7 @@ function Practising({
           <div className="flex min-w-0 flex-col">
             <h1 className="truncate type-title-m text-primary">Practice</h1>
             <p className="truncate type-body-s text-secondary">
-              {name}, line {index + 1} of {lines.length}
+              {name}, branch {index + 1} of {lines.length}
             </p>
           </div>
         </div>
@@ -216,7 +216,7 @@ function Actions({
       );
     case "shown":
       return (
-        <Choice title="This line comes back sooner">
+        <Choice title="This branch comes back sooner">
           <Button
             key="play"
             label={`Play ${nameMove(course, step, wanted(state)!.san)}`}
@@ -228,11 +228,11 @@ function Actions({
     case "ended":
       return (
         <Choice
-          title={isLast ? "That was the last one" : "Another line comes next"}
+          title={isLast ? "That was the last one" : "Another branch comes next"}
         >
           <Button
             key="next"
-            label={isLast ? "See how it went" : "Next line"}
+            label={isLast ? "See how it went" : "Next branch"}
             variant="primary"
             trailingIcon="arrow-right"
             onClick={() => go("next")}

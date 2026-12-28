@@ -16,6 +16,8 @@ export interface OpeningMapNode {
   weight?: number;
   /** "seen" isn't learnt yet. "fading" was learnt, and is due for practice. */
   state: "seen" | "learnt" | "fading" | "new" | "current";
+  /** How many of the branches through it are seen, if not all: "1 of 3". */
+  part?: string;
   /** The move before it on the map. */
   from?: string;
 }
@@ -137,6 +139,7 @@ function MapNode({
   note,
   share,
   state,
+  part,
   onSelect,
 }: OpeningMapNode & Pick<OpeningMapProps, "onSelect">) {
   const quiet = state === "current" ? "text-on-signal" : "text-secondary";
@@ -160,6 +163,10 @@ function MapNode({
         </span>
         {share !== undefined ? (
           <span className={cx("type-mono-meta", quiet)}>{share}%</span>
+        ) : part ? (
+          <span aria-hidden className={cx("type-mono-meta", quiet)}>
+            {part}
+          </span>
         ) : (
           MARK[state] && (
             <span className={MARK[state].color}>
@@ -170,6 +177,7 @@ function MapNode({
       </span>
       <span className={cx("w-full truncate type-body-s", quiet)}>{note}</span>
       {MARK[state] && <span className="sr-only">{MARK[state].said}</span>}
+      {part && <span className="sr-only">{part} branches seen</span>}
     </>
   );
   const look = cx(

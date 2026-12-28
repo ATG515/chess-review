@@ -62,8 +62,8 @@ export function PracticeEnd({
           <div className="flex min-w-0 flex-col">
             <h1 className="truncate type-title-m text-primary">Practice</h1>
             <p className="truncate type-body-s text-secondary">
-              {name}, {results.length} {results.length === 1 ? "line" : "lines"}{" "}
-              played
+              {name}, {results.length}{" "}
+              {results.length === 1 ? "branch" : "branches"} played
             </p>
           </div>
         </div>
@@ -108,7 +108,7 @@ export function PracticeEnd({
           <section className="flex flex-col gap-32 rounded-2xl bg-surface p-20 shadow-elevation-1 desktop:p-28">
             <div className="flex flex-col gap-20">
               <h2 className="type-body-s text-secondary">
-                Press a line to see it on the board
+                Press one to see it on the board
               </h2>
               <ul className="flex flex-col gap-8">
                 {rows.map(({ moves, name: line, text, isClean }, i) => (

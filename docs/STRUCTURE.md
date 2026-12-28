@@ -92,12 +92,13 @@ your own branch and say so in the commit message. Don't rename or remove one.
   game, and the player makes every move. Moves that aren't in the course are judged by the engine
   on the spot. The Eval bar beside the learning board reads the scores in
   `src/lib/learn/lines`, and asks the engine only for a board that has none.
-- A line of an opening is **seen** once the player has played a branch of it to
-  its end on the board. It is **learnt** only once they pass a seen branch in
-  practice: the whole way from memory, without a wrong move, a hint or a move
-  that was shown. It then stays learnt. Screens never call a line learnt before
-  that. `countLines()`, `isSeen()` and `isLearnt()` in `src/screens/openings`
-  tell them apart.
+- A line of an opening is one reply of the other side. It has one or more
+  branches. A branch is **seen** once the player has played it to its end on the
+  board. It is **learnt** only once they pass it in practice: the whole way from
+  memory, without a wrong move, a hint or a move that was shown. It then stays
+  learnt. A line is seen or learnt only when all its branches are. Until then it
+  is partly seen or partly learnt, and its bar is half filled. `lineStates()`,
+  `isSeen()` and `isLearnt()` in `src/screens/openings` tell them apart.
 - `/home/opening`, `/home/middlegame` and `/home/endgame` show one stage up
   close. `/practice?stage=middlegame&group=walked-into-tactic` practises a set
   from there. The group is the way down through the bars, such as

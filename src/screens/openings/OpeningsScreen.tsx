@@ -12,10 +12,10 @@ import {
   SegmentedControl,
 } from "@/ui";
 import {
-  countLines,
   findNextReply,
   findOpeningHead,
   labelOf,
+  lineStates,
   nameOf,
   otherSide,
   type OpeningHead,
@@ -135,7 +135,7 @@ function Choose({ known }: { known: OpeningProgress[] }) {
                     fen={fens.at(-1)!}
                     lastMove={moves.at(-1)}
                     side={side}
-                    lines={countLines(replies, progress)}
+                    lines={lineStates(replies, progress)}
                     isStarted={!!progress}
                     href={
                       progress ? routes.opening(id) : routes.openingReading(id)

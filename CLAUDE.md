@@ -9,9 +9,9 @@ rules every change follows.
 
 ## Words
 
-- In Learn Openings, a line is **seen** once the player has gone through it on
-  the board, and **learnt** only once they have passed it in practice. Use the
-  two words this way on every screen. The details are in `docs/STRUCTURE.md`.
+- In Learn Openings, a line is **seen** once the player has gone through all its
+  branches on the board, and **learnt** only once they have passed them all in
+  practice. Use the two words this way on every screen. The details are in `docs/STRUCTURE.md`.
 
 ## Working in parallel
 
