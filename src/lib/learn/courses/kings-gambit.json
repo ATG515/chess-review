@@ -46,7 +46,6 @@
         "second": "stop the check first.",
         "text": "More than four in ten players take. Your first job is to stop the queen check on h4."
       },
-      "after": "Develop quickly, castle and win back the pawn on f4.",
       "next": [
         {
           "san": "Nf3",
@@ -140,6 +139,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Your pawns rule the centre, and Black’s knight on h5 stands at the edge. If d6 attacks e5, put your queen on e2. If d5 comes, play Be2 and castle. That knight holds the f4 pawn, so chase it away and you win the pawn back.",
+                            "arrows": [
+                              {
+                                "from": "d1",
+                                "to": "e2",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "b1",
+                                "to": "c3",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c1",
+                                "to": "f4",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -172,6 +191,26 @@
                       {
                         "from": "c1",
                         "to": "f4",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "ahead": {
+                    "text": "You have the whole centre. If Black holds f4 with g5, push d5 to chase the knight and attack fast. If Black develops, take on f4 with the bishop. Then castle and use the f-file.",
+                    "arrows": [
+                      {
+                        "from": "d4",
+                        "to": "d5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c1",
+                        "to": "f4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b1",
+                        "to": "c3",
                         "kind": "best"
                       }
                     ]
@@ -364,6 +403,26 @@
                                                         "kind": "best"
                                                       }
                                                     ]
+                                                  },
+                                                  "ahead": {
+                                                    "text": "This is sharp, and Black stands a little better, so keep attacking. If Nh5 guards f4, bring in your last pieces with Nc3. Otherwise take on f4 with the bishop and castle, which opens the f-file. Your knight on e5 and bishop on c4 both look at f7.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "b1",
+                                                        "to": "c3",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "c1",
+                                                        "to": "f4",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "e1",
+                                                        "to": "g1",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
                                                   }
                                                 }
                                               ]
@@ -454,6 +513,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "The game is open and both sides develop fast. Castle and play d4, which opens the bishop’s way to f4. If the knight takes on d5, Nc3 attacks it. Your rook on f1 then makes the f-file yours.",
+                            "arrows": [
+                              {
+                                "from": "e1",
+                                "to": "g1",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "d2",
+                                "to": "d4",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "b1",
+                                "to": "c3",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -479,7 +558,6 @@
         "second": "develop and attack e5.",
         "text": "Three in ten players protect the pawn. You add another attacker."
       },
-      "after": "Castle and use the f-file.",
       "next": [
         {
           "san": "Nf3",
@@ -537,6 +615,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Your bishop aims at f7. Play d3 and Nc3, then castle so that the rook stands behind the f-pawn. If Black takes on f4, take back with the bishop. The f-file is then half open and points at the king.",
+                    "arrows": [
+                      {
+                        "from": "d2",
+                        "to": "d3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b1",
+                        "to": "c3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "e1",
+                        "to": "g1",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -568,6 +666,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "You have the whole centre. If Black holds f4 with g5, push d5 to chase the knight and attack fast. If Black develops, take on f4 with the bishop. Then castle and use the f-file.",
+                    "arrows": [
+                      {
+                        "from": "d4",
+                        "to": "d5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c1",
+                        "to": "f4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b1",
+                        "to": "c3",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -589,7 +707,6 @@
         "second": "build your centre.",
         "text": "One in eight players do this. You develop and keep the tension."
       },
-      "after": "Castle short, then use the f-file.",
       "next": [
         {
           "san": "Nc3",
@@ -599,6 +716,26 @@
             "first": "Build",
             "second": "before you attack.",
             "text": "With e4 protected, your next moves are Nf3 and Bc4."
+          },
+          "ahead": {
+            "text": "Play Nf3 and d4 next, and you have more space. If Black takes on f4, take back with the bishop, or with the queen from f3. After castling, your rook stands on a half-open f-file.",
+            "arrows": [
+              {
+                "from": "g1",
+                "to": "f3",
+                "kind": "best"
+              },
+              {
+                "from": "d2",
+                "to": "d4",
+                "kind": "best"
+              },
+              {
+                "from": "f1",
+                "to": "c4",
+                "kind": "best"
+              }
+            ]
           }
         }
       ]
@@ -624,7 +761,6 @@
         "second": "take and check.",
         "text": "Beginners often protect with the f-pawn. You win material by force."
       },
-      "after": "You are winning. Bring your queen back to safety and develop.",
       "next": [
         {
           "san": "fxe5",
@@ -685,6 +821,21 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Black’s king is in deep trouble. After g6, take on e5 with check and win the rook on h8. If the king steps to e7, take on e5 and keep checking, with Bc4+ next. Then bring your pieces out before you go for more.",
+                    "arrows": [
+                      {
+                        "from": "h5",
+                        "to": "e5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f1",
+                        "to": "c4",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -715,7 +866,6 @@
         "second": "take the right pawn.",
         "text": "A sharp answer. Take on d5, not on e5."
       },
-      "after": "Trade the e4 pawn off and develop. You are fine.",
       "next": [
         {
           "san": "exd5",
@@ -763,6 +913,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Take the pawn on e4 and Black has little for it. If the queen takes on d5 first, chase it with Nc3. If Black takes on d3, take back with the queen or the bishop. Then play Nf3 and castle quickly, because the e-file is open.",
+                    "arrows": [
+                      {
+                        "from": "d3",
+                        "to": "e4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b1",
+                        "to": "c3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g1",
+                        "to": "f3",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -793,7 +963,6 @@
         "second": "don’t take on e5.",
         "text": "A clever way to refuse. You develop the knight first."
       },
-      "after": "Chase the bishop with c3 and d4.",
       "next": [
         {
           "san": "Nf3",
@@ -848,6 +1017,16 @@
                     "text": "The push to d4 closes the bishop’s line and takes the centre."
                   },
                   "marks": {
+                    "arrows": [
+                      {
+                        "from": "d2",
+                        "to": "d4",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "ahead": {
+                    "text": "Push d4 next: it gains time on the c5 bishop and builds a big centre. If Black trades there, take back with the c-pawn. Then Nc3 supports your pawns. Your king can castle once that bishop has left the diagonal.",
                     "arrows": [
                       {
                         "from": "d2",

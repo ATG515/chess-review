@@ -55,7 +55,6 @@
         "second": "take with the queen.",
         "text": "Six in ten players take. Your queen takes back and moves to a5."
       },
-      "after": "Finish with e6, develop and castle. The queen can go home to c7.",
       "next": [
         {
           "san": "Qxd5",
@@ -219,6 +218,26 @@
                                                         "kind": "best"
                                                       }
                                                     ]
+                                                  },
+                                                  "ahead": {
+                                                    "text": "Bring the b8 knight to d7 and the bishop to e7 or d6, then castle. If your queen gets chased, c7 is a safe home. From there the c5 push attacks d4, and your rooks go to d8 and c8.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "b8",
+                                                        "to": "d7",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "f8",
+                                                        "to": "e7",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "a5",
+                                                        "to": "c7",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
                                                   }
                                                 }
                                               ]
@@ -259,6 +278,26 @@
                               {
                                 "from": "c7",
                                 "to": "c6",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "ahead": {
+                            "text": "Play c6 so your queen can go home to c7. Then bring out Bf5 or Bg4, and e6 after that. If White never plays d4, you can push e5 yourself and take the centre.",
+                            "arrows": [
+                              {
+                                "from": "c7",
+                                "to": "c6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c8",
+                                "to": "f5",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e7",
+                                "to": "e5",
                                 "kind": "best"
                               }
                             ]
@@ -326,6 +365,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Castle long next: your rook lands on d8 behind the queen. Then push e5 and you have the centre. If White attacks the queen with Nc3, it goes to a5. The g8 knight joins from f6.",
+                            "arrows": [
+                              {
+                                "from": "e8",
+                                "to": "c8",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e7",
+                                "to": "e5",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "g8",
+                                "to": "f6",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -370,6 +429,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Your knight and queen both attack d4. When White protects it with Nf3, push e5 or pin the knight with Bg4. Then castle long and your rook joins against d4 as well. If Nc3 hits the queen, go to a5.",
+                    "arrows": [
+                      {
+                        "from": "e7",
+                        "to": "e5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c8",
+                        "to": "g4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g8",
+                        "to": "f6",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -399,7 +478,6 @@
         "second": "bring the bishop out.",
         "text": "One in five players push past. Your c8 bishop comes out before you play e6."
       },
-      "after": "Attack the centre with c5 and develop your knights to c6 and e7.",
       "next": [
         {
           "san": "Bf5",
@@ -467,6 +545,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Your bishop is outside the pawns and c5 hits d4. Put a knight on c6 and the other on e7. If White takes on c5, your bishop takes back. Later, Qb6 looks at b2 and d4 together.",
+                            "arrows": [
+                              {
+                                "from": "b8",
+                                "to": "c6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "g8",
+                                "to": "e7",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "d8",
+                                "to": "b6",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -500,7 +598,6 @@
         "second": "take the free pawn.",
         "text": "One in twenty players do this by mistake or as a trick. Take the pawn."
       },
-      "after": "You are a pawn up. Develop, and give it back only for something good.",
       "next": [
         {
           "san": "dxe4",
@@ -562,6 +659,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "You attack the knight on g5 and you are a pawn up. If White opens lines with d3 or d4, take on d3 and then finish your moves: Be7, Nc6 and Nf6, and castle. Give the pawn back only when it helps you.",
+                    "arrows": [
+                      {
+                        "from": "f8",
+                        "to": "e7",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b8",
+                        "to": "c6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g8",
+                        "to": "f6",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -592,7 +709,6 @@
         "second": "chase the knight.",
         "text": "One in twenty players do this. Your d-pawn moves on and wins time."
       },
-      "after": "You have more space. Support d4 and develop behind it.",
       "next": [
         {
           "san": "d4",
@@ -640,6 +756,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "You have more space in the centre. Play Nf6 to attack e4, and hold d4 with Nc6 or c5. Then Bd6 or Be6 and castling finish your setup. White will try f4, so keep e5 well protected.",
+                    "arrows": [
+                      {
+                        "from": "g8",
+                        "to": "f6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c7",
+                        "to": "c5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f8",
+                        "to": "d6",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -661,7 +797,6 @@
         "second": "trade and be equal.",
         "text": "A shy reply. After the trades White can’t castle any more."
       },
-      "after": "The game is quiet and even. Develop your pieces and bring your king to c7.",
       "next": [
         {
           "san": "dxe4",
@@ -726,6 +861,26 @@
                               {
                                 "from": "c8",
                                 "to": "e6",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "ahead": {
+                            "text": "The queens are gone and White can’t castle, so you have an easy game. Play Be6 and Nc6 and castle long, with a rook on the open d-file. The f6 push holds e5. Then your king walks to c7.",
+                            "arrows": [
+                              {
+                                "from": "c8",
+                                "to": "e6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "b8",
+                                "to": "c6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "f7",
+                                "to": "f6",
                                 "kind": "best"
                               }
                             ]

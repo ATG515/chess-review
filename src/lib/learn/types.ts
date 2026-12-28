@@ -172,6 +172,11 @@ export interface CourseMove {
   /** The black card once the move is on the board. */
   say: Words;
   marks?: BoardMarks;
+  /**
+   * Only on the last move of a branch: the player's ideas from that position.
+   * Two to six sentences, with arrows for some of the moves they name.
+   */
+  ahead?: { text: string; arrows: NonNullable<BoardMarks["arrows"]> };
   /** What can follow. The first one is the main line. Several only where the choice matters. */
   next?: CourseMove[];
 }
@@ -180,8 +185,6 @@ export interface CourseMove {
 export interface CourseLine extends CourseMove {
   /** Card "When Black plays 3…Bc5," + second + text, before it is seen. */
   invite: { second: string; text: string };
-  /** Said when the line is seen: what to do from here. */
-  after: string;
 }
 
 /** Everything the Learn Openings screens say about an opening. Our own words. */

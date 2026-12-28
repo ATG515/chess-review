@@ -46,7 +46,6 @@
         "second": "protect it with a knight.",
         "text": "Two in three players choose this. Your knight on c6 is ready for whatever comes next."
       },
-      "after": "Castle, protect e5 with the d-pawn and get ready for d5.",
       "next": [
         {
           "san": "Nc6",
@@ -204,6 +203,26 @@
                                                 "kind": "best"
                                               }
                                             ]
+                                          },
+                                          "ahead": {
+                                            "text": "Your a-pawn goes to a6 or a5, so the c5 bishop can hide on a7. Then h6 stops a pin and Be6 offers to trade White’s best bishop. When your rook stands on e8, push d5 to open the centre.",
+                                            "arrows": [
+                                              {
+                                                "from": "a7",
+                                                "to": "a6",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "c8",
+                                                "to": "e6",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "d6",
+                                                "to": "d5",
+                                                "kind": "best"
+                                              }
+                                            ]
                                           }
                                         }
                                       ]
@@ -243,6 +262,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "White’s e4 pawn needs care, so White will often play d3. Answer with d6 and castle. Then a6 and Ba7 keep your bishop safe. When your king is home, look for d5: it opens the centre and hits the c4 bishop.",
+                            "arrows": [
+                              {
+                                "from": "d7",
+                                "to": "d6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e8",
+                                "to": "g8",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "a7",
+                                "to": "a6",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -265,6 +304,26 @@
                             "first": "Mirror it",
                             "second": "and develop.",
                             "text": "Your next moves are d6 and castling, as in the main line."
+                          },
+                          "ahead": {
+                            "text": "Play d6 and castle. Next, a6 gives the c5 bishop a safe place on a7. When White has castled, Na5 or Be6 trades off the bishop on c4. After that, d5 becomes a real push.",
+                            "arrows": [
+                              {
+                                "from": "d7",
+                                "to": "d6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e8",
+                                "to": "g8",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "a7",
+                                "to": "a6",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -358,6 +417,26 @@
                                     "first": "Close the file,",
                                     "second": "then castle.",
                                     "text": "Now e4 is a real target, and your king leaves next."
+                                  },
+                                  "ahead": {
+                                    "text": "Push b5 to send the bishop to b3, then play d6 and castle. Your knight can jump to a5 and win that bishop, and c5 follows to take space. If White never protects e4, take it.",
+                                    "arrows": [
+                                      {
+                                        "from": "b7",
+                                        "to": "b5",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "d7",
+                                        "to": "d6",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "c6",
+                                        "to": "a5",
+                                        "kind": "best"
+                                      }
+                                    ]
                                   }
                                 }
                               ]
@@ -390,6 +469,26 @@
                               {
                                 "from": "d8",
                                 "to": "d4",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "ahead": {
+                            "text": "You have both bishops, and the open d-file is good for your queen. Play f6 or Qd6 to hold e5, and c5 to stop d4. Then castle long. In an open game your bishops get stronger every move.",
+                            "arrows": [
+                              {
+                                "from": "d8",
+                                "to": "d6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c6",
+                                "to": "c5",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "f7",
+                                "to": "f6",
                                 "kind": "best"
                               }
                             ]
@@ -457,6 +556,21 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "You attack e4 and White has to react. If White trades on c6, take back with the b-pawn: d5 then gives you a good centre. If White plays Nc3, pin the knight with Bb4 and hit e4 again.",
+                            "arrows": [
+                              {
+                                "from": "f8",
+                                "to": "b4",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "d7",
+                                "to": "d5",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -492,6 +606,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "The game is balanced and simple. Put your bishop on b4, where it pins the knight and presses on e4. Then castle and prepare d5. If White plays d4 first, take the pawn and develop with your pieces active.",
+                    "arrows": [
+                      {
+                        "from": "f8",
+                        "to": "b4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "e8",
+                        "to": "g8",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "d7",
+                        "to": "d5",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -522,7 +656,6 @@
         "second": "attack e4 first.",
         "text": "One in ten players bring the bishop out first. You use the free move to attack e4."
       },
-      "after": "Castle early and look for d5, which also hits the c4 bishop.",
       "next": [
         {
           "san": "Nf6",
@@ -608,6 +741,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "You attack the c4 bishop and hold the centre at once. Put your bishop on d6 to protect e5 and castle. If the bishop goes to b3, a5 gains more space. Your pawns on d5 and e5 are worth protecting.",
+                            "arrows": [
+                              {
+                                "from": "f8",
+                                "to": "d6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e8",
+                                "to": "g8",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "a7",
+                                "to": "a5",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -652,6 +805,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "You have won a pawn, but develop before you keep it. If Nc3 comes, trade knights. If d3 hits the knight, go back to f6. Then push d5: it attacks the bishop and opens the way for yours. Castle quickly after that.",
+                    "arrows": [
+                      {
+                        "from": "d7",
+                        "to": "d5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "e4",
+                        "to": "f6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f8",
+                        "to": "e7",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -682,7 +855,6 @@
         "second": "take, then chase the queen.",
         "text": "One in sixteen players do this. The queen comes out early, and you win time against her."
       },
-      "after": "You’re ahead in development. Castle and put a rook on the e-file.",
       "next": [
         {
           "san": "exd4",
@@ -741,6 +913,26 @@
                             "first": "Two knights out",
                             "second": "against none.",
                             "text": "Next come the bishop and castling. Then a rook on e8 will face the queen."
+                          },
+                          "ahead": {
+                            "text": "White’s queen moved early and you gained time. Pin or trade with Bb4+, then castle and put a rook on e8. The queen on e3 stands on that file, so d5 will open things up in your favour.",
+                            "arrows": [
+                              {
+                                "from": "f8",
+                                "to": "b4",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e8",
+                                "to": "g8",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "d7",
+                                "to": "d5",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -785,6 +977,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "You refused the gambit and opened the centre. If White takes on d5, play Nf6 and win the pawn back with a good piece. Bring the bishop to c5, castle and put a rook on e8.",
+                    "arrows": [
+                      {
+                        "from": "g8",
+                        "to": "f6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f8",
+                        "to": "c5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b8",
+                        "to": "c6",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -815,7 +1027,6 @@
         "second": "be ready for f4.",
         "text": "One in sixteen players choose the Vienna. You meet the f-pawn with your d-pawn."
       },
-      "after": "Develop and castle. Your knight on e4 is strong, so support it.",
       "next": [
         {
           "san": "Nf6",
@@ -909,6 +1120,26 @@
                                 "kind": "hint"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Your knight on e4 is strong. Support it with Be7, castle and play f5, or trade it on c3 when White attacks it. If White forgets to develop, Qh4+ is a serious check. Hit d4 later with c5.",
+                            "arrows": [
+                              {
+                                "from": "f8",
+                                "to": "e7",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "f7",
+                                "to": "f5",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c7",
+                                "to": "c5",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -953,6 +1184,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "The game is balanced and simple. Put your bishop on b4, where it pins the knight and presses on e4. Then castle and prepare d5. If White plays d4 first, take the pawn and develop with your pieces active.",
+                    "arrows": [
+                      {
+                        "from": "f8",
+                        "to": "b4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "e8",
+                        "to": "g8",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "d7",
+                        "to": "d5",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -983,7 +1234,6 @@
         "second": "take it and hit back.",
         "text": "Few players choose this gambit. You take the pawn and open the centre against White’s king."
       },
-      "after": "Develop fast. Give the pawn back if it helps you castle.",
       "next": [
         {
           "san": "exf4",
@@ -1059,6 +1309,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Win back the d5 pawn with your knight. Then Bd6 holds f4, and you castle. White’s king is a little open, so put a rook on e8 and look for checks on the e-file. If White holds d5 with c4, hit it with c6.",
+                            "arrows": [
+                              {
+                                "from": "f6",
+                                "to": "d5",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "f8",
+                                "to": "d6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e8",
+                                "to": "g8",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -1098,7 +1368,6 @@
         "second": "protect, then chase.",
         "text": "A favourite at beginner level. White hopes for a quick mate on f7."
       },
-      "after": "White has moved the queen twice. Put your bishop on g7, castle and enjoy the better game.",
       "next": [
         {
           "san": "Nc6",
@@ -1212,6 +1481,26 @@
                               {
                                 "from": "c6",
                                 "to": "d4",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "ahead": {
+                            "text": "White’s queen on f3 is in the way of the knight. Jump to d4 with yours when you can: it attacks the queen and c2. Otherwise put the bishop on g7 and castle. Then d6 and Bg4 gain more time.",
+                            "arrows": [
+                              {
+                                "from": "c6",
+                                "to": "d4",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "f8",
+                                "to": "g7",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "d7",
+                                "to": "d6",
                                 "kind": "best"
                               }
                             ]

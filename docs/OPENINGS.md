@@ -28,6 +28,9 @@ those can be learnt in the app.
 - **The player's moves in a course** are checked with the engine: none gives away
   more than about 0.4 pawns, except 4.h4 in the King's Gambit, whose text says
   that Black is a little better.
+- **The ideas at the end of a branch** (`ahead`) apply the lesson's sourced plans
+  to the position on the board. The moves they name were looked up with the
+  engine, against the other side's three best replies.
 - `page` is the page of the linked file, not the page printed in the book.
 - Lines, scores and test positions never replace an idea. They show how often
   something is played and whether it works.

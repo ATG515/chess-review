@@ -60,7 +60,6 @@
         "second": "castle and let them take.",
         "text": "One in five players attack e4 straight away. You castle anyway, and win the pawn back."
       },
-      "after": "Your rook owns the open e-file. Develop the knight and the dark bishop, and use it.",
       "next": [
         {
           "san": "O-O",
@@ -206,6 +205,21 @@
                                                     "first": "Now take",
                                                     "second": "the space.",
                                                     "text": "You have the only centre pawn, and your bishop on c1 is free. Black still has to untangle."
+                                                  },
+                                                  "ahead": {
+                                                    "text": "The e-file is open and your rook leads the way. If a bishop attacks it, step back to e1. Bring the knight to c3 and the bishop to f4 or d3. Black’s c8 bishop is stuck for now, so use the time and look at d5.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "b1",
+                                                        "to": "c3",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "c1",
+                                                        "to": "f4",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
                                                   }
                                                 }
                                               ]
@@ -296,6 +310,21 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Two pawns stand side by side in the centre and they gain time on the c5 bishop. If it goes back to b6, pin the f6 knight with Bg5. If Black takes on d4, take back with the c-pawn and look at the push to e5.",
+                            "arrows": [
+                              {
+                                "from": "c1",
+                                "to": "g5",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e4",
+                                "to": "e5",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -321,7 +350,6 @@
         "second": "open the centre.",
         "text": "One in five players protect e5 with a pawn. You push d4 while their knight is pinned."
       },
-      "after": "Castle and use your extra room. Trade only when it helps you.",
       "next": [
         {
           "san": "d4",
@@ -394,6 +422,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "You have more space, so Black has to defend. Put the rook on e1 to protect e4. If Black takes on d4, recapture with the knight and keep the pieces on. The b3 push gives your dark bishop a long diagonal from b2.",
+                            "arrows": [
+                              {
+                                "from": "f1",
+                                "to": "e1",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "b2",
+                                "to": "b3",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c1",
+                                "to": "b2",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -449,6 +497,26 @@
                             "first": "Develop",
                             "second": "and enjoy the space.",
                             "text": "Castle next. Your knights in the centre make every black move a little harder."
+                          },
+                          "ahead": {
+                            "text": "Your knight on d4 controls the centre. Castle, or put the queen on d2 and castle long for a sharper game. The dark bishop goes to e3 or f4. Later, f4 and a knight jump to d5 or f5 can start an attack.",
+                            "arrows": [
+                              {
+                                "from": "c1",
+                                "to": "e3",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "d1",
+                                "to": "d2",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c3",
+                                "to": "d5",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -483,7 +551,6 @@
         "second": "keep your bishop.",
         "text": "The move strong players choose most. You step back and keep the pressure."
       },
-      "after": "Push d4, then bring the b1 knight round to the kingside.",
       "next": [
         {
           "san": "Ba4",
@@ -667,6 +734,26 @@
                                                         "kind": "hint"
                                                       }
                                                     ]
+                                                  },
+                                                  "ahead": {
+                                                    "text": "Everything is ready for d4, the point of c3 and h3. If Black attacks your bishop with Na5, keep it with Bc2. Then the b1 knight takes the long way: d2, f1 and g3 or e3. From there it helps on the kingside.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "d2",
+                                                        "to": "d4",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "b3",
+                                                        "to": "c2",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "b1",
+                                                        "to": "d2",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
                                                   }
                                                 }
                                               ]
@@ -758,6 +845,26 @@
                                                 "kind": "hint"
                                               }
                                             ]
+                                          },
+                                          "ahead": {
+                                            "text": "Your e5 pawn takes space and Black’s knight on e4 stands alone. Play c3 to give your bishop a home on c2, then Nbd2 to trade that knight. The point d5 is Black’s weak spot, so keep looking at it.",
+                                            "arrows": [
+                                              {
+                                                "from": "c2",
+                                                "to": "c3",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "b1",
+                                                "to": "d2",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "b3",
+                                                "to": "c2",
+                                                "kind": "best"
+                                              }
+                                            ]
                                           }
                                         }
                                       ]
@@ -830,6 +937,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Your bishop on b3 looks at f7, and Black has spent time on pawns. Play Re1 and c3, then push d4. The a4 push also works well, because it attacks b5 before Black has castled.",
+                            "arrows": [
+                              {
+                                "from": "f1",
+                                "to": "e1",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c2",
+                                "to": "c3",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "a2",
+                                "to": "a4",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -864,7 +991,6 @@
         "second": "push d4 with time.",
         "text": "One in ten players put the bishop here. Your d-pawn will hit it."
       },
-      "after": "Keep your two centre pawns together, and develop the knight to c3.",
       "next": [
         {
           "san": "O-O",
@@ -946,6 +1072,21 @@
                                 "kind": "hint"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "You attack the c5 bishop, and d5 comes next to hit the pinned knight on c6. If Black grabs e4, just take the bishop. After you have won a piece, develop calmly with Nbd2 and trade when you can.",
+                            "arrows": [
+                              {
+                                "from": "d4",
+                                "to": "c5",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "b1",
+                                "to": "d2",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -1020,6 +1161,21 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "The bishop has to leave d4, and then your d-pawn moves there with full control of the centre. Take back on d4 with the c-pawn if Black trades. After that, Nc3 and f4 are natural and strong.",
+                            "arrows": [
+                              {
+                                "from": "d2",
+                                "to": "d4",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "f2",
+                                "to": "f4",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -1045,7 +1201,6 @@
         "second": "take the centre.",
         "text": "One in twelve players choose this quiet move. You castle and play for d4."
       },
-      "after": "You have pawns on d4 and e4. Keep them side by side and develop behind them.",
       "next": [
         {
           "san": "O-O",
@@ -1113,6 +1268,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "You have the ideal pawn centre. If a6 comes, step back to a4. If Black trades on d4, take back with the c-pawn and play Bg5 when you can. If Black waits, push d5 yourself: the knight must move and Black gets cramped.",
+                            "arrows": [
+                              {
+                                "from": "d4",
+                                "to": "d5",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "b5",
+                                "to": "a4",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c1",
+                                "to": "g5",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -1147,7 +1322,6 @@
         "second": "trade and castle.",
         "text": "One in twelve players jump into the centre. You take, and gain time to develop."
       },
-      "after": "Black’s d4 pawn takes space but needs care. Attack it with c3 when you’re ready.",
       "next": [
         {
           "san": "Nxd4",
@@ -1206,6 +1380,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Black’s d4 pawn takes space but needs protection. Bring the knight to d2 and push f4 to gain ground on the kingside. The queen on h5 is also annoying, because it attacks c5 and f7. If c6 comes, go back to a4.",
+                            "arrows": [
+                              {
+                                "from": "b1",
+                                "to": "d2",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "f2",
+                                "to": "f4",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "d1",
+                                "to": "h5",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -1231,7 +1425,6 @@
         "second": "stay calm and develop.",
         "text": "A rare and sharp reply. You protect e4 and use the open lines yourself."
       },
-      "after": "Black’s king has no good cover. Develop quickly and look along the d-file and the a2 to g8 diagonal.",
       "next": [
         {
           "san": "d3",
@@ -1296,6 +1489,26 @@
                               {
                                 "from": "f1",
                                 "to": "e1",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "ahead": {
+                            "text": "Black’s f-pawn is gone, so the king has less cover. Bring your bishop to c4, where it stops Black from castling. Then Nc3 and Bg5 add pressure. Trading on c6 and taking on e5 is worth a look as well.",
+                            "arrows": [
+                              {
+                                "from": "b5",
+                                "to": "c4",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "b1",
+                                "to": "c3",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c1",
+                                "to": "g5",
                                 "kind": "best"
                               }
                             ]

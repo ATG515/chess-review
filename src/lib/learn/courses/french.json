@@ -55,7 +55,6 @@
         "second": "challenge it at once.",
         "text": "Four in ten players do this. Your d-pawn attacks e4 with the e-pawn behind it."
       },
-      "after": "Keep up the pressure on d4, then break with f6.",
       "next": [
         {
           "san": "d5",
@@ -299,6 +298,26 @@
                                                                 "kind": "best"
                                                               }
                                                             ]
+                                                          },
+                                                          "ahead": {
+                                                            "text": "Four of your pieces look at d4. If White slips, take there. Otherwise play Be7 and Bd7 and get your king safe. If White trades on f5, your e-pawn takes back and your c8 bishop comes alive. Later, break with f6.",
+                                                            "arrows": [
+                                                              {
+                                                                "from": "f8",
+                                                                "to": "e7",
+                                                                "kind": "best"
+                                                              },
+                                                              {
+                                                                "from": "c8",
+                                                                "to": "d7",
+                                                                "kind": "best"
+                                                              },
+                                                              {
+                                                                "from": "f7",
+                                                                "to": "f6",
+                                                                "kind": "best"
+                                                              }
+                                                            ]
                                                           }
                                                         }
                                                       ]
@@ -376,6 +395,26 @@
                               {
                                 "from": "f8",
                                 "to": "d6",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "ahead": {
+                            "text": "The pawns are even and your c8 bishop is free. Put the other bishop on d6 and castle. Then Bg4 pins the f3 knight and a rook on e8 takes the open file. The c5 push is there if you want more.",
+                            "arrows": [
+                              {
+                                "from": "f8",
+                                "to": "d6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e8",
+                                "to": "g8",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c8",
+                                "to": "g4",
                                 "kind": "best"
                               }
                             ]
@@ -466,6 +505,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "If White pushes e5, go to d7 with the knight and trade the dark bishops. Then hit the centre with c5, and later with f6. If White waits, take on e4 or play h6 to ask the bishop where it goes.",
+                            "arrows": [
+                              {
+                                "from": "f6",
+                                "to": "d7",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c7",
+                                "to": "c5",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "d5",
+                                "to": "e4",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -511,6 +570,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "White has a big centre, and you take it apart. Push c5 now, bring the knight to c6, and then play f6. Each push attacks the pawns that hold e5. On the queenside, a6 and b5 gain space.",
+                            "arrows": [
+                              {
+                                "from": "c7",
+                                "to": "c5",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "b8",
+                                "to": "c6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "f7",
+                                "to": "f6",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -546,6 +625,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "The centre is about to open. If White takes on d5, take back with the e-pawn. If not, you can take on d4 or e4 yourself. Then play Nc6 and Nf6. With a lone d-pawn, your pieces stand freely and the e-file is yours for a rook.",
+                    "arrows": [
+                      {
+                        "from": "c5",
+                        "to": "d4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b8",
+                        "to": "c6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g8",
+                        "to": "f6",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -576,7 +675,6 @@
         "second": "push d5 anyway.",
         "text": "One in three players develop the knight first. You take your share of the centre."
       },
-      "after": "Attack the centre with c5, or trade and develop.",
       "next": [
         {
           "san": "d5",
@@ -624,6 +722,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "You have a symmetrical, open game. Put the bishop on d6, the knight on f6 and castle. A rook on e8 uses the open file. If White plays d4, you can hit back with c5.",
+                    "arrows": [
+                      {
+                        "from": "f8",
+                        "to": "d6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g8",
+                        "to": "f6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c7",
+                        "to": "c5",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -651,6 +769,26 @@
                     "arrows": [
                       {
                         "from": "c5",
+                        "to": "d4",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "ahead": {
+                    "text": "Your c-pawn stops White from holding e5 with d4 easily. Play Nc6 and Nge7, then jump to f5 or g6 to attack e5. If White builds with c3, push d4 yourself to break it up.",
+                    "arrows": [
+                      {
+                        "from": "b8",
+                        "to": "c6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g8",
+                        "to": "e7",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "d5",
                         "to": "d4",
                         "kind": "best"
                       }
@@ -686,6 +824,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "You attack e4. If White pushes e5, go to d7 with the knight and hit the chain with c5 and Nc6. If White trades on d5, take back and your c8 bishop is free. Then Be7 and castle.",
+                    "arrows": [
+                      {
+                        "from": "f6",
+                        "to": "d7",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c7",
+                        "to": "c5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f8",
+                        "to": "e7",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -716,7 +874,6 @@
         "second": "hit it with d5.",
         "text": "A common beginner move. Your normal reply wins time."
       },
-      "after": "You have the better centre. Develop quickly and castle.",
       "next": [
         {
           "san": "d5",
@@ -807,6 +964,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Your pawn on d5 shuts in the b3 bishop. Play Bd6 and castle, then a rook goes to e8. The a5 push asks that bishop a question, and c5 with c4 can even trap it.",
+                            "arrows": [
+                              {
+                                "from": "f8",
+                                "to": "d6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e8",
+                                "to": "g8",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c7",
+                                "to": "c5",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -840,7 +1017,6 @@
         "second": "hit back with c5.",
         "text": "A few players push at once. You take control of d4."
       },
-      "after": "Attack the e5 pawn with your knights and the d-pawn.",
       "next": [
         {
           "san": "c5",
@@ -856,6 +1032,26 @@
               {
                 "from": "c5",
                 "to": "d4",
+                "kind": "best"
+              }
+            ]
+          },
+          "ahead": {
+            "text": "White’s e5 pawn went ahead alone. Attack it with Nc6 and d6, and with Nge7 to g6. If White trades on d6, take back with the bishop and develop freely.",
+            "arrows": [
+              {
+                "from": "b8",
+                "to": "c6",
+                "kind": "best"
+              },
+              {
+                "from": "d7",
+                "to": "d6",
+                "kind": "best"
+              },
+              {
+                "from": "g8",
+                "to": "e7",
                 "kind": "best"
               }
             ]
@@ -885,7 +1081,6 @@
         "second": "push d5 anyway.",
         "text": "A few players start with this knight. Your answer is always d5."
       },
-      "after": "It usually turns into one of the d4 lines you know.",
       "next": [
         {
           "san": "d5",
@@ -929,6 +1124,26 @@
                     "arrows": [
                       {
                         "from": "f6",
+                        "to": "e4",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "ahead": {
+                    "text": "You attack e4, so White must decide. After e5, play Nfd7 and hit the chain with c5 and later f6. After Bg5, take on e4 or play Be7. These are the main lines you know.",
+                    "arrows": [
+                      {
+                        "from": "f6",
+                        "to": "d7",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c7",
+                        "to": "c5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "d5",
                         "to": "e4",
                         "kind": "best"
                       }
