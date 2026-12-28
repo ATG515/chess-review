@@ -125,7 +125,12 @@ function Learning({
   const isDone = !!path?.length && !movesAfter(course, path)?.length;
 
   const choices = ((): MoveChoice[] => {
-    if (isAway) return judged?.choices ?? [];
+    if (isAway) {
+      return (judged?.choices ?? []).map((choice) => ({
+        ...choice,
+        isSideline: true,
+      }));
+    }
     if (inOpening) {
       const san = start[ply];
       const listed = lesson.mainLine.moves[ply];
@@ -150,6 +155,7 @@ function Learning({
     // A way through the course that is over needs no more moves.
     if (!next.length) return [];
     return [...next, ...common].map(({ san, why }, index) => ({
+      isSideline: index >= next.length,
       san,
       label: labelOf(ply, san),
       why,

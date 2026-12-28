@@ -6,6 +6,8 @@ import * as Stories from "./MoveChoices.stories";
 # Move choices
 
 <Canvas of={Stories.Default} />
+<Canvas of={Stories.YourMoves} />
+<Canvas of={Stories.OffTheLine} />
 
 ## Purpose
 
@@ -18,6 +20,8 @@ import * as Stories from "./MoveChoices.stories";
 
 ## States
 
+- **In the line:** Black text on a tinted row.
+- **Sideline:** Grey text, no tint, and the tag “Sideline”. When every move is one, the tag is left out.
 - With shares, with a tag, with seen and learnt moves, or empty with one sentence.
 
 ## Behaviour
@@ -34,7 +38,7 @@ import * as Stories from "./MoveChoices.stories";
 
 ## Tokens
 
-- **Colour & size:** `bg/surface`, `radius/2xl`, `elevation/1`, `status/success`
+- **Colour & size:** `bg/surface`, `bg/inset`, `text/tertiary`, `radius/2xl`, `elevation/1`, `status/success`
 - **Text:** Title/M, Mono/Notation, Mono/Meta, Body/M
 
 ## Do and don’t

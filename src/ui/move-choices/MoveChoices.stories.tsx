@@ -72,8 +72,42 @@ export const YourMoves: Story = {
         label: "4.d3",
         why: "Protects e4 first. Slower, and just as sound",
         share: 25,
+        isSideline: true,
       },
     ],
+  },
+  play: async ({ canvas }) => {
+    await expect(
+      canvas.getByRole("button", { name: /4.d3.*Sideline/ })
+    ).toBeVisible();
+    await expect(
+      canvas.getByRole("button", { name: /4.c3.*Main line/ })
+    ).toBeVisible();
+  },
+};
+
+/** Off the line, every move is a sideline. */
+export const OffTheLine: Story = {
+  args: {
+    moves: [
+      {
+        san: "Nf6",
+        label: "4…Nf6",
+        why: "Black’s knight joins the game",
+        tag: "Best",
+        isSideline: true,
+      },
+      {
+        san: "d6",
+        label: "4…d6",
+        why: "Black opens a path for the bishop",
+        isSideline: true,
+      },
+    ],
+  },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("Best")).toBeVisible();
+    await expect(canvas.queryByText("Sideline")).toBeNull();
   },
 };
 
