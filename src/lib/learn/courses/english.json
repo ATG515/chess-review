@@ -46,7 +46,6 @@
         "second": "work on d5.",
         "text": "Nearly half of all players choose this. You put a knight and a bishop on the light squares."
       },
-      "after": "Push f4 or b4, and keep d4 guarded.",
       "next": [
         {
           "san": "Nc3",
@@ -166,6 +165,26 @@
                                       {
                                         "from": "g2",
                                         "to": "d5",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  },
+                                  "ahead": {
+                                    "text": "Your g2 bishop looks all the way to b7. Play Nf3 and castle, then d3 and Be3. If the knight goes back to b6, a rook on c1 puts pressure down the open c-file. The a3 and b4 pushes gain space there too.",
+                                    "arrows": [
+                                      {
+                                        "from": "g1",
+                                        "to": "f3",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "e1",
+                                        "to": "g1",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "d2",
+                                        "to": "d3",
                                         "kind": "best"
                                       }
                                     ]
@@ -363,6 +382,26 @@
                                                                 "kind": "best"
                                                               }
                                                             ]
+                                                          },
+                                                          "ahead": {
+                                                            "text": "Everything is in place, so pick a side. On the queenside, put the rook on b1 and push b4 and b5, which helps your g2 bishop. On the kingside, play h3 and then f4. In both cases, don’t let a knight settle on d4.",
+                                                            "arrows": [
+                                                              {
+                                                                "from": "a1",
+                                                                "to": "b1",
+                                                                "kind": "best"
+                                                              },
+                                                              {
+                                                                "from": "b2",
+                                                                "to": "b4",
+                                                                "kind": "best"
+                                                              },
+                                                              {
+                                                                "from": "f2",
+                                                                "to": "f4",
+                                                                "kind": "best"
+                                                              }
+                                                            ]
                                                           }
                                                         }
                                                       ]
@@ -413,7 +452,6 @@
         "second": "take and win time.",
         "text": "One in ten players push here. You take, and the queen comes out too early."
       },
-      "after": "You have an extra centre pawn. Use it: push d4 or e4 when it’s safe.",
       "next": [
         {
           "san": "cxd5",
@@ -481,6 +519,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "You have an extra pawn in the centre, and Black’s queen is out early. Push d4 or e4 next to gain space. Then bring out the bishops, to d2 and c4, and castle. Every attack on the queen wins you a move.",
+                            "arrows": [
+                              {
+                                "from": "d2",
+                                "to": "d4",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e2",
+                                "to": "e4",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "f1",
+                                "to": "c4",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -515,7 +573,6 @@
         "second": "keep looking at d5.",
         "text": "One in twelve players choose this. You develop towards the same square as always."
       },
-      "after": "Castle and take the centre with d4. The c-file is useful for a rook.",
       "next": [
         {
           "san": "Nc3",
@@ -563,6 +620,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "You’ve reached a Queen’s Gambit. Play Nf3 and Bg5 or Bf4, then e3 and castle. You can trade on d5 to open the c-file, where a rook on c1 presses on c7. Later, push e4 when your pieces support it.",
+                    "arrows": [
+                      {
+                        "from": "g1",
+                        "to": "f3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c1",
+                        "to": "g5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "a1",
+                        "to": "c1",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -584,7 +661,6 @@
         "second": "start with the knight.",
         "text": "One in twelve players wait like this. Your usual setup is right."
       },
-      "after": "Castle and choose f4 or b4 later, as in the main line.",
       "next": [
         {
           "san": "Nc3",
@@ -637,6 +713,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Put the bishop on g2 and it controls d5 and e4. Then take the centre with e4 and d4 if Black allows it, or play Nf3 and castle. If c5 comes, d4 opens the game while your bishop is at its best.",
+                    "arrows": [
+                      {
+                        "from": "f1",
+                        "to": "g2",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g1",
+                        "to": "f3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "d2",
+                        "to": "d4",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -668,6 +764,21 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "The bishop on g2 and the knight on c3 both watch d5. Play Nf3 to attack e5, then castle. If Black plays d5, take it: your bishop then has an open diagonal towards b7.",
+                    "arrows": [
+                      {
+                        "from": "f1",
+                        "to": "g2",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g1",
+                        "to": "f3",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -689,7 +800,6 @@
         "second": "keep your setup.",
         "text": "One in thirteen players copy you. You simply go on with your plan."
       },
-      "after": "Castle and get ready for b4 or d4.",
       "next": [
         {
           "san": "Nc3",
@@ -766,6 +876,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Black copies you, so you keep the extra move. Play Nf3, castle, and push d4 when you can. If Black stops that, play a3, Rb1 and b4 to open the b-file for your rook and help the g2 bishop.",
+                            "arrows": [
+                              {
+                                "from": "g1",
+                                "to": "f3",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "a2",
+                                "to": "a3",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "b2",
+                                "to": "b4",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -791,7 +921,6 @@
         "second": "keep your setup.",
         "text": "One in sixteen players wait like this. You have a free hand in the centre."
       },
-      "after": "Take space with d4 or build with g3 and Bg2.",
       "next": [
         {
           "san": "Nc3",
@@ -812,6 +941,26 @@
               {
                 "from": "d2",
                 "to": "d4",
+                "kind": "best"
+              }
+            ]
+          },
+          "ahead": {
+            "text": "Black is modest, so take the space. Push d4, and e4 can follow. Then develop with Nf3 and castle. If Black plays e5 first, play g3 and Bg2 and fight for the light squares.",
+            "arrows": [
+              {
+                "from": "d2",
+                "to": "d4",
+                "kind": "best"
+              },
+              {
+                "from": "e2",
+                "to": "e4",
+                "kind": "best"
+              },
+              {
+                "from": "g1",
+                "to": "f3",
                 "kind": "best"
               }
             ]

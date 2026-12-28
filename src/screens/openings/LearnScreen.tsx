@@ -239,14 +239,13 @@ function Learning({
       };
     }
     if (isDone) {
-      const { after } = lineOf(course, path!)!;
       return isLearnt(progress, path!)
-        ? { move, first: "You’ve learnt", second: "this line.", text: after }
+        ? { move, first: "You’ve learnt", second: "this line." }
         : {
             move,
             first: "You’ve seen",
             second: "this line.",
-            text: `${after} Pass it in practice, and you’ve learnt it.`,
+            text: "Pass it in practice, and you’ve learnt it.",
           };
     }
     if (node) return { move, ...node.say };
@@ -300,6 +299,7 @@ function Learning({
         })),
       };
     }
+    if (isDone) return { arrows: node?.ahead?.arrows };
     // One arrow only on the way to the line that is being learnt.
     if (next) return { ...node?.marks, arrows: arrowTo(next, "best") };
     // The first arrow is drawn last, on top of the others.
@@ -377,6 +377,12 @@ function Learning({
       fill
     >
       <ExplanationCard steady {...card} tone={isAway ? "danger" : "accent"} />
+      {isDone && node?.ahead && (
+        <section className="flex shrink-0 flex-col gap-8 rounded-2xl bg-surface p-20 shadow-elevation-1 desktop:p-24">
+          <h2 className="type-title-l text-primary">Your ideas from here</h2>
+          <p className="type-body-l text-secondary">{node.ahead.text}</p>
+        </section>
+      )}
       {isDone ? (
         <LineDone
           course={course}

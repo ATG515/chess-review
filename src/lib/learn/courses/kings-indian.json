@@ -55,7 +55,6 @@
         "second": "develop the bishop.",
         "text": "More than half of all players choose this. You finish your setup and wait."
       },
-      "after": "Push f5, then f4 and g5. Attack the king before White breaks through.",
       "next": [
         {
           "san": "Bg7",
@@ -215,6 +214,26 @@
                                                         "kind": "best"
                                                       }
                                                     ]
+                                                  },
+                                                  "ahead": {
+                                                    "text": "The centre is closed, so attack the king. Move the f6 knight to d7 or h5, push f5 and f4, then g5 and g4. Play a5 first if White rushes with b4. Speed matters, because White breaks through with c5.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "f6",
+                                                        "to": "d7",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "f7",
+                                                        "to": "f5",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "a7",
+                                                        "to": "a5",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
                                                   }
                                                 }
                                               ]
@@ -258,6 +277,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "White is solid but slow with the g1 knight. Hit the centre with c5: if White takes, you get an open d-file and an active g7 bishop. The other way is e5 and then Nh5 with f5.",
+                            "arrows": [
+                              {
+                                "from": "c7",
+                                "to": "c5",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e7",
+                                "to": "e5",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "f6",
+                                "to": "h5",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -298,6 +337,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "White’s four pawns take space but leave holes. Push c5 and attack d4 right away. If White closes with d5, play e6 to open the e-file for your rook. Your g7 bishop gets stronger with every trade.",
+                            "arrows": [
+                              {
+                                "from": "c7",
+                                "to": "c5",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e7",
+                                "to": "e6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "f8",
+                                "to": "e8",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -333,6 +392,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "You still have a choice. Play d6 and e5 for the closed game with a kingside attack. If White hasn’t played e4, d5 at once is good too. In the closed game, plan Nh5 and f5 once White has pushed past.",
+                    "arrows": [
+                      {
+                        "from": "d7",
+                        "to": "d6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "e7",
+                        "to": "e5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f6",
+                        "to": "h5",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -354,7 +433,6 @@
         "second": "keep your setup.",
         "text": "One in four players develop this knight first. Your moves stay the same."
       },
-      "after": "Play d6 and push e5 when it’s ready.",
       "next": [
         {
           "san": "Bg7",
@@ -427,6 +505,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "White’s g2 bishop guards the king, so a quick attack is harder. Play Nbd7 and e5, then a rook to e8 to press on e4. If White closes with d5, a knight on c5 stands well after a5.",
+                            "arrows": [
+                              {
+                                "from": "b8",
+                                "to": "d7",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e7",
+                                "to": "e5",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "f8",
+                                "to": "e8",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -452,7 +550,6 @@
         "second": "keep your setup.",
         "text": "One in twenty players choose this. You develop in the usual way."
       },
-      "after": "Play d6 and e5, with a knight on d7.",
       "next": [
         {
           "san": "Bg7",
@@ -491,6 +588,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "You can build with d6, Nbd7 and e5. The other good way is c6 and d5, which blocks the g2 bishop. Choose one and develop behind it. A rook on e8 helps in both cases.",
+                    "arrows": [
+                      {
+                        "from": "d7",
+                        "to": "d6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b8",
+                        "to": "d7",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "e7",
+                        "to": "e5",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -512,7 +629,6 @@
         "second": "take your share.",
         "text": "A shy setup. You develop and get an easy game."
       },
-      "after": "Castle and push e5. White has less space than usual.",
       "next": [
         {
           "san": "Bg7",
@@ -548,6 +664,26 @@
                       {
                         "from": "d7",
                         "to": "d6",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "ahead": {
+                    "text": "White plays quietly, so you get a free hand. Play c5 or d5 to take your share of the centre. For the King’s Indian plan, play d6, Nbd7 and e5. The b6 push gives your bishop the long diagonal.",
+                    "arrows": [
+                      {
+                        "from": "c7",
+                        "to": "c5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "d7",
+                        "to": "d6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "e7",
+                        "to": "e5",
                         "kind": "best"
                       }
                     ]
@@ -587,7 +723,6 @@
         "second": "develop as planned.",
         "text": "A rare reply. Your bishop protects the knight and looks at b2."
       },
-      "after": "Hit the centre with c5 and look at b2.",
       "next": [
         {
           "san": "Bg7",
@@ -603,6 +738,21 @@
               {
                 "from": "g7",
                 "to": "f6",
+                "kind": "best"
+              }
+            ]
+          },
+          "ahead": {
+            "text": "White’s bishop left the queenside, so b2 is weak. Play c5 to open the way for your g7 bishop, and Qb6 or Qa5 next. If White leaves e4 free, a knight there attacks the g5 bishop. If White trades on f6, you keep two bishops.",
+            "arrows": [
+              {
+                "from": "c7",
+                "to": "c5",
+                "kind": "best"
+              },
+              {
+                "from": "d8",
+                "to": "b6",
                 "kind": "best"
               }
             ]

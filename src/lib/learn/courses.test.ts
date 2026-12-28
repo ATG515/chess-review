@@ -99,6 +99,22 @@ describe.each(COURSES)("the course for $id", ({ id, ...summary }) => {
     }
   });
 
+  it("gives the player ideas for the end of every branch", async () => {
+    const { start, lines } = await load(id);
+    for (const { move, path } of eachMove(lines, split(start))) {
+      expect(!!move.ahead, path.join(" ")).toBe(!move.next);
+      if (!move.ahead) continue;
+      const { text, arrows } = move.ahead;
+      expect(text.length).toBeLessThanOrEqual(330);
+      expect(text).toMatch(/^[^!']+\.$/);
+      expect(arrows.length).toBeGreaterThan(0);
+      const board = play(path);
+      for (const { from } of arrows) {
+        expect(board.get(from)?.color, `${path} ${from}`).toBe(side[0]);
+      }
+    }
+  });
+
   it("shows its ideas on boards that can be reached", async () => {
     const course = await load(id);
     const { mainLine } = await loadOpeningLesson(id);

@@ -46,7 +46,6 @@
         "second": "build in peace.",
         "text": "One in three players choose this. Black’s c-pawn is stuck behind the knight, so you develop as you like."
       },
-      "after": "Castle, then look for Ne5. The c4 push is also good here, because Black’s c-pawn is blocked.",
       "next": [
         {
           "san": "e3",
@@ -105,6 +104,26 @@
                             "first": "One quiet move",
                             "second": "ends the pin.",
                             "text": "The bishop stands between your queen and Black’s. Your knight can move again, and you can castle next."
+                          },
+                          "ahead": {
+                            "text": "Castle first, then ask the g4 bishop a question with h3. Your c-pawn goes to c4, because it attacks d5 while Black’s own c-pawn is stuck behind the knight. A rook on c1 joins in once that file opens.",
+                            "arrows": [
+                              {
+                                "from": "h2",
+                                "to": "h3",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e1",
+                                "to": "g1",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c2",
+                                "to": "c4",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -133,6 +152,26 @@
                               {
                                 "from": "d3",
                                 "to": "f5",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "ahead": {
+                            "text": "The two bishops look at each other. If Black trades on d3, take back with the queen, which then supports e4. Castle and put the b1 knight on d2. After that, jump to e5 or push c4 against d5.",
+                            "arrows": [
+                              {
+                                "from": "e1",
+                                "to": "g1",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "b1",
+                                "to": "d2",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c2",
+                                "to": "c4",
                                 "kind": "best"
                               }
                             ]
@@ -191,6 +230,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Your bishop pins the c6 knight, so Black can’t use it to push e5. Now hit d5 with c4 and castle. If Black kicks with a6, trade on c6: the doubled pawns there become a target for your rook on c1.",
+                            "arrows": [
+                              {
+                                "from": "c2",
+                                "to": "c4",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "b5",
+                                "to": "c6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e1",
+                                "to": "g1",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -226,6 +285,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Black wants to push e5. If it comes, step back to g3 with your bishop. If not, bring out Nc3 to put more pressure on d5. When Black takes on c4, win the pawn back with the bishop, which then points at the weak squares around g8.",
+                    "arrows": [
+                      {
+                        "from": "b1",
+                        "to": "c3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c4",
+                        "to": "d5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f4",
+                        "to": "g3",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -247,7 +326,6 @@
         "second": "make your pyramid.",
         "text": "One in five players choose this. It leads to the main line, with your knight on e5."
       },
-      "after": "Support the knight with f4 and bring the queen to f3. Then look at h7.",
       "next": [
         {
           "san": "e3",
@@ -424,6 +502,26 @@
                                                                 "kind": "hint"
                                                               }
                                                             ]
+                                                          },
+                                                          "ahead": {
+                                                            "text": "Your knight on e5 is the star. Support it with f4, so that a trade gives you an open file or a strong pawn. Then castle, bring the queen to f3 and look at h7. The h-pawn can join the attack too.",
+                                                            "arrows": [
+                                                              {
+                                                                "from": "f2",
+                                                                "to": "f4",
+                                                                "kind": "best"
+                                                              },
+                                                              {
+                                                                "from": "d1",
+                                                                "to": "f3",
+                                                                "kind": "best"
+                                                              },
+                                                              {
+                                                                "from": "d3",
+                                                                "to": "h7",
+                                                                "kind": "best"
+                                                              }
+                                                            ]
                                                           }
                                                         }
                                                       ]
@@ -524,6 +622,26 @@
                                         "kind": "best"
                                       }
                                     ]
+                                  },
+                                  "ahead": {
+                                    "text": "Copy the main setup: c3 and Nbd2 make d4 solid. Then your f3 knight jumps to e5, and f4 holds it there. If Black takes on g3, take back with the h-pawn. That opens the h-file for your rook.",
+                                    "arrows": [
+                                      {
+                                        "from": "b1",
+                                        "to": "d2",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "f3",
+                                        "to": "e5",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "f2",
+                                        "to": "f4",
+                                        "kind": "best"
+                                      }
+                                    ]
                                   }
                                 }
                               ]
@@ -553,7 +671,6 @@
         "second": "trade it off.",
         "text": "One in six players copy your bishop move. You offer a trade and get the easier game."
       },
-      "after": "Castle, put a knight on d2 and play for e4. Your queen on d3 already helps.",
       "next": [
         {
           "san": "e3",
@@ -641,6 +758,26 @@
                                     "first": "One more move",
                                     "second": "and you castle.",
                                     "text": "Next come O-O and Nbd2. Then e4 opens the centre while your pieces are ready."
+                                  },
+                                  "ahead": {
+                                    "text": "Your queen already helps the push to e4. Castle, put the b1 knight on d2, and play e4 when it can be taken back. Qb5+ is a useful check too, because it hits b7. If c5 comes, you can take it.",
+                                    "arrows": [
+                                      {
+                                        "from": "e1",
+                                        "to": "g1",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "b1",
+                                        "to": "d2",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "e3",
+                                        "to": "e4",
+                                        "kind": "best"
+                                      }
+                                    ]
                                   }
                                 }
                               ]
@@ -670,7 +807,6 @@
         "second": "keep your bishop.",
         "text": "One in seven players close in their own bishop. You build your setup and wait for Ne5."
       },
-      "after": "Put the other knight on d2, then go to e5 and support it with f4.",
       "next": [
         {
           "san": "e3",
@@ -763,6 +899,26 @@
                                         "kind": "best"
                                       }
                                     ]
+                                  },
+                                  "ahead": {
+                                    "text": "Put the b1 knight on d2 and play c3, so nothing in the centre is loose. Then jump to e5 with the f3 knight and support it with f4. If the attack isn’t there, prepare e4 with the queen on e2 instead.",
+                                    "arrows": [
+                                      {
+                                        "from": "b1",
+                                        "to": "d2",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "f3",
+                                        "to": "e5",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "f2",
+                                        "to": "f4",
+                                        "kind": "best"
+                                      }
+                                    ]
                                   }
                                 }
                               ]
@@ -802,6 +958,26 @@
                     "first": "Now the pyramid",
                     "second": "is complete.",
                     "text": "Whatever Black takes on d4, one of your pawns takes back."
+                  },
+                  "ahead": {
+                    "text": "The pyramid of pawns on c3, d4 and e3 holds the centre. Now bring out Nf3, Nd2 and Bd3, all aimed at the kingside. Keep the pawn on d4 for as long as you can, because it guards e5 for your knight.",
+                    "arrows": [
+                      {
+                        "from": "g1",
+                        "to": "f3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b1",
+                        "to": "d2",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f1",
+                        "to": "d3",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -823,7 +999,6 @@
         "second": "hold the centre.",
         "text": "Only one in twenty try this, but it is the reply to respect. Black goes for d4 and then b2."
       },
-      "after": "Finish with Nf3, Nbd2 and castling. The b2 pawn needs an eye until then.",
       "next": [
         {
           "san": "e3",
@@ -902,6 +1077,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "The queens face each other. If Black trades, take back with the a-pawn and use the open a-file. If c4 comes, step back to c2 and prepare e4 to break Black’s chain. Finish with Nf3 and Nbd2.",
+                            "arrows": [
+                              {
+                                "from": "g1",
+                                "to": "f3",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "b1",
+                                "to": "d2",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "b3",
+                                "to": "c2",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -934,6 +1129,26 @@
                       {
                         "square": "e5",
                         "kind": "hint"
+                      }
+                    ]
+                  },
+                  "ahead": {
+                    "text": "The c-file is Black’s and the e-file is yours. Bring out Nf3 and Bd3 and put a rook on e1. You can play c3 to stay solid, or c4 to attack d5 at once. The square e5 is a good home for a knight.",
+                    "arrows": [
+                      {
+                        "from": "g1",
+                        "to": "f3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f1",
+                        "to": "d3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c2",
+                        "to": "c4",
+                        "kind": "best"
                       }
                     ]
                   }

@@ -55,7 +55,6 @@
         "second": "protect with a knight.",
         "text": "Most players take the centre here. You keep the queens on and build your setup."
       },
-      "after": "Push e5, bring the d2 knight over and move the h-pawn.",
       "next": [
         {
           "san": "Nd2",
@@ -219,6 +218,26 @@
                                                         "kind": "best"
                                                       }
                                                     ]
+                                                  },
+                                                  "ahead": {
+                                                    "text": "Push e5 when it closes the centre and chases the f6 knight. Then your d2 knight goes to f1, and on to g4 through h2 or e3. The h-pawn walks to h4 and h5. Black attacks on the queenside, so don’t lose time there. A pawn on c3 slows Black down.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "e4",
+                                                        "to": "e5",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "d2",
+                                                        "to": "f1",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "h2",
+                                                        "to": "h4",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
                                                   }
                                                 }
                                               ]
@@ -266,6 +285,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Finish the setup: g3, Bg2 and castle, then the rook to e1. All of that prepares e5. If Black doesn’t stop you, d4 opens the game early, which is also fine for you.",
+                    "arrows": [
+                      {
+                        "from": "g2",
+                        "to": "g3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f1",
+                        "to": "g2",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "e4",
+                        "to": "e5",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -287,7 +326,6 @@
         "second": "keep your setup.",
         "text": "Some players put the c-pawn first. You develop in the same way as always."
       },
-      "after": "Castle, put the rook on e1 and look for e5.",
       "next": [
         {
           "san": "Nf3",
@@ -382,6 +420,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Bring the bishop to g2, castle and put the rook on e1. Then e5 gains space and pushes the knight away from f6. With the centre closed, your pieces move towards the black king.",
+                            "arrows": [
+                              {
+                                "from": "f1",
+                                "to": "g2",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e1",
+                                "to": "g1",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e4",
+                                "to": "e5",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -407,7 +465,6 @@
         "second": "keep your setup.",
         "text": "Black waits with the pawns. Your next moves stay the same."
       },
-      "after": "Bring the bishop to g2, castle and push e5 when it’s ready.",
       "next": [
         {
           "san": "Nf3",
@@ -455,6 +512,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Black’s knight blocks the c-pawn, so attacking your centre is hard for Black. You can push d4 yourself, or play c3 first to support it. The quiet way is g3 and Bg2, castling and then e5.",
+                    "arrows": [
+                      {
+                        "from": "d3",
+                        "to": "d4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c2",
+                        "to": "c3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g2",
+                        "to": "g3",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -476,7 +553,6 @@
         "second": "use the extra move.",
         "text": "A rare reply that loses time. You develop and attack e5."
       },
-      "after": "Develop as usual. You are a move ahead of a normal game.",
       "next": [
         {
           "san": "Nf3",
@@ -524,6 +600,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "You have the King’s Indian setup with an extra move. Play Bg2 and castle. Then use the move: c3 and d4 take the centre, or a knight goes to d2 and c4 to attack e5.",
+                    "arrows": [
+                      {
+                        "from": "f1",
+                        "to": "g2",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c2",
+                        "to": "c3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "d3",
+                        "to": "d4",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -545,7 +641,6 @@
         "second": "keep e4 protected.",
         "text": "A rare reply. Black’s bishop will look at e4, so protect it well."
       },
-      "after": "Put the bishop on g2 opposite Black’s, and castle.",
       "next": [
         {
           "san": "Nf3",
@@ -590,6 +685,26 @@
                       {
                         "from": "f1",
                         "to": "g2",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "ahead": {
+                    "text": "Black’s bishop looks at e4, so protect it well. Put your own bishop on g2 and castle. With the king safe, c4 and Nc3 take space and make d5 hard to play. The d4 push comes later.",
+                    "arrows": [
+                      {
+                        "from": "f1",
+                        "to": "g2",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c2",
+                        "to": "c4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b1",
+                        "to": "c3",
                         "kind": "best"
                       }
                     ]

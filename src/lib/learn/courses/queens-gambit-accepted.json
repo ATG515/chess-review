@@ -46,7 +46,6 @@
         "second": "hit back with e5.",
         "text": "Four in ten players do this. You strike at d4 before the centre is firm."
       },
-      "after": "Develop quickly. Your knights get good squares against White’s centre.",
       "next": [
         {
           "san": "e5",
@@ -137,6 +136,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Check with Bb4+, which is also the answer when Qb3 attacks f7. Then develop the g8 knight and castle. With Be6 you can trade White’s strong c4 bishop. Hold the d4 pawn for as long as it helps you. White’s e4 pawn becomes your target.",
+                            "arrows": [
+                              {
+                                "from": "f8",
+                                "to": "b4",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c8",
+                                "to": "e6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "g8",
+                                "to": "f6",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -180,6 +199,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Your knight attacks e4. If White protects it, push b5 to keep the c4 pawn, or hit the centre with c6. The f8 bishop goes to c5 or b4. If White takes on c4, win the e4 pawn.",
+                    "arrows": [
+                      {
+                        "from": "f6",
+                        "to": "e4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b7",
+                        "to": "b5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c7",
+                        "to": "c6",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -210,7 +249,6 @@
         "second": "get ready for b5.",
         "text": "One in four players do this. You prepare b5 to protect your pawn."
       },
-      "after": "If White lets you, keep the pawn with b5.",
       "next": [
         {
           "san": "a6",
@@ -272,6 +310,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "You keep the extra pawn for now. Put the bishop on b7 to attack e4, and play e6. If White attacks with a4, push b4 to chase the c3 knight. Give the pawn back if it lets you finish developing.",
+                    "arrows": [
+                      {
+                        "from": "c8",
+                        "to": "b7",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "e7",
+                        "to": "e6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b5",
+                        "to": "b4",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -302,7 +360,6 @@
         "second": "don’t hold the pawn.",
         "text": "One in four players do this. Protecting c4 with b5 loses material here, so develop."
       },
-      "after": "Play c5, then a6 and b5 with an attack on the bishop.",
       "next": [
         {
           "san": "Nf6",
@@ -390,6 +447,26 @@
                                         "kind": "best"
                                       }
                                     ]
+                                  },
+                                  "ahead": {
+                                    "text": "Push b5 with an attack on the c4 bishop, then put yours on b7. Trade on d4 when it leaves White with a lone d-pawn. Nc6 and Be7 finish your setup. In the endgame, your queenside pawns are a small plus.",
+                                    "arrows": [
+                                      {
+                                        "from": "b7",
+                                        "to": "b5",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "c8",
+                                        "to": "b7",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "c5",
+                                        "to": "d4",
+                                        "kind": "best"
+                                      }
+                                    ]
                                   }
                                 }
                               ]
@@ -419,7 +496,6 @@
         "second": "develop and play c5.",
         "text": "Few club players choose this, but strong players do. It leads to the main line."
       },
-      "after": "Bring the bishop to b7, press on d4 and trade rooks.",
       "next": [
         {
           "san": "Nf6",
@@ -601,6 +677,26 @@
                                                         "kind": "best"
                                                       }
                                                     ]
+                                                  },
+                                                  "ahead": {
+                                                    "text": "Your b7 bishop looks at e4 and stops White’s push. Bring the knight to d7 and the queen to c7 or b6, then Be7 or Bd6 and castle. You can push c4 for space, or trade on d4 and use the c-file.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "b8",
+                                                        "to": "d7",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "d8",
+                                                        "to": "c7",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "f8",
+                                                        "to": "e7",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
                                                   }
                                                 }
                                               ]
@@ -652,7 +748,6 @@
         "second": "block and develop.",
         "text": "A quick way to win the pawn back. You gain time against the queen."
       },
-      "after": "Attack the queen while you develop.",
       "next": [
         {
           "san": "Nc6",
@@ -703,6 +798,26 @@
                   },
                   "marks": {
                     "arrows": [
+                      {
+                        "from": "f6",
+                        "to": "d5",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "ahead": {
+                    "text": "White’s queen spends time on winning the pawn back. When it takes on c4, attack it with Be6. If White waits, a6 and b5 keep the pawn. A knight on d5 or b6 also gains time on the queen.",
+                    "arrows": [
+                      {
+                        "from": "c8",
+                        "to": "e6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "a7",
+                        "to": "a6",
+                        "kind": "best"
+                      },
                       {
                         "from": "f6",
                         "to": "d5",

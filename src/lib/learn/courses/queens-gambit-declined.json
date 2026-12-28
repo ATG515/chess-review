@@ -55,7 +55,6 @@
         "second": "protect d5 again.",
         "text": "Half of all players do this. Your knight protects d5 and develops."
       },
-      "after": "Trade a piece or two, then push c5 or e5.",
       "next": [
         {
           "san": "Nf6",
@@ -94,6 +93,26 @@
                     "first": "One more move",
                     "second": "and you castle.",
                     "text": "The bishop also stops a pin before it hurts."
+                  },
+                  "ahead": {
+                    "text": "Castle, then push c5 to free your game. If you have less room, trade a pair of pieces, for example with Ne4. Your c8 bishop comes out on b7 after b6. If White trades on d5, it gets an open diagonal.",
+                    "arrows": [
+                      {
+                        "from": "e8",
+                        "to": "g8",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c7",
+                        "to": "c5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b7",
+                        "to": "b6",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -212,6 +231,26 @@
                                                 "kind": "best"
                                               }
                                             ]
+                                          },
+                                          "ahead": {
+                                            "text": "You are solid but a little tight. Play h6 to ask the g5 bishop, then trade pieces with Ne4 or take on c4 and play Nd5. After a trade or two, push e5 or c5 to free the c8 bishop.",
+                                            "arrows": [
+                                              {
+                                                "from": "h7",
+                                                "to": "h6",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "f6",
+                                                "to": "e4",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "e6",
+                                                "to": "e5",
+                                                "kind": "best"
+                                              }
+                                            ]
                                           }
                                         }
                                       ]
@@ -255,6 +294,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "White’s dark bishop is still at home, so you can take your time. Castle and push c5, with an equal share of the centre. If White takes there, your bishop takes back. Nc6 or b6 and Bb7 comes next.",
+                    "arrows": [
+                      {
+                        "from": "e8",
+                        "to": "g8",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c7",
+                        "to": "c5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b7",
+                        "to": "b6",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -284,7 +343,6 @@
         "second": "take with the e-pawn.",
         "text": "One in seven players trade at once. Your c8 bishop is free."
       },
-      "after": "Put the bishop on f5 or g4 if you can. Watch for b4 and b5.",
       "next": [
         {
           "san": "exd5",
@@ -341,6 +399,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "The trade opened the way for your c8 bishop. Put it on f5, play c6 and Bd6, and castle. White may push b4 and b5 against c6: then a knight on c4 or e4 is your answer.",
+                    "arrows": [
+                      {
+                        "from": "c8",
+                        "to": "f5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c7",
+                        "to": "c6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f8",
+                        "to": "d6",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -362,7 +440,6 @@
         "second": "keep your setup.",
         "text": "One in eight players develop this knight first. Your moves stay the same."
       },
-      "after": "Castle, then push c5 or free your bishop.",
       "next": [
         {
           "san": "Nf6",
@@ -410,6 +487,26 @@
                     "first": "One more move",
                     "second": "and you castle.",
                     "text": "Your king is safe before anything opens."
+                  },
+                  "ahead": {
+                    "text": "Castle, then push c5 to free your game. If you have less room, trade a pair of pieces, for example with Ne4. Your c8 bishop comes out on b7 after b6. If White trades on d5, it gets an open diagonal.",
+                    "arrows": [
+                      {
+                        "from": "e8",
+                        "to": "g8",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c7",
+                        "to": "c5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b7",
+                        "to": "b6",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -450,6 +547,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Castle, and then take on c4: with the bishop on g2, White needs time to win the pawn back. Use it for b5, or for c5 to open the centre. Your c8 bishop goes to b7 or d7.",
+                    "arrows": [
+                      {
+                        "from": "e8",
+                        "to": "g8",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "d5",
+                        "to": "c4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c7",
+                        "to": "c5",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -471,7 +588,6 @@
         "second": "keep your setup.",
         "text": "One in ten players do this. It puts no pressure on you."
       },
-      "after": "Push c5 and you are at least equal.",
       "next": [
         {
           "san": "Nf6",
@@ -528,6 +644,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "White’s dark bishop is still at home, so you can take your time. Castle and push c5, with an equal share of the centre. If White takes there, your bishop takes back. Nc6 or b6 and Bb7 comes next.",
+                    "arrows": [
+                      {
+                        "from": "e8",
+                        "to": "g8",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c7",
+                        "to": "c5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b7",
+                        "to": "b6",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -549,7 +685,6 @@
         "second": "take on c4.",
         "text": "A slow reply. You take the pawn and win a move."
       },
-      "after": "Play c5, then a6 and b5, as in the Queen’s Gambit Accepted.",
       "next": [
         {
           "san": "dxc4",
@@ -597,6 +732,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "White spent a move on a3. When the bishop takes on c4, play c5 and a6, then b5 with an attack on it. Your bishop goes to b7. If the queens come off, you have an easy endgame.",
+                    "arrows": [
+                      {
+                        "from": "c7",
+                        "to": "c5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "a7",
+                        "to": "a6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b7",
+                        "to": "b5",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -618,7 +773,6 @@
         "second": "take on c4.",
         "text": "A few players do this. You take the pawn, and White has trouble winning it back quickly."
       },
-      "after": "Develop and castle. Use c5 to attack d4.",
       "next": [
         {
           "san": "dxc4",
@@ -671,6 +825,26 @@
                       {
                         "from": "f6",
                         "to": "d5",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "ahead": {
+                    "text": "When White takes back on c4, play Bd6 to trade the f4 bishop. If White waits, hold the pawn with b5, or check with Bb4+. Then castle and push c5 against d4. Your other bishop goes to b7 after a6 and b5.",
+                    "arrows": [
+                      {
+                        "from": "f8",
+                        "to": "d6",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c7",
+                        "to": "c5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "a7",
+                        "to": "a6",
                         "kind": "best"
                       }
                     ]

@@ -54,7 +54,6 @@
         "second": "aim at e5.",
         "text": "Half of all players do this. Your bishop hits the pawn at once."
       },
-      "after": "Castle and keep adding pressure on e5.",
       "next": [
         {
           "san": "Bb2",
@@ -246,6 +245,26 @@
                                                         "kind": "best"
                                                       }
                                                     ]
+                                                  },
+                                                  "ahead": {
+                                                    "text": "Three of your pieces look at e5. Take there if Black can’t recapture well, or trade on c6 first to remove a protector. If Black pushes e4, your knight gets a strong square on d4. Then castle.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "f4",
+                                                        "to": "e5",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "b5",
+                                                        "to": "c6",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "f3",
+                                                        "to": "d4",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
                                                   }
                                                 }
                                               ]
@@ -289,6 +308,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Your bishops work together against e5. Trading on c6 removes a protector, so the b2 bishop attacks more. If Black pushes e4, hit that pawn with Nc3 and d3. Then develop with Ne2 and castle.",
+                            "arrows": [
+                              {
+                                "from": "b5",
+                                "to": "c6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "g1",
+                                "to": "e2",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "d2",
+                                "to": "d3",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -324,6 +363,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Black has built a small wall. Break it with d4, which opens the long diagonal for your b2 bishop. The c4 push gains space too. Then play Nf3 and Nc3 and castle.",
+                    "arrows": [
+                      {
+                        "from": "d2",
+                        "to": "d4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c2",
+                        "to": "c4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g1",
+                        "to": "f3",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -345,7 +404,6 @@
         "second": "develop towards e5.",
         "text": "One in five players choose this. You control e5 instead of attacking it."
       },
-      "after": "Put a knight on e5 when you can, and castle.",
       "next": [
         {
           "san": "Bb2",
@@ -398,6 +456,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Your knight and bishop both control e5. Play e3 and then Bb5 to pin the knight on c6. That makes e5 even stronger for you, so a knight can settle there. Castle and support it with f4.",
+                    "arrows": [
+                      {
+                        "from": "e2",
+                        "to": "e3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f1",
+                        "to": "b5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f3",
+                        "to": "e5",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -426,6 +504,26 @@
                       {
                         "from": "f1",
                         "to": "b5",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "ahead": {
+                    "text": "You can fight for e5 without rushing. Play Nf3 and maybe Bb5+, trade that bishop for a knight, and jump to e5. The other way is d4, which stops Black’s pawns from pushing further.",
+                    "arrows": [
+                      {
+                        "from": "g1",
+                        "to": "f3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f1",
+                        "to": "b5",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "d2",
+                        "to": "d4",
                         "kind": "best"
                       }
                     ]
@@ -460,6 +558,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Black’s bishop left early, so b7 is less protected. Play e3 and c4 to attack d5. If the c-pawns trade, your b2 bishop gets a long clear diagonal. Your knight can also go to h4 and chase the bishop.",
+                    "arrows": [
+                      {
+                        "from": "e2",
+                        "to": "e3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c2",
+                        "to": "c4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f3",
+                        "to": "h4",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -481,7 +599,6 @@
         "second": "take the long line.",
         "text": "Few players wait like this. Your setup stays the same."
       },
-      "after": "Castle and use your c-pawn or d-pawn in the centre.",
       "next": [
         {
           "san": "Bb2",
@@ -529,6 +646,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "The two long-diagonal bishops face each other. Play g3 and Bg2 to add a second one, and castle. With c4 you hold d5. Then d4 or d3 decides whether you want an open or a quiet game.",
+                    "arrows": [
+                      {
+                        "from": "c2",
+                        "to": "c4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g2",
+                        "to": "g3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f1",
+                        "to": "g2",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -550,7 +687,6 @@
         "second": "take the long line.",
         "text": "A rare reply. You develop the bishop as planned."
       },
-      "after": "You can still take the centre with e4 or develop with Nf3.",
       "next": [
         {
           "san": "Bb2",
@@ -598,6 +734,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Black controls d4, so build from the side. Play Nf3 and c4, then Be2 and castle. When you’re ready, d4 opens the centre for your b2 bishop. Bb5 is another good idea, because it removes a protector of d4.",
+                    "arrows": [
+                      {
+                        "from": "g1",
+                        "to": "f3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c2",
+                        "to": "c4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "d2",
+                        "to": "d4",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -619,7 +775,6 @@
         "second": "take the long line.",
         "text": "A rare reply. Your bishop looks straight at g7."
       },
-      "after": "Develop with e3 and Nf3, and castle.",
       "next": [
         {
           "san": "Bb2",
@@ -635,6 +790,26 @@
               {
                 "from": "b2",
                 "to": "g7",
+                "kind": "best"
+              }
+            ]
+          },
+          "ahead": {
+            "text": "Your bishop already works, and Black hasn’t shown a plan. Play e3 and Nf3, put the other bishop on e2 and castle. From there, c4 attacks a pawn on d5, and a knight on e5 is always a good dream.",
+            "arrows": [
+              {
+                "from": "e2",
+                "to": "e3",
+                "kind": "best"
+              },
+              {
+                "from": "g1",
+                "to": "f3",
+                "kind": "best"
+              },
+              {
+                "from": "c2",
+                "to": "c4",
                 "kind": "best"
               }
             ]

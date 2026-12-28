@@ -55,7 +55,6 @@
         "second": "take with the queen.",
         "text": "Nearly half of all players trade here. Your queen gets a great square in the centre."
       },
-      "after": "Develop the knight to c3 and castle, on either side. You have more room.",
       "next": [
         {
           "san": "Qxd4",
@@ -103,6 +102,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Your e5 pawn kicks the knight, and your queen rules the centre. If c5 attacks the queen, move it to f4 or e3 and keep the pawn. Then play Nc3 and Bc4. Black lags behind, so open lines while the king is in the middle.",
+                    "arrows": [
+                      {
+                        "from": "b1",
+                        "to": "c3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "d4",
+                        "to": "f4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f1",
+                        "to": "c4",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -131,6 +150,26 @@
                       {
                         "from": "c3",
                         "to": "d5",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "ahead": {
+                    "text": "You have more room and an active queen. Put the dark bishop on e3 or f4 and castle long. Then your pawns on the g-file and h-file can run at the black king. If the knight allows it, jump to d5.",
+                    "arrows": [
+                      {
+                        "from": "c1",
+                        "to": "e3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "e1",
+                        "to": "c1",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g2",
+                        "to": "g4",
                         "kind": "best"
                       }
                     ]
@@ -179,6 +218,21 @@
                         "kind": "hint"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Black’s d-pawn can’t move to d5 easily, and d6 is a weak square. Play Nc3 and aim at it. From c3 the knight can go to b5 or d5. If the queen swings to g3, it attacks g7 as well.",
+                    "arrows": [
+                      {
+                        "from": "b1",
+                        "to": "c3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "e3",
+                        "to": "g3",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -209,7 +263,6 @@
         "second": "protect, then trade.",
         "text": "One in six players attack e4. You protect it and get ready to trade on c6."
       },
-      "after": "Pin the f6 knight and aim your pieces at the kingside.",
       "next": [
         {
           "san": "Nc3",
@@ -399,6 +452,26 @@
                                                         "kind": "best"
                                                       }
                                                     ]
+                                                  },
+                                                  "ahead": {
+                                                    "text": "Your bishop pins the f6 knight. Play Qf3 to add a second attacker: taking on f6 can then break the pawns around the king. If Black breaks the pin with Be7, put your rooks on e1 and d1 and press on d5.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "d1",
+                                                        "to": "f3",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "g5",
+                                                        "to": "f6",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "f1",
+                                                        "to": "e1",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
                                                   }
                                                 }
                                               ]
@@ -445,7 +518,6 @@
         "second": "support your knight.",
         "text": "One in six players attack the knight. You protect it with the bishop."
       },
-      "after": "Castle and keep the knight in the centre. The f-pawn can go forward later.",
       "next": [
         {
           "san": "Be3",
@@ -536,6 +608,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Castle, and your centre holds. The knight on d4 blocks everything Black wants. After castling, push f4 to gain space, or answer d5 by taking it. The b1 knight can go to d2 or a3, on its way to c2.",
+                            "arrows": [
+                              {
+                                "from": "e1",
+                                "to": "g1",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "f2",
+                                "to": "f4",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "b1",
+                                "to": "d2",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -575,7 +667,6 @@
         "second": "develop and chase her.",
         "text": "A few players bring out the queen. You protect d4 and win time later."
       },
-      "after": "Put your knight on c3 or d2 and look for a jump to b5 or d5.",
       "next": [
         {
           "san": "Be3",
@@ -623,6 +714,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "You keep a strong knight on d4, and Black’s queen came out early. Develop with Nd2, and with Be2 or g3 and Bg2, then castle. When Black’s queen has to move again, the f4 push gains even more time.",
+                    "arrows": [
+                      {
+                        "from": "b1",
+                        "to": "d2",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g2",
+                        "to": "g3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f1",
+                        "to": "g2",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -653,7 +764,6 @@
         "second": "block with the c-pawn.",
         "text": "A natural check. Your pawn blocks it and the bishop has to move again."
       },
-      "after": "You have a strong centre knight. Develop and castle.",
       "next": [
         {
           "san": "c3",
@@ -706,6 +816,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Your centre knight is well protected now. If Black goes back to b6, the queen to g4 attacks g7 at once. Otherwise play Bd3 and Nd2 and castle. With b4 you can gain time on the bishop as well.",
+                    "arrows": [
+                      {
+                        "from": "d1",
+                        "to": "g4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f1",
+                        "to": "d3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "b1",
+                        "to": "d2",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -727,7 +857,6 @@
         "second": "take your space.",
         "text": "A modest reply. You develop freely and keep the knight in the centre."
       },
-      "after": "Castle queenside if you want an attack, or kingside if you like it quiet.",
       "next": [
         {
           "san": "Nc3",
@@ -743,6 +872,26 @@
               {
                 "from": "c3",
                 "to": "d5",
+                "kind": "best"
+              }
+            ]
+          },
+          "ahead": {
+            "text": "You choose the kind of game. For an attack, play Be3 and Qd2, castle long and push the g-pawn and h-pawn. For a quiet game, play Be2 and castle short. In both cases you have more space than Black.",
+            "arrows": [
+              {
+                "from": "c1",
+                "to": "e3",
+                "kind": "best"
+              },
+              {
+                "from": "d1",
+                "to": "d2",
+                "kind": "best"
+              },
+              {
+                "from": "e1",
+                "to": "c1",
                 "kind": "best"
               }
             ]

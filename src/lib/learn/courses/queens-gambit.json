@@ -46,7 +46,6 @@
         "second": "get your pawn back.",
         "text": "One in three players take. You win it back by moving one pawn."
       },
-      "after": "Castle, put a rook on d1 and use your extra space in the centre.",
       "next": [
         {
           "san": "e3",
@@ -171,6 +170,26 @@
                                         "kind": "hint"
                                       }
                                     ]
+                                  },
+                                  "ahead": {
+                                    "text": "You are winning material: your queen attacks the rook on a8. Black will give up a knight or some pawns. Take what is offered, then bring your queen home and develop. The rest is about finishing your moves safely.",
+                                    "arrows": [
+                                      {
+                                        "from": "f3",
+                                        "to": "a8",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "f1",
+                                        "to": "c4",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "g1",
+                                        "to": "f3",
+                                        "kind": "best"
+                                      }
+                                    ]
                                   }
                                 }
                               ]
@@ -250,6 +269,26 @@
                                     "first": "King first,",
                                     "second": "centre second.",
                                     "text": "If Black takes on d4, your e-pawn takes back and your pieces get open lines."
+                                  },
+                                  "ahead": {
+                                    "text": "Your queen goes to e2 and a rook to d1, and then e4 takes the centre. If Black plays b5, step back with the bishop to d3 or b3. The a4 push is also useful, because it stops b5 or attacks it.",
+                                    "arrows": [
+                                      {
+                                        "from": "d1",
+                                        "to": "e2",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "f1",
+                                        "to": "d1",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "e3",
+                                        "to": "e4",
+                                        "kind": "best"
+                                      }
+                                    ]
                                   }
                                 }
                               ]
@@ -309,6 +348,26 @@
                             "first": "One pawn stands",
                             "second": "alone on d4.",
                             "text": "It has no neighbours, but it gives your pieces e5 and c5. Play actively with it."
+                          },
+                          "ahead": {
+                            "text": "Your d4 pawn stands alone, but it gives you space and open lines. Bring out Nf3, castle and put a knight on c3. The bishop on c4 and a queen on b3 both look at f7. Rooks go to e1 and d1.",
+                            "arrows": [
+                              {
+                                "from": "g1",
+                                "to": "f3",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "b1",
+                                "to": "c3",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "d1",
+                                "to": "b3",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -334,7 +393,6 @@
         "second": "keep up the pressure.",
         "text": "One in five players choose this. You add pieces against d5, then trade there."
       },
-      "after": "Castle, then choose: b4 and b5 on the queenside, or f3 and e4 in the centre.",
       "next": [
         {
           "san": "Nc3",
@@ -494,6 +552,26 @@
                                                         "kind": "best"
                                                       }
                                                     ]
+                                                  },
+                                                  "ahead": {
+                                                    "text": "If h6 comes, step back to h4. Then you can choose between two plans. On the queenside, push b4 and b5 to weaken c6: that is the minority attack. In the centre, play Nge2, f3 and e4. In both cases, first bring out the g1 knight and castle.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "g1",
+                                                        "to": "e2",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "b2",
+                                                        "to": "b4",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "f2",
+                                                        "to": "f3",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
                                                   }
                                                 }
                                               ]
@@ -550,6 +628,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "Black’s bishop pins your knight. Bring out Nf3 and Bd2 so that the pin does no harm, then put the other bishop on d3 and castle. If Black takes on c3, take back and enjoy your two bishops. Later, push e4.",
+                    "arrows": [
+                      {
+                        "from": "g1",
+                        "to": "f3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c1",
+                        "to": "d2",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "f1",
+                        "to": "d3",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -581,6 +679,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "You have two pawns in the centre, and the c4 pawn comes back by itself: take it with the bishop. Then play Nf3 and castle. If Black attacks d4 with c5, push d5 and open the way for your pieces.",
+                    "arrows": [
+                      {
+                        "from": "f1",
+                        "to": "c4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g1",
+                        "to": "f3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "d4",
+                        "to": "d5",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -602,7 +720,6 @@
         "second": "take, then chase.",
         "text": "One in six players protect d5 with the knight. You take and win time for your centre."
       },
-      "after": "Develop the other knight and castle. Your centre pawns already give you more room.",
       "next": [
         {
           "san": "cxd5",
@@ -661,6 +778,26 @@
                             "first": "Protect",
                             "second": "and develop.",
                             "text": "You have two centre pawns and a piece out. This is what the opening is for."
+                          },
+                          "ahead": {
+                            "text": "Your pawns on d4 and e4 push Black back. Support them with Nf3 and Be3, then develop the bishop to d3 and castle. If Black hits back with e5, take the pawn and keep your lead in development.",
+                            "arrows": [
+                              {
+                                "from": "g1",
+                                "to": "f3",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c1",
+                                "to": "e3",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "f1",
+                                "to": "d3",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -701,6 +838,26 @@
                         "kind": "best"
                       }
                     ]
+                  },
+                  "ahead": {
+                    "text": "You gain time, because the queen has to move again. Use it to push e4 and take the whole centre. Then bring out Nf3 and castle. If the queen goes to a5, Bd2 prepares to chase it once more.",
+                    "arrows": [
+                      {
+                        "from": "e2",
+                        "to": "e4",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g1",
+                        "to": "f3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "c1",
+                        "to": "d2",
+                        "kind": "best"
+                      }
+                    ]
                   }
                 }
               ]
@@ -722,7 +879,6 @@
         "second": "aim at b7.",
         "text": "One in six players choose the solid Slav. When the bishop leaves c8, b7 needs a guard."
       },
-      "after": "Develop with e3 and Bd3, castle, and look for a good moment to push e4.",
       "next": [
         {
           "san": "Nf3",
@@ -822,6 +978,26 @@
                                         "kind": "best"
                                       }
                                     ]
+                                  },
+                                  "ahead": {
+                                    "text": "Your queen attacks b7 and d5 at the same time, and the bishop on f5 can’t help with b7. If Qb6 offers a trade, take it and Black gets doubled pawns. If the bishop goes home, push e4 while Black is behind in development.",
+                                    "arrows": [
+                                      {
+                                        "from": "b3",
+                                        "to": "b7",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "e2",
+                                        "to": "e4",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "c1",
+                                        "to": "f4",
+                                        "kind": "best"
+                                      }
+                                    ]
                                   }
                                 }
                               ]
@@ -857,6 +1033,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "Bring the bishop to d3, castle and put the queen on c2. All of them support e4, which frees your c1 bishop. If Black takes on c4 and pushes b5, step back to d3 and answer with a4 or e4.",
+                            "arrows": [
+                              {
+                                "from": "f1",
+                                "to": "d3",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "d1",
+                                "to": "c2",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "e3",
+                                "to": "e4",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -888,6 +1084,26 @@
                                 "kind": "best"
                               }
                             ]
+                          },
+                          "ahead": {
+                            "text": "The pawn on a4 stops b5, so you will win back c4 with the bishop. Play e3, take on c4 and castle. After that, aim for e4 with the queen on e2. If the bishop goes to f5, Nh4 can trade it off.",
+                            "arrows": [
+                              {
+                                "from": "e2",
+                                "to": "e3",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "f1",
+                                "to": "c4",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "d1",
+                                "to": "e2",
+                                "kind": "best"
+                              }
+                            ]
                           }
                         }
                       ]
@@ -913,7 +1129,6 @@
         "second": "use the check.",
         "text": "A natural move that has a problem. You take on d5 and have a check ready."
       },
-      "after": "You keep both bishops and an easy game. Develop with e3 and Nf3.",
       "next": [
         {
           "san": "cxd5",
@@ -1001,6 +1216,21 @@
                                     "first": "You have both bishops,",
                                     "second": "and nothing to fear.",
                                     "text": "Black can win a pawn back on d4. Then trade queens and develop, because your bishops like the open board."
+                                  },
+                                  "ahead": {
+                                    "text": "If the queen takes on d4, trade queens and enjoy your two bishops in the endgame. If it doesn’t, play e3 and Nf3 to hold your centre. The half-open c-file is a good place for a rook.",
+                                    "arrows": [
+                                      {
+                                        "from": "e2",
+                                        "to": "e3",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "g1",
+                                        "to": "f3",
+                                        "kind": "best"
+                                      }
+                                    ]
                                   }
                                 }
                               ]
@@ -1030,7 +1260,6 @@
         "second": "make the queen come out.",
         "text": "A rare reply that breaks the rules. You take on d5 and gain the centre."
       },
-      "after": "Bring your knight to f3 and castle. Push e4 when the queen has moved.",
       "next": [
         {
           "san": "cxd5",
@@ -1075,6 +1304,26 @@
                       {
                         "from": "b1",
                         "to": "c3",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "ahead": {
+                    "text": "Play Nc3 next and gain time on the queen. If Black pins the knight with Bb4, play a3 and ask the bishop to decide. Then develop with Nf3, castle, and push your centre pawns together.",
+                    "arrows": [
+                      {
+                        "from": "b1",
+                        "to": "c3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "a2",
+                        "to": "a3",
+                        "kind": "best"
+                      },
+                      {
+                        "from": "g1",
+                        "to": "f3",
                         "kind": "best"
                       }
                     ]
