@@ -26,22 +26,25 @@ import {
 } from "./boardMoves";
 import {
   commonMoves,
-  countLines,
+  countBranches,
   findNextPath,
   isLearnt,
   isSeen,
   labelOf,
   lineOf,
+  lineStates,
   moveAt,
   movesAfter,
   nameOf,
   nextOnTheWay,
   otherSide,
+  repliesOf,
   replayMoves,
   shareOf,
   sideAt,
   splitMoves,
   whyInOpening,
+  withSeen,
 } from "./course";
 import { evaluationAt } from "./evaluationAt";
 import { OpeningBoard } from "./OpeningBoard";
@@ -137,6 +140,8 @@ function Learning({
     ? undefined
     : nextOnTheWay([...start, ...(goal ?? [])], moves.slice(0, ply));
   const isDone = !!path?.length && !movesAfter(course, path)?.length;
+  // Saving takes a moment, and this branch counts from the start.
+  const known = isDone ? withSeen(course, progress, path!) : progress;
 
   const choices = ((): MoveChoice[] => {
     if (isAway) {
@@ -178,9 +183,9 @@ function Learning({
             ? "This line"
             : undefined,
       progress:
-        turn === side || !isSeen(progress, [...path!, san])
+        turn === side || !isSeen(course, progress, [...path!, san])
           ? undefined
-          : isLearnt(progress, [...path!, san])
+          : isLearnt(course, progress, [...path!, san])
             ? "learnt"
             : "seen",
     }));
@@ -239,14 +244,22 @@ function Learning({
       };
     }
     if (isDone) {
-      return isLearnt(progress, path!)
-        ? { move, first: "You’ve learnt", second: "this line." }
-        : {
-            move,
-            first: "You’ve seen",
-            second: "this line.",
-            text: "Pass it in practice, and you’ve learnt it.",
-          };
+      const line = countBranches(course, known, path!.slice(0, 1));
+      const what = isLearnt(course, known, path!) ? "learnt" : "seen";
+      const isWhole = line[what] === line.branches;
+      const name = labelOf(start.length, path![0]);
+      return {
+        move,
+        first: `You’ve ${what}`,
+        second: isWhole ? "the whole line." : "this branch.",
+        text: !isWhole
+          ? `${line[what]} of ${line.branches} branches of ${name} are ${what} now.`
+          : what === "learnt"
+            ? undefined
+            : line.branches === 1
+              ? "Pass it in practice, and you’ve learnt it."
+              : "Pass every branch in practice, and you’ve learnt it.",
+      };
     }
     if (node) return { move, ...node.say };
     const why = whyInOpening(lesson, start, ply - 1);
@@ -316,10 +329,9 @@ function Learning({
 
   const position = state.off;
   const base = position?.base ?? 0;
-  const { seen } = countLines(
-    course.lines.map(({ san }) => san),
-    progress
-  );
+  const seen = lineStates(repliesOf(course), known).filter(
+    (line) => line.seen === "all"
+  ).length;
   const legalMoves = useMemo(() => getLegalMoves(new Chess(fen)), [fen]);
 
   return (
@@ -386,8 +398,7 @@ function Learning({
       {isDone ? (
         <LineDone
           course={course}
-          progress={progress}
-          path={path!}
+          progress={known!}
           openingHref={routes.opening(id)}
           onLearn={(path) => {
             setGoal(path);
@@ -440,32 +451,18 @@ function Learning({
 function LineDone({
   course,
   progress,
-  path,
   openingHref,
   onLearn,
 }: {
   course: OpeningCourse;
-  progress: OpeningProgress | undefined;
-  path: string[];
+  progress: OpeningProgress;
   openingHref: string;
   onLearn: (path: string[]) => void;
 }) {
-  // Saving takes a moment, and this line shouldn't come up as the next one.
-  const branch = path.join(" ");
-  const now = new Date().toISOString();
-  const next = findNextPath(course, {
-    opening: course.id,
-    startedAt: now,
-    lastAt: now,
-    practised: [],
-    learnt: [],
-    ...progress,
-    seen: [...(progress?.seen ?? []), { moves: branch, seenAt: now }],
-    halfway: (progress?.halfway ?? []).filter(
-      ({ moves }) => !`${branch} `.startsWith(`${moves} `)
-    ),
-  });
+  const next = findNextPath(course, progress);
   const line = next && lineOf(course, next);
+  const isBranch = !!next && next.length > 1;
+  const kind = isBranch ? "branch" : "line";
   const label =
     next &&
     labelOf(splitMoves(course.start).length + next.length - 1, next.at(-1)!);
@@ -473,11 +470,13 @@ function LineDone({
     <section className="flex shrink-0 flex-col gap-20 rounded-2xl bg-surface p-20 shadow-elevation-1 desktop:p-24">
       <div className="flex flex-col gap-4">
         <h2 className="type-title-l text-primary">
-          {line ? `Next line: ${label}` : "That was the last one"}
+          {line ? `Next ${kind}: ${label}` : "That was the last one"}
         </h2>
         <p className="type-body-l text-secondary">
           {line
-            ? line.invite.text
+            ? isBranch
+              ? moveAt(course, next)?.say.text
+              : line.invite.text
             : "You’ve played every line of this opening to its end."}
         </p>
       </div>
@@ -489,7 +488,10 @@ function LineDone({
           href={openingHref}
         />
         {next && (
-          <Button label="See the next line" onClick={() => onLearn(next)} />
+          <Button
+            label={`See the next ${kind}`}
+            onClick={() => onLearn(next)}
+          />
         )}
       </div>
     </section>

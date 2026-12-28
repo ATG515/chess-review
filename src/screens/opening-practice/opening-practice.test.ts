@@ -143,7 +143,7 @@ describe("a line from memory", () => {
     });
   });
 
-  it("says a line is learnt only when all of it came from memory", () => {
+  it("says a branch is learnt only when all of it came from memory", () => {
     const play = (moves: string, slips: PracticeEvent[] = []) => {
       let state = practise(moves, [{ type: "replied" }, ...slips]);
       while (state.phase.name !== "ended") {
@@ -153,10 +153,10 @@ describe("a line from memory", () => {
       }
       return describePractice(course, state).tag?.label;
     };
-    expect(play(BC5)).toBe("Line learnt");
-    expect(play(BC5, [{ type: "hint" }])).toBe("Line finished");
+    expect(play(BC5)).toBe("Branch learnt");
+    expect(play(BC5, [{ type: "hint" }])).toBe("Branch finished");
     const half = BC5.split(" ").slice(0, 2).join(" ");
-    expect(play(half)).toBe("Line finished");
+    expect(play(half)).toBe("Branch finished");
   });
 
   it("goes on to the next line, and can stop early", () => {
@@ -186,7 +186,7 @@ describe("the end of practice", () => {
       { name: "3…Bc5", text: `You missed ${missed}`, isClean: false },
       { name: "3…Nf6", text: "Learnt, all from memory", isClean: true },
     ]);
-    expect(describeEnd(results).first).toBe("1 of 2 lines");
+    expect(describeEnd(results).first).toBe("1 of 2 branches");
   });
 });
 

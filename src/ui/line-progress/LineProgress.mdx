@@ -15,26 +15,28 @@ import * as Stories from "./LineProgress.stories";
 
 ## Anatomy
 
-- A step bar with one part per line: learnt ones first, then seen, then new.
+- A bar with one part per line: learnt ones first, then seen, then new.
 - With `detailed`, how many there are of each.
 
 ## States
 
-- **Learnt:** Dark green, the colour of the tick on the map. Passed in practice.
-- **Seen:** Lime. Gone through on the board, but not passed yet.
+- **Learnt:** Dark green, the colour of the tick on the map. Every branch of the line is passed in practice.
+- **Partly learnt:** Half dark green, once some of the branches are. The other half is lime if all of them are seen.
+- **Seen:** Lime. Every branch is gone through on the board, but not passed yet.
+- **Partly seen:** Half lime, once some of the branches are.
 - **New:** Grey.
 
 ## Behaviour
 
-- For looking at only.
+- For looking at only. A part fills up from the left.
 
 ## Content
 
-- A line is never called learnt before it is passed in practice.
+- A line is never called seen or learnt before all its branches are.
 
 ## Accessibility
 
-- The bar is one image: “Lines learnt: 1 of 7 done”. The counts are text.
+- The bar is one image: “Lines: 1 learnt, 2 seen, 4 new”. The counts are text.
 
 ## Tokens
 
@@ -43,13 +45,20 @@ import * as Stories from "./LineProgress.stories";
 
 ## Do and don’t
 
-- **Do:** Count learnt lines as seen too
+- **Do:** Call a learnt line seen too
 - **Don’t:** Show a count of zero
 
 ## Code
 
 ```tsx
-<LineProgress lines={7} seen={3} learnt={1} detailed />
+<LineProgress
+  lines={[
+    { seen: "all", learnt: "some" },
+    { seen: "some", learnt: "none" },
+    { seen: "none", learnt: "none" },
+  ]}
+  detailed
+/>
 ```
 
 <Controls />

@@ -8,13 +8,16 @@ import {
 import type { OpeningProgress } from "@/lib/progress";
 import {
   branchesOf,
-  countLines,
   findNextPath,
   findNextReply,
   findOpeningHead,
+  isLearnt,
+  isSeen,
   labelOf,
+  lineStates,
   movesAfter,
   nextOnTheWay,
+  repliesOf,
   replayMoves,
   splitMoves,
   whyInOpening,
@@ -37,8 +40,9 @@ const progress = (
   halfway: halfway.map((moves) => ({ moves, reachedAt: at })),
 });
 const branches = branchesOf(course).map((path) => path.join(" "));
-const firstOf = (san: string) =>
-  branches.find((moves) => moves.startsWith(`${san} `))!;
+const allOf = (path: string) =>
+  branches.filter((moves) => moves.startsWith(`${path} `));
+const firstOf = (path: string) => allOf(path)[0];
 
 describe("the course", () => {
   it("names moves the way they are printed", () => {
@@ -77,37 +81,60 @@ describe("the opening's own moves", () => {
 });
 
 describe("what comes next", () => {
-  const replies = course.lines.map(({ san }) => san);
+  const all = repliesOf(course);
+  const replies = Object.keys(all);
 
   it("starts with the first line", () => {
     expect(findNextPath(course, undefined)).toEqual([replies[0]]);
-    expect(findNextReply(replies, undefined)).toBe(replies[0]);
+    expect(findNextReply(all, undefined)).toBe(replies[0]);
   });
 
   it("goes on where the player stopped", () => {
     const known = progress([firstOf(replies[0])], ["Bc5 c3"]);
     expect(findNextPath(course, known)).toEqual(["Bc5", "c3"]);
-    expect(findNextReply(replies, known)).toBe("Bc5");
+    expect(findNextReply(all, known)).toBe("Bc5");
   });
 
-  it("skips what is seen", () => {
-    const known = progress([firstOf(replies[0])]);
-    expect(findNextPath(course, known)).toEqual([replies[1]]);
-    expect(countLines(replies, known)).toEqual({
-      lines: replies.length,
-      seen: 1,
-      learnt: 0,
-    });
+  it("finishes a line before the next one starts", () => {
+    const [first, second] = allOf(replies[0]);
+    const next = findNextPath(course, progress([first]))!;
+    expect(second.startsWith(next.join(" "))).toBe(true);
+    expect(next[0]).toBe(replies[0]);
+    expect(findNextReply(all, progress([first]))).toBe(replies[0]);
+
+    const done = progress(allOf(replies[0]));
+    expect(findNextPath(course, done)).toEqual([replies[1]]);
+    expect(findNextReply(all, done)).toBe(replies[1]);
   });
 
-  it("offers the other branches once every line is seen", () => {
-    const known = progress(replies.map(firstOf));
-    const next = findNextPath(course, known)!;
-    expect(branches.some((moves) => moves.startsWith(next.join(" ")))).toBe(
-      true
-    );
-    expect(findNextReply(replies, known)).toBeUndefined();
+  it("stops when every branch is seen", () => {
+    expect(findNextReply(all, progress(branches))).toBeUndefined();
     expect(findNextPath(course, progress(branches))).toBeUndefined();
+  });
+});
+
+describe("a line", () => {
+  const all = repliesOf(course);
+  const stateOf = (known: OpeningProgress) => lineStates(all, known)[0];
+  const [san] = Object.keys(all);
+
+  it("is seen and learnt only when all its branches are", () => {
+    const [first, ...others] = allOf(san);
+    expect(others.length).toBeGreaterThan(0);
+    expect(stateOf(progress([]))).toEqual({ seen: "none", learnt: "none" });
+
+    const some = progress([first], [], [first]);
+    expect(stateOf(some)).toEqual({ seen: "some", learnt: "some" });
+    expect(isSeen(course, some, [san])).toBe(false);
+    expect(isSeen(course, some, splitMoves(first))).toBe(true);
+
+    const seen = progress([first, ...others], [], [first]);
+    expect(stateOf(seen)).toEqual({ seen: "all", learnt: "some" });
+    expect(isLearnt(course, seen, [san])).toBe(false);
+
+    const learnt = progress(allOf(san), [], allOf(san));
+    expect(stateOf(learnt)).toEqual({ seen: "all", learnt: "all" });
+    expect(isLearnt(course, learnt, [san])).toBe(true);
   });
 });
 
@@ -126,7 +153,11 @@ describe("the map", () => {
       course,
       "white",
       () => undefined,
-      progress([firstOf("Bc5"), firstOf("d6")], [], [firstOf("Bc5")]),
+      progress(
+        [...allOf("Bc5"), ...allOf("d6"), firstOf("h6")],
+        [],
+        allOf("Bc5")
+      ),
       ["Nf6"],
       new Date("2026-02-01")
     );
@@ -134,6 +165,10 @@ describe("the map", () => {
     expect(stateOf("Bc5")).toBe("fading");
     expect(stateOf("d6")).toBe("seen");
     expect(stateOf("Nf6")).toBe("current");
-    expect(stateOf("h6")).toBe("new");
+    expect(stateOf("f5")).toBe("new");
+    expect(nodes.find(({ id }) => id === "h6")).toMatchObject({
+      state: "new",
+      part: `1 of ${allOf("h6").length}`,
+    });
   });
 });

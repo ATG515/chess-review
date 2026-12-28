@@ -77,8 +77,8 @@ export const describePractice = (
         tag: {
           label:
             isWhole(result.line) && !missed.length
-              ? "Line learnt"
-              : "Line finished",
+              ? "Branch learnt"
+              : "Branch finished",
           tone: "green",
           icon: "check",
         },
@@ -86,7 +86,7 @@ export const describePractice = (
           ? missed.length === 1
             ? "One slip,"
             : `${missed.length} slips,`
-          : "The whole line,",
+          : "All of it,",
         second: missed.length ? "the rest from memory." : "from memory.",
         text: missed.length
           ? `${met} The ${missed.length === 1 ? "move" : "moves"} to remember: ${join(missed)}.`
@@ -159,10 +159,10 @@ export const describeEnd = (results: LineResult[]) => {
   }
   return {
     first: slipped
-      ? `${clean} of ${results.length} lines`
+      ? `${clean} of ${results.length} branches`
       : results.length === 1
-        ? "The whole line"
-        : "Every line",
+        ? "The whole branch"
+        : "Every branch",
     second: "from memory.",
     text,
   };

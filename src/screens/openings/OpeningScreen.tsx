@@ -13,14 +13,14 @@ import {
   OpeningMap,
 } from "@/ui";
 import {
-  countLines,
   findNextPath,
-  isLearnt,
   labelOf,
   lineOf,
+  lineStates,
   moveAt,
   nameOf,
   otherSide,
+  repliesOf,
   replayMoves,
   shareOf,
   sideAt,
@@ -48,13 +48,12 @@ function Opening({
 
   const start = splitMoves(course.start);
   const { fens } = replayMoves(start);
-  const count = countLines(
-    course.lines.map(({ san }) => san),
-    progress
-  );
-  const { lines: total, seen, learnt } = count;
+  const states = lineStates(repliesOf(course), progress);
+  const total = states.length;
+  const seen = states.filter((line) => line.seen === "all").length;
+  const learnt = states.filter((line) => line.learnt === "all").length;
   const answered = course.lines
-    .filter(({ san }) => isLearnt(progress, [san]))
+    .filter((_, index) => states[index].learnt === "all")
     .reduce((sum, { san }) => sum + (shareOf(find, fens.at(-1)!, san) ?? 0), 0);
   const toPractise = progress ? linesToPractise(course, progress).length : 0;
   const them = nameOf(otherSide(side));
@@ -110,8 +109,8 @@ function Opening({
                 {learnt
                   ? `Enough to answer ${answered}% of what ${them} plays.`
                   : seen
-                    ? `You’ve seen ${seen}. Pass one in practice, and it counts here.`
-                    : "Play a line to its end to see it. Then pass it in practice to learn it."}
+                    ? `You’ve seen ${seen}. Pass every branch of one in practice, and it counts here.`
+                    : "Play every branch of a line to see it. Then pass them all in practice to learn it."}
               </p>
             </div>
           </section>
@@ -123,15 +122,16 @@ function Opening({
                 </span>
                 <div className="flex flex-col gap-4">
                   <h2 className="type-title-l text-primary">
-                    {toPractise === 1 ? "line" : "lines"} to play from memory
+                    {toPractise === 1 ? "branch" : "branches"} to play from
+                    memory
                   </h2>
                   <p className="type-body-m text-secondary">
-                    Get through one without a slip or a hint, and you’ve learnt
-                    it.
+                    Get through every branch of a line without a slip or a hint,
+                    and you’ve learnt it.
                   </p>
                 </div>
               </div>
-              <LineProgress {...count} detailed />
+              <LineProgress lines={states} detailed />
               <Button label="Practise" href={routes.openingPractice(id)} />
             </section>
           )}

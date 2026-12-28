@@ -55,8 +55,14 @@ describe.each(COURSES)("the course for $id", ({ id, ...summary }) => {
 
   it("says the same as the list", async () => {
     const { start, lines } = await load(id);
-    const replies = lines.map(({ san }) => san);
-    expect({ start, replies }).toEqual(summary);
+    const replies = lines.map((line) => [
+      line.san,
+      eachMove([line], []).filter(({ move }) => !move.next).length,
+    ]);
+    expect({ start, replies }).toEqual({
+      ...summary,
+      replies: Object.entries(summary.replies),
+    });
   });
 
   it("starts and ends every line with the player's own move", async () => {
