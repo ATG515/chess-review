@@ -89,7 +89,8 @@ your own branch and say so in the commit message. Don't rename or remove one.
   one is learnt, `/read` its ideas, `/learn` its moves on a board and `/map`
   every line. `?at=Bc5 c3` opens the last two at a position, counted from the
   opening's own moves. Moves that aren't in the course are judged by the engine
-  on the spot.
+  on the spot. The Eval bar beside the learning board reads the scores in
+  `src/lib/learn/lines`, and asks the engine only for a board that has none.
 - A line of an opening is **seen** once the player has played a branch of it to
   its end on the board. It is **learnt** only once they pass a seen branch in
   practice: the whole way from memory, without a wrong move, a hint or a move

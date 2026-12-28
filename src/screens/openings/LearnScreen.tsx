@@ -42,6 +42,7 @@ import {
   sideAt,
   splitMoves,
 } from "./course";
+import { evaluationAt } from "./evaluationAt";
 import { OpeningBoard } from "./OpeningBoard";
 import { reasonFor } from "./offLine";
 import { useOffLine } from "./useOffLine";
@@ -108,8 +109,9 @@ function Learning({
   const path = isAway ? undefined : state.line.slice(start.length, ply);
   const inOpening = !isAway && ply < start.length;
   const node = path?.length ? moveAt(course, path) : undefined;
-  const offLine = useOffLine(
-    isAway && last
+  // Most boards of the course come with a score. The engine reads the others.
+  const { words, scores } = useOffLine(
+    last && (isAway || find(fen)?.cp === undefined)
       ? {
           fens: [played.fens[ply - 1], fen],
           uci: last.uci,
@@ -118,6 +120,7 @@ function Learning({
       : undefined,
     side
   );
+  const offLine = isAway ? words : undefined;
   const judged = typeof offLine === "object" ? offLine : undefined;
   const isDone = !!path?.length && !movesAfter(course, path)?.length;
 
@@ -318,6 +321,7 @@ function Learning({
         onMove,
         ...marks,
       }}
+      evaluation={evaluationAt(played.fens.slice(0, ply + 1), find, scores)}
       moves={moves}
       ply={ply}
       onStep={(next) => {

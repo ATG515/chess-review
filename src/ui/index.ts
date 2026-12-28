@@ -114,7 +114,7 @@ export {
 } from "./board-control-bar/BoardControlBar";
 export { CapturedPieces } from "./captured-pieces/CapturedPieces";
 export { Clock, formatClock } from "./clock/Clock";
-export { EvalBar, formatScore } from "./eval-bar/EvalBar";
+export { EvalBar, type EvalBarProps, formatScore } from "./eval-bar/EvalBar";
 export { GameGraph } from "./game-graph/GameGraph";
 export { LineExplorer } from "./line-explorer/LineExplorer";
 export { MoveStrip } from "./move-strip/MoveStrip";

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cx } from "../lib/cx";
 
 export interface BoardLayoutProps {
   /** Back button and title. */
@@ -53,7 +54,18 @@ export function BoardLayout({
       <div className="flex min-w-0 flex-col">
         {header && <div className="pb-12 tablet:pb-28">{header}</div>}
         <div className="flex gap-8">
-          {side && <div className="hidden py-40 tablet:block">{side}</div>}
+          {side && (
+            // As tall as the board, without the players' rows.
+            <div
+              className={cx(
+                "hidden tablet:block",
+                above && "pt-40",
+                below && "pb-40"
+              )}
+            >
+              {side}
+            </div>
+          )}
           <div className="flex min-w-0 flex-1 flex-col gap-8">
             {above}
             {board}

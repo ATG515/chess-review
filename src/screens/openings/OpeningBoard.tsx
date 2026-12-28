@@ -8,6 +8,8 @@ import {
   BoardLayout,
   type BoardProps,
   Button,
+  EvalBar,
+  type EvalBarProps,
   IconButton,
   type IconName,
   MoveStrip,
@@ -28,6 +30,8 @@ export interface OpeningBoardProps {
     onClick?: () => void;
   }[];
   board: Omit<BoardProps, "label">;
+  /** Who is ahead, beside the board. From tablet up. */
+  evaluation?: Pick<EvalBarProps, "score" | "whiteWinChance">;
   /** The moves that led to the board, from the start of the game. */
   moves: string[];
   /** How many of them are on the board. */
@@ -48,6 +52,7 @@ export function OpeningBoard({
   back,
   links,
   board,
+  evaluation,
   moves,
   ply,
   onStep,
@@ -97,6 +102,11 @@ export function OpeningBoard({
             </div>
           }
         />
+      }
+      side={
+        evaluation && (
+          <EvalBar {...evaluation} orientation={board.orientation} />
+        )
       }
       board={
         <Board
