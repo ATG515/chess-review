@@ -139,6 +139,7 @@ describe("a line from memory", () => {
     expect(describePractice(course, state)).toMatchObject({
       tag: { label: "Good move" },
       first: "That works too,",
+      tone: "danger",
     });
   });
 

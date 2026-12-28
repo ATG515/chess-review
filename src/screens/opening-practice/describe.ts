@@ -7,7 +7,7 @@ import { type LineResult, type PracticeState, wanted } from "./practice";
 /** The words of the black card, all but how it looks. */
 export type PracticeWords = Pick<
   ExplanationCardProps,
-  "move" | "tag" | "first" | "second" | "text"
+  "move" | "tag" | "first" | "second" | "tone" | "text"
 >;
 
 const other = (side: Side): Side => (side === "white" ? "black" : "white");
@@ -48,6 +48,7 @@ export const describePractice = (
             tag: { label: "Good move", tone: "green" },
             first: "That works too,",
             second: "but it isn’t your line.",
+            tone: "danger",
             text: `${text} In this line, another move comes first.`,
           }
         : {
@@ -55,6 +56,7 @@ export const describePractice = (
             tag: { label: "Not this move", tone: "amber" },
             first: `${san} gives`,
             second: "something away.",
+            tone: "danger",
             text,
           };
     }
