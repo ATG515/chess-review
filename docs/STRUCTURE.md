@@ -97,7 +97,8 @@ your own branch and say so in the commit message. Don't rename or remove one.
   board. It is **learnt** only once they pass it in practice: the whole way from
   memory, without a wrong move, a hint or a move that was shown. It then stays
   learnt. A line is seen or learnt only when all its branches are. Until then it
-  is partly seen or partly learnt, and its bar is half filled. `lineStates()`,
+  is partly seen or partly learnt, and its bar is filled by the share of
+  its branches. `lineStates()`,
   `isSeen()` and `isLearnt()` in `src/screens/openings` tell them apart.
 - `/home/opening`, `/home/middlegame` and `/home/endgame` show one stage up
   close. `/practice?stage=middlegame&group=walked-into-tactic` practises a set

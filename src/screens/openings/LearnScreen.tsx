@@ -330,7 +330,7 @@ function Learning({
   const position = state.off;
   const base = position?.base ?? 0;
   const seen = lineStates(repliesOf(course), known).filter(
-    (line) => line.seen === "all"
+    (line) => line.seen >= line.branches
   ).length;
   const legalMoves = useMemo(() => getLegalMoves(new Chess(fen)), [fen]);
 

@@ -10,7 +10,11 @@ const meta = {
     moves: "1.e4 e5 2.Nf3 Nc6 3.Bc4",
     fen: "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
     lastMove: { from: "f1", to: "c4" },
-    lines: Array.from({ length: 7 }, () => ({ seen: "none", learnt: "none" })),
+    lines: Array.from({ length: 7 }, () => ({
+      branches: 3,
+      seen: 0,
+      learnt: 0,
+    })),
     href: "/openings/italian",
   },
   decorators: [
@@ -39,11 +43,11 @@ export const Default: Story = {
 export const Started: Story = {
   args: {
     lines: [
-      { seen: "all", learnt: "all" },
-      { seen: "all", learnt: "some" },
-      { seen: "all", learnt: "none" },
-      { seen: "some", learnt: "none" },
-      { seen: "none", learnt: "none" },
+      { branches: 3, seen: 3, learnt: 3 },
+      { branches: 3, seen: 3, learnt: 1 },
+      { branches: 3, seen: 3, learnt: 0 },
+      { branches: 3, seen: 1, learnt: 0 },
+      { branches: 3, seen: 0, learnt: 0 },
     ],
     isStarted: true,
   },
