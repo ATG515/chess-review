@@ -50,10 +50,10 @@ function Opening({
   const { fens } = replayMoves(start);
   const states = lineStates(repliesOf(course), progress);
   const total = states.length;
-  const seen = states.filter((line) => line.seen === "all").length;
-  const learnt = states.filter((line) => line.learnt === "all").length;
+  const seen = states.filter((line) => line.seen >= line.branches).length;
+  const learnt = states.filter((line) => line.learnt >= line.branches).length;
   const answered = course.lines
-    .filter((_, index) => states[index].learnt === "all")
+    .filter((_, index) => states[index].learnt >= states[index].branches)
     .reduce((sum, { san }) => sum + (shareOf(find, fens.at(-1)!, san) ?? 0), 0);
   const toPractise = progress ? linesToPractise(course, progress).length : 0;
   const them = nameOf(otherSide(side));

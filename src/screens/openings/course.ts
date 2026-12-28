@@ -162,14 +162,13 @@ export const lineStates = (
   progress: OpeningProgress | undefined
 ): LineState[] =>
   Object.entries(replies).map(([san, branches]) => {
-    const amount = (done: { moves: string }[] = []) => {
-      const count = done.filter(
-        ({ moves }) => splitMoves(moves)[0] === san
-      ).length;
-      if (!count) return "none";
-      return count < branches ? "some" : "all";
+    const count = (done: { moves: string }[] = []) =>
+      done.filter(({ moves }) => splitMoves(moves)[0] === san).length;
+    return {
+      branches,
+      seen: count(progress?.seen),
+      learnt: count(progress?.learnt),
     };
-    return { seen: amount(progress?.seen), learnt: amount(progress?.learnt) };
   });
 
 /** What progress will be once a branch that has just ended is saved. */
@@ -239,7 +238,7 @@ export const findNextReply = (
     .map(({ moves }) => splitMoves(moves)[0])
     .find((san) => san in replies) ??
   Object.keys(replies).find(
-    (_, index) => lineStates(replies, progress)[index].seen !== "all"
+    (san, index) => lineStates(replies, progress)[index].seen < replies[san]
   );
 
 const boardOf = (fen: string) => fen.split(" ").slice(0, 3).join(" ");

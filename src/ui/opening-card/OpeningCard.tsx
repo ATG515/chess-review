@@ -30,8 +30,8 @@ export function OpeningCard({
   isStarted = false,
   href,
 }: OpeningCardProps) {
-  const seen = lines.filter((line) => line.seen === "all").length;
-  const learnt = lines.filter((line) => line.learnt === "all").length;
+  const seen = lines.filter((line) => line.seen >= line.branches).length;
+  const learnt = lines.filter((line) => line.learnt >= line.branches).length;
   return (
     <Link
       href={href}

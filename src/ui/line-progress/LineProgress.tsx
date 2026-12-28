@@ -1,13 +1,10 @@
-import { cx } from "../lib/cx";
-
-/** How many of the branches of a line. */
-type Amount = "none" | "some" | "all";
-
 export interface LineState {
+  /** How many the line has. The other two count some of these. */
+  branches: number;
   /** Gone through on the board. The learnt ones are among them. */
-  seen: Amount;
+  seen: number;
   /** Also passed in practice. */
-  learnt: Amount;
+  learnt: number;
 }
 
 export interface LineProgressProps {
@@ -18,37 +15,55 @@ export interface LineProgressProps {
 }
 
 /** Best first. A line belongs to the first kind that fits. */
-const KINDS: { name: string; fits: (line: LineState) => boolean }[] = [
-  { name: "learnt", fits: ({ learnt }) => learnt === "all" },
-  { name: "partly learnt", fits: ({ learnt }) => learnt === "some" },
-  { name: "seen", fits: ({ seen }) => seen === "all" },
-  { name: "partly seen", fits: ({ seen }) => seen === "some" },
-  { name: "new", fits: () => true },
+const KINDS: {
+  name: string;
+  fits: (line: LineState) => boolean;
+  /** How the dot beside the count is filled. */
+  dot: LineState;
+}[] = [
+  {
+    name: "learnt",
+    fits: ({ learnt, branches }) => learnt >= branches,
+    dot: { branches: 1, seen: 1, learnt: 1 },
+  },
+  {
+    name: "partly learnt",
+    fits: ({ learnt }) => learnt > 0,
+    dot: { branches: 2, seen: 0, learnt: 1 },
+  },
+  {
+    name: "seen",
+    fits: ({ seen, branches }) => seen >= branches,
+    dot: { branches: 1, seen: 1, learnt: 0 },
+  },
+  {
+    name: "partly seen",
+    fits: ({ seen }) => seen > 0,
+    dot: { branches: 2, seen: 1, learnt: 0 },
+  },
+  {
+    name: "new",
+    fits: () => true,
+    dot: { branches: 1, seen: 0, learnt: 0 },
+  },
 ];
 
 const kindOf = (line: LineState) => KINDS.findIndex(({ fits }) => fits(line));
 
-const WIDTH: Record<Amount, string> = {
-  none: "w-0",
-  some: "w-1/2",
-  all: "w-full",
-};
-
-/** The learnt part lies over the seen part. */
-function Fill({ seen, learnt }: LineState) {
+/** As wide as the share of the branches. The learnt part covers the seen one. */
+function Fill({ branches, seen, learnt }: LineState) {
+  const widthOf = (count: number) => ({
+    width: `${Math.min(100, (100 * count) / branches)}%`,
+  });
   return (
     <>
       <span
-        className={cx(
-          "absolute inset-y-0 left-0 bg-signal transition-all motion-panel",
-          WIDTH[seen]
-        )}
+        className="absolute inset-y-0 left-0 bg-signal transition-all motion-panel"
+        style={widthOf(seen)}
       />
       <span
-        className={cx(
-          "absolute inset-y-0 left-0 bg-status-success transition-all motion-panel",
-          WIDTH[learnt]
-        )}
+        className="absolute inset-y-0 left-0 bg-status-success transition-all motion-panel"
+        style={widthOf(learnt)}
       />
     </>
   );
@@ -56,11 +71,17 @@ function Fill({ seen, learnt }: LineState) {
 
 /** How far the player is with the lines of an opening, one part per line. */
 export function LineProgress({ lines, detailed = false }: LineProgressProps) {
-  const sorted = [...lines].sort((a, b) => kindOf(a) - kindOf(b));
-  const counts = KINDS.map(({ name }, kind) => {
-    const same = sorted.filter((line) => kindOf(line) === kind);
-    return { name, count: same.length, example: same[0] };
-  }).filter(({ count }) => count > 0);
+  const sorted = [...lines].sort(
+    (a, b) =>
+      kindOf(a) - kindOf(b) ||
+      b.learnt / b.branches - a.learnt / a.branches ||
+      b.seen / b.branches - a.seen / a.branches
+  );
+  const counts = KINDS.map(({ name, dot }, kind) => ({
+    name,
+    dot,
+    count: lines.filter((line) => kindOf(line) === kind).length,
+  })).filter(({ count }) => count > 0);
   return (
     <span className="flex w-full flex-col gap-12">
       <span
@@ -81,13 +102,13 @@ export function LineProgress({ lines, detailed = false }: LineProgressProps) {
       </span>
       {detailed && (
         <span className="flex flex-wrap gap-x-16 gap-y-4 type-label-s text-secondary">
-          {counts.map(({ name, count, example }) => (
+          {counts.map(({ name, count, dot }) => (
             <span key={name} className="flex items-center gap-6">
               <span
                 aria-hidden
                 className="relative size-8 shrink-0 overflow-hidden rounded-round bg-border-default"
               >
-                <Fill {...example} />
+                <Fill {...dot} />
               </span>
               {count} {name}
             </span>

@@ -2,11 +2,11 @@ import type { Meta, StoryObj } from "@storybook/nextjs-vite";
 import { expect } from "storybook/test";
 import { LineProgress, type LineState } from "./LineProgress";
 
-const NEW: LineState = { seen: "none", learnt: "none" };
-const PARTLY_SEEN: LineState = { seen: "some", learnt: "none" };
-const SEEN: LineState = { seen: "all", learnt: "none" };
-const PARTLY_LEARNT: LineState = { seen: "all", learnt: "some" };
-const LEARNT: LineState = { seen: "all", learnt: "all" };
+const NEW: LineState = { branches: 3, seen: 0, learnt: 0 };
+const PARTLY_SEEN: LineState = { branches: 3, seen: 1, learnt: 0 };
+const SEEN: LineState = { branches: 3, seen: 3, learnt: 0 };
+const PARTLY_LEARNT: LineState = { branches: 3, seen: 2, learnt: 1 };
+const LEARNT: LineState = { branches: 3, seen: 3, learnt: 3 };
 
 const meta = {
   title: "Openings/Line progress",

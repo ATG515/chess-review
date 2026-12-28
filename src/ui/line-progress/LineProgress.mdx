@@ -21,9 +21,9 @@ import * as Stories from "./LineProgress.stories";
 ## States
 
 - **Learnt:** Dark green, the colour of the tick on the map. Every branch of the line is passed in practice.
-- **Partly learnt:** Half dark green, once some of the branches are. The other half is lime if all of them are seen.
+- **Partly learnt:** Dark green for the share of the branches that are, then lime for the ones only seen.
 - **Seen:** Lime. Every branch is gone through on the board, but not passed yet.
-- **Partly seen:** Half lime, once some of the branches are.
+- **Partly seen:** Lime for the share of the branches that are: a third for one of three.
 - **New:** Grey.
 
 ## Behaviour
@@ -53,9 +53,9 @@ import * as Stories from "./LineProgress.stories";
 ```tsx
 <LineProgress
   lines={[
-    { seen: "all", learnt: "some" },
-    { seen: "some", learnt: "none" },
-    { seen: "none", learnt: "none" },
+    { branches: 3, seen: 2, learnt: 1 },
+    { branches: 2, seen: 1, learnt: 0 },
+    { branches: 1, seen: 0, learnt: 0 },
   ]}
   detailed
 />

@@ -121,19 +121,28 @@ describe("a line", () => {
   it("is seen and learnt only when all its branches are", () => {
     const [first, ...others] = allOf(san);
     expect(others.length).toBeGreaterThan(0);
-    expect(stateOf(progress([]))).toEqual({ seen: "none", learnt: "none" });
+    const branches = 1 + others.length;
+    expect(stateOf(progress([]))).toEqual({ branches, seen: 0, learnt: 0 });
 
     const some = progress([first], [], [first]);
-    expect(stateOf(some)).toEqual({ seen: "some", learnt: "some" });
+    expect(stateOf(some)).toEqual({ branches, seen: 1, learnt: 1 });
     expect(isSeen(course, some, [san])).toBe(false);
     expect(isSeen(course, some, splitMoves(first))).toBe(true);
 
     const seen = progress([first, ...others], [], [first]);
-    expect(stateOf(seen)).toEqual({ seen: "all", learnt: "some" });
+    expect(stateOf(seen)).toEqual({
+      branches,
+      seen: branches,
+      learnt: 1,
+    });
     expect(isLearnt(course, seen, [san])).toBe(false);
 
     const learnt = progress(allOf(san), [], allOf(san));
-    expect(stateOf(learnt)).toEqual({ seen: "all", learnt: "all" });
+    expect(stateOf(learnt)).toEqual({
+      branches,
+      seen: branches,
+      learnt: branches,
+    });
     expect(isLearnt(course, learnt, [san])).toBe(true);
   });
 });
