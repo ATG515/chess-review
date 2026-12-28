@@ -9,7 +9,7 @@ import * as Stories from "./StepBar.stories";
 <Canvas of={Stories.OneDone} />
 <Canvas of={Stories.AllDone} />
 <Canvas of={Stories.ManySteps} />
-<Canvas of={Stories.Started} />
+<Canvas of={Stories.SeenAndLearnt} />
 
 ## Purpose
 
@@ -25,7 +25,8 @@ import * as Stories from "./StepBar.stories";
 
 - **Current:** Black.
 - **Done:** Lime.
-- **Started:** Pale lime.
+- **Seen:** Lime. For the lines of an opening.
+- **Learnt:** Dark green, the colour of the tick on the map.
 - **Waiting:** Grey.
 
 ## Behaviour
@@ -42,7 +43,7 @@ import * as Stories from "./StepBar.stories";
 
 ## Tokens
 
-- **Colour & size:** `bg/signal`, `bg/ink`, `border/default`
+- **Colour & size:** `bg/signal`, `status/success`, `bg/ink`, `border/default`
 
 ## Do and don’t
 

@@ -20,8 +20,8 @@ export function LineProgress({
   detailed = false,
 }: LineProgressProps) {
   const counts = [
-    { name: "learnt", count: learnt, dot: "bg-signal" },
-    { name: "seen", count: seen - learnt, dot: "bg-signal opacity-40" },
+    { name: "learnt", count: learnt, dot: "bg-status-success" },
+    { name: "seen", count: seen - learnt, dot: "bg-signal" },
     { name: "new", count: lines - seen },
   ];
   return (
@@ -29,7 +29,7 @@ export function LineProgress({
       <StepBar
         label="Lines learnt"
         steps={Array.from({ length: lines }, (_, index) =>
-          index < learnt ? "done" : index < seen ? "started" : "waiting"
+          index < learnt ? "learnt" : index < seen ? "seen" : "waiting"
         )}
       />
       {detailed && (

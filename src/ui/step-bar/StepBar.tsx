@@ -3,9 +3,11 @@ import { cx } from "../lib/cx";
 export interface StepBarProps {
   /** What the steps are, read aloud: "Moves to practise". */
   label: string;
-  /** Many steps get thinner bars, so that they fit a phone. */
-  /** "started" is on the way to done, such as a line that is seen but not learnt. */
-  steps: ("done" | "started" | "current" | "waiting")[];
+  /**
+   * Many steps get thinner bars, so that they fit a phone. "seen" and "learnt"
+   * are for the lines of an opening. Only the learnt ones count as done.
+   */
+  steps: ("done" | "seen" | "learnt" | "current" | "waiting")[];
 }
 
 const getGap = (steps: number) => {
@@ -16,14 +18,17 @@ const getGap = (steps: number) => {
 
 const FILL = {
   done: "bg-signal opacity-100",
-  started: "bg-signal opacity-40",
+  seen: "bg-signal opacity-100",
+  learnt: "bg-status-success opacity-100",
   current: "bg-ink opacity-100",
   waiting: "opacity-0",
 };
 
 export function StepBar({ label, steps }: StepBarProps) {
   const current = steps.indexOf("current");
-  const done = steps.filter((step) => step === "done").length;
+  const done = steps.filter(
+    (step) => step === "done" || step === "learnt"
+  ).length;
   return (
     <div
       role="img"
