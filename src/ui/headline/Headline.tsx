@@ -14,6 +14,8 @@ export interface HeadlineProps {
   align?: "left" | "center";
   /** The surface behind it. */
   on?: "light" | "signal" | "ink";
+  /** "danger" turns the second line red. */
+  tone?: "accent" | "danger";
 }
 
 /**
@@ -41,6 +43,7 @@ export function Headline({
   size = "page",
   align = "left",
   on = "light",
+  tone = "accent",
 }: HeadlineProps) {
   const Tag = size === "popup" || size === "panel" ? "h2" : "h1";
   return (
@@ -66,7 +69,11 @@ export function Headline({
         <span
           className={cx(
             SIZE[size].second,
-            on === "signal" ? "text-on-signal" : "text-accent"
+            on === "signal"
+              ? "text-on-signal"
+              : tone === "danger"
+                ? "text-status-danger"
+                : "text-accent"
           )}
         >
           {second}

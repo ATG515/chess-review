@@ -36,6 +36,17 @@ export const Mistake: Story = {
   },
 };
 
+export const OffTheLine: Story = {
+  args: {
+    move: { label: "4.O-O", side: "white" },
+    tag: { label: "From the engine", icon: "engine", tone: "blue" },
+    first: "Off the line,",
+    second: "and still fine.",
+    tone: "danger",
+    text: "You castle to keep your king safe.",
+  },
+};
+
 export const Reading: Story = {
   args: {
     move: undefined,

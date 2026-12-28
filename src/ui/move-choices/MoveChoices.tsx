@@ -16,6 +16,8 @@ export interface MoveChoice {
   share?: number;
   /** Seen on the board, or also passed in practice. */
   progress?: "seen" | "learnt";
+  /** Not part of the opening's lines. Greyed, so that the others stand out. */
+  isSideline?: boolean;
 }
 
 export interface MoveChoicesProps {
@@ -41,6 +43,8 @@ export function MoveChoices({
 }: MoveChoicesProps) {
   const hasShares = moves.some(({ share }) => share !== undefined);
   const hasProgress = moves.some(({ progress }) => progress);
+  // Where every move is a sideline, the word tells nothing apart.
+  const hasBoth = moves.some(({ isSideline }) => !isSideline);
   return (
     <section
       aria-label={title}
@@ -57,8 +61,11 @@ export function MoveChoices({
           {empty}
         </p>
       )}
-      <ul onPointerLeave={() => onPoint?.(undefined)}>
-        {moves.map(({ san, label, why, tag, share, progress }) => (
+      <ul
+        className="flex flex-col gap-4"
+        onPointerLeave={() => onPoint?.(undefined)}
+      >
+        {moves.map(({ san, label, why, tag, share, progress, isSideline }) => (
           <li key={san}>
             <button
               type="button"
@@ -68,16 +75,23 @@ export function MoveChoices({
               }}
               onFocus={() => onPoint?.(san)}
               onBlur={() => onPoint?.(undefined)}
-              className="flex min-h-44 w-full cursor-pointer items-center gap-8 rounded-md px-12 py-8 text-left focus-ring-inset wash desktop:min-h-40 desktop:gap-12"
+              className={cx(
+                "flex min-h-44 w-full cursor-pointer items-center gap-8 rounded-md px-12 py-8 text-left focus-ring-inset wash desktop:min-h-40 desktop:gap-12",
+                isSideline ? "text-tertiary" : "bg-inset text-primary"
+              )}
             >
-              <SideDot side={side} />
-              <span className="w-64 shrink-0 type-mono-notation text-primary">
-                {label}
+              <span className={cx("flex", isSideline && "opacity-40")}>
+                <SideDot side={side} />
               </span>
-              <span className="min-w-0 flex-1 type-body-m text-secondary desktop:truncate">
+              <span className="w-64 shrink-0 type-mono-notation">{label}</span>
+              <span className="min-w-0 flex-1 type-body-m desktop:truncate">
                 {why}
               </span>
-              {tag && <Tag label={tag} tone="lime" />}
+              {tag ? (
+                <Tag label={tag} tone="lime" />
+              ) : (
+                isSideline && hasBoth && <Tag label="Sideline" />
+              )}
               {hasShares && (
                 <span className="w-32 shrink-0 text-right type-mono-meta text-secondary">
                   {share !== undefined && `${share}%`}

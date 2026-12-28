@@ -223,7 +223,7 @@ function MapOfOpening({
         backLabel={`Back to ${name}`}
         onBack={() => void router.push(routes.opening(id))}
       />
-      <div className="flex flex-col gap-16 desktop:flex-row desktop:gap-32">
+      <div className="flex flex-col gap-16 desktop:flex-row-reverse desktop:gap-32">
         <div className="flex flex-col gap-16 desktop:w-panel-lesson desktop:shrink-0">
           <div className="mx-auto w-full max-w-panel-lesson">
             <Board
