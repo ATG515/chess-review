@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import { expect } from "storybook/test";
 import { Board } from "../board/Board";
 import { EvalBar } from "../eval-bar/EvalBar";
 import { PlayerRow } from "../player-row/PlayerRow";
@@ -27,4 +28,19 @@ type Story = StoryObj<typeof meta>;
 export const Play: Story = {};
 export const WithEvalBar: Story = {
   args: { side: <EvalBar score={{ cp: -580 }} whiteWinChance={9} /> },
+};
+/** The bar is as tall as the board, with or without the players' rows. */
+export const EvalBarWithoutPlayers: Story = {
+  args: { ...WithEvalBar.args, above: undefined, below: undefined },
+  play: async ({ canvas }) => {
+    const bar = canvas.getByRole("img", { name: "Black is ahead by 5.8" });
+    const board = canvas.getByLabelText("Board, White at the bottom");
+    await expect(bar.clientHeight).toBeGreaterThan(0);
+    await expect(
+      Math.abs(
+        bar.getBoundingClientRect().height -
+          board.getBoundingClientRect().height
+      )
+    ).toBeLessThanOrEqual(2);
+  },
 };
