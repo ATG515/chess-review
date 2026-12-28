@@ -93,7 +93,7 @@ function Opening({
           </>
         }
       />
-      <div className="flex flex-col gap-16 desktop:flex-row desktop:gap-32">
+      <div className="flex flex-col gap-16 desktop:flex-row-reverse desktop:gap-32">
         <div className="flex flex-col gap-16 desktop:w-panel-lesson desktop:shrink-0">
           <section className="flex flex-col gap-20 rounded-2xl bg-ink p-20 text-on-ink shadow-elevation-1 desktop:p-28">
             <p className="type-numeral-xl">
