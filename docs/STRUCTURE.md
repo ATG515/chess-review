@@ -88,7 +88,8 @@ your own branch and say so in the commit message. Don't rename or remove one.
 - `/openings` lists the openings to learn. `/openings/italian` shows how much of
   one is learnt, `/read` its ideas, `/learn` its moves on a board and `/map`
   every line. `?at=Bc5 c3` opens the last two at a position, counted from the
-  opening's own moves. Moves that aren't in the course are judged by the engine
+  opening's own moves. Without it, `/learn` starts the next line from an empty
+  game, and the player makes every move. Moves that aren't in the course are judged by the engine
   on the spot. The Eval bar beside the learning board reads the scores in
   `src/lib/learn/lines`, and asks the engine only for a board that has none.
 - A line of an opening is **seen** once the player has played a branch of it to

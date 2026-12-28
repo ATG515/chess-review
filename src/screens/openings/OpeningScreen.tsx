@@ -176,7 +176,7 @@ function Opening({
               variant="primary"
               trailingIcon="arrow-right"
               fullWidth
-              href={routes.openingBoard(id, next?.join(" "))}
+              href={routes.openingBoard(id)}
             />
           </section>
         </div>

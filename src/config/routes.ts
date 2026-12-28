@@ -21,7 +21,10 @@ export const routes = {
   /** One opening: how much of it is learnt, and what comes next. */
   opening: (id: string) => `/openings/${id}`,
   openingReading: (id: string) => `/openings/${id}/read`,
-  /** `moves` come after the opening's own: "Bc5 c3". */
+  /**
+   * Starts the next line from its first move. With `moves`, it opens at that
+   * position. They come after the opening's own: "Bc5 c3".
+   */
   openingBoard: (id: string, moves?: string) =>
     `/openings/${id}/learn${at(moves)}`,
   openingMap: (id: string, moves?: string) => `/openings/${id}/map${at(moves)}`,

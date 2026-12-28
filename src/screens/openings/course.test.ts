@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { loadOpeningCourse, type OpeningCourse } from "@/lib/learn";
+import {
+  loadOpeningCourse,
+  loadOpeningLesson,
+  type OpeningCourse,
+  type OpeningLesson,
+} from "@/lib/learn";
 import type { OpeningProgress } from "@/lib/progress";
 import {
   branchesOf,
@@ -9,7 +14,10 @@ import {
   findOpeningHead,
   labelOf,
   movesAfter,
+  nextOnTheWay,
   replayMoves,
+  splitMoves,
+  whyInOpening,
 } from "./course";
 import { mapOf } from "./mapOf";
 
@@ -48,6 +56,23 @@ describe("the course", () => {
 
   it("stops at a move that can’t be played", () => {
     expect(replayMoves(["e4", "e4", "e5"]).fens).toHaveLength(2);
+  });
+});
+
+describe("the opening's own moves", () => {
+  it("have a reason, and the empty board before them has none", async () => {
+    const lesson = (await loadOpeningLesson("italian")) as OpeningLesson;
+    const start = splitMoves(course.start);
+    expect(whyInOpening(lesson, start, 0)).toMatch(/^[A-Z]/);
+    expect(whyInOpening(lesson, start, -1)).toBeUndefined();
+  });
+
+  it("lead to the line that is learnt, until the player leaves it", () => {
+    const goal = ["e4", "e5", "Nf3"];
+    expect(nextOnTheWay(goal, [])).toBe("e4");
+    expect(nextOnTheWay(goal, ["e4", "e5"])).toBe("Nf3");
+    expect(nextOnTheWay(goal, ["e4", "c5"])).toBeUndefined();
+    expect(nextOnTheWay(goal, [...goal, "Nc6"])).toBeUndefined();
   });
 });
 

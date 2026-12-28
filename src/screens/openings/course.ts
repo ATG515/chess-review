@@ -6,6 +6,7 @@ import {
   OPENINGS,
   type OpeningCourse,
   type OpeningId,
+  type OpeningLesson,
   type OpeningLines,
   type OpeningPosition,
 } from "@/lib/learn";
@@ -152,6 +153,13 @@ export function findNextPath(
   return branch.slice(0, isNew % 2 === 0 ? isNew + 1 : isNew);
 }
 
+/** The move that comes next, as long as `played` is on the way to `goal`. */
+export const nextOnTheWay = (
+  goal: string[],
+  played: string[]
+): string | undefined =>
+  startsWith(goal, played) ? goal[played.length] : undefined;
+
 /** The same without the course, for the list of openings. */
 export const findNextReply = (
   replies: string[],
@@ -235,3 +243,13 @@ export function commonMoves(
 
 /** The lessons are typed with straight quotes. */
 export const print = (text: string) => text.replaceAll("'", "’");
+
+/** Why one of the opening's own moves is played. Undefined before the first. */
+export function whyInOpening(
+  lesson: OpeningLesson,
+  start: string[],
+  index: number
+): string | undefined {
+  const listed = lesson.mainLine.moves[index];
+  return listed && listed.san === start[index] ? print(listed.why) : undefined;
+}
