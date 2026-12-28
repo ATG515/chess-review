@@ -35,12 +35,13 @@ import {
   moveAt,
   movesAfter,
   nameOf,
+  nextOnTheWay,
   otherSide,
-  print,
   replayMoves,
   shareOf,
   sideAt,
   splitMoves,
+  whyInOpening,
 } from "./course";
 import { evaluationAt } from "./evaluationAt";
 import { OpeningBoard } from "./OpeningBoard";
@@ -70,7 +71,13 @@ export function LearnScreen() {
   );
 }
 
-/** A branch that ends here is seen by playing its last move, not before. */
+/** The player makes every move of a line, from the very first one. */
+const FROM_THE_START: BoardMoves = { line: [], ply: 0 };
+
+/**
+ * A position picked on the map. A branch that ends here is seen by playing its
+ * last move, not before.
+ */
 const openAt = (course: OpeningCourse, path: string[]): BoardMoves => {
   const known = movesAfter(course, path) ? path : [];
   const line = [...splitMoves(course.start), ...known];
@@ -88,7 +95,11 @@ function Learning({
   from,
 }: OpeningPageProps & { from: string }) {
   const [state, dispatch] = useReducer(moveBoard, undefined, () =>
-    openAt(course, splitMoves(from))
+    from ? openAt(course, splitMoves(from)) : FROM_THE_START
+  );
+  // The line to learn now, after the opening's own moves.
+  const [goal, setGoal] = useState(() =>
+    from ? undefined : findNextPath(course, progress)
   );
   const [pointed, setPointed] = useState<string>();
   const [flipped, setFlipped] = useState(false);
@@ -122,6 +133,9 @@ function Learning({
   );
   const offLine = isAway ? words : undefined;
   const judged = typeof offLine === "object" ? offLine : undefined;
+  const next = isAway
+    ? undefined
+    : nextOnTheWay([...start, ...(goal ?? [])], moves.slice(0, ply));
   const isDone = !!path?.length && !movesAfter(course, path)?.length;
 
   const choices = ((): MoveChoice[] => {
@@ -133,34 +147,36 @@ function Learning({
     }
     if (inOpening) {
       const san = start[ply];
-      const listed = lesson.mainLine.moves[ply];
       return [
         {
           san,
           label: labelOf(ply, san),
-          why: (listed?.san === san
-            ? print(listed.why)
-            : `Leads to the ${name}`
-          )
-            // The rows have no full stop.
-            .replace(/\.$/, ""),
+          // The rows have no full stop.
+          why: (
+            whyInOpening(lesson, start, ply) ?? `Leads to the ${name}`
+          ).replace(/\.$/, ""),
           share: shareOf(find, fen, san),
         },
       ];
     }
-    const next = movesAfter(course, path!) ?? [];
+    const known = movesAfter(course, path!) ?? [];
     const common = commonMoves(find, lines, fen, turn === side)
-      .filter((san) => !next.some((move) => move.san === san))
+      .filter((san) => !known.some((move) => move.san === san))
       .map((san) => ({ san, why: reasonFor(fen, san, side) }));
     // A way through the course that is over needs no more moves.
-    if (!next.length) return [];
-    return [...next, ...common].map(({ san, why }, index) => ({
-      isSideline: index >= next.length,
+    if (!known.length) return [];
+    return [...known, ...common].map(({ san, why }, index) => ({
+      isSideline: index >= known.length,
       san,
       label: labelOf(ply, san),
       why,
       share: shareOf(find, fen, san),
-      tag: turn === side && index === 0 ? "Main line" : undefined,
+      tag:
+        turn === side && index === 0
+          ? "Main line"
+          : san === next
+            ? "This line"
+            : undefined,
       progress:
         turn === side || !isSeen(progress, [...path!, san])
           ? undefined
@@ -174,10 +190,11 @@ function Learning({
     setPointed(undefined);
     const known =
       !isAway &&
-      !inOpening &&
-      !!movesAfter(course, path!)?.some((move) => move.san === san);
+      (inOpening
+        ? san === start[ply]
+        : !!movesAfter(course, path!)?.some((move) => move.san === san));
     dispatch({ type: "play", san, known });
-    if (!known) return;
+    if (!known || inOpening) return;
     const reached = [...path!, san];
     // The player's own moves count. The other side's only lead to them.
     if (turn !== side) return;
@@ -233,8 +250,18 @@ function Learning({
           };
     }
     if (node) return { move, ...node.say };
-    const listed = lesson.mainLine.moves[ply - 1];
-    const why = listed?.san === start[ply - 1] ? print(listed.why) : undefined;
+    const why = whyInOpening(lesson, start, ply - 1);
+    if (!ply) {
+      const last = goal?.length
+        ? labelOf(start.length + goal.length - 1, goal.at(-1)!)
+        : undefined;
+      return {
+        tag: { label: last ? `The line with ${last}` : "Start", tone: "lime" },
+        first: "Play this line",
+        second: "from the first move.",
+        text: "You make the moves for both sides. The arrow shows the next one.",
+      };
+    }
     if (inOpening) {
       return {
         move,
@@ -273,6 +300,8 @@ function Learning({
         })),
       };
     }
+    // One arrow only on the way to the line that is being learnt.
+    if (next) return { ...node?.marks, arrows: arrowTo(next, "best") };
     // The first arrow is drawn last, on top of the others.
     const arrows = choices
       .slice(0, MOST_ARROWS)
@@ -354,9 +383,10 @@ function Learning({
           progress={progress}
           path={path!}
           openingHref={routes.opening(id)}
-          onLearn={(next) =>
-            dispatch({ type: "restart", ...openAt(course, next) })
-          }
+          onLearn={(path) => {
+            setGoal(path);
+            dispatch({ type: "restart", ...FROM_THE_START });
+          }}
         />
       ) : (
         <MoveChoices
