@@ -1,0 +1,192 @@
+{
+  "id": "alapin",
+  "name": "Alapin Sicilian",
+  "side": "white",
+  "goal": {
+    "text": "Support d4 with the c-pawn, so that you get two pawns in the centre.",
+    "sources": [
+      {
+        "source": "khalifman-alapin",
+        "page": 7
+      },
+      {
+        "source": "sveshnikov-alapin",
+        "page": 3
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "d4",
+      "text": "The pawn on c3 is there for this push.",
+      "sources": [
+        {
+          "source": "khalifman-alapin",
+          "page": 7
+        },
+        {
+          "source": "sveshnikov-alapin",
+          "page": 3
+        }
+      ]
+    },
+    {
+      "square": "e5",
+      "text": "When Black attacks e4 with a knight, your pawn goes here and gains time.",
+      "sources": [
+        {
+          "source": "chessable-alapin"
+        }
+      ]
+    },
+    {
+      "square": "c3",
+      "text": "Once the c-pawns are traded, your knight gets this square back.",
+      "sources": [
+        {
+          "source": "khalifman-alapin",
+          "page": 7
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["Bb3", "Nf3", "e4", "d4", "c3", "O-O", "Nc3"],
+    "sources": [
+      {
+        "source": "khalifman-alapin",
+        "page": 7
+      },
+      {
+        "source": "colovic-alapin"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "Takes the centre."
+      },
+      {
+        "san": "c5",
+        "why": "Black fights for d4 with the c-pawn."
+      },
+      {
+        "san": "c3",
+        "why": "Prepares d4, so that a pawn can take back there."
+      },
+      {
+        "san": "Nf6",
+        "why": "Black attacks e4, which your c3 pawn no longer lets a knight protect."
+      },
+      {
+        "san": "e5",
+        "why": "Pushes past and attacks the knight."
+      },
+      {
+        "san": "Nd5",
+        "why": "The knight goes to the middle."
+      },
+      {
+        "san": "d4",
+        "why": "Takes the centre."
+      },
+      {
+        "san": "cxd4",
+        "why": "Black trades a pawn."
+      },
+      {
+        "san": "Nf3",
+        "why": "Develops first. The pawn on d4 can wait."
+      },
+      {
+        "san": "Nc6",
+        "why": "Black develops and attacks d4 and e5."
+      },
+      {
+        "san": "Bc4",
+        "why": "The bishop comes out and attacks the knight."
+      },
+      {
+        "san": "Nb6",
+        "why": "The knight steps away and attacks the bishop."
+      },
+      {
+        "san": "Bb3",
+        "why": "The bishop stays on its good diagonal."
+      },
+      {
+        "san": "d5",
+        "why": "Black breaks up your centre."
+      },
+      {
+        "san": "exd6",
+        "why": "Takes in passing before the centre closes."
+      },
+      {
+        "san": "Qxd6",
+        "why": "Black takes back with the queen."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe. The pawn on d4 can still be taken back later."
+      }
+    ],
+    "sources": [
+      {
+        "source": "khalifman-alapin",
+        "page": 7
+      },
+      {
+        "source": "chessable-alapin"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Take back on d4 with the c-pawn, or with a knight, and put your pieces on open lines.",
+      "sources": [
+        {
+          "source": "khalifman-alapin",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "text": "With a single pawn on d4, play actively. A knight on b5 or e5 makes threats.",
+      "sources": [
+        {
+          "source": "chessable-alapin"
+        }
+      ]
+    },
+    {
+      "text": "In quiet positions, trade pieces and use your extra pawn on the queenside.",
+      "sources": [
+        {
+          "source": "colovic-alapin"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "Black attacks e4 at once with a knight on f6 or a pawn on d5.",
+      "sources": [
+        {
+          "source": "sveshnikov-alapin",
+          "page": 4
+        }
+      ]
+    },
+    {
+      "text": "Black piles up on d4, often with a bishop on g4.",
+      "sources": [
+        {
+          "source": "chessable-alapin"
+        }
+      ]
+    }
+  ]
+}

@@ -27,9 +27,19 @@ export const COURSES: CourseSummary[] = [
     replies: { dxc4: 3, e6: 3, Nf6: 2, c6: 3, Bf5: 1, Nc6: 1 },
   },
   {
+    id: "bishops-opening",
+    start: "e4 e5 Bc4",
+    replies: { Nf6: 4, Nc6: 2, Bc5: 2, d6: 2, c6: 1 },
+  },
+  {
     id: "ruy-lopez",
     start: "e4 e5 Nf3 Nc6 Bb5",
     replies: { Nf6: 2, d6: 2, a6: 3, Bc5: 2, Nge7: 1, Nd4: 1, f5: 1 },
+  },
+  {
+    id: "four-knights",
+    start: "e4 e5 Nf3 Nc6 Nc3",
+    replies: { Nf6: 5, Bc5: 2, Bb4: 3, d6: 2, a6: 1 },
   },
   {
     id: "scotch",
@@ -40,6 +50,11 @@ export const COURSES: CourseSummary[] = [
     id: "english",
     start: "c4",
     replies: { e5: 2, d5: 1, e6: 1, Nf6: 2, c5: 1, d6: 1 },
+  },
+  {
+    id: "jobava-london",
+    start: "d4 d5 Nc3",
+    replies: { Nf6: 6, e6: 1, Nc6: 1, Bf5: 2, c6: 1 },
   },
   {
     id: "vienna",
@@ -60,6 +75,16 @@ export const COURSES: CourseSummary[] = [
     id: "kings-indian-attack",
     start: "e4 e6 d3",
     replies: { d5: 2, c5: 1, Nc6: 1, e5: 1, b6: 1 },
+  },
+  {
+    id: "reti",
+    start: "Nf3",
+    replies: { d5: 5, Nc6: 1, Nf6: 2, d6: 1, e6: 1, c5: 1 },
+  },
+  {
+    id: "alapin",
+    start: "e4 c5 c3",
+    replies: { Nc6: 3, e6: 1, d5: 3, d6: 1, Nf6: 2, e5: 1, g6: 1 },
   },
   {
     id: "open-game",
@@ -87,14 +112,19 @@ export const COURSES: CourseSummary[] = [
     replies: { d4: 5, Nf3: 3, Bc4: 1, e5: 1, Nc3: 1 },
   },
   {
+    id: "philidor",
+    start: "e4 e5 Nf3 d6",
+    replies: { Bc4: 3, d4: 4, Nc3: 1, h3: 1, c3: 2, "Bb5+": 1 },
+  },
+  {
     id: "pirc-modern",
     start: "e4 d6",
     replies: { d4: 5, Nf3: 1, Bc4: 1, Nc3: 1, f4: 1 },
   },
   {
-    id: "kings-indian",
-    start: "d4 Nf6 c4 g6",
-    replies: { Nc3: 4, Nf3: 1, g3: 1, e3: 1, Bg5: 1 },
+    id: "petroff",
+    start: "e4 e5 Nf3 Nf6",
+    replies: { Nc3: 3, Nxe5: 5, Bc4: 2, d3: 1, d4: 3 },
   },
   {
     id: "queens-gambit-accepted",
@@ -110,5 +140,25 @@ export const COURSES: CourseSummary[] = [
     id: "slav",
     start: "d4 d5 c4 c6",
     replies: { Nc3: 3, Nf3: 2, e3: 1, cxd5: 1, Bf4: 1 },
+  },
+  {
+    id: "alekhine",
+    start: "e4 Nf6",
+    replies: { e5: 6, Nc3: 2, Nf3: 1, d3: 1, Bc4: 1 },
+  },
+  {
+    id: "kings-indian",
+    start: "d4 Nf6 c4 g6",
+    replies: { Nc3: 4, Nf3: 1, g3: 1, e3: 1, Bg5: 1 },
+  },
+  {
+    id: "dutch",
+    start: "d4 f5",
+    replies: { c4: 3, Bf4: 1, Nf3: 2, Nc3: 1, Bg5: 1, g3: 1, e4: 2 },
+  },
+  {
+    id: "nimzo-indian",
+    start: "d4 Nf6 c4 e6",
+    replies: { Nc3: 6, Nf3: 2, a3: 1, Bg5: 2, g3: 1 },
   },
 ];

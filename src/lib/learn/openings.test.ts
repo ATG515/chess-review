@@ -20,9 +20,9 @@ const split = (moves: string) => (moves ? moves.split(" ") : []);
 const board = (chess: Chess) => chess.fen().split(" ").slice(0, 3).join(" ");
 
 describe("the list of openings", () => {
-  it("has 10 openings for each side", () => {
-    expect(OPENINGS.filter((o) => o.side === "white")).toHaveLength(10);
-    expect(OPENINGS.filter((o) => o.side === "black")).toHaveLength(10);
+  it("has 15 openings for each side", () => {
+    expect(OPENINGS.filter((o) => o.side === "white")).toHaveLength(15);
+    expect(OPENINGS.filter((o) => o.side === "black")).toHaveLength(15);
   });
 });
 

@@ -20,7 +20,17 @@ export type OpeningId =
   | "kings-indian"
   | "queens-gambit-accepted"
   | "queens-gambit-declined"
-  | "slav";
+  | "slav"
+  | "bishops-opening"
+  | "four-knights"
+  | "alapin"
+  | "jobava-london"
+  | "reti"
+  | "philidor"
+  | "petroff"
+  | "alekhine"
+  | "dutch"
+  | "nimzo-indian";
 
 /** Where an idea comes from. */
 export interface Source {

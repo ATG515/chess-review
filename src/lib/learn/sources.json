@@ -341,5 +341,209 @@
     "authorTitle": "IM",
     "kind": "book",
     "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/9068.pdf"
+  },
+  "kravtsiv-bishop": {
+    "title": "The Italian Renaissance I",
+    "author": "Martyn Kravtsiv",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/8313.pdf"
+  },
+  "serper-bishop": {
+    "title": "Openings for Tactical Players: the Bishop's Opening",
+    "author": "Gregory Serper",
+    "authorTitle": "GM",
+    "kind": "article",
+    "url": "https://www.chess.com/article/view/openings-for-tactical-players-the-bishops-opening"
+  },
+  "chessable-bishop": {
+    "title": "The Bishop's Opening: How to Play It as White and Black",
+    "author": "Chessable",
+    "kind": "article",
+    "url": "https://www.chessable.com/blog/the-bishops-opening/"
+  },
+  "obodchuk-four-knights": {
+    "title": "The Four Knights Game",
+    "author": "Andrey Obodchuk",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/959.pdf"
+  },
+  "serper-four-knights": {
+    "title": "Openings for Tactical Players: Four Knights Game",
+    "author": "Gregory Serper",
+    "authorTitle": "GM",
+    "kind": "article",
+    "url": "https://www.chess.com/article/view/openings-for-tactical-players-four-knights-game"
+  },
+  "chessable-four-knights": {
+    "title": "Four Knights Game: Opening Guide for White & Black",
+    "author": "Chessable",
+    "kind": "article",
+    "url": "https://www.chessable.com/blog/four-knights-game/"
+  },
+  "khalifman-alapin": {
+    "title": "Squeezing the Sicilian: The Alapin Variation",
+    "author": "Alexander Khalifman and Sergei Soloviov",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/8324.pdf"
+  },
+  "sveshnikov-alapin": {
+    "title": "The Complete c3 Sicilian",
+    "author": "Evgeny Sveshnikov",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/944.pdf"
+  },
+  "colovic-alapin": {
+    "title": "Tiviakov's Alapin Sicilian: A Practical Choice for White",
+    "author": "Alex Colovic",
+    "authorTitle": "GM",
+    "kind": "article",
+    "url": "https://www.chess.com/blog/gmalexcolovic/tiviakovs-alapin-sicilian-a-practical-choice-for-white"
+  },
+  "chessable-alapin": {
+    "title": "The Alapin Variation: Playing the Anti-Sicilian as White and Black",
+    "author": "Chessable",
+    "kind": "article",
+    "url": "https://www.chessable.com/blog/the-alapin-variation/"
+  },
+  "williams-jobava": {
+    "title": "The Jobava London System",
+    "author": "Simon Williams",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/8831.pdf"
+  },
+  "paehtz-jobava": {
+    "title": "Attacking with the Jobava London System",
+    "author": "Elisabeth Pähtz",
+    "authorTitle": "GM",
+    "kind": "article",
+    "url": "https://shop.chessbase.com/en/products/paehtz_the_jobava_london_system"
+  },
+  "demuth-reti": {
+    "title": "The Modernized Reti",
+    "author": "Adrien Demuth",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/7780.pdf"
+  },
+  "chessbase-reti": {
+    "title": "Réti",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/reti"
+  },
+  "chessable-reti": {
+    "title": "The Réti Opening: How to Play It as White and Black",
+    "author": "Chessable",
+    "kind": "article",
+    "url": "https://www.chessable.com/blog/the-reti-opening-how-to-play-as-white-and-black/"
+  },
+  "williams-lion": {
+    "title": "Opening Repertoire: The Black Lion",
+    "author": "Simon Williams",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/8837.pdf"
+  },
+  "kasparov-s-philidor": {
+    "title": "A Cunning Chess Opening for Black",
+    "author": "Sergey Kasparov",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/9008.pdf"
+  },
+  "silman-philidor": {
+    "title": "Philidor's Ghost Is Alive and Well",
+    "author": "Jeremy Silman",
+    "authorTitle": "IM",
+    "kind": "article",
+    "url": "https://www.chess.com/article/view/philidors-ghost"
+  },
+  "chessable-philidor": {
+    "title": "Chess Opening Basics: The Philidor Defense",
+    "author": "Chessable",
+    "kind": "article",
+    "url": "https://www.chessable.com/blog/chess-opening-basics-the-philidor-defense/"
+  },
+  "dhopade-petroff": {
+    "title": "Playing the Petroff",
+    "author": "Swapnil Dhopade",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/8281.pdf"
+  },
+  "lakdawala-petroff": {
+    "title": "The Petroff: Move by Move",
+    "author": "Cyrus Lakdawala",
+    "authorTitle": "IM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/7530.pdf"
+  },
+  "chessbase-petroff": {
+    "title": "The Petroff Defence",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/the-petroff-pefence"
+  },
+  "serper-petroff": {
+    "title": "Openings for Tactical Players: Petroff Defense",
+    "author": "Gregory Serper",
+    "authorTitle": "GM",
+    "kind": "article",
+    "url": "https://www.chess.com/article/view/openings-for-tactical-players-petroff-defense"
+  },
+  "chessbase-alekhine": {
+    "title": "The Alekhine Defence",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/the-alekhine-defence"
+  },
+  "chessable-alekhine": {
+    "title": "Alekhine Defense: How to Play as White and Black",
+    "author": "Chessable",
+    "kind": "article",
+    "url": "https://www.chessable.com/blog/alekhines-defense/"
+  },
+  "panchanathan-alekhine": {
+    "title": "The Alekhine Defense",
+    "author": "Magesh Panchanathan and Arun Prasad",
+    "authorTitle": "GM",
+    "kind": "article",
+    "url": "https://www.chess.com/article/view/the-alekhine-defense-by-gm-arun-and-gm-magesh"
+  },
+  "williams-dutch": {
+    "title": "Opening Repertoire: The Killer Dutch Rebooted",
+    "author": "Simon Williams",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/8844.pdf"
+  },
+  "demuth-dutch": {
+    "title": "The Modernized Dutch Defense",
+    "author": "Adrien Demuth",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/7991.pdf"
+  },
+  "chessbase-dutch": {
+    "title": "The Dutch Defence",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/dutch"
+  },
+  "emms-nimzo": {
+    "title": "The Nimzo-Indian: Move by Move",
+    "author": "John Emms",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/7030.pdf"
+  },
+  "chessbase-nimzo": {
+    "title": "Nimzo-Indian",
+    "author": "ChessBase",
+    "kind": "article",
+    "url": "https://learn.chessbase.com/en/page/nimzo-indian"
   }
 }
