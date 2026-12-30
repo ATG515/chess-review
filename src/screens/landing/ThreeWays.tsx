@@ -19,7 +19,7 @@ const WAYS = [
   },
   {
     title: "Practise endgames",
-    text: "77 endgames, from easy wins to hard draws.",
+    text: "81 endgames, from easy wins to hard draws.",
     picture: "endgames",
     alt: "A rook endgame. An arrow shows the best move, and the text says: The sixth rank is closed, the king has no shelter.",
   },
