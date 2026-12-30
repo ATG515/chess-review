@@ -101,6 +101,20 @@ describe("facts about a good move", () => {
     expect(roomOf("7k/8/8/8/8/8/6R1/K7 b - - 0 1", "b")).toBe(5);
   });
 
+  it("names what a pawn, a check or a king's step does", () => {
+    expect(fact("8/8/1P6/8/8/8/k7/6K1 w - - 0 1", "b7")).toBe(
+      "The pawn is one step away."
+    );
+    expect(fact("8/8/8/8/8/6Q1/p7/1k4K1 w - - 0 1", "Qb3+")).toBe(
+      "Check, and the pawn has to wait."
+    );
+    expect(fact("8/8/8/8/8/2k5/p7/3N2K1 w - - 0 1", "Nxc3")).toBeUndefined();
+    expect(fact("8/8/8/4k3/8/8/8/K6R w - - 0 1", "Kb2")).toBe(
+      "Your king comes to help."
+    );
+    expect(fact("6k1/8/8/8/3p4/8/8/3B2K1 w - - 0 1", "Be2")).toBeUndefined();
+  });
+
   it("names what can be read from the board", () => {
     expect(fact("8/8/8/4k3/8/4K3/4P3/8 w - - 0 1", "Kf3")).toBeUndefined();
     expect(fact("8/3k4/8/8/4K3/8/4P3/8 w - - 0 1", "Kd5")).toBe(

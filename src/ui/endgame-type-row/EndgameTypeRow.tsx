@@ -50,7 +50,9 @@ export function EndgameTypeRow({
         <span className="type-title-m text-primary">{name}</span>
         <span className="type-label-s text-secondary">
           {isStarted
-            ? `${passed} of ${total} passed`
+            ? passed
+              ? `${passed} of ${total} passed`
+              : `${learnt} of ${total} learnt`
             : `${total} ${total === 1 ? "position" : "positions"}`}
         </span>
         {isStarted && (

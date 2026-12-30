@@ -5,23 +5,23 @@ shared, and what each part is for.
 
 ## Folders
 
-| Folder                                                         | What is in it                                                                                            |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `src/core`                                                     | The shared shapes: `GameRecord`, `GameAnalysis`, `GameStore`. No behaviour, no React.                    |
-| `src/lib/engine`                                               | Stockfish, the fixed analysis settings, move classification, `analyseGame()`                             |
-| `src/ui`                                                       | The design system: values, icons, motion, components, each with its rules                                |
-| `src/screens`                                                  | One folder per screen, put together from `src/ui`                                                        |
-| `src/pages`                                                    | Addresses only. Each page is a few lines that show a screen. `api/` holds server routes                  |
-| `src/lib/games`                                                | Downloading games from Chess.com and Lichess and turning them, and pasted ones, into `GameRecord`s       |
-| `src/lib/stats`                                                | The numbers on Home and Review games                                                                     |
-| `src/lib/progress`                                             | `GameStore` in the browser and in the account, sign-in, saved progress, deletion                         |
-| `supabase`                                                     | Database changes, as numbered SQL files, their tests and the nightly backup                              |
-| `src/lib/explain`                                              | Sentences about moves, and the AI's wording                                                              |
-| `src/lib/feedback`                                             | Sending feedback and its screenshots                                                                     |
-| `src/lib/play`                                                 | Playing the computer: levels, the game in progress, resigning, resuming                                  |
-| `src/lib/learn`                                                | 30 openings to learn: ideas with their sources, courses, lines, mistakes. See [OPENINGS.md](OPENINGS.md) |
-| `src/lib/endgames`                                             | 49 endgames to practise: ideas, model lines and mistakes. See [ENDGAMES.md](ENDGAMES.md)                 |
-| `src/lib/chess.ts`, `src/lib/math.ts`, `src/types`, `src/data` | Small parts from Chesskit that the engine uses                                                           |
+| Folder                                                         | What is in it                                                                                                  |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `src/core`                                                     | The shared shapes: `GameRecord`, `GameAnalysis`, `GameStore`. No behaviour, no React.                          |
+| `src/lib/engine`                                               | Stockfish, the fixed analysis settings, move classification, `analyseGame()`                                   |
+| `src/ui`                                                       | The design system: values, icons, motion, components, each with its rules                                      |
+| `src/screens`                                                  | One folder per screen, put together from `src/ui`                                                              |
+| `src/pages`                                                    | Addresses only. Each page is a few lines that show a screen. `api/` holds server routes                        |
+| `src/lib/games`                                                | Downloading games from Chess.com and Lichess and turning them, and pasted ones, into `GameRecord`s             |
+| `src/lib/stats`                                                | The numbers on Home and Review games                                                                           |
+| `src/lib/progress`                                             | `GameStore` in the browser and in the account, sign-in, saved progress, deletion                               |
+| `supabase`                                                     | Database changes, as numbered SQL files, their tests and the nightly backup                                    |
+| `src/lib/explain`                                              | Sentences about moves, and the AI's wording                                                                    |
+| `src/lib/feedback`                                             | Sending feedback and its screenshots                                                                           |
+| `src/lib/play`                                                 | Playing the computer: levels, the game in progress, resigning, resuming                                        |
+| `src/lib/learn`                                                | 30 openings to learn: ideas with their sources, courses, lines, mistakes. See [OPENINGS.md](OPENINGS.md)       |
+| `src/lib/endgames`                                             | 49 endgames to practise: ideas, model lines, mistakes, and the rules of a game. See [ENDGAMES.md](ENDGAMES.md) |
+| `src/lib/chess.ts`, `src/lib/math.ts`, `src/types`, `src/data` | Small parts from Chesskit that the engine uses                                                                 |
 
 Server routes belong to the part that needs them: `src/pages/api/explain` to
 `src/lib/explain`.
@@ -109,6 +109,15 @@ your own branch and say so in the commit message. Don't rename or remove one.
   seen, from memory. Nothing there names a line before it ends. A sound move
   that isn't in the line is never called wrong. `linesToPractise()` and
   `pickLines()` in `src/screens/opening-practice` choose the lines.
+- `/endgames` lists the endgames, and `?type=rook` opens one type.
+  `/endgames/lucena` shows one position, `/learn` explains it move by move and
+  `/test` is the same game without help. `?moves=c1d1.d8e7` starts Learn after
+  those moves, such as just before a slip in a test. Both are an
+  `EndgameSession` from `src/lib/endgames`, which gets the computer and the
+  engine from the screen. Only Learn has an Eval bar.
+- An endgame is **learnt** once the player has reached its goal in Learn, and
+  **passed** once they have reached it in a test. A later failure doesn't undo
+  it. A test that isn't over stays in the browser.
 - `/home/habits/missed-chances` lists every move behind one card of "What costs
   you games", and `/practice?habit=missed-chances` practises the best of them.
 - Statistics count every checked game. Anything to practise or step through is

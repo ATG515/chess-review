@@ -62,6 +62,10 @@ const findSmallerBox = (
 ): EndgameWords | undefined => {
   const them = other(move.color);
   if (piecesOf(before, them).length > 1 || move.piece === "k") return undefined;
+  // With a pawn left, the pawn is what matters.
+  if (piecesOf(before, move.color).some(({ type }) => type === "p")) {
+    return undefined;
+  }
   const had = roomOf(move.before, them);
   const has = roomOf(move.after, them);
   if (has === 0 || has > had * SMALLER) return undefined;
@@ -143,6 +147,11 @@ const findOpposition = (move: Move, after: Chess): EndgameWords | undefined => {
   if (!(files === 0 && ranks === 2) && !(ranks === 0 && files === 2)) {
     return undefined;
   }
+  // Far from the pawns, it is no use.
+  const isNear = all.some(
+    ({ type, square }) => type === "p" && distance(square, move.to) <= 3
+  );
+  if (!isNear) return undefined;
   // With a pawn move to spare, they wouldn't have to give way.
   const replies = after.moves({ verbose: true });
   if (!replies.every(({ piece }) => piece === "k")) return undefined;
@@ -213,8 +222,128 @@ const findKingAhead = (
   );
 };
 
+/** The one of these pawns that is closest to becoming a queen. */
+const findRunner = (chess: Chess, color: "w" | "b") =>
+  piecesOf(chess, color)
+    .filter(
+      ({ type, square }) => type === "p" && isPassed(chess, square, color)
+    )
+    .sort(
+      (a, b) => progressOf(b.square, color) - progressOf(a.square, color)
+    )[0];
+
+/** A piece in front of a passed pawn, or on guard where it would queen. */
+const findStop = (
+  move: Move,
+  before: Chess,
+  after: Chess
+): EndgameWords | undefined => {
+  const them = other(move.color);
+  const pawn = findRunner(after, them);
+  if (!pawn || after.attackers(move.to, them).length > 0) return undefined;
+  const step = them === "w" ? 1 : -1;
+  const ahead = `${pawn.square[0]}${Number(pawn.square[1]) + step}`;
+  if (move.to === ahead) {
+    return {
+      first: "The pawn",
+      second: "is stopped.",
+      text: `Your ${NAME[move.piece]} stands right in front of the pawn on ${pawn.square}.`,
+    };
+  }
+  const queening = `${pawn.square[0]}${them === "w" ? 8 : 1}` as Square;
+  const guards = (chess: Chess) =>
+    chess.attackers(queening, move.color).length > 0;
+  // Two steps before the end, it starts to matter.
+  if (progressOf(pawn.square, them) < 5) return undefined;
+  if (move.piece === "k" || guards(before) || !guards(after)) return undefined;
+  return {
+    first: "You guard",
+    second: `the ${queening} square.`,
+    text: `That’s where the pawn on ${pawn.square} wants to become a queen.`,
+  };
+};
+
+const NAME = {
+  p: "pawn",
+  n: "knight",
+  b: "bishop",
+  r: "rook",
+  q: "queen",
+  k: "king",
+};
+
+/** A check that keeps a passed pawn from taking its next step. */
+const findCheck = (move: Move, after: Chess): EndgameWords | undefined => {
+  if (!after.inCheck() || move.captured) return undefined;
+  const them = other(move.color);
+  const pawn = findRunner(after, them);
+  const replies = after.moves({ verbose: true });
+  if (!pawn || replies.some(({ from }) => from === pawn.square)) {
+    return undefined;
+  }
+  return {
+    first: "Check,",
+    second: "and the pawn has to wait.",
+    text: `${nameOf(them)} has to deal with the check first, so the pawn on ${pawn.square} can’t move.`,
+  };
+};
+
+const findPawnStep = (move: Move, after: Chess): EndgameWords | undefined => {
+  if (move.piece !== "p" || !isPassed(after, move.to, move.color)) {
+    return undefined;
+  }
+  const steps = 7 - progressOf(move.to, move.color);
+  if (steps > 3) return undefined;
+  return {
+    first: "The pawn",
+    second: steps === 1 ? "is one step away." : "keeps going.",
+    text:
+      steps === 1
+        ? `It becomes a queen on ${move.to[0]}${move.color === "w" ? 8 : 1} next, if nothing stops it.`
+        : `It needs ${steps} more steps to become a queen.`,
+  };
+};
+
+/** A king on its way to a pawn, or to help give mate. */
+const findApproach = (
+  move: Move,
+  before: Chess,
+  after: Chess
+): EndgameWords | undefined => {
+  if (move.piece !== "k" || before.inCheck()) return undefined;
+  const isCloser = (square: Square) =>
+    distance(move.to, square) < distance(move.from, square);
+  const them = other(move.color);
+  const theirs = piecesOf(after, them);
+  const mine = findRunner(after, move.color);
+  if (theirs.length === 1 && !mine) {
+    return isCloser(theirs[0].square)
+      ? {
+          first: "Your king",
+          second: "comes to help.",
+          text: `It’s a step closer to ${nameOf(them)}’s king.`,
+        }
+      : undefined;
+  }
+  const pawn = [findRunner(after, them), mine].find(
+    (one) => one && isCloser(one.square)
+  );
+  if (!pawn) return undefined;
+  const steps = distance(move.to, pawn.square);
+  return {
+    first: "Your king",
+    second: "gets closer.",
+    text:
+      steps === 1
+        ? `It’s right beside the pawn on ${pawn.square} now.`
+        : `It’s ${steps} steps away from the pawn on ${pawn.square} now.`,
+  };
+};
+
 /** Something true about a good move that can be read from the board. */
 export function findFact(move: Move): EndgameWords | undefined {
+  // Taking something or making a queen says it all.
+  if (move.captured || move.promotion) return undefined;
   const before = new Chess(move.before);
   const after = new Chess(move.after);
   return (
@@ -223,6 +352,10 @@ export function findFact(move: Move): EndgameWords | undefined {
     findBehindPawn(move, after) ??
     findOpposition(move, after) ??
     findSquareOfPawn(move, after) ??
-    findKingAhead(move, before, after)
+    findStop(move, before, after) ??
+    findCheck(move, after) ??
+    findKingAhead(move, before, after) ??
+    findPawnStep(move, after) ??
+    findApproach(move, before, after)
   );
 }

@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { Chess } from "chess.js";
 import { useRouter } from "next/router";
 import { routes } from "@/config/routes";
 import {
@@ -15,7 +14,14 @@ import {
 } from "@/ui";
 import { OpponentCard } from "./OpponentCard";
 import { statusOf, testStorage, useHalfwayTest } from "./useEndgames";
-import { GOAL_TAG, goalText, invite, nameOf, ownMoveNumber } from "./words";
+import {
+  boardAfter,
+  GOAL_TAG,
+  goalText,
+  invite,
+  nameOf,
+  ownMoveNumber,
+} from "./words";
 import { type EndgamePageProps, WithEndgame } from "./WithEndgame";
 
 export const EndgameScreen = () => (
@@ -23,17 +29,6 @@ export const EndgameScreen = () => (
     {(props) => <Endgame key={props.position.id} {...props} />}
   </WithEndgame>
 );
-
-/** The board after these moves, or the start if they don't fit any more. */
-const boardAfter = (fen: string, moves: string[]) => {
-  try {
-    const chess = new Chess(fen);
-    moves.forEach((uci) => chess.move(uci));
-    return chess.fen();
-  } catch {
-    return fen;
-  }
-};
 
 /** What to reach, and the two ways to go at it. */
 function Endgame({ position, type, known }: EndgamePageProps) {

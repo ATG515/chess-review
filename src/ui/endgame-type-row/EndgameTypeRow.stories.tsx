@@ -41,6 +41,13 @@ export const Started: Story = {
   },
 };
 
+export const OnlyLearnt: Story = {
+  args: { learnt: 3 },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("3 of 10 learnt")).toBeVisible();
+  },
+};
+
 export const Active: Story = { args: { active: true, learnt: 3, passed: 2 } };
 
 /** A long name and many positions, on a phone of 360 px. */

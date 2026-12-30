@@ -31,6 +31,17 @@ export const labelOf = (start: Side, ply: number, san: string) => {
   return `${Math.floor(index / 2) + 1}${index % 2 ? "…" : "."}${san}`;
 };
 
+/** The board after these moves, or the start if they don't fit any more. */
+export const boardAfter = (fen: string, moves: string[]) => {
+  try {
+    const chess = new Chess(fen);
+    moves.forEach((uci) => chess.move(uci));
+    return chess.fen();
+  } catch {
+    return fen;
+  }
+};
+
 /** Which of the player's moves this is. */
 export const ownMoveNumber = (ply: number) => Math.ceil(ply / 2);
 

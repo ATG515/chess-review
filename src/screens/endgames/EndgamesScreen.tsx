@@ -26,7 +26,7 @@ import {
   testStorage,
   useEndgameProgress,
 } from "./useEndgames";
-import { GOAL, sideOf } from "./words";
+import { boardAfter, GOAL, sideOf } from "./words";
 
 const white = (type: PieceProps["type"]): PieceProps => ({
   color: "white",
@@ -112,7 +112,7 @@ function Choose({
             picked && "max-desktop:hidden"
           )}
         >
-          {going && <CarryOn {...going} />}
+          {going && halfway && <CarryOn {...going} moves={halfway.moves} />}
           <nav
             aria-label="Types of endgame"
             className="rounded-2xl bg-surface p-12 shadow-elevation-1"
@@ -202,12 +202,17 @@ function Positions({
   );
 }
 
-function CarryOn({ id, name, fen }: EndgameSummary) {
+function CarryOn({
+  id,
+  name,
+  fen,
+  moves,
+}: EndgameSummary & { moves: string[] }) {
   return (
     <section className="flex flex-col gap-20 rounded-2xl bg-ink p-20 text-on-ink shadow-elevation-1 desktop:p-24">
       <div className="flex items-center gap-16">
         <span className="w-96 shrink-0">
-          <MiniBoard fen={fen} orientation={sideOf(fen)} />
+          <MiniBoard fen={boardAfter(fen, moves)} orientation={sideOf(fen)} />
         </span>
         <div className="flex min-w-0 flex-col gap-4">
           <h2 className="type-title-l">{name}</h2>
