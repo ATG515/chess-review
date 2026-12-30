@@ -1,0 +1,191 @@
+{
+  "id": "reti",
+  "name": "Réti Opening",
+  "side": "white",
+  "goal": {
+    "text": "Keep your centre pawns back at first. Attack d5 with the c-pawn and a bishop on g2.",
+    "sources": [
+      {
+        "source": "demuth-reti",
+        "page": 6
+      },
+      {
+        "source": "chessbase-reti"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "d5",
+      "text": "Black puts a pawn here. The c-pawn and the bishop on g2 both attack it.",
+      "sources": [
+        {
+          "source": "demuth-reti",
+          "page": 6
+        },
+        {
+          "source": "chessable-reti"
+        }
+      ]
+    },
+    {
+      "square": "e5",
+      "text": "The knight on f3 and a bishop on b2 watch this square.",
+      "sources": [
+        {
+          "source": "chessable-reti"
+        }
+      ]
+    },
+    {
+      "square": "d4",
+      "text": "Decide later if you want a pawn here. Until then, stop Black from settling in.",
+      "sources": [
+        {
+          "source": "chessable-reti"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["Bg2", "Nf3", "c4", "g3", "b3", "Bb2", "O-O", "e3"],
+    "sources": [
+      {
+        "source": "demuth-reti",
+        "page": 6
+      },
+      {
+        "source": "chessable-reti"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "Nf3",
+        "why": "Develops and stops e5."
+      },
+      {
+        "san": "d5",
+        "why": "Black takes the centre."
+      },
+      {
+        "san": "c4",
+        "why": "Attacks d5 with a side pawn."
+      },
+      {
+        "san": "e6",
+        "why": "Black protects d5."
+      },
+      {
+        "san": "g3",
+        "why": "Makes room for the bishop."
+      },
+      {
+        "san": "Nf6",
+        "why": "Black develops."
+      },
+      {
+        "san": "Bg2",
+        "why": "The bishop takes the long diagonal."
+      },
+      {
+        "san": "Be7",
+        "why": "Black gets ready to castle."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe."
+      },
+      {
+        "san": "O-O",
+        "why": "Black's king is safe too."
+      },
+      {
+        "san": "b3",
+        "why": "Protects c4 and makes room for the other bishop."
+      },
+      {
+        "san": "c5",
+        "why": "Black takes more of the centre."
+      },
+      {
+        "san": "Bb2",
+        "why": "The second bishop takes a long diagonal."
+      },
+      {
+        "san": "Nc6",
+        "why": "Black develops and looks at d4."
+      },
+      {
+        "san": "e3",
+        "why": "Stops a black pawn from settling on d4."
+      }
+    ],
+    "sources": [
+      {
+        "source": "demuth-reti",
+        "page": 6
+      },
+      {
+        "source": "chessbase-reti"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Put both bishops on the long diagonals, with pawns on g3 and b3.",
+      "sources": [
+        {
+          "source": "demuth-reti",
+          "page": 6
+        },
+        {
+          "source": "chessable-reti"
+        }
+      ]
+    },
+    {
+      "text": "Pick the right moment to trade on d5 or to push d4.",
+      "sources": [
+        {
+          "source": "demuth-reti",
+          "page": 7
+        },
+        {
+          "source": "chessable-reti"
+        }
+      ]
+    },
+    {
+      "text": "If Black takes on c4, win the pawn back with e3 or a queen check on a4.",
+      "sources": [
+        {
+          "source": "chessbase-reti"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "Black pushes d4 to take space.",
+      "sources": [
+        {
+          "source": "chessbase-reti"
+        },
+        {
+          "source": "chessable-reti"
+        }
+      ]
+    },
+    {
+      "text": "Black builds a full centre with pawns on d5 and c5 or e5.",
+      "sources": [
+        {
+          "source": "demuth-reti",
+          "page": 6
+        }
+      ]
+    }
+  ]
+}

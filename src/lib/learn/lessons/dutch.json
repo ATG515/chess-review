@@ -1,0 +1,202 @@
+{
+  "id": "dutch",
+  "name": "Dutch Defence",
+  "side": "black",
+  "goal": {
+    "text": "Stop White from playing e4, and get chances against the white king.",
+    "sources": [
+      {
+        "source": "williams-dutch",
+        "page": 9
+      },
+      {
+        "source": "demuth-dutch",
+        "page": 6
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "e4",
+      "text": "Your f-pawn guards this square, and a knight often lands here.",
+      "sources": [
+        {
+          "source": "williams-dutch",
+          "page": 6
+        },
+        {
+          "source": "chessbase-dutch"
+        }
+      ]
+    },
+    {
+      "square": "e5",
+      "text": "The push you are working for. Once it comes, your game opens up.",
+      "sources": [
+        {
+          "source": "williams-dutch",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "square": "h5",
+      "text": "The queen travels here over e8 to join the attack.",
+      "sources": [
+        {
+          "source": "williams-dutch",
+          "page": 9
+        },
+        {
+          "source": "chessbase-dutch"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["f5", "e6", "d6", "Nf6", "Be7", "O-O", "a5"],
+    "sources": [
+      {
+        "source": "williams-dutch",
+        "page": 6
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "d4",
+        "why": "Takes the centre."
+      },
+      {
+        "san": "f5",
+        "why": "You take control of e4."
+      },
+      {
+        "san": "c4",
+        "why": "White takes more space."
+      },
+      {
+        "san": "Nf6",
+        "why": "Develops and guards e4 again."
+      },
+      {
+        "san": "g3",
+        "why": "White makes room for the bishop."
+      },
+      {
+        "san": "e6",
+        "why": "Opens a path for your bishop."
+      },
+      {
+        "san": "Bg2",
+        "why": "The bishop looks along the diagonal at e4."
+      },
+      {
+        "san": "Be7",
+        "why": "Gets ready to castle."
+      },
+      {
+        "san": "Nf3",
+        "why": "White develops."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe."
+      },
+      {
+        "san": "O-O",
+        "why": "White castles."
+      },
+      {
+        "san": "d6",
+        "why": "Prepares e5."
+      },
+      {
+        "san": "Nc3",
+        "why": "White gets ready for e4."
+      },
+      {
+        "san": "Ne4",
+        "why": "Jumps in before White can push."
+      },
+      {
+        "san": "Qc2",
+        "why": "White attacks your knight."
+      },
+      {
+        "san": "Nxc3",
+        "why": "Trades a pair of knights."
+      },
+      {
+        "san": "Qxc3",
+        "why": "The queen takes back."
+      },
+      {
+        "san": "a5",
+        "why": "Stops White from pushing b4."
+      }
+    ],
+    "sources": [
+      {
+        "source": "williams-dutch",
+        "page": 6
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Prepare the push to e5 with d6 and a knight on c6.",
+      "sources": [
+        {
+          "source": "williams-dutch",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "text": "Bring the queen to h5 over e8, and push the f-pawn when you attack.",
+      "sources": [
+        {
+          "source": "williams-dutch",
+          "page": 9
+        },
+        {
+          "source": "chessbase-dutch"
+        }
+      ]
+    },
+    {
+      "text": "Put a knight on e4 when White prepares the push there.",
+      "sources": [
+        {
+          "source": "williams-dutch",
+          "page": 6
+        },
+        {
+          "source": "chessbase-dutch"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "White trades knights on e4 and then attacks your pawn there.",
+      "sources": [
+        {
+          "source": "williams-dutch",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "White offers a pawn with an early e4 to open your king.",
+      "sources": [
+        {
+          "source": "demuth-dutch",
+          "page": 13
+        }
+      ]
+    }
+  ]
+}

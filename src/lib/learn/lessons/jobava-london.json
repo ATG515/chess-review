@@ -1,0 +1,186 @@
+{
+  "id": "jobava-london",
+  "name": "Jobava London System",
+  "side": "white",
+  "goal": {
+    "text": "Bring the knight to c3 and the bishop to f4, and make threats from the start.",
+    "sources": [
+      {
+        "source": "williams-jobava",
+        "page": 4
+      },
+      {
+        "source": "paehtz-jobava"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "b5",
+      "text": "The knight jumps here and attacks c7 together with your bishop.",
+      "sources": [
+        {
+          "source": "williams-jobava",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "square": "g4",
+      "text": "When a black bishop comes to f5, your pawns on f3 and g4 chase it.",
+      "sources": [
+        {
+          "source": "williams-jobava",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "square": "c5",
+      "text": "A weak dark square in many of these positions. Your knights and bishop aim at it.",
+      "sources": [
+        {
+          "source": "williams-jobava",
+          "page": 11
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["Bf4", "Nc3", "d4", "e3", "Nf3", "Bd3", "h3"],
+    "sources": [
+      {
+        "source": "paehtz-jobava"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "d4",
+        "why": "Takes the centre."
+      },
+      {
+        "san": "d5",
+        "why": "Black takes an equal share."
+      },
+      {
+        "san": "Nc3",
+        "why": "The knight comes to a more active square than in the normal London."
+      },
+      {
+        "san": "Nf6",
+        "why": "Black develops and guards e4."
+      },
+      {
+        "san": "Bf4",
+        "why": "The bishop comes out and looks at c7."
+      },
+      {
+        "san": "e6",
+        "why": "Black opens a path for a bishop."
+      },
+      {
+        "san": "Nb5",
+        "why": "The knight joins the bishop and threatens to take on c7."
+      },
+      {
+        "san": "Na6",
+        "why": "Black protects c7. The knight stands badly there."
+      },
+      {
+        "san": "e3",
+        "why": "Supports d4 and opens a path for the other bishop."
+      },
+      {
+        "san": "Be7",
+        "why": "Black gets ready to castle."
+      },
+      {
+        "san": "Nf3",
+        "why": "Develops and guards e5."
+      },
+      {
+        "san": "O-O",
+        "why": "Black's king is safe."
+      },
+      {
+        "san": "h3",
+        "why": "Gives your bishop a square to step back to."
+      },
+      {
+        "san": "c6",
+        "why": "Black chases your knight."
+      },
+      {
+        "san": "Nc3",
+        "why": "The knight has done its job and goes home."
+      },
+      {
+        "san": "Nc7",
+        "why": "Black's knight needs more moves to come back."
+      },
+      {
+        "san": "Bd3",
+        "why": "Your bishop comes out and looks at the kingside."
+      }
+    ],
+    "sources": [
+      {
+        "source": "williams-jobava",
+        "page": 4
+      },
+      {
+        "source": "paehtz-jobava"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Jump to b5 whenever Black lets you. It pulls a black knight to a6.",
+      "sources": [
+        {
+          "source": "williams-jobava",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "text": "If Black puts a bishop on f5, chase it with f3, g4 and h4.",
+      "sources": [
+        {
+          "source": "williams-jobava",
+          "page": 7
+        }
+      ]
+    },
+    {
+      "text": "You can also castle on the queenside, because the knight has already left b1.",
+      "sources": [
+        {
+          "source": "paehtz-jobava"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "Black plays a6 to stop the knight jump.",
+      "sources": [
+        {
+          "source": "williams-jobava",
+          "page": 11
+        }
+      ]
+    },
+    {
+      "text": "Black hits your centre with c5.",
+      "sources": [
+        {
+          "source": "williams-jobava",
+          "page": 4
+        }
+      ]
+    }
+  ]
+}

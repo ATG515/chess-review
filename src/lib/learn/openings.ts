@@ -20,9 +20,12 @@ export const OPENINGS: OpeningSummary[] = [
   { id: "london", name: "London System", side: "white" },
   { id: "italian", name: "Italian Game", side: "white" },
   { id: "queens-gambit", name: "Queen's Gambit", side: "white" },
+  { id: "bishops-opening", name: "Bishop's Opening", side: "white" },
   { id: "ruy-lopez", name: "Ruy Lopez", side: "white" },
+  { id: "four-knights", name: "Four Knights Game", side: "white" },
   { id: "scotch", name: "Scotch Game", side: "white" },
   { id: "english", name: "English Opening", side: "white" },
+  { id: "jobava-london", name: "Jobava London System", side: "white" },
   { id: "vienna", name: "Vienna Game", side: "white" },
   { id: "kings-gambit", name: "King's Gambit", side: "white" },
   {
@@ -31,13 +34,16 @@ export const OPENINGS: OpeningSummary[] = [
     side: "white",
   },
   { id: "kings-indian-attack", name: "King's Indian Attack", side: "white" },
+  { id: "reti", name: "Réti Opening", side: "white" },
+  { id: "alapin", name: "Alapin Sicilian", side: "white" },
   { id: "open-game", name: "1...e5", side: "black" },
   { id: "sicilian", name: "Sicilian Defence", side: "black" },
   { id: "scandinavian", name: "Scandinavian Defence", side: "black" },
   { id: "caro-kann", name: "Caro-Kann Defence", side: "black" },
   { id: "french", name: "French Defence", side: "black" },
+  { id: "philidor", name: "Philidor Defence", side: "black" },
   { id: "pirc-modern", name: "Pirc and Modern Defence", side: "black" },
-  { id: "kings-indian", name: "King's Indian Defence", side: "black" },
+  { id: "petroff", name: "Petroff Defence", side: "black" },
   {
     id: "queens-gambit-accepted",
     name: "Queen's Gambit Accepted",
@@ -49,6 +55,10 @@ export const OPENINGS: OpeningSummary[] = [
     side: "black",
   },
   { id: "slav", name: "Slav Defence", side: "black" },
+  { id: "alekhine", name: "Alekhine Defence", side: "black" },
+  { id: "kings-indian", name: "King's Indian Defence", side: "black" },
+  { id: "dutch", name: "Dutch Defence", side: "black" },
+  { id: "nimzo-indian", name: "Nimzo-Indian Defence", side: "black" },
 ];
 
 /** What to know about an opening. Loaded only when it is needed. */

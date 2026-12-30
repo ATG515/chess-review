@@ -1,0 +1,2032 @@
+{
+  "id": "dutch",
+  "about": {
+    "first": "Take e4 away,",
+    "second": "then look at the king.",
+    "text": "Your f-pawn stops White from playing e4. Your pieces go to the kingside, where you want to attack.",
+    "why": [
+      {
+        "icon": "swords",
+        "title": "You play for a win",
+        "text": "The position is uneven from move one, so both sides have chances."
+      },
+      {
+        "icon": "repeat",
+        "title": "A setup you can learn",
+        "text": "Pawns to e6 and d6, bishop to e7, castle, then the queen moves over."
+      },
+      {
+        "icon": "target",
+        "title": "A clear goal",
+        "text": "You push e5, or you attack the king. Often you get both."
+      }
+    ],
+    "marks": {
+      "arrows": [
+        {
+          "from": "f5",
+          "to": "e4",
+          "kind": "best"
+        }
+      ]
+    }
+  },
+  "start": "d4 f5",
+  "lines": [
+    {
+      "san": "c4",
+      "why": "Takes space",
+      "short": "Takes space",
+      "say": {
+        "first": "White takes space",
+        "second": "on the queenside.",
+        "text": "You build your setup."
+      },
+      "invite": {
+        "second": "develop the knight.",
+        "text": "One in four players choose this. Your knight guards e4 together with the f-pawn."
+      },
+      "next": [
+        {
+          "san": "Nf6",
+          "why": "Guards e4",
+          "short": "Guards e4",
+          "say": {
+            "first": "Guard e4.",
+            "second": "Two guards are better.",
+            "text": "The knight and the f-pawn work together."
+          },
+          "marks": {
+            "arrows": [
+              {
+                "from": "f6",
+                "to": "e4",
+                "kind": "best"
+              },
+              {
+                "from": "f5",
+                "to": "e4",
+                "kind": "best"
+              }
+            ]
+          },
+          "next": [
+            {
+              "san": "g3",
+              "why": "Prepares a bishop on g2",
+              "short": "Bishop to g2",
+              "say": {
+                "first": "White puts",
+                "second": "a bishop on g2.",
+                "text": "It will look at e4 as well."
+              },
+              "marks": {
+                "arrows": [
+                  {
+                    "from": "f1",
+                    "to": "g2",
+                    "kind": "threat"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "e6",
+                  "why": "Opens a path for the bishop",
+                  "short": "Frees a bishop",
+                  "say": {
+                    "first": "Make way",
+                    "second": "for your bishop.",
+                    "text": "You want to castle quickly."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "f8",
+                        "to": "e7",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Bg2",
+                      "why": "Aims at e4",
+                      "say": {
+                        "first": "It looks",
+                        "second": "at e4.",
+                        "text": "You keep guarding that square."
+                      },
+                      "marks": {
+                        "arrows": [
+                          {
+                            "from": "g2",
+                            "to": "e4",
+                            "kind": "threat"
+                          }
+                        ]
+                      },
+                      "next": [
+                        {
+                          "san": "Be7",
+                          "why": "Prepares to castle",
+                          "say": {
+                            "first": "Get ready",
+                            "second": "to castle.",
+                            "text": "It is a modest square, but a good one."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "e8",
+                                "to": "g8",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "Nf3",
+                              "why": "Develops and guards e5",
+                              "say": {
+                                "first": "White develops",
+                                "second": "and watches e5.",
+                                "text": "That is where you want to push."
+                              },
+                              "marks": {
+                                "arrows": [
+                                  {
+                                    "from": "f3",
+                                    "to": "e5",
+                                    "kind": "threat"
+                                  }
+                                ]
+                              },
+                              "next": [
+                                {
+                                  "san": "O-O",
+                                  "why": "Castles",
+                                  "say": {
+                                    "first": "Castle.",
+                                    "second": "Your rook supports f5.",
+                                    "text": "Now you can prepare e5."
+                                  },
+                                  "marks": {
+                                    "arrows": [
+                                      {
+                                        "from": "f8",
+                                        "to": "f5",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  },
+                                  "next": [
+                                    {
+                                      "san": "O-O",
+                                      "why": "Castles",
+                                      "say": {
+                                        "first": "White castles.",
+                                        "second": "You have a target.",
+                                        "text": "The kingside is where you want to play."
+                                      },
+                                      "next": [
+                                        {
+                                          "san": "d6",
+                                          "why": "Prepares e5",
+                                          "say": {
+                                            "first": "Prepare e5.",
+                                            "second": "It is your main push.",
+                                            "text": "The pawn also covers e5 against a knight."
+                                          },
+                                          "marks": {
+                                            "arrows": [
+                                              {
+                                                "from": "d6",
+                                                "to": "e5",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          },
+                                          "next": [
+                                            {
+                                              "san": "Nc3",
+                                              "why": "Prepares e4",
+                                              "say": {
+                                                "first": "White prepares",
+                                                "second": "e4.",
+                                                "text": "You get there first."
+                                              },
+                                              "marks": {
+                                                "arrows": [
+                                                  {
+                                                    "from": "c3",
+                                                    "to": "e4",
+                                                    "kind": "threat"
+                                                  }
+                                                ]
+                                              },
+                                              "next": [
+                                                {
+                                                  "san": "Ne4",
+                                                  "why": "Takes the square first",
+                                                  "say": {
+                                                    "first": "Jump in.",
+                                                    "second": "The square is yours.",
+                                                    "text": "A knight here blocks White’s plan."
+                                                  },
+                                                  "ahead": {
+                                                    "text": "If White trades on e4, take back with the f-pawn and support it with d5. Your knight goes to c6. If White attacks with the queen, trade on c3 and play a5. Later prepare e5 with your bishop on f6.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "d6",
+                                                        "to": "d5",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "b8",
+                                                        "to": "c6",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "a7",
+                                                        "to": "a5",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
+                                                  }
+                                                }
+                                              ]
+                                            },
+                                            {
+                                              "san": "b3",
+                                              "why": "Prepares a bishop on b2",
+                                              "say": {
+                                                "first": "A quiet setup.",
+                                                "second": "White watches e5.",
+                                                "text": "The bishop goes to b2."
+                                              },
+                                              "marks": {
+                                                "arrows": [
+                                                  {
+                                                    "from": "c1",
+                                                    "to": "b2",
+                                                    "kind": "threat"
+                                                  }
+                                                ]
+                                              },
+                                              "next": [
+                                                {
+                                                  "san": "a5",
+                                                  "why": "Stops b4 and prepares a4",
+                                                  "say": {
+                                                    "first": "Take space",
+                                                    "second": "on the edge.",
+                                                    "text": "The pawn can go on to a4 later."
+                                                  },
+                                                  "marks": {
+                                                    "arrows": [
+                                                      {
+                                                        "from": "a5",
+                                                        "to": "a4",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
+                                                  },
+                                                  "ahead": {
+                                                    "text": "Put a knight on e4 and support it with the other one from d7. Your a-pawn can go to a4 to open a line. A bishop on b7 or f6 helps to hold the long diagonal.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "f6",
+                                                        "to": "e4",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "a5",
+                                                        "to": "a4",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "b8",
+                                                        "to": "d7",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "Nc3",
+              "why": "Prepares e4",
+              "short": "Prepares e4",
+              "say": {
+                "first": "White looks",
+                "second": "at e4.",
+                "text": "You keep it covered."
+              },
+              "marks": {
+                "arrows": [
+                  {
+                    "from": "c3",
+                    "to": "e4",
+                    "kind": "threat"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "e6",
+                  "why": "Opens a path for the bishop",
+                  "short": "Frees a bishop",
+                  "say": {
+                    "first": "Your usual",
+                    "second": "setup.",
+                    "text": "The bishop goes to e7."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "f8",
+                        "to": "e7",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Nf3",
+                      "why": "Develops",
+                      "say": {
+                        "first": "White develops.",
+                        "second": "You do too.",
+                        "text": "Nothing is attacked."
+                      },
+                      "next": [
+                        {
+                          "san": "Be7",
+                          "why": "Prepares to castle",
+                          "say": {
+                            "first": "Get ready",
+                            "second": "to castle.",
+                            "text": "You also meet a pin on f6."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "e8",
+                                "to": "g8",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "Bg5",
+                              "why": "Pins the knight",
+                              "say": {
+                                "first": "A pin.",
+                                "second": "It isn’t a big one.",
+                                "text": "Your bishop on e7 already breaks it."
+                              },
+                              "marks": {
+                                "arrows": [
+                                  {
+                                    "from": "g5",
+                                    "to": "f6",
+                                    "kind": "threat"
+                                  }
+                                ]
+                              },
+                              "next": [
+                                {
+                                  "san": "O-O",
+                                  "why": "Castles",
+                                  "say": {
+                                    "first": "Castle.",
+                                    "second": "Your king is safe.",
+                                    "text": "You can chase the bishop later."
+                                  },
+                                  "marks": {
+                                    "arrows": [
+                                      {
+                                        "from": "h7",
+                                        "to": "h6",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  },
+                                  "next": [
+                                    {
+                                      "san": "e3",
+                                      "why": "Opens a path for the bishop",
+                                      "say": {
+                                        "first": "White plays",
+                                        "second": "solidly.",
+                                        "text": "You prepare your push."
+                                      },
+                                      "next": [
+                                        {
+                                          "san": "d6",
+                                          "why": "Prepares e5",
+                                          "say": {
+                                            "first": "Prepare e5.",
+                                            "second": "The pin is no problem.",
+                                            "text": "You can ask the bishop with h6."
+                                          },
+                                          "marks": {
+                                            "arrows": [
+                                              {
+                                                "from": "h7",
+                                                "to": "h6",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "d6",
+                                                "to": "e5",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          },
+                                          "ahead": {
+                                            "text": "Ask the bishop with h6, and then jump to e4 with your knight to trade pieces. After a trade on e7, your queen stands well there. Your b8 knight goes to c6, and you prepare e5.",
+                                            "arrows": [
+                                              {
+                                                "from": "h7",
+                                                "to": "h6",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "f6",
+                                                "to": "e4",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "b8",
+                                                "to": "c6",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "san": "Bf4",
+      "why": "Plays the London setup",
+      "short": "London setup",
+      "say": {
+        "first": "White plays",
+        "second": "the London.",
+        "text": "The bishop watches e5."
+      },
+      "marks": {
+        "arrows": [
+          {
+            "from": "f4",
+            "to": "e5",
+            "kind": "threat"
+          }
+        ]
+      },
+      "invite": {
+        "second": "develop your knight.",
+        "text": "One in four players choose this. Your setup is the same as always."
+      },
+      "next": [
+        {
+          "san": "Nf6",
+          "why": "Guards e4",
+          "short": "Guards e4",
+          "say": {
+            "first": "Guard e4.",
+            "second": "Nothing changes for you.",
+            "text": "Later you can hunt the bishop with this knight."
+          },
+          "marks": {
+            "arrows": [
+              {
+                "from": "f6",
+                "to": "e4",
+                "kind": "best"
+              },
+              {
+                "from": "f6",
+                "to": "h5",
+                "kind": "best"
+              }
+            ]
+          },
+          "next": [
+            {
+              "san": "e3",
+              "why": "Supports d4",
+              "short": "Supports d4",
+              "say": {
+                "first": "White builds",
+                "second": "a small chain.",
+                "text": "The other bishop gets its way out."
+              },
+              "next": [
+                {
+                  "san": "e6",
+                  "why": "Opens a path for the bishop",
+                  "short": "Frees a bishop",
+                  "say": {
+                    "first": "Make way",
+                    "second": "for your bishop.",
+                    "text": "You castle soon."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "f8",
+                        "to": "e7",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Bd3",
+                      "why": "Aims at f5",
+                      "short": "Aims at f5",
+                      "say": {
+                        "first": "It looks",
+                        "second": "at f5.",
+                        "text": "Your pawn is protected."
+                      },
+                      "marks": {
+                        "arrows": [
+                          {
+                            "from": "d3",
+                            "to": "f5",
+                            "kind": "threat"
+                          }
+                        ]
+                      },
+                      "next": [
+                        {
+                          "san": "Be7",
+                          "why": "Prepares to castle",
+                          "say": {
+                            "first": "Get ready",
+                            "second": "to castle.",
+                            "text": "You also support h4 and g5."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "e8",
+                                "to": "g8",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "Nf3",
+                              "why": "Develops",
+                              "say": {
+                                "first": "White develops.",
+                                "second": "The setup is complete.",
+                                "text": "Now your king goes to safety."
+                              },
+                              "next": [
+                                {
+                                  "san": "O-O",
+                                  "why": "Castles",
+                                  "say": {
+                                    "first": "Castle,",
+                                    "second": "then fight for e4.",
+                                    "text": "Your c8 bishop can go to b7."
+                                  },
+                                  "marks": {
+                                    "arrows": [
+                                      {
+                                        "from": "b7",
+                                        "to": "b6",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  },
+                                  "ahead": {
+                                    "text": "Play b6 and put your bishop on b7, so that three pieces guard e4. Then jump to e4 with your knight. You can also trade off the f4 bishop with a knight on h5.",
+                                    "arrows": [
+                                      {
+                                        "from": "b7",
+                                        "to": "b6",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "f6",
+                                        "to": "e4",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "f6",
+                                        "to": "h5",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "san": "Nf3",
+      "why": "Develops first",
+      "short": "Develops",
+      "say": {
+        "first": "White develops",
+        "second": "and waits.",
+        "text": "You do the same."
+      },
+      "invite": {
+        "second": "develop your knight too.",
+        "text": "One in five players choose this. Your first moves stay the same."
+      },
+      "next": [
+        {
+          "san": "Nf6",
+          "why": "Guards e4",
+          "short": "Guards e4",
+          "say": {
+            "first": "Guard e4.",
+            "second": "It is always right.",
+            "text": "The f-pawn and the knight work together."
+          },
+          "marks": {
+            "arrows": [
+              {
+                "from": "f6",
+                "to": "e4",
+                "kind": "best"
+              }
+            ]
+          },
+          "next": [
+            {
+              "san": "Bf4",
+              "why": "Plays the London setup",
+              "short": "London setup",
+              "say": {
+                "first": "The London again.",
+                "second": "White watches e5.",
+                "text": "You have time to castle."
+              },
+              "marks": {
+                "arrows": [
+                  {
+                    "from": "f4",
+                    "to": "e5",
+                    "kind": "threat"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "e6",
+                  "why": "Opens a path for the bishop",
+                  "short": "Frees a bishop",
+                  "say": {
+                    "first": "Make way",
+                    "second": "for the bishop.",
+                    "text": "It goes to e7."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "f8",
+                        "to": "e7",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "e3",
+                      "why": "Supports d4",
+                      "short": "Supports d4",
+                      "say": {
+                        "first": "White supports",
+                        "second": "the centre.",
+                        "text": "There is no threat."
+                      },
+                      "next": [
+                        {
+                          "san": "Be7",
+                          "why": "Prepares to castle",
+                          "say": {
+                            "first": "Get ready",
+                            "second": "to castle.",
+                            "text": "Your bishop also guards g5 and h4."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "e8",
+                                "to": "g8",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "Bd3",
+                              "why": "Aims at f5",
+                              "say": {
+                                "first": "It looks",
+                                "second": "at f5.",
+                                "text": "Your e-pawn protects it."
+                              },
+                              "marks": {
+                                "arrows": [
+                                  {
+                                    "from": "d3",
+                                    "to": "f5",
+                                    "kind": "threat"
+                                  }
+                                ]
+                              },
+                              "next": [
+                                {
+                                  "san": "O-O",
+                                  "why": "Castles",
+                                  "say": {
+                                    "first": "Castle.",
+                                    "second": "You are safe.",
+                                    "text": "Next you choose your plan."
+                                  },
+                                  "next": [
+                                    {
+                                      "san": "O-O",
+                                      "why": "Castles",
+                                      "say": {
+                                        "first": "White castles.",
+                                        "second": "You have a target.",
+                                        "text": "Your pieces will go to the kingside."
+                                      },
+                                      "next": [
+                                        {
+                                          "san": "d6",
+                                          "why": "Takes e5 away from White",
+                                          "say": {
+                                            "first": "Cover e5.",
+                                            "second": "A knight can’t settle there.",
+                                            "text": "It also prepares your own push."
+                                          },
+                                          "marks": {
+                                            "arrows": [
+                                              {
+                                                "from": "d6",
+                                                "to": "e5",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          },
+                                          "ahead": {
+                                            "text": "Attack the f4 bishop with a knight on h5, and trade it or chase it. Then your bishop goes to f6 and you push e5. The other way is b6 and Bb7, with a knight on e4.",
+                                            "arrows": [
+                                              {
+                                                "from": "f6",
+                                                "to": "h5",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "b8",
+                                                "to": "c6",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "b7",
+                                                "to": "b6",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "e3",
+              "why": "Supports d4",
+              "short": "Supports d4",
+              "say": {
+                "first": "A quiet move.",
+                "second": "The c1 bishop is shut in.",
+                "text": "You go on with your setup."
+              },
+              "next": [
+                {
+                  "san": "e6",
+                  "why": "Opens a path for the bishop",
+                  "short": "Frees a bishop",
+                  "say": {
+                    "first": "Make way",
+                    "second": "for your bishop.",
+                    "text": "It goes to e7."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "f8",
+                        "to": "e7",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Bd3",
+                      "why": "Aims at f5",
+                      "say": {
+                        "first": "It looks",
+                        "second": "at f5.",
+                        "text": "Your e-pawn holds it."
+                      },
+                      "marks": {
+                        "arrows": [
+                          {
+                            "from": "d3",
+                            "to": "f5",
+                            "kind": "threat"
+                          }
+                        ]
+                      },
+                      "next": [
+                        {
+                          "san": "Be7",
+                          "why": "Prepares to castle",
+                          "say": {
+                            "first": "Get ready",
+                            "second": "to castle.",
+                            "text": "Your moves are easy to find."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "e8",
+                                "to": "g8",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "O-O",
+                              "why": "Castles",
+                              "say": {
+                                "first": "White castles.",
+                                "second": "You do too.",
+                                "text": "The position is calm."
+                              },
+                              "next": [
+                                {
+                                  "san": "O-O",
+                                  "why": "Castles",
+                                  "say": {
+                                    "first": "Castle.",
+                                    "second": "Now prepare e5.",
+                                    "text": "Your rook stands behind the f-pawn."
+                                  },
+                                  "next": [
+                                    {
+                                      "san": "c4",
+                                      "why": "Takes space",
+                                      "say": {
+                                        "first": "White takes",
+                                        "second": "some space.",
+                                        "text": "You keep going."
+                                      },
+                                      "next": [
+                                        {
+                                          "san": "d6",
+                                          "why": "Prepares e5",
+                                          "say": {
+                                            "first": "Prepare e5.",
+                                            "second": "It comes quickly here.",
+                                            "text": "White has nothing that stops it for long."
+                                          },
+                                          "marks": {
+                                            "arrows": [
+                                              {
+                                                "from": "e6",
+                                                "to": "e5",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          },
+                                          "ahead": {
+                                            "text": "Push e5 when you can, even as a pawn offer if White has just moved the b-pawn. Your knight goes to c6 or d7 to support it. Your queen can travel over e8 to h5.",
+                                            "arrows": [
+                                              {
+                                                "from": "e6",
+                                                "to": "e5",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "b8",
+                                                "to": "c6",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "d8",
+                                                "to": "e8",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "san": "Nc3",
+      "why": "Prepares e4",
+      "short": "Prepares e4",
+      "say": {
+        "first": "White wants e4",
+        "second": "at once.",
+        "text": "Guard it."
+      },
+      "marks": {
+        "arrows": [
+          {
+            "from": "e2",
+            "to": "e4",
+            "kind": "threat"
+          }
+        ]
+      },
+      "invite": {
+        "second": "guard e4 with the knight.",
+        "text": "One in eleven players choose this. Your knight and f-pawn stop the push."
+      },
+      "next": [
+        {
+          "san": "Nf6",
+          "why": "Guards e4",
+          "short": "Guards e4",
+          "say": {
+            "first": "Stop e4.",
+            "second": "This knight gets attacked.",
+            "text": "You have a pawn move ready."
+          },
+          "marks": {
+            "arrows": [
+              {
+                "from": "f6",
+                "to": "e4",
+                "kind": "best"
+              }
+            ]
+          },
+          "next": [
+            {
+              "san": "Bg5",
+              "why": "Wants to remove the guard",
+              "short": "Attacks the knight",
+              "say": {
+                "first": "White attacks",
+                "second": "your guard.",
+                "text": "After a trade, e4 could come."
+              },
+              "marks": {
+                "arrows": [
+                  {
+                    "from": "g5",
+                    "to": "f6",
+                    "kind": "threat"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "d5",
+                  "why": "Guards e4 with a pawn",
+                  "short": "Guards e4",
+                  "say": {
+                    "first": "Add a guard.",
+                    "second": "Now e4 is closed.",
+                    "text": "Your d-pawn does the job."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "d5",
+                        "to": "e4",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Bxf6",
+                      "why": "Trades bishop for knight",
+                      "short": "Trades",
+                      "say": {
+                        "first": "White gives up",
+                        "second": "a bishop.",
+                        "text": "You get two bishops."
+                      },
+                      "next": [
+                        {
+                          "san": "exf6",
+                          "why": "Takes back with the e-pawn",
+                          "say": {
+                            "first": "Take back",
+                            "second": "with the e-pawn.",
+                            "text": "It opens lines for your bishop and your rook."
+                          },
+                          "next": [
+                            {
+                              "san": "e3",
+                              "why": "Opens a path for the bishop",
+                              "say": {
+                                "first": "White plays",
+                                "second": "solidly.",
+                                "text": "You make your centre firm."
+                              },
+                              "next": [
+                                {
+                                  "san": "c6",
+                                  "why": "Supports d5",
+                                  "say": {
+                                    "first": "Support d5.",
+                                    "second": "Your centre is solid.",
+                                    "text": "Your bishops have good squares now."
+                                  },
+                                  "marks": {
+                                    "arrows": [
+                                      {
+                                        "from": "c6",
+                                        "to": "d5",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  },
+                                  "ahead": {
+                                    "text": "Put your bishop on d6 and the other one on e6. If White pushes the h-pawn, play g6 to protect f5. Your knight goes to d7 and b6. You have two bishops, so later open the game.",
+                                    "arrows": [
+                                      {
+                                        "from": "f8",
+                                        "to": "d6",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "c8",
+                                        "to": "e6",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "g7",
+                                        "to": "g6",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "san": "Bg5",
+      "why": "Stops you from developing the knight",
+      "short": "Stops Nf6",
+      "say": {
+        "first": "An annoying bishop.",
+        "second": "It aims at e7.",
+        "text": "If your knight comes to f6, White takes it."
+      },
+      "marks": {
+        "arrows": [
+          {
+            "from": "g5",
+            "to": "e7",
+            "kind": "threat"
+          }
+        ]
+      },
+      "invite": {
+        "second": "change your setup with g6.",
+        "text": "Few players choose this. Your bishop goes to g7, where nothing bothers it."
+      },
+      "next": [
+        {
+          "san": "g6",
+          "why": "Prepares a bishop on g7",
+          "short": "Bishop to g7",
+          "say": {
+            "first": "Change the setup",
+            "second": "just this once.",
+            "text": "The bishop looks at d4 from g7."
+          },
+          "marks": {
+            "arrows": [
+              {
+                "from": "f8",
+                "to": "g7",
+                "kind": "best"
+              }
+            ]
+          },
+          "next": [
+            {
+              "san": "Nc3",
+              "why": "Prepares e4",
+              "short": "Prepares e4",
+              "say": {
+                "first": "White prepares",
+                "second": "e4.",
+                "text": "You go on."
+              },
+              "marks": {
+                "arrows": [
+                  {
+                    "from": "c3",
+                    "to": "e4",
+                    "kind": "threat"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "Bg7",
+                  "why": "Attacks d4",
+                  "short": "Attacks d4",
+                  "say": {
+                    "first": "Take aim",
+                    "second": "at d4.",
+                    "text": "It is a real target now."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "g7",
+                        "to": "d4",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "e4",
+                      "why": "Opens the centre",
+                      "say": {
+                        "first": "White opens",
+                        "second": "the centre.",
+                        "text": "Trade first."
+                      },
+                      "marks": {
+                        "arrows": [
+                          {
+                            "from": "e4",
+                            "to": "f5",
+                            "kind": "threat"
+                          }
+                        ]
+                      },
+                      "next": [
+                        {
+                          "san": "fxe4",
+                          "why": "Trades",
+                          "say": {
+                            "first": "Take on e4.",
+                            "second": "The file opens for a rook.",
+                            "text": "White takes back with a knight."
+                          },
+                          "next": [
+                            {
+                              "san": "Nxe4",
+                              "why": "Takes back",
+                              "say": {
+                                "first": "The knight",
+                                "second": "stands in the middle.",
+                                "text": "You can chase it with a pawn."
+                              },
+                              "marks": {
+                                "rings": [
+                                  {
+                                    "square": "e4",
+                                    "kind": "hint"
+                                  }
+                                ]
+                              },
+                              "next": [
+                                {
+                                  "san": "d5",
+                                  "why": "Chases the knight",
+                                  "say": {
+                                    "first": "Chase it.",
+                                    "second": "You take the centre.",
+                                    "text": "If it jumps to c5, your b-pawn chases it again."
+                                  },
+                                  "marks": {
+                                    "arrows": [
+                                      {
+                                        "from": "d5",
+                                        "to": "e4",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  },
+                                  "ahead": {
+                                    "text": "Develop your knight to c6 and the other one to h6 and f7, or simply to f6. If the white knight goes to c5, push b6, and then take on d4 when it is free. Castle short.",
+                                    "arrows": [
+                                      {
+                                        "from": "b8",
+                                        "to": "c6",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "g8",
+                                        "to": "h6",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "e8",
+                                        "to": "g8",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "san": "g3",
+      "why": "Prepares a bishop on g2",
+      "short": "Bishop to g2",
+      "say": {
+        "first": "White starts",
+        "second": "with the bishop.",
+        "text": "Your setup is the same."
+      },
+      "invite": {
+        "second": "develop your knight.",
+        "text": "Few club players choose this, but three in ten strong players do. You don’t need to change anything."
+      },
+      "next": [
+        {
+          "san": "Nf6",
+          "why": "Guards e4",
+          "short": "Guards e4",
+          "say": {
+            "first": "Guard e4.",
+            "second": "You know this move.",
+            "text": "It is always the first step."
+          },
+          "marks": {
+            "arrows": [
+              {
+                "from": "f6",
+                "to": "e4",
+                "kind": "best"
+              }
+            ]
+          },
+          "next": [
+            {
+              "san": "Bg2",
+              "why": "Aims at e4",
+              "short": "Aims at e4",
+              "say": {
+                "first": "It looks",
+                "second": "at e4.",
+                "text": "Your knight and pawn hold it."
+              },
+              "marks": {
+                "arrows": [
+                  {
+                    "from": "g2",
+                    "to": "e4",
+                    "kind": "threat"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "e6",
+                  "why": "Opens a path for the bishop",
+                  "short": "Frees a bishop",
+                  "say": {
+                    "first": "Make way",
+                    "second": "for your bishop.",
+                    "text": "It goes to e7."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "f8",
+                        "to": "e7",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Nh3",
+                      "why": "Heads for f4",
+                      "short": "Heads for f4",
+                      "say": {
+                        "first": "A strange square.",
+                        "second": "It wants to go to f4.",
+                        "text": "From there it looks at e6."
+                      },
+                      "marks": {
+                        "arrows": [
+                          {
+                            "from": "h3",
+                            "to": "f4",
+                            "kind": "threat"
+                          }
+                        ]
+                      },
+                      "next": [
+                        {
+                          "san": "Be7",
+                          "why": "Prepares to castle",
+                          "say": {
+                            "first": "Get ready",
+                            "second": "to castle.",
+                            "text": "You have an extra reason to play e5."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "e8",
+                                "to": "g8",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "O-O",
+                              "why": "Castles",
+                              "say": {
+                                "first": "White castles.",
+                                "second": "You do too.",
+                                "text": "The knight on h3 doesn’t guard e5."
+                              },
+                              "next": [
+                                {
+                                  "san": "O-O",
+                                  "why": "Castles",
+                                  "say": {
+                                    "first": "Castle.",
+                                    "second": "Now go for e5.",
+                                    "text": "Nothing stops it for long."
+                                  },
+                                  "marks": {
+                                    "arrows": [
+                                      {
+                                        "from": "e6",
+                                        "to": "e5",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  },
+                                  "next": [
+                                    {
+                                      "san": "c4",
+                                      "why": "Takes space",
+                                      "say": {
+                                        "first": "White takes",
+                                        "second": "some space.",
+                                        "text": "You prepare your push."
+                                      },
+                                      "next": [
+                                        {
+                                          "san": "d6",
+                                          "why": "Prepares e5",
+                                          "say": {
+                                            "first": "Prepare e5.",
+                                            "second": "The knight is far away.",
+                                            "text": "On h3 it doesn’t stop you."
+                                          },
+                                          "marks": {
+                                            "arrows": [
+                                              {
+                                                "from": "e6",
+                                                "to": "e5",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          },
+                                          "ahead": {
+                                            "text": "Push e5 soon. Support it with c6 and your queen on c7. If the h3 knight goes to f4, check that e6 is safe before you push. Your b8 knight goes to a6 or d7.",
+                                            "arrows": [
+                                              {
+                                                "from": "e6",
+                                                "to": "e5",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "c7",
+                                                "to": "c6",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "d8",
+                                                "to": "c7",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "san": "e4",
+      "why": "Offers a pawn",
+      "short": "Offers a pawn",
+      "say": {
+        "first": "White gives",
+        "second": "a pawn.",
+        "text": "It wants open lines against your king."
+      },
+      "marks": {
+        "arrows": [
+          {
+            "from": "e4",
+            "to": "f5",
+            "kind": "threat"
+          }
+        ]
+      },
+      "invite": {
+        "second": "take on e4.",
+        "text": "It is rare, but you have to know it. Take the pawn, and give it back when you need to."
+      },
+      "next": [
+        {
+          "san": "fxe4",
+          "why": "Takes the pawn",
+          "short": "Takes the pawn",
+          "say": {
+            "first": "Take it.",
+            "second": "Then develop fast.",
+            "text": "Don’t try to keep it at any price."
+          },
+          "next": [
+            {
+              "san": "Nc3",
+              "why": "Attacks e4",
+              "short": "Attacks e4",
+              "say": {
+                "first": "White attacks",
+                "second": "the pawn.",
+                "text": "Protect it with a knight."
+              },
+              "marks": {
+                "arrows": [
+                  {
+                    "from": "c3",
+                    "to": "e4",
+                    "kind": "threat"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "Nf6",
+                  "why": "Protects e4",
+                  "short": "Protects e4",
+                  "say": {
+                    "first": "Develop,",
+                    "second": "and hold e4.",
+                    "text": "It also gets you closer to castling."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "f6",
+                        "to": "e4",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Bg5",
+                      "why": "Attacks the knight",
+                      "short": "Attacks f6",
+                      "say": {
+                        "first": "White attacks",
+                        "second": "the guard.",
+                        "text": "You develop with a threat."
+                      },
+                      "marks": {
+                        "arrows": [
+                          {
+                            "from": "g5",
+                            "to": "f6",
+                            "kind": "threat"
+                          }
+                        ]
+                      },
+                      "next": [
+                        {
+                          "san": "Nc6",
+                          "why": "Attacks d4",
+                          "say": {
+                            "first": "Look at d4.",
+                            "second": "You offer the pawn back.",
+                            "text": "White’s centre has to move."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "c6",
+                                "to": "d4",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "d5",
+                              "why": "Chases the knight",
+                              "say": {
+                                "first": "White chases",
+                                "second": "your knight.",
+                                "text": "It finds a fine square."
+                              },
+                              "marks": {
+                                "arrows": [
+                                  {
+                                    "from": "d5",
+                                    "to": "c6",
+                                    "kind": "threat"
+                                  }
+                                ]
+                              },
+                              "next": [
+                                {
+                                  "san": "Ne5",
+                                  "why": "Goes to the middle",
+                                  "say": {
+                                    "first": "Jump",
+                                    "second": "to the middle.",
+                                    "text": "It protects f7 and can go there too."
+                                  },
+                                  "marks": {
+                                    "arrows": [
+                                      {
+                                        "from": "e5",
+                                        "to": "f7",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  },
+                                  "ahead": {
+                                    "text": "Step to f7 with your knight when it is attacked. It hits the bishop on g5 from there. Then play c6 to break up the pawn on d5. You can give the e4 pawn back if it lets you develop.",
+                                    "arrows": [
+                                      {
+                                        "from": "e5",
+                                        "to": "f7",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "c7",
+                                        "to": "c6",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "san": "f3",
+                      "why": "Offers a second trade",
+                      "short": "Attacks e4",
+                      "say": {
+                        "first": "White wants",
+                        "second": "open files.",
+                        "text": "Don’t take on f3."
+                      },
+                      "marks": {
+                        "arrows": [
+                          {
+                            "from": "f3",
+                            "to": "e4",
+                            "kind": "threat"
+                          }
+                        ]
+                      },
+                      "next": [
+                        {
+                          "san": "d5",
+                          "why": "Supports e4",
+                          "say": {
+                            "first": "Support it.",
+                            "second": "You keep the centre.",
+                            "text": "If White takes, you take back with the d-pawn."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "d5",
+                                "to": "e4",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "ahead": {
+                            "text": "Bring your knight to c6 and your bishop to f5 or b4. If White takes on e4, take back with the d-pawn. If a bishop pins the c6 knight, put your queen on d6. Castle long if the kingside is open.",
+                            "arrows": [
+                              {
+                                "from": "b8",
+                                "to": "c6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "d8",
+                                "to": "d6",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "c8",
+                                "to": "f5",
+                                "kind": "best"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mainLine": {
+    "first": "A small wall,",
+    "second": "then a knight on e4.",
+    "text": "You guard e4, castle and play d6. When White wants e4, your knight gets there first.",
+    "upTo": 12
+  },
+  "pawns": {
+    "first": "Three pawns",
+    "second": "that prepare e5.",
+    "text": "Your pawns on d6, e6 and f5 look modest. Your goal is the push to e5, and it frees all your pieces.",
+    "moves": "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3",
+    "sources": [
+      {
+        "source": "williams-dutch",
+        "page": 8
+      },
+      {
+        "source": "chessbase-dutch"
+      }
+    ],
+    "items": [
+      {
+        "mark": "e4",
+        "title": "The square you guard",
+        "text": "Your f-pawn and your knight both cover it.",
+        "marks": {
+          "arrows": [
+            {
+              "from": "f5",
+              "to": "e4",
+              "kind": "best"
+            },
+            {
+              "from": "f6",
+              "to": "e4",
+              "kind": "best"
+            }
+          ]
+        }
+      },
+      {
+        "mark": "e5",
+        "title": "The push you want",
+        "text": "The d-pawn supports it.",
+        "marks": {
+          "arrows": [
+            {
+              "from": "e6",
+              "to": "e5",
+              "kind": "best"
+            },
+            {
+              "from": "d6",
+              "to": "e5",
+              "kind": "best"
+            }
+          ]
+        }
+      },
+      {
+        "mark": "e6",
+        "title": "The weak spot",
+        "text": "When this pawn is loose, watch out for white knights.",
+        "marks": {
+          "rings": [
+            {
+              "square": "e6",
+              "kind": "hint"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "keys": {
+    "first": "Two squares and two pieces",
+    "second": "to keep in mind.",
+    "text": "They tell you if you are doing well.",
+    "items": [
+      {
+        "mark": "e4",
+        "title": "The square both sides want",
+        "text": "If White gets a pawn here, your game becomes hard.",
+        "moves": "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6",
+        "marks": {
+          "arrows": [
+            {
+              "from": "f5",
+              "to": "e4",
+              "kind": "best"
+            }
+          ],
+          "rings": [
+            {
+              "square": "e4",
+              "kind": "hint"
+            }
+          ]
+        }
+      },
+      {
+        "mark": "h5",
+        "title": "The queen’s goal",
+        "text": "She goes to e8 first and then to h5.",
+        "moves": "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6",
+        "marks": {
+          "arrows": [
+            {
+              "from": "d8",
+              "to": "e8",
+              "kind": "best"
+            }
+          ]
+        }
+      },
+      {
+        "mark": {
+          "piece": "knight",
+          "side": "black"
+        },
+        "title": "The knight on f6",
+        "text": "It jumps to e4 at the right moment.",
+        "moves": "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6",
+        "marks": {
+          "arrows": [
+            {
+              "from": "f6",
+              "to": "e4",
+              "kind": "best"
+            }
+          ]
+        }
+      },
+      {
+        "mark": {
+          "piece": "bishop",
+          "side": "black"
+        },
+        "title": "The bishop on c8",
+        "text": "It is your problem piece. After e5 it can breathe.",
+        "moves": "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6",
+        "marks": {
+          "arrows": [
+            {
+              "from": "e6",
+              "to": "e5",
+              "kind": "best"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "plans": {
+    "mine": {
+      "first": "Prepare e5,",
+      "second": "or attack the king.",
+      "text": "Everything points at the kingside.",
+      "items": [
+        {
+          "title": "Knight to c6",
+          "text": "It supports the push to e5.",
+          "moves": "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3",
+          "marks": {
+            "arrows": [
+              {
+                "from": "b8",
+                "to": "c6",
+                "kind": "best"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Queen to e8 and h5",
+          "text": "From there she looks at the white king.",
+          "moves": "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3",
+          "marks": {
+            "arrows": [
+              {
+                "from": "d8",
+                "to": "e8",
+                "kind": "best"
+              }
+            ]
+          }
+        },
+        {
+          "title": "A pawn on a5",
+          "text": "It stops White from pushing b4.",
+          "moves": "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3",
+          "marks": {
+            "arrows": [
+              {
+                "from": "a7",
+                "to": "a5",
+                "kind": "best"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "theirs": {
+      "first": "White wants e4,",
+      "second": "or a knight on e6.",
+      "text": "Know these ideas, and they lose their sting.",
+      "items": [
+        {
+          "title": "Push e4",
+          "text": "If it comes, your f-pawn is hit. Put a knight there first.",
+          "moves": "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3",
+          "marks": {
+            "arrows": [
+              {
+                "from": "e2",
+                "to": "e4",
+                "kind": "threat"
+              },
+              {
+                "from": "f6",
+                "to": "e4",
+                "kind": "best"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Push b4 or d5",
+          "text": "White plays on the queenside. Answer with a5 or e5.",
+          "moves": "d4 f5 c4 Nf6 g3 e6 Bg2 Be7 Nf3 O-O O-O d6 Nc3",
+          "marks": {
+            "arrows": [
+              {
+                "from": "b2",
+                "to": "b4",
+                "kind": "threat"
+              },
+              {
+                "from": "a7",
+                "to": "a5",
+                "kind": "best"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

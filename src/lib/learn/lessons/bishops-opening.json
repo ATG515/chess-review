@@ -1,0 +1,197 @@
+{
+  "id": "bishops-opening",
+  "name": "Bishop's Opening",
+  "side": "white",
+  "goal": {
+    "text": "Bring the bishop out first, build a small solid centre, and decide later how to attack it.",
+    "sources": [
+      {
+        "source": "serper-bishop"
+      },
+      {
+        "source": "kravtsiv-bishop",
+        "page": 3
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "f7",
+      "text": "The weakest point next to the black king. Your bishop looks at it from move two.",
+      "sources": [
+        {
+          "source": "serper-bishop"
+        },
+        {
+          "source": "chessable-bishop"
+        }
+      ]
+    },
+    {
+      "square": "d5",
+      "text": "The square both sides fight over. Black wants to push a pawn there and hit your bishop.",
+      "sources": [
+        {
+          "source": "chessable-bishop"
+        },
+        {
+          "source": "kravtsiv-bishop",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "square": "e4",
+      "text": "Your d-pawn protects this pawn, so your knights are free.",
+      "sources": [
+        {
+          "source": "chessable-bishop"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["Bb3", "Nf3", "e4", "d3", "Nd2", "O-O", "Re1"],
+    "sources": [
+      {
+        "source": "kravtsiv-bishop",
+        "page": 6
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "Takes the centre and opens a path for the bishop."
+      },
+      {
+        "san": "e5",
+        "why": "Black takes an equal share of the centre."
+      },
+      {
+        "san": "Bc4",
+        "why": "The bishop comes out first and aims at f7."
+      },
+      {
+        "san": "Nf6",
+        "why": "Black develops and attacks e4."
+      },
+      {
+        "san": "d3",
+        "why": "Protects e4 and opens a path for the other bishop."
+      },
+      {
+        "san": "c6",
+        "why": "Black prepares d5."
+      },
+      {
+        "san": "Nf3",
+        "why": "Develops and attacks e5."
+      },
+      {
+        "san": "d5",
+        "why": "Black takes the centre and attacks the bishop."
+      },
+      {
+        "san": "Bb3",
+        "why": "Steps back and keeps the pressure on d5."
+      },
+      {
+        "san": "Bb4+",
+        "why": "Black gives check to win time."
+      },
+      {
+        "san": "Bd2",
+        "why": "Blocks the check and offers a trade."
+      },
+      {
+        "san": "Bxd2+",
+        "why": "Black trades bishops."
+      },
+      {
+        "san": "Nbxd2",
+        "why": "The knight takes back and supports e4."
+      },
+      {
+        "san": "Nbd7",
+        "why": "Black protects e5."
+      },
+      {
+        "san": "O-O",
+        "why": "The king is safe."
+      },
+      {
+        "san": "O-O",
+        "why": "Black's king is safe too."
+      },
+      {
+        "san": "Re1",
+        "why": "The rook supports e4 and looks down the file at e5."
+      },
+      {
+        "san": "Re8",
+        "why": "Black protects e5 again."
+      },
+      {
+        "san": "d4",
+        "why": "Opens the centre while your rook stands ready."
+      }
+    ],
+    "sources": [
+      {
+        "source": "kravtsiv-bishop",
+        "page": 6
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Castle, put a rook on e1, and then open the centre with d4.",
+      "sources": [
+        {
+          "source": "kravtsiv-bishop",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "Keep the bishop on b3. It puts pressure on d5 for a long time.",
+      "sources": [
+        {
+          "source": "kravtsiv-bishop",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "Against quiet play, grow slowly with d3 and Nf3. The position becomes an Italian Game.",
+      "sources": [
+        {
+          "source": "serper-bishop"
+        },
+        {
+          "source": "chessable-bishop"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "Black prepares d5 with the c-pawn to take the centre and hit your bishop.",
+      "sources": [
+        {
+          "source": "chessable-bishop"
+        }
+      ]
+    },
+    {
+      "text": "Black puts a bishop on c5 to stop an early d4.",
+      "sources": [
+        {
+          "source": "chessable-bishop"
+        }
+      ]
+    }
+  ]
+}

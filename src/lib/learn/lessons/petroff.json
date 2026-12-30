@@ -1,0 +1,194 @@
+{
+  "id": "petroff",
+  "name": "Petroff Defence",
+  "side": "black",
+  "goal": {
+    "text": "Attack e4 instead of protecting e5, and reach an open, sound position.",
+    "sources": [
+      {
+        "source": "chessbase-petroff"
+      },
+      {
+        "source": "lakdawala-petroff",
+        "page": 6
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "e4",
+      "text": "Your knight settles here, and the d-pawn holds it.",
+      "sources": [
+        {
+          "source": "serper-petroff"
+        },
+        {
+          "source": "dhopade-petroff",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "square": "d5",
+      "text": "The pawn here supports your knight.",
+      "sources": [
+        {
+          "source": "dhopade-petroff",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "square": "e5",
+      "text": "Never take back on e4 at once. First chase the white knight away with d6.",
+      "sources": [
+        {
+          "source": "lakdawala-petroff",
+          "page": 10
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["d5", "Ne4", "Bd6", "O-O", "c6", "Bf5"],
+    "sources": [
+      {
+        "source": "dhopade-petroff",
+        "page": 5
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "Takes the centre."
+      },
+      {
+        "san": "e5",
+        "why": "You take an equal share."
+      },
+      {
+        "san": "Nf3",
+        "why": "White attacks e5."
+      },
+      {
+        "san": "Nf6",
+        "why": "You attack e4 instead of protecting e5."
+      },
+      {
+        "san": "Nxe5",
+        "why": "White takes your pawn."
+      },
+      {
+        "san": "d6",
+        "why": "Chases the knight first."
+      },
+      {
+        "san": "Nf3",
+        "why": "The knight goes home."
+      },
+      {
+        "san": "Nxe4",
+        "why": "Now you win the pawn back."
+      },
+      {
+        "san": "d4",
+        "why": "White takes the centre."
+      },
+      {
+        "san": "d5",
+        "why": "Supports your knight and takes space."
+      },
+      {
+        "san": "Bd3",
+        "why": "White develops and attacks your knight."
+      },
+      {
+        "san": "Bd6",
+        "why": "Develops and looks at the kingside."
+      },
+      {
+        "san": "O-O",
+        "why": "White castles."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe."
+      },
+      {
+        "san": "c4",
+        "why": "White attacks the pawn that supports your knight."
+      },
+      {
+        "san": "c6",
+        "why": "Holds d5."
+      },
+      {
+        "san": "Re1",
+        "why": "White attacks your knight on the open file."
+      },
+      {
+        "san": "Bf5",
+        "why": "Protects the knight and develops your last bishop."
+      }
+    ],
+    "sources": [
+      {
+        "source": "dhopade-petroff",
+        "page": 6
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Hold the knight on e4 with the d-pawn and a bishop on f5.",
+      "sources": [
+        {
+          "source": "dhopade-petroff",
+          "page": 6
+        },
+        {
+          "source": "serper-petroff"
+        }
+      ]
+    },
+    {
+      "text": "Develop quickly. You have no weak pawns, so you can meet threats one at a time.",
+      "sources": [
+        {
+          "source": "lakdawala-petroff",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "If White trades the knights on c3, you can castle on the queenside and attack.",
+      "sources": [
+        {
+          "source": "dhopade-petroff",
+          "page": 4
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "White pushes c4 to break the support of your knight.",
+      "sources": [
+        {
+          "source": "dhopade-petroff",
+          "page": 6
+        }
+      ]
+    },
+    {
+      "text": "White puts a knight on c3 early and castles long.",
+      "sources": [
+        {
+          "source": "chessbase-petroff"
+        }
+      ]
+    }
+  ]
+}
