@@ -29,6 +29,25 @@ Load a type with `loadEndgames(type)`. The list itself is `ENDGAME_TYPES`.
   asks chessdb.cn for the exact result.
 - A move without a note is explained by the app, not by this data.
 
+## How a move is judged
+
+| Case                                                                    | What the player sees                     |
+| ----------------------------------------------------------------------- | ---------------------------------------- |
+| The board and the move have a note                                      | The note                                 |
+| A win was there. The move costs 10 points or more and leaves under 70   | A mistake                                |
+| A draw was there. The move costs 10 points or more and leaves under 38  | A mistake                                |
+| The goal is still there, but this board came up before (only for a win) | Still winning, with a nudge to go on     |
+| Anything else                                                           | A good move, with a fact about it if any |
+
+The points are the player's chance of winning, 0 to 100, from the engine. On 845
+moves with known results, no move was judged wrongly. Drawn boards were between
+42 and 62, lost ones under 18. How much a winning move costs doesn't say whether
+it is slow, so the app doesn't call it that.
+
+`facts.ts` holds what can be proven from the board alone, such as the opposition
+or a smaller box. In Learn the computer always plays its best. The level below is
+for tests.
+
 ## How strong the computer is
 
 | Test                                                                | Opponent             |

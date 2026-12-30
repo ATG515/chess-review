@@ -346,7 +346,8 @@ export class UciEngine {
     };
   }
 
-  private async evaluatePosition(
+  /** Reads one board that isn't over. */
+  public async evaluatePosition(
     fen: string,
     searches: Search[]
   ): Promise<PositionEval> {

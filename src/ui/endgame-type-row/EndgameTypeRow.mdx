@@ -1,0 +1,66 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./EndgameTypeRow.stories";
+
+<Meta of={Stories} />
+
+# Endgame type row
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Started} />
+<Canvas of={Stories.Active} />
+<Canvas of={Stories.Narrow} />
+
+## Purpose
+
+- **Use when:** One type of endgame, in the list that opens its positions.
+- **Use instead:** Endgame card for one position.
+
+## Anatomy
+
+- Two pieces, the name, how many positions there are, and an arrow. Once started, a bar with one part per position.
+
+## States
+
+- New, started, and active while its positions are beside the list, on a computer only.
+- In the bar, a passed position is lime and a learnt one is a lighter lime.
+
+## Behaviour
+
+- The whole row is one link. The positions it opens start from the top.
+
+## Content
+
+- "10 positions" before the start, "3 of 10 learnt" until one is passed, then "2 of 10 passed".
+
+## Accessibility
+
+- The link reads the name and the count. The active one has aria-current. The bar only repeats the count.
+
+## Tokens
+
+- **Colour & size:** `bg/signal`, `bg/signal-subtle`, `border/default`, `radius/lg`
+- **Text:** Title/M, Label/S
+
+## Do and don’t
+
+- **Do:** Count the positions from the data
+- **Don’t:** Use it outside the endgame list
+
+## Code
+
+```tsx
+<EndgameTypeRow
+  name="Rook endings"
+  pieces={[
+    { color: "white", type: "rook" },
+    { color: "white", type: "pawn" },
+  ]}
+  total={10}
+  passed={2}
+  learnt={3}
+  active
+  href={href}
+/>
+```
+
+<Controls />

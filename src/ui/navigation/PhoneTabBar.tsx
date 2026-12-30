@@ -39,15 +39,15 @@ export function PhoneTabBar({
       aria-label="Main"
       className="flex h-64 items-center gap-4 rounded-2xl bg-ink p-6 shadow-elevation-3"
     >
-      <ul className="flex min-w-0 flex-1 justify-between gap-4">
+      <ul className="tab-places flex min-w-0 flex-1 justify-between gap-2">
         {DESTINATIONS.map(({ id, label, shortLabel, icon, href }) => {
           const isActive = id === active;
           return (
             <li
               key={id}
               // The others give way, so that the longest name fits on a phone
-              // of 360 px.
-              className={isActive ? "shrink-0 grow" : "min-w-44 basis-52"}
+              // of 390 px. On a narrower one, the icons have to do.
+              className={isActive ? "shrink-0 grow" : "min-w-40 basis-52"}
             >
               <Link
                 href={href}
@@ -61,7 +61,7 @@ export function PhoneTabBar({
                 )}
               >
                 <Icon name={icon} />
-                {isActive && shortLabel}
+                {isActive && <span className="tab-name">{shortLabel}</span>}
               </Link>
             </li>
           );
