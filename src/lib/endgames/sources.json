@@ -53,5 +53,17 @@
     "authorTitle": "GM",
     "kind": "article",
     "url": "https://chessmood.com/blog/rook-endgames"
+  },
+  "wikipedia-saavedra": {
+    "title": "Saavedra position",
+    "author": "Wikipedia",
+    "kind": "article",
+    "url": "https://en.wikipedia.org/wiki/Saavedra_position"
+  },
+  "exeter-bishops": {
+    "title": "Bishop Endgames",
+    "author": "Exeter Chess Club",
+    "kind": "article",
+    "url": "https://exeterchessclub.org.uk/node/671"
   }
 }

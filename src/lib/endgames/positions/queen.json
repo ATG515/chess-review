@@ -399,6 +399,115 @@
     ]
   },
   {
+    "id": "bishop-pawn-king-near",
+    "name": "Bishop's pawn, king near",
+    "fen": "8/8/8/8/2K5/8/1kp5/7Q w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "queen",
+    "side": "white",
+    "passAt": "mate",
+    "movesToGoal": 3,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 3 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Your king is close,",
+      "second": "so stalemate can't save it.",
+      "text": "A bishop's pawn on the seventh rank usually draws. Here your king is near enough to help with mate."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 60",
+        "page": 3
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 18",
+        "page": 1
+      }
+    ],
+    "keySquares": ["a2", "b3"],
+    "steps": [
+      {
+        "text": "Pin the pawn",
+        "after": 1
+      },
+      {
+        "text": "Bring the king next to Black's",
+        "after": 3
+      },
+      {
+        "text": "Give mate",
+        "after": 5
+      }
+    ],
+    "line": ["Qh2", "Kb1", "Kb3", "c1=Q", "Qa2#"],
+    "notes": [
+      {
+        "fen": "8/8/8/8/2K5/8/1kp5/7Q w - - 0 1",
+        "hint": "The pawn is about to queen. Use the rank it stands on.",
+        "good": [
+          {
+            "san": "Qh2",
+            "say": {
+              "first": "Pin the pawn,",
+              "second": "it can't move now.",
+              "text": "The pawn stands between your queen and the king, so it isn't allowed to move. Black has to move the king."
+            }
+          },
+          {
+            "san": "Qg2",
+            "say": {
+              "first": "The same pin,",
+              "second": "from g2.",
+              "text": "The pawn can't move while its king is behind it on the second rank."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kb4",
+            "say": {
+              "first": "The king comes closer,",
+              "second": "but the pawn queens.",
+              "text": "Black gets a queen and it's a draw. Stop the pawn first."
+            },
+            "punishedBy": ["c1=Q"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/8/8/2K5/8/2p4Q/1k6 w - - 2 2",
+        "hint": "Let the pawn queen. What does your king need to do for mate?",
+        "good": [
+          {
+            "san": "Kb3",
+            "say": {
+              "first": "Let it queen,",
+              "second": "mate follows on a2.",
+              "text": "Your king guards a2 and b2. When the pawn queens, your queen goes to a2 and it's mate."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qg1+",
+            "say": {
+              "first": "A check,",
+              "second": "and the pawn answers it.",
+              "text": "The pawn moves to c1 and becomes a queen, blocking your check."
+            },
+            "punishedBy": ["c1=Q+"]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "queen-against-rook",
     "name": "Against a rook",
     "fen": "1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1",
@@ -672,6 +781,581 @@
               "text": "Nothing guards the pawn on b7, and Black's queen takes it."
             },
             "punishedBy": ["Qxb7"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "perpetual-check",
+    "name": "Check without end",
+    "fen": "Q7/1Q6/6k1/8/3q4/8/5P1P/6K1 b - - 0 1",
+    "goal": "draw",
+    "difficulty": 2,
+    "type": "queen",
+    "side": "black",
+    "holdFor": 10,
+    "movesToGoal": 5,
+    "onlyMoves": 5,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "You only have to hold on, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Two queens against one,",
+      "second": "but it's your move.",
+      "text": "White's king has no cover in front of it. If your queen checks on every move, White never gets to use the second queen."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 8",
+        "page": 2
+      }
+    ],
+    "keySquares": ["d1", "g4"],
+    "steps": [
+      {
+        "text": "Check on the first rank",
+        "after": 1
+      },
+      {
+        "text": "Check on the g-file",
+        "after": 3
+      },
+      {
+        "text": "Go back to d1",
+        "after": 5
+      },
+      {
+        "text": "Repeat",
+        "after": 7
+      }
+    ],
+    "line": [
+      "Qd1+",
+      "Kg2",
+      "Qg4+",
+      "Kf1",
+      "Qd1+",
+      "Kg2",
+      "Qg4+",
+      "Kh1",
+      "Qd1+"
+    ],
+    "notes": [
+      {
+        "fen": "Q7/1Q6/6k1/8/3q4/8/5P1P/6K1 b - - 0 1",
+        "hint": "White needs one free move to win. Which check can you repeat?",
+        "good": [
+          {
+            "san": "Qd1+",
+            "say": {
+              "first": "Check on d1,",
+              "second": "then on g4.",
+              "text": "From d1 your queen goes to g4 and back, always with check. White's king can't get away."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qg4+",
+            "say": {
+              "first": "The other check first,",
+              "second": "and White covers up.",
+              "text": "White's queen steps in on g2. Now the king has cover and there are no more checks."
+            },
+            "punishedBy": ["Qg2"]
+          },
+          {
+            "san": "Qa1+",
+            "say": {
+              "first": "A check,",
+              "second": "from the wrong side.",
+              "text": "White blocks with a queen on b1, with check. You never get another turn."
+            },
+            "punishedBy": ["Qb1+"]
+          }
+        ]
+      },
+      {
+        "fen": "Q7/1Q6/6k1/8/8/8/5PKP/3q4 b - - 2 2",
+        "hint": "The king stands on g2. Where is your next check?",
+        "good": [
+          {
+            "san": "Qg4+",
+            "say": {
+              "first": "The second check,",
+              "second": "no piece can get between.",
+              "text": "The king has to go to f1 or h1, and both are in reach of the check on d1."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qf3+",
+            "say": {
+              "first": "It looks close,",
+              "second": "but the king can take.",
+              "text": "One of White's queens guards f3 along the long line, so your queen is lost."
+            },
+            "punishedBy": ["Qxf3"]
+          }
+        ]
+      },
+      {
+        "fen": "Q7/1Q6/6k1/8/6q1/8/5P1P/5K2 b - - 4 3",
+        "hint": "The king went to f1. You know this check already.",
+        "good": [
+          {
+            "san": "Qd1+",
+            "say": {
+              "first": "Back to d1,",
+              "second": "and it starts again.",
+              "text": "The same position comes back. After three times, it's a draw."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qc4+",
+            "say": {
+              "first": "A new check,",
+              "second": "and the king escapes.",
+              "text": "White's king goes to g1, and your queen has no good check there."
+            },
+            "punishedBy": ["Kg1"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rook-fortress",
+    "name": "The rook's fortress",
+    "fen": "1k6/1p6/2r5/8/3K4/8/8/7Q b - - 0 1",
+    "goal": "draw",
+    "difficulty": 3,
+    "type": "queen",
+    "side": "black",
+    "holdFor": 20,
+    "movesToGoal": 8,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "expert",
+      "why": "One slip can spoil this, so the computer plays at about 2000."
+    },
+    "idea": {
+      "first": "One pawn on b7,",
+      "second": "and the queen can't get in.",
+      "text": "Your pawn guards a6 and c6. Your rook moves between safe squares, and White's king can never cross."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 71",
+        "page": 4
+      }
+    ],
+    "keySquares": ["a6", "c6", "b7"],
+    "steps": [
+      {
+        "text": "Check, or wait along the rank",
+        "after": 1
+      },
+      {
+        "text": "Put the rook next to the pawn",
+        "after": 3
+      },
+      {
+        "text": "Keep the king beside the pawn",
+        "after": 5
+      },
+      {
+        "text": "Move between a6 and c6",
+        "after": 11
+      }
+    ],
+    "line": [
+      "Rd6+",
+      "Ke5",
+      "Rc6",
+      "Kd5",
+      "Ka7",
+      "Qg1+",
+      "Kb8",
+      "Qg8+",
+      "Ka7",
+      "Qd8",
+      "Ra6",
+      "Kc5",
+      "Rc6+",
+      "Kb5",
+      "Ra6"
+    ],
+    "notes": [
+      {
+        "fen": "1k6/1p6/2r5/8/3K4/8/8/7Q b - - 0 1",
+        "hint": "Which squares does your pawn guard for the rook?",
+        "good": [
+          {
+            "san": "Rd6+",
+            "say": {
+              "first": "Check and come back,",
+              "second": "the rook stays safe.",
+              "text": "White's king can't cross the sixth rank. Your rook goes back to c6, where the pawn guards it."
+            }
+          },
+          {
+            "san": "Ra6",
+            "say": {
+              "first": "A safe square,",
+              "second": "the pawn guards it.",
+              "text": "On a6 and c6 your rook can't be won. You only have to move between them."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "b5",
+            "say": {
+              "first": "The pawn moves,",
+              "second": "and the wall is gone.",
+              "text": "The pawn was guarding your rook. White's queen takes it along the long line."
+            },
+            "punishedBy": ["Qxc6"]
+          },
+          {
+            "san": "Rc4+",
+            "say": {
+              "first": "A check up close,",
+              "second": "and the rook is lost.",
+              "text": "White's king takes the rook. Stay on squares your pawn guards."
+            },
+            "punishedBy": ["Kxc4"]
+          }
+        ]
+      },
+      {
+        "fen": "1k6/1p6/3r4/4K3/8/8/8/7Q b - - 2 2",
+        "hint": "White's king attacks your rook. Where is it safe?",
+        "good": [
+          {
+            "san": "Rc6",
+            "say": {
+              "first": "Home again,",
+              "second": "guarded by the pawn.",
+              "text": "White can't take here. The king has no way round, and the queen alone can't break in."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Rf6",
+            "say": {
+              "first": "Next to the king,",
+              "second": "and nothing guards it.",
+              "text": "White's king takes the rook."
+            },
+            "punishedBy": ["Kxf6"]
+          }
+        ]
+      },
+      {
+        "fen": "8/kp6/2r5/3K4/8/8/8/6Q1 b - - 6 4",
+        "hint": "In check. Stay close to your pawn.",
+        "good": [
+          {
+            "san": "Kb8",
+            "say": {
+              "first": "Back behind the pawn,",
+              "second": "nothing has changed.",
+              "text": "Your king has b8, a8 and a7. White can check, but not get closer."
+            }
+          },
+          {
+            "san": "Ka8",
+            "say": {
+              "first": "Into the corner,",
+              "second": "also fine.",
+              "text": "The king stays next to the pawn, and the rook keeps the sixth rank."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "b6",
+            "say": {
+              "first": "The pawn blocks,",
+              "second": "and lets the rook go.",
+              "text": "The pawn no longer guards c6. White's king takes the rook."
+            },
+            "punishedBy": ["Kxc6"]
+          },
+          {
+            "san": "Ka6",
+            "say": {
+              "first": "The king goes forward,",
+              "second": "away from the pawn.",
+              "text": "White's queen comes to d4 and covers a7. Your king can't get back behind the pawn."
+            },
+            "punishedBy": ["Qd4"]
+          }
+        ]
+      },
+      {
+        "fen": "3Q4/kp6/2r5/3K4/8/8/8/8 b - - 10 6",
+        "hint": "White's queen came close. Your rook needs a waiting move.",
+        "good": [
+          {
+            "san": "Ra6",
+            "say": {
+              "first": "The other safe square,",
+              "second": "and wait.",
+              "text": "Your pawn guards this square as well. White has to start all over again."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Rc5+",
+            "say": {
+              "first": "A check for nothing,",
+              "second": "the king takes.",
+              "text": "No pawn guards c5. White's king takes the rook."
+            },
+            "punishedBy": ["Kxc5"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "queen-against-far-rook",
+    "name": "Queen v rook, open board",
+    "fen": "8/8/3k4/2r5/8/3K4/8/6Q1 w - - 0 1",
+    "goal": "win",
+    "difficulty": 3,
+    "type": "queen",
+    "side": "white",
+    "passAt": "bare-king",
+    "movesToGoal": 20,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "expert",
+      "why": "The win takes about 20 moves, so the computer plays at about 2000."
+    },
+    "idea": {
+      "first": "Keep them moving,",
+      "second": "then win the rook.",
+      "text": "The queen wins, but it takes patience. Push the king back with checks, bring your king, and wait until the rook stands loose."
+    },
+    "sources": [
+      {
+        "source": "capablanca",
+        "at": "Section 16"
+      },
+      {
+        "source": "villa-basic",
+        "at": "Ending 10",
+        "page": 2
+      }
+    ],
+    "steps": [
+      {
+        "text": "Start with a check",
+        "after": 1
+      },
+      {
+        "text": "Bring your king closer",
+        "after": 3
+      },
+      {
+        "text": "Push the king to the edge",
+        "after": 15
+      },
+      {
+        "text": "Split the king and the rook",
+        "after": 31
+      },
+      {
+        "text": "Win the rook with a double attack",
+        "after": 39
+      }
+    ],
+    "line": [
+      "Qg6+",
+      "Kd7",
+      "Kd4",
+      "Rc6",
+      "Qf7+",
+      "Kd6",
+      "Qe8",
+      "Rc7",
+      "Qg6+",
+      "Ke7",
+      "Qg7+",
+      "Kd6",
+      "Qf6+",
+      "Kd7",
+      "Kd5",
+      "Ke8",
+      "Qg5",
+      "Kd7",
+      "Qg4+",
+      "Ke7",
+      "Qb4+",
+      "Ke8",
+      "Qb8+",
+      "Kd7",
+      "Qf8",
+      "Rb7",
+      "Qf7+",
+      "Kc8",
+      "Qe8+",
+      "Kc7",
+      "Kc5",
+      "Rb1",
+      "Qe5+",
+      "Kd8",
+      "Qh8+",
+      "Kd7",
+      "Qh7+",
+      "Ke6",
+      "Qxb1"
+    ],
+    "notes": [
+      {
+        "fen": "8/8/3k4/2r5/8/3K4/8/6Q1 w - - 0 1",
+        "hint": "The rook is guarded, so you can't take it. How do you make room for your king?",
+        "good": [
+          {
+            "san": "Qg6+",
+            "say": {
+              "first": "Push the king back,",
+              "second": "then follow.",
+              "text": "The black king has to step back, and your own king comes up to attack the rook."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qxc5+",
+            "say": {
+              "first": "Queen for rook,",
+              "second": "and nothing is left.",
+              "text": "Black's king takes back, and it's a draw with two bare kings."
+            },
+            "punishedBy": ["Kxc5"]
+          },
+          {
+            "san": "Qg5",
+            "say": {
+              "first": "It offers a trade,",
+              "second": "and the queen is lost.",
+              "text": "Black's rook takes your queen on g5."
+            },
+            "punishedBy": ["Rxg5"]
+          }
+        ]
+      },
+      {
+        "fen": "8/3k4/6Q1/2r5/8/3K4/8/8 w - - 2 2",
+        "hint": "Your queen alone can't win this. Bring help.",
+        "good": [
+          {
+            "san": "Kd4",
+            "say": {
+              "first": "Attack the rook,",
+              "second": "with your king.",
+              "text": "Your king comes closer with every threat. The rook has to find a new safe square."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qe6+",
+            "say": {
+              "first": "Too close,",
+              "second": "the king takes.",
+              "text": "No piece of yours guards e6."
+            },
+            "punishedBy": ["Kxe6"]
+          }
+        ]
+      },
+      {
+        "fen": "8/2rk4/5Q2/8/3K4/8/8/8 w - - 14 8",
+        "hint": "Black's king and rook hold together. Which piece still has to come?",
+        "good": [
+          {
+            "san": "Kd5",
+            "say": {
+              "first": "The king comes up,",
+              "second": "and Black runs out of room.",
+              "text": "Together they push the black king to the last rank. The queen alone could check for ever."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qe7+",
+            "say": {
+              "first": "Right next to it,",
+              "second": "and the queen is gone.",
+              "text": "Black's king takes the queen on e7."
+            },
+            "punishedBy": ["Kxe7"]
+          }
+        ]
+      },
+      {
+        "fen": "4Q3/1rk5/8/3K4/8/8/8/8 w - - 30 16",
+        "hint": "The rook has to leave its king now. Keep your queen out of reach.",
+        "good": [
+          {
+            "san": "Kc5",
+            "say": {
+              "first": "No safe square nearby,",
+              "second": "the rook must go far.",
+              "text": "Your king and queen cover the squares near Black's king. Far away, the rook can be caught with checks."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qd7+",
+            "say": {
+              "first": "A check,",
+              "second": "right next to the king.",
+              "text": "Nothing guards your queen on d7, so Black takes it."
+            },
+            "punishedBy": ["Kxd7"]
+          }
+        ]
+      },
+      {
+        "fen": "7Q/3k4/8/2K5/8/8/8/1r6 w - - 36 19",
+        "hint": "Which check also attacks b1?",
+        "good": [
+          {
+            "san": "Qh7+",
+            "say": {
+              "first": "King and rook,",
+              "second": "at the same time.",
+              "text": "The check comes along the seventh rank, and the same queen looks down the long line to b1."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qe8+",
+            "say": {
+              "first": "The wrong side,",
+              "second": "the king takes.",
+              "text": "Black's king takes your queen on e8."
+            },
+            "punishedBy": ["Kxe8"]
           }
         ]
       }

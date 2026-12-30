@@ -1,6 +1,6 @@
 # The endgames data
 
-`src/lib/endgames` holds what the app knows about 49 endgames in 7 types. The
+`src/lib/endgames` holds what the app knows about 77 endgames in 7 types. The
 player learns each one with explanations, or is tested on it against the
 computer.
 
@@ -16,7 +16,7 @@ Load a type with `loadEndgames(type)`. The list itself is `ENDGAME_TYPES`.
 
 - **An `id` never changes.** Players' progress is saved by it.
 - **The player always moves first**, so their side is the one to move in `fen`.
-- **37 positions are won and 12 are to be held.** Saving a game is half of what
+- **56 positions are won and 21 are to be held.** Saving a game is half of what
   endgame theory is about, so a few famous draws are included. `goal` tells them
   apart.
 - **Every method names its source.** The position, line and words are our own,
@@ -62,10 +62,10 @@ is a judgement. The levels are those of `src/lib/play`, see
 
 ## Where the numbers come from
 
-- **Up to 7 pieces:** exact tables, from chessdb.cn. All 596 such moves in the
+- **Up to 7 pieces:** exact tables, from chessdb.cn. All 1,000 such moves in the
   data were right in December 2026.
 - **More than 7 pieces:** Stockfish 16, about a second a move. A move keeps a win
-  when the score stays above 1.8 pawns. That covers the other 161 moves. They are
+  when the score stays above 1.8 pawns. That covers the other 201 moves. They are
   good evidence, not proof.
 - **`movesToGoal`** counts the player's moves in the model line. A faster way may
   exist.

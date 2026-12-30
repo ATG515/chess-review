@@ -701,5 +701,300 @@
         "mistakes": []
       }
     ]
+  },
+  {
+    "id": "queen-against-queen",
+    "name": "Queen against queen",
+    "fen": "8/8/8/6Q1/8/2K5/8/k4q2 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "checkmates",
+    "side": "white",
+    "passAt": "mate",
+    "movesToGoal": 4,
+    "onlyMoves": 2,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 4 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Same pieces, better king,",
+      "second": "and you move first.",
+      "text": "Black's king is in the corner and yours is close. Give check on every move, until no square is left."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 9",
+        "page": 2
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 20",
+        "page": 1
+      }
+    ],
+    "steps": [
+      {
+        "text": "Check on the a-file",
+        "after": 1
+      },
+      {
+        "text": "Check again, closer",
+        "after": 3
+      },
+      {
+        "text": "Push the king to the edge",
+        "after": 5
+      },
+      {
+        "text": "Give mate",
+        "after": 7
+      }
+    ],
+    "line": ["Qa5+", "Kb1", "Qb4+", "Kc1", "Qb2+", "Kd1", "Qd2#"],
+    "notes": [
+      {
+        "fen": "8/8/8/6Q1/8/2K5/8/k4q2 w - - 0 1",
+        "hint": "If Black gets one free move, the queen starts checking you. Don't give it.",
+        "good": [
+          {
+            "san": "Qa5+",
+            "say": {
+              "first": "Check first,",
+              "second": "Black gets no free move.",
+              "text": "The king has only two squares, and on both of them your queen has a new check that comes closer."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kb3",
+            "say": {
+              "first": "A quiet move,",
+              "second": "and Black checks you.",
+              "text": "Your king comes closer, but now it's Black's turn. The black queen checks, and the chance is gone."
+            },
+            "punishedBy": ["Qb1+"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/8/Q7/8/2K5/8/1k3q2 w - - 2 2",
+        "hint": "Keep checking, and stay close to your own king.",
+        "good": [
+          {
+            "san": "Qb4+",
+            "say": {
+              "first": "A closer check,",
+              "second": "your king guards the way.",
+              "text": "The queen comes nearer with check. Your king already takes away the squares in the middle."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kb3",
+            "say": {
+              "first": "It looks like mate next,",
+              "second": "but Black checks first.",
+              "text": "You threaten mate, but the black queen on f1 is free and checks you."
+            },
+            "punishedBy": ["Qd3+"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/8/8/1Q6/2K5/8/2k2q2 w - - 4 3",
+        "hint": "Black's king has no squares on the second rank. Check it from there.",
+        "good": [
+          {
+            "san": "Qb2+",
+            "say": {
+              "first": "The king is on the edge,",
+              "second": "with one square left.",
+              "text": "The king can only go to d1. Your queen, guarded by your king, gives mate next."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qa3+",
+            "say": {
+              "first": "From too far away,",
+              "second": "and the king runs back.",
+              "text": "The king steps to d1. You have no mate, and Black's queen is still there."
+            },
+            "punishedBy": ["Kd1"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "two-knights-against-pawn",
+    "name": "Two knights and a pawn",
+    "fen": "7k/4N3/5K2/7p/6N1/8/8/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 3,
+    "type": "checkmates",
+    "side": "white",
+    "passAt": "mate",
+    "movesToGoal": 7,
+    "onlyMoves": 3,
+    "opponent": {
+      "level": "expert",
+      "why": "One slip can spoil this, so the computer plays at about 2000."
+    },
+    "idea": {
+      "first": "Let the pawn run,",
+      "second": "it helps you.",
+      "text": "Two knights can't force mate against a lone king, it ends in stalemate. Here Black's pawn always has a move, so mate works."
+    },
+    "sources": [
+      {
+        "source": "capablanca",
+        "at": "Example 29"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Save the knight",
+        "after": 1
+      },
+      {
+        "text": "Shut the king in",
+        "after": 5
+      },
+      {
+        "text": "Check it into the corner",
+        "after": 9
+      },
+      {
+        "text": "Get ready while Black queens",
+        "after": 11
+      },
+      {
+        "text": "Give mate with a knight",
+        "after": 13
+      }
+    ],
+    "line": [
+      "Ne5",
+      "Kh7",
+      "Nd7",
+      "h4",
+      "Nf5",
+      "h3",
+      "Kf7",
+      "h2",
+      "Nf6+",
+      "Kh8",
+      "Ne7",
+      "h1=Q",
+      "Ng6#"
+    ],
+    "notes": [
+      {
+        "fen": "7k/4N3/5K2/7p/6N1/8/8/8 w - - 0 1",
+        "hint": "The pawn attacks your knight. Move it, but don't stop the pawn.",
+        "good": [
+          {
+            "san": "Ne5",
+            "say": {
+              "first": "The knight is safe,",
+              "second": "and the pawn may run.",
+              "text": "From e5 the knight can come to d7 or g6. You need every move of the pawn, so leave it alone."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Nf5",
+            "say": {
+              "first": "The wrong knight,",
+              "second": "the other one falls.",
+              "text": "The pawn takes the knight on g4. One knight alone can't give mate here."
+            },
+            "punishedBy": ["hxg4"]
+          }
+        ]
+      },
+      {
+        "fen": "8/3NN2k/5K2/8/7p/8/8/8 w - - 0 3",
+        "hint": "The black king wants to leave by h6. Take that square away.",
+        "good": [
+          {
+            "san": "Nf5",
+            "say": {
+              "first": "The door is closed,",
+              "second": "no way out by h6.",
+              "text": "The knight guards h6 and g7, so the king has only g8 and h8. Black has to spend pawn moves."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kg5",
+            "say": {
+              "first": "The king leaves,",
+              "second": "and Black gets out.",
+              "text": "Black's king steps to g7. You have to start building the net again, and the pawn is already far."
+            },
+            "punishedBy": ["Kg7"]
+          }
+        ]
+      },
+      {
+        "fen": "8/3N1K1k/8/5N2/8/8/7p/8 w - - 0 5",
+        "hint": "The pawn queens in one move. Which check sends the king into the corner?",
+        "good": [
+          {
+            "san": "Nf6+",
+            "say": {
+              "first": "Into the corner,",
+              "second": "just in time.",
+              "text": "Your king guards g7 and g8, so the king has to go to h8. The next two knight moves give mate."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Ke7",
+            "say": {
+              "first": "One move too slow,",
+              "second": "the pawn queens.",
+              "text": "Black gets a queen, and there is no mate on the next move."
+            },
+            "punishedBy": ["h1=Q"]
+          }
+        ]
+      },
+      {
+        "fen": "7k/5K2/5N2/5N2/8/8/7p/8 w - - 2 6",
+        "hint": "Let Black have the queen. Where must a knight be to give mate on the next move?",
+        "good": [
+          {
+            "san": "Ne7",
+            "say": {
+              "first": "Let it queen,",
+              "second": "mate comes next.",
+              "text": "The knight goes to g6 next, and that is mate. The new queen on h1 is one move too late."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Ng4",
+            "say": {
+              "first": "The knight goes away,",
+              "second": "and no mate is left.",
+              "text": "Black queens, and your knights are too far from the corner to give mate."
+            },
+            "punishedBy": ["h1=Q"]
+          }
+        ]
+      }
+    ]
   }
 ]

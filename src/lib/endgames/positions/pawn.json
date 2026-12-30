@@ -405,6 +405,238 @@
     ]
   },
   {
+    "id": "side-by-side",
+    "name": "Two pawns side by side",
+    "fen": "8/2k5/8/2PP4/6p1/6K1/8/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 1,
+    "type": "pawn",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 7,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 7 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "The pawns can wait,",
+      "second": "the king can walk.",
+      "text": "Pawns next to each other look after themselves for a while. Take Black's pawn first, then bring your king back to help."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 30",
+        "page": 3
+      }
+    ],
+    "steps": [
+      {
+        "text": "Take the black pawn",
+        "after": 1
+      },
+      {
+        "text": "Bring the king back",
+        "after": 3
+      },
+      {
+        "text": "Push a pawn with the king near",
+        "after": 7
+      },
+      {
+        "text": "Give one pawn, run with the other",
+        "after": 9
+      },
+      {
+        "text": "Make a queen",
+        "after": 13
+      }
+    ],
+    "line": [
+      "Kxg4",
+      "Kd7",
+      "Kf5",
+      "Ke7",
+      "Ke5",
+      "Kd7",
+      "d6",
+      "Kc6",
+      "Ke6",
+      "Kxc5",
+      "d7",
+      "Kb6",
+      "d8=Q+"
+    ],
+    "notes": [
+      {
+        "fen": "8/2k5/8/2PP4/6p1/6K1/8/8 w - - 0 1",
+        "hint": "Can Black's king win a pawn while yours is away?",
+        "good": [
+          {
+            "san": "Kxg4",
+            "say": {
+              "first": "Take it,",
+              "second": "your pawns are safe.",
+              "text": "If Black's king goes round to take the c-pawn, the d-pawn runs and can't be caught."
+            }
+          }
+        ],
+        "mistakes": []
+      },
+      {
+        "fen": "8/8/2kP4/2P1K3/8/8/8/8 w - - 1 5",
+        "hint": "Black attacks the c-pawn. Do you need both pawns?",
+        "good": [
+          {
+            "san": "Ke6",
+            "say": {
+              "first": "Give up the c-pawn,",
+              "second": "the other one queens.",
+              "text": "Your king clears the way for the d-pawn. When Black takes on c5, the king is too far away."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "d7",
+            "say": {
+              "first": "Alone in front,",
+              "second": "and the pawn is lost.",
+              "text": "Nothing guards the pawn on d7. Black's king takes it, and the last pawn isn't enough."
+            },
+            "punishedBy": ["Kxd7"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/3PK3/2k5/8/8/8/8 w - - 0 6",
+        "hint": "Your king stands next to the queening path. Go.",
+        "good": [
+          {
+            "san": "d7",
+            "say": {
+              "first": "Now it's guarded,",
+              "second": "and it queens next.",
+              "text": "Your king on e6 protects the pawn. Nothing can stop it from reaching d8."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kf5",
+            "say": {
+              "first": "The wrong way,",
+              "second": "the pawn has no guard.",
+              "text": "Black's king comes back and takes the last pawn."
+            },
+            "punishedBy": ["Kxd6"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "one-file-apart",
+    "name": "One file apart",
+    "fen": "8/8/8/2k5/P1P5/8/8/7K w - - 0 1",
+    "goal": "win",
+    "difficulty": 1,
+    "type": "pawn",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 4,
+    "onlyMoves": 2,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 4 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "One pawn guards the other,",
+      "second": "without touching it.",
+      "text": "Your king is too far away to help. But if Black takes one pawn, the other one runs."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 31",
+        "page": 3
+      }
+    ],
+    "keySquares": ["a5", "a6"],
+    "steps": [
+      {
+        "text": "Push the pawn that isn't attacked",
+        "after": 1
+      },
+      {
+        "text": "Push it again",
+        "after": 3
+      },
+      {
+        "text": "Run to the last rank",
+        "after": 5
+      },
+      {
+        "text": "Make a queen",
+        "after": 7
+      }
+    ],
+    "line": ["a5", "Kb4", "a6", "Kxc4", "a7", "Kb3", "a8=Q"],
+    "notes": [
+      {
+        "fen": "8/8/8/2k5/P1P5/8/8/7K w - - 0 1",
+        "hint": "Black attacks the c-pawn. Your king can't come in time, so what can?",
+        "good": [
+          {
+            "san": "a5",
+            "say": {
+              "first": "Run with the other pawn,",
+              "second": "and both are safe.",
+              "text": "If Black takes on c4, the a-pawn can't be caught. If the king goes after the a-pawn, the c-pawn is free."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kg2",
+            "say": {
+              "first": "The king is too far,",
+              "second": "and a pawn is gone.",
+              "text": "Black takes on c4 and is still close enough to catch the other pawn."
+            },
+            "punishedBy": ["Kxc4"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/8/P7/1kP5/8/8/7K w - - 1 2",
+        "hint": "Now the other pawn is attacked. Use the same idea again.",
+        "good": [
+          {
+            "san": "a6",
+            "say": {
+              "first": "One step further,",
+              "second": "now nothing can stop it.",
+              "text": "Black's king can take the c-pawn, but then the a-pawn is two moves from the end and too far to catch."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "c5",
+            "say": {
+              "first": "The other pawn runs,",
+              "second": "but not far enough.",
+              "text": "Black takes the a-pawn, and the king still gets back in front of the c-pawn."
+            },
+            "punishedBy": ["Kxa5"]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "diagonal-opposition",
     "name": "The far opposition",
     "fen": "8/1k6/8/8/8/8/3P4/3K4 w - - 0 1",
@@ -855,6 +1087,170 @@
     ]
   },
   {
+    "id": "first-to-attack",
+    "name": "Who attacks first",
+    "fen": "8/8/8/k3p3/4P2K/8/8/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "pawn",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 9,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 9 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Don't step next to it,",
+      "second": "come from behind.",
+      "text": "Both pawns are stuck and both kings hurry to them. If the kings meet beside the pawns, the side to move loses."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 34",
+        "page": 3
+      }
+    ],
+    "keySquares": ["f6", "f5", "d4"],
+    "steps": [
+      {
+        "text": "Bring the king closer",
+        "after": 1
+      },
+      {
+        "text": "Attack from the far side",
+        "after": 3
+      },
+      {
+        "text": "Take the pawn",
+        "after": 5
+      },
+      {
+        "text": "Clear the way for your pawn",
+        "after": 7
+      },
+      {
+        "text": "Make a queen",
+        "after": 17
+      }
+    ],
+    "line": [
+      "Kg5",
+      "Kb4",
+      "Kf6",
+      "Kc4",
+      "Kxe5",
+      "Kc5",
+      "Kf6",
+      "Kc6",
+      "e5",
+      "Kd7",
+      "Kf7",
+      "Kd8",
+      "e6",
+      "Kc7",
+      "e7",
+      "Kc6",
+      "e8=Q+"
+    ],
+    "notes": [
+      {
+        "fen": "8/8/8/k3p3/4P2K/8/8/8 w - - 0 1",
+        "hint": "Your king is closer to the pawns than Black's. Which way brings it there first?",
+        "good": [
+          {
+            "san": "Kg5",
+            "say": {
+              "first": "Straight to the pawn,",
+              "second": "one move ahead.",
+              "text": "Next you attack the pawn from f5 or f6. Black's king needs longer to reach yours."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kg3",
+            "say": {
+              "first": "A step back,",
+              "second": "and Black gets there too.",
+              "text": "Now Black's king is as fast as yours, and the pawns hold each other."
+            },
+            "punishedBy": ["Kb4"]
+          },
+          {
+            "san": "Kh5",
+            "say": {
+              "first": "Along the side,",
+              "second": "no closer than before.",
+              "text": "The move wins no time. Black's king gets close enough to defend."
+            },
+            "punishedBy": ["Kb4"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/8/4p1K1/1k2P3/8/8/8 w - - 2 2",
+        "hint": "There are two squares to attack from. Both win here, one is safer.",
+        "good": [
+          {
+            "san": "Kf6",
+            "say": {
+              "first": "From behind,",
+              "second": "where Black can't hit back.",
+              "text": "Black's king is one move short of d4, so you simply take the pawn next."
+            }
+          },
+          {
+            "san": "Kf5",
+            "say": {
+              "first": "This wins too,",
+              "second": "Black is too far.",
+              "text": "It works because Black's king can't reach d4 in one move. If it could, this square would lose."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kg6",
+            "say": {
+              "first": "Past the pawn,",
+              "second": "and too slow.",
+              "text": "Black's king comes to c5 and gets to its own pawn in time."
+            },
+            "punishedBy": ["Kc5"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/5K2/4p3/2k1P3/8/8/8 w - - 4 3",
+        "hint": "Black's king is next to d4. Don't let it get there while you wait.",
+        "good": [
+          {
+            "san": "Kxe5",
+            "say": {
+              "first": "Take it now,",
+              "second": "and your pawn stays.",
+              "text": "Your king guards the e4 pawn from e5. Now it's a king and a pawn against a king."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kf5",
+            "say": {
+              "first": "Next to the pawn,",
+              "second": "and it's your move.",
+              "text": "Black's king comes to d4. You have to move away, and then Black takes your pawn."
+            },
+            "punishedBy": ["Kd4"]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "outside-passed-pawn",
     "name": "The outside passed pawn",
     "fen": "8/8/3k2p1/5p1p/P2K1P1P/6P1/8/8 w - - 0 1",
@@ -969,6 +1365,176 @@
               "text": "Black takes on g4 and has a passed pawn of its own. Leave your pawns where they are and send the king."
             },
             "punishedBy": ["hxg4"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "protected-passed-pawn",
+    "name": "The protected pawn",
+    "fen": "8/5pk1/8/2pP1K2/2P5/8/8/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "pawn",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 9,
+    "onlyMoves": 2,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 9 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "One pawn guards another,",
+      "second": "so your king is free.",
+      "text": "The black king has to watch your pawn on d5 and can't go far. Your king can walk round and win the pawn on c5."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 54",
+        "page": 3
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 89",
+        "page": 4
+      }
+    ],
+    "keySquares": ["c5", "d5"],
+    "steps": [
+      {
+        "text": "Bring your king to the middle",
+        "after": 1
+      },
+      {
+        "text": "Walk round to the c-pawn",
+        "after": 3
+      },
+      {
+        "text": "Take it",
+        "after": 5
+      },
+      {
+        "text": "Push the c-pawn",
+        "after": 9
+      },
+      {
+        "text": "Make a queen",
+        "after": 17
+      }
+    ],
+    "line": [
+      "Ke5",
+      "Kf8",
+      "Kd6",
+      "Ke8",
+      "Kxc5",
+      "Kd7",
+      "Kb6",
+      "f5",
+      "c5",
+      "f4",
+      "c6+",
+      "Kd8",
+      "Kb7",
+      "f3",
+      "c7+",
+      "Kd7",
+      "c8=Q+"
+    ],
+    "notes": [
+      {
+        "fen": "8/5pk1/8/2pP1K2/2P5/8/8/8 w - - 0 1",
+        "hint": "Your d-pawn needs no help. What else can your king attack?",
+        "good": [
+          {
+            "san": "Ke5",
+            "say": {
+              "first": "Towards the c-pawn,",
+              "second": "and Black can't follow.",
+              "text": "Your king goes to d6 and takes on c5. Black's king has to stay near the d-pawn."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "d6",
+            "say": {
+              "first": "Too far too soon,",
+              "second": "the pawn is caught.",
+              "text": "The black king stops the pawn at once, and you've lost the strong pair on c4 and d5."
+            },
+            "punishedBy": ["Kf8"]
+          },
+          {
+            "san": "Kg5",
+            "say": {
+              "first": "The wrong side,",
+              "second": "and Black gets free.",
+              "text": "Black's king gets in front of your d-pawn, and yours is far away from the c-pawn."
+            },
+            "punishedBy": ["Kf8"]
+          }
+        ]
+      },
+      {
+        "fen": "5k2/5p2/8/2pPK3/2P5/8/8/8 w - - 2 2",
+        "hint": "The black king is coming to help. Keep going.",
+        "good": [
+          {
+            "san": "Kd6",
+            "say": {
+              "first": "Next to the c-pawn,",
+              "second": "and in front of yours.",
+              "text": "You take on c5 next. Black's king can't get to it."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kf6",
+            "say": {
+              "first": "The f-pawn looks close,",
+              "second": "but you need the c-pawn.",
+              "text": "Black's king goes to e8 and gets in front of your d-pawn. Go for the c-pawn first."
+            },
+            "punishedBy": ["Ke8"]
+          },
+          {
+            "san": "d6",
+            "say": {
+              "first": "The pawn runs alone,",
+              "second": "and gets stopped.",
+              "text": "Black's king comes to e8 and stands in the way."
+            },
+            "punishedBy": ["Ke8"]
+          }
+        ]
+      },
+      {
+        "fen": "8/3k4/1K6/3P1p2/2P5/8/8/8 w - - 0 5",
+        "hint": "Black's pawn is running. Who is faster?",
+        "good": [
+          {
+            "san": "c5",
+            "say": {
+              "first": "Push,",
+              "second": "you are one move ahead.",
+              "text": "The c-pawn comes with check. Black's king is stuck in front of your pawns, and the f-pawn is too slow."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kb7",
+            "say": {
+              "first": "The king goes ahead,",
+              "second": "and forgets the pawns.",
+              "text": "Black's king comes to d6, in front of both pawns."
+            },
+            "punishedBy": ["Kd6"]
           }
         ]
       }
@@ -1280,6 +1846,158 @@
               "text": "The queen takes a8, b8 and b7, your pawn guards b6, and Black's own pawn stands on a6. Black can't move and it is a draw."
             },
             "punishedBy": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "waiting-move",
+    "name": "The waiting move",
+    "fen": "7k/7p/8/6KP/6P1/8/8/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "pawn",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 7,
+    "onlyMoves": 5,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 7 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "One pawn move to spare,",
+      "second": "and it decides.",
+      "text": "You want your pawn to reach g7 when the black king is on g8 and has to move. Keep your pawn moves for that moment."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 48",
+        "page": 3
+      }
+    ],
+    "keySquares": ["g7", "g8"],
+    "steps": [
+      {
+        "text": "Fix the h-pawn with your king",
+        "after": 1
+      },
+      {
+        "text": "Bring the g-pawn up",
+        "after": 3
+      },
+      {
+        "text": "Take back with the pawn",
+        "after": 7
+      },
+      {
+        "text": "Reach the seventh rank",
+        "after": 9
+      },
+      {
+        "text": "Make a queen",
+        "after": 13
+      }
+    ],
+    "line": [
+      "Kh6",
+      "Kg8",
+      "g5",
+      "Kh8",
+      "g6",
+      "hxg6",
+      "hxg6",
+      "Kg8",
+      "g7",
+      "Kf7",
+      "Kh7",
+      "Kf6",
+      "g8=Q"
+    ],
+    "notes": [
+      {
+        "fen": "7k/7p/8/6KP/6P1/8/8/8 w - - 0 1",
+        "hint": "Black's h-pawn can still move. Where does your king stop it?",
+        "good": [
+          {
+            "san": "Kh6",
+            "say": {
+              "first": "Hold the h-pawn,",
+              "second": "the king has to move.",
+              "text": "The black pawn is stuck, so Black can only move the king between g8 and h8. You choose when the g-pawn goes."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "h6",
+            "say": {
+              "first": "The pawn is stuck,",
+              "second": "and so is your king.",
+              "text": "Your own pawn takes the square your king needed. Black goes to g8 and holds."
+            },
+            "punishedBy": ["Kg8"]
+          },
+          {
+            "san": "Kf6",
+            "say": {
+              "first": "The king turns away,",
+              "second": "the h-pawn is free.",
+              "text": "Black's king goes to g8. Without your king on h6, Black's pawn can move when it needs to."
+            },
+            "punishedBy": ["Kg8"]
+          }
+        ]
+      },
+      {
+        "fen": "7k/8/6pK/7P/8/8/8/8 w - - 0 4",
+        "hint": "You can take back with the king or with the pawn. Which file do you want?",
+        "good": [
+          {
+            "san": "hxg6",
+            "say": {
+              "first": "Keep the g-pawn,",
+              "second": "it can still win.",
+              "text": "From the g-file the pawn can drive the king out of the corner. An h-pawn never can."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kxg6",
+            "say": {
+              "first": "An h-pawn is left,",
+              "second": "and that's a draw.",
+              "text": "Black's king goes to g8 and stays in the corner. You can't push it out."
+            },
+            "punishedBy": ["Kg8"]
+          }
+        ]
+      },
+      {
+        "fen": "8/5kP1/7K/8/8/8/8/8 w - - 1 6",
+        "hint": "The king had to leave. Which square does your pawn need?",
+        "good": [
+          {
+            "san": "Kh7",
+            "say": {
+              "first": "Guard the last square,",
+              "second": "the pawn queens.",
+              "text": "Your king protects g8. Black can only watch."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "g8=Q+",
+            "say": {
+              "first": "One move too early,",
+              "second": "the queen is taken.",
+              "text": "Nothing guards g8 yet. Black takes the new queen, and it's a draw."
+            },
+            "punishedBy": ["Kxg8"]
           }
         ]
       }

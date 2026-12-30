@@ -490,5 +490,337 @@
         "mistakes": []
       }
     ]
+  },
+  {
+    "id": "one-knight-mate",
+    "name": "Mate with one knight",
+    "fen": "8/8/8/8/8/p2N4/k1K5/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "knight",
+    "side": "white",
+    "passAt": "mate",
+    "movesToGoal": 3,
+    "onlyMoves": 3,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 3 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "One knight can mate,",
+      "second": "when a pawn is in the way.",
+      "text": "Black's king is next to the corner and its own pawn takes the last square. Shut it in, then wait one move."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 83",
+        "page": 4
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 14",
+        "page": 1
+      }
+    ],
+    "keySquares": ["a1", "a2"],
+    "steps": [
+      {
+        "text": "Check the king into the corner",
+        "after": 1
+      },
+      {
+        "text": "Wait one move",
+        "after": 3
+      },
+      {
+        "text": "Give mate",
+        "after": 5
+      }
+    ],
+    "line": ["Nb4+", "Ka1", "Kc1", "a2", "Nc2#"],
+    "notes": [
+      {
+        "fen": "8/8/8/8/8/p2N4/k1K5/8 w - - 0 1",
+        "hint": "Where does the king have to go, if you check it now?",
+        "good": [
+          {
+            "san": "Nb4+",
+            "say": {
+              "first": "Into the corner,",
+              "second": "there is only a1.",
+              "text": "Your king guards the b-file squares. In the corner the king has no way out."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Nc1+",
+            "say": {
+              "first": "A check,",
+              "second": "and nothing follows.",
+              "text": "The king goes to a1 as well, but your knight has no way to give mate from c1."
+            },
+            "punishedBy": ["Ka1"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/8/8/1N6/p7/2K5/k7 w - - 2 2",
+        "hint": "Black has two moves left, with the king or with the pawn. Make the king stay.",
+        "good": [
+          {
+            "san": "Kc1",
+            "say": {
+              "first": "Just wait,",
+              "second": "the pawn has to move.",
+              "text": "Black's king can't leave the corner by b1. The pawn has to go to a2 and takes the last square."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Nd3",
+            "say": {
+              "first": "The knight leaves,",
+              "second": "and there is no mate.",
+              "text": "The pawn goes to a2 and shuts its own king in. You have no check that mates, and any other move is stalemate."
+            },
+            "punishedBy": ["a2"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/8/8/1N6/8/p7/k1K5 w - - 0 3",
+        "hint": "The king has no moves at all.",
+        "good": [
+          {
+            "san": "Nc2#",
+            "say": {
+              "first": "Mate,",
+              "second": "with a single knight.",
+              "text": "The pawn on a2 blocks its own king, and your king covers b1 and b2."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kc2",
+            "say": {
+              "first": "The king comes closer,",
+              "second": "and Black has no move.",
+              "text": "The black king isn't in check and can't move. That is stalemate, a draw."
+            },
+            "punishedBy": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "knight-circuit",
+    "name": "The knight's round trip",
+    "fen": "6k1/8/8/P1K5/1n6/8/8/8 b - - 0 1",
+    "goal": "draw",
+    "difficulty": 3,
+    "type": "knight",
+    "side": "black",
+    "holdFor": 15,
+    "movesToGoal": 6,
+    "onlyMoves": 4,
+    "opponent": {
+      "level": "expert",
+      "why": "One slip can spoil this, so the computer plays at about 2000."
+    },
+    "idea": {
+      "first": "A knight against a pawn,",
+      "second": "going round and round.",
+      "text": "Your king is too far away. The knight has to stop the pawn alone, by attacking it again and again with checks."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 80",
+        "page": 4
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 12",
+        "page": 1
+      }
+    ],
+    "keySquares": ["a6", "b8", "d7", "c5"],
+    "steps": [
+      {
+        "text": "Check from the edge",
+        "after": 1
+      },
+      {
+        "text": "Step back behind the pawn",
+        "after": 3
+      },
+      {
+        "text": "Go round the king",
+        "after": 5
+      },
+      {
+        "text": "Come back with the next jump",
+        "after": 7
+      },
+      {
+        "text": "Close the circle",
+        "after": 9
+      }
+    ],
+    "line": [
+      "Na6+",
+      "Kb6",
+      "Nb8",
+      "Kb7",
+      "Nd7",
+      "Kc7",
+      "Nc5",
+      "Kc6",
+      "Na6",
+      "Kb6",
+      "Nb8"
+    ],
+    "notes": [
+      {
+        "fen": "6k1/8/8/P1K5/1n6/8/8/8 b - - 0 1",
+        "hint": "Your knight is attacked. Which square stops the pawn at the same time?",
+        "good": [
+          {
+            "san": "Na6+",
+            "say": {
+              "first": "In front of the pawn,",
+              "second": "with check.",
+              "text": "The pawn can't pass, and White's king has to come and chase your knight."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Nd3+",
+            "say": {
+              "first": "A check,",
+              "second": "but in the wrong direction.",
+              "text": "White's king goes to b5 and the pawn runs. Your knight is too far away."
+            },
+            "punishedBy": ["Kb5"]
+          },
+          {
+            "san": "Nc6",
+            "say": {
+              "first": "It attacks the pawn,",
+              "second": "but it can be taken.",
+              "text": "White's king takes the knight."
+            },
+            "punishedBy": ["Kxc6"]
+          }
+        ]
+      },
+      {
+        "fen": "6k1/8/nK6/P7/8/8/8/8 b - - 2 2",
+        "hint": "The king attacks your knight again. Stay near a6.",
+        "good": [
+          {
+            "san": "Nb8",
+            "say": {
+              "first": "Behind the pawn's path,",
+              "second": "it still guards a6.",
+              "text": "If the pawn moves to a6, your knight takes it."
+            }
+          },
+          {
+            "san": "Nb4",
+            "say": {
+              "first": "Back where it was,",
+              "second": "it still guards a6.",
+              "text": "If the pawn moves to a6, your knight takes it."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Nc7",
+            "say": {
+              "first": "Next to the king,",
+              "second": "and it is taken.",
+              "text": "White's king takes the knight on c7."
+            },
+            "punishedBy": ["Kxc7"]
+          }
+        ]
+      },
+      {
+        "fen": "1n4k1/1K6/8/P7/8/8/8/8 b - - 4 3",
+        "hint": "Attacked once more. There is one square that keeps the pawn in check.",
+        "good": [
+          {
+            "san": "Nd7",
+            "say": {
+              "first": "The way round,",
+              "second": "through the other side.",
+              "text": "If the pawn moves, your knight checks on c5 and comes back to take it."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Na6",
+            "say": {
+              "first": "The old square,",
+              "second": "but now it's lost.",
+              "text": "White's king on b7 takes the knight."
+            },
+            "punishedBy": ["Kxa6"]
+          },
+          {
+            "san": "Nc6",
+            "say": {
+              "first": "It attacks the pawn,",
+              "second": "and gets taken.",
+              "text": "White's king stands next to c6 and takes the knight."
+            },
+            "punishedBy": ["Kxc6"]
+          }
+        ]
+      },
+      {
+        "fen": "6k1/2Kn4/8/P7/8/8/8/8 b - - 6 4",
+        "hint": "The king follows you. Close the circle.",
+        "good": [
+          {
+            "san": "Nc5",
+            "say": {
+              "first": "Towards a6 again,",
+              "second": "just in time.",
+              "text": "If the pawn moves to a6, your knight takes it."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Nb8",
+            "say": {
+              "first": "Going back,",
+              "second": "into the king's hands.",
+              "text": "White's king takes the knight on b8."
+            },
+            "punishedBy": ["Kxb8"]
+          },
+          {
+            "san": "Nb6",
+            "say": {
+              "first": "Attacking nothing,",
+              "second": "and the pawn takes.",
+              "text": "White's pawn takes the knight on b6 and queens soon."
+            },
+            "punishedBy": ["axb6"]
+          }
+        ]
+      }
+    ]
   }
 ]
