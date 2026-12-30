@@ -2,7 +2,8 @@
  * Names the way games are measured: a hash of the code behind the statistics
  * worker. The results are kept in the browser under this name, so games are
  * only measured again after a change to that code, not after every new version
- * of the app.
+ * of the app. Until that is done the app shows the old results, unless their
+ * shape changed too, which has a name of its own.
  */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
@@ -61,4 +62,40 @@ export const getMeasuresVersion = (root: string) => {
     hash.update(`${name}@${version}`);
   }
   return hash.digest("hex").slice(0, 16);
+};
+
+const DECLARATION =
+  /^export (?:interface (\w+)[^{]*\{[\s\S]*?^\}|type (\w+) =[\s\S]*?;$|const (\w+) = \[[\s\S]*?^\] as const;)/gm;
+const COMMENT = /\/\*[\s\S]*?\*\/|\/\/.*$/gm;
+
+/** `GameMeasures` and every type of ours it is made from, without comments. */
+export const findMeasuresShape = (root: string) => {
+  const declared = new Map<string, string[]>();
+  for (const file of findMeasuringCode(root).files) {
+    const code = readFileSync(path.join(root, file), "utf8");
+    for (const [text, ...names] of code
+      .replace(COMMENT, "")
+      .matchAll(DECLARATION)) {
+      const name = names.find(Boolean)!;
+      declared.set(name, [
+        ...(declared.get(name) ?? []),
+        text.replace(/\s+/g, " "),
+      ]);
+    }
+  }
+  const shape = new Map<string, string[]>();
+  const visit = (name: string) => {
+    const texts = declared.get(name);
+    if (!texts || shape.has(name)) return;
+    shape.set(name, texts);
+    texts.join().match(/\w+/g)?.forEach(visit);
+  };
+  visit("GameMeasures");
+  if (!shape.size) throw new Error("Can't find the type GameMeasures");
+  return shape;
+};
+
+export const getMeasuresShape = (root: string) => {
+  const texts = [...findMeasuresShape(root).values()].flat().sort();
+  return createHash("sha256").update(texts.join()).digest("hex").slice(0, 16);
 };

@@ -3,7 +3,7 @@ import type { ChessAccount } from "@/core";
 import { progress } from "@/lib/progress";
 import { getPeriodStart, isWithin, usePeriod } from "../period";
 import { toAccountsKey } from "../sites";
-import { measureSavedGames } from "./measureSavedGames";
+import { measureSavedGames, watchMeasures } from "./measureSavedGames";
 import { type SavedGames, watchSavedGames } from "./savedGames";
 
 /**
@@ -27,7 +27,8 @@ export function useSavedGames(
       progress,
       measureSavedGames,
       latest.current,
-      (saved) => setFound({ key, saved })
+      (saved) => setFound({ key, saved }),
+      watchMeasures
     );
   }, [key]);
 
