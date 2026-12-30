@@ -8,20 +8,21 @@ import * as Stories from "./PhoneTabBar.stories";
 <Canvas of={Stories.Home} />
 <Canvas of={Stories.Games} />
 <Canvas of={Stories.Play} />
+<Canvas of={Stories.LongestName} />
 <Canvas of={Stories.Narrow} />
 
 ## Purpose
 
-- **Use when:** Bottom navigation on phones: Home, Review games, Openings, Play and the account.
+- **Use when:** Bottom navigation on phones: Home, Review games, Openings, Endgames, Play and the account.
 - **Use instead:** App sidebar at 768 px and wider.
 
 ## Anatomy
 
-- Four items with icon and label, account avatar at the end.
+- Five items with icon and label, account avatar at the end.
 
 ## States
 
-- Active=Home / Review / Openings / Play. Only the active item shows its label.
+- Active=Home / Review / Openings / Endgames / Play. Only the active item shows its label. On a phone narrower than 375 px, none does.
 
 ## Behaviour
 
@@ -34,7 +35,7 @@ import * as Stories from "./PhoneTabBar.stories";
 
 ## Accessibility
 
-- nav landmark; each item named; active has aria-current="page". Targets at least 44 px.
+- nav landmark; each item named; active has aria-current="page". Targets at least 40 × 52 px.
 
 ## Tokens
 
@@ -44,7 +45,7 @@ import * as Stories from "./PhoneTabBar.stories";
 ## Do and don’t
 
 - **Do:** Keep content clear of the bar
-- **Don’t:** Add a fifth destination
+- **Don’t:** Add a sixth destination
 
 ## Code
 

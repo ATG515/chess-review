@@ -342,6 +342,16 @@
   }
 }
 
+/* The places in the phone's tab bar. The name needs a phone of 375 px. */
+@utility tab-places {
+  container-type: inline-size;
+}
+@utility tab-name {
+  @container (width < 270px) {
+    display: none;
+  }
+}
+
 /* A bar too narrow for two whole labels, as on a small laptop. */
 @utility control-roomy {
   @container (width < 570px) {
@@ -413,6 +423,17 @@
   gap: 12px;
   @variant tablet {
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px;
+  }
+}
+
+/* Beside the list of types, so three of them fit on a laptop. */
+@utility endgame-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  @variant tablet {
+    grid-template-columns: repeat(auto-fill, minmax(208px, 1fr));
     gap: 16px;
   }
 }

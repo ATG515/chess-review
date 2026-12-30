@@ -2,7 +2,13 @@ import { Chess, type Move } from "chess.js";
 import type { AnalysedPosition } from "@/core";
 import { boardKey } from "./board";
 import { endByRules, type EndgameEnd, reachedOnBoard } from "./goal";
-import { chanceOf, findMoveNote, givesGoalAway, keepsGoal } from "./judge";
+import {
+  chanceOf,
+  findMoveNote,
+  findNote,
+  givesGoalAway,
+  keepsGoal,
+} from "./judge";
 import type { EndgameMistake, EndgamePosition, GoodMove } from "./types";
 
 /** What became of one of the player's moves. */
@@ -157,7 +163,9 @@ export class EndgameSession {
   help(help: "hint" | "best") {
     const { phase, moves } = this.state;
     if (phase === "stopped") this.goBackTo(moves.length - 1);
-    if (this.state.phase === "player") this.set({ help });
+    if (this.state.phase !== "player") return;
+    this.set({ help });
+    this.readForHelp();
   }
 
   startAgain() {
@@ -172,9 +180,20 @@ export class EndgameSession {
   retry() {
     if (!this.state.failed) return;
     this.set({ failed: false });
-    if (this.state.end) void this.findSlip();
-    else if (this.state.phase === "player") this.readAhead();
+    if (this.state.phase === "player") this.readForHelp();
     else this.carryOn();
+  }
+
+  /** Without a written note, the engine has to find the move. */
+  private readForHelp() {
+    const { fen } = this.state;
+    if (findNote(this.options.position, fen)) return;
+    const { signal } = this.work;
+    this.read(fen).catch((error) => {
+      if (signal.aborted) return;
+      console.error(error);
+      this.set({ failed: true });
+    });
   }
 
   private restartAt(moves: Move[]) {
@@ -236,6 +255,8 @@ export class EndgameSession {
         return this.finish(end);
       }
       if (isLearning) {
+        // For the Eval bar, even if a note already knows what to say.
+        if (!end) this.readAhead();
         const verdict = await this.judge(moves.length, !!end);
         if (signal.aborted) return;
         this.judged(moves.length, verdict);

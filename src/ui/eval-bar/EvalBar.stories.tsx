@@ -45,4 +45,19 @@ export const LongNumbers: Story = {
     }
   },
 };
+/** Above the board on a phone. Your side is on the left. */
+export const Flat: Story = {
+  render: () => (
+    <div className="flex w-phone flex-col gap-16">
+      <EvalBar flat score={{ cp: 620 }} whiteWinChance={91} />
+      <EvalBar flat score={{ cp: -80 }} whiteWinChance={43} />
+      <EvalBar
+        flat
+        score={{ cp: -620 }}
+        whiteWinChance={9}
+        orientation="black"
+      />
+    </div>
+  ),
+};
 export const BlackAtTheBottom: Story = { args: { orientation: "black" } };

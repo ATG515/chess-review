@@ -7,6 +7,8 @@ import { Tag, type TagProps } from "../tag/Tag";
 export interface ExplanationCardProps {
   /** The move it is about, with its number: "3…Bc5". Left out when it is about more. */
   move?: { label: string; side: Side };
+  /** In the same place when no move is on the board yet: "You play White". */
+  label?: string;
   /** Something to know about the move, on the right: "Mistake". */
   tag?: Pick<TagProps, "label" | "tone" | "icon">;
   /** The plain line, then the line that carries the feeling. */
@@ -24,6 +26,7 @@ export interface ExplanationCardProps {
 /** The black card that explains what is on the board. */
 export function ExplanationCard({
   move,
+  label,
   tag,
   first,
   second,
@@ -39,7 +42,7 @@ export function ExplanationCard({
         steady ? "gap-12 desktop:p-24" : "gap-16 desktop:p-28"
       )}
     >
-      {(move || tag) && (
+      {(move || label || tag) && (
         <div className="flex h-24 items-center gap-8">
           {move && (
             <>
@@ -54,6 +57,9 @@ export function ExplanationCard({
               <span className="type-mono-notation">{move.label}</span>
             </>
           )}
+          {!move && label && (
+            <span className="type-label-m text-on-ink-muted">{label}</span>
+          )}
           {tag && (
             <span className="ml-auto flex">
               <Tag {...tag} />
@@ -62,7 +68,7 @@ export function ExplanationCard({
         </div>
       )}
       <div
-        key={`${move?.label} ${first} ${second}`}
+        key={`${move?.label ?? label} ${first} ${second}`}
         role="status"
         className="flex flex-col gap-12 transition-opacity motion-panel starting:opacity-0"
       >

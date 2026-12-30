@@ -1,7 +1,7 @@
 /** The design system. Screens import from here only. */
 export { AccountButton } from "./account-button/AccountButton";
 export { Avatar } from "./avatar/Avatar";
-export { Button } from "./button/Button";
+export { Button, type ButtonProps } from "./button/Button";
 export { Dialog } from "./dialog/Dialog";
 export { EmptyState } from "./empty-state/EmptyState";
 export { FilterChips } from "./filter-chips/FilterChips";
@@ -57,7 +57,7 @@ export {
   qualityName,
 } from "./classification-badge/ClassificationBadge";
 export { MiniBoard } from "./mini-board/MiniBoard";
-export { Piece, type PieceRole } from "./piece/Piece";
+export { Piece, type PieceProps, type PieceRole } from "./piece/Piece";
 export { ResultChip } from "./result-chip/ResultChip";
 export { GameRow, GameRowHeadings } from "./game-row/GameRow";
 export {
@@ -104,6 +104,8 @@ export {
 export { IdeaList, type IdeaListItem } from "./idea-list/IdeaList";
 export { type MoveChoice, MoveChoices } from "./move-choices/MoveChoices";
 export { OpeningCard } from "./opening-card/OpeningCard";
+export { EndgameCard, type EndgameStatus } from "./endgame-card/EndgameCard";
+export { EndgameTypeRow } from "./endgame-type-row/EndgameTypeRow";
 export { OpeningMap, type OpeningMapNode } from "./opening-map/OpeningMap";
 export { LineProgress, type LineState } from "./line-progress/LineProgress";
 export { AnswerNote } from "./answer-note/AnswerNote";

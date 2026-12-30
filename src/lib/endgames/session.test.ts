@@ -58,11 +58,13 @@ const setUp = (
   });
   const computer = {
     prepare: vi.fn(async () => undefined),
-    chooseMove: vi.fn(async (_: unknown) => {
-      const reply = replies.shift();
-      if (!reply) throw new Error("No reply");
-      return reply;
-    }),
+    chooseMove: vi.fn<EndgameSessionOptions["computer"]["chooseMove"]>(
+      async () => {
+        const reply = replies.shift();
+        if (!reply) throw new Error("No reply");
+        return reply;
+      }
+    ),
     close: vi.fn(),
   };
   const onChange = vi.fn();

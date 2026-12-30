@@ -30,6 +30,15 @@ export const routes = {
   openingMap: (id: string, moves?: string) => `/openings/${id}/map${at(moves)}`,
   /** The opening's lines from memory, in a mixed order. */
   openingPractice: (id: string) => `/openings/${id}/practice`,
+  /** With a type, its endgames are open. */
+  endgames: "/endgames",
+  endgameType: (type: string) => `/endgames?type=${type}`,
+  /** One endgame: what to reach, and whether to learn it or be tested. */
+  endgame: (id: string) => `/endgames/${id}`,
+  /** With moves, in engine notation, it starts after those. */
+  learnEndgame: (id: string, moves: string[] = []) =>
+    `/endgames/${id}/learn${moves.length ? `?moves=${moves.join(".")}` : ""}`,
+  testEndgame: (id: string) => `/endgames/${id}/test`,
   play: "/play",
   /** "opening", "middlegame" or "endgame", up close. */
   stage: (stage: string) => `/home/${stage}`,

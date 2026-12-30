@@ -1,0 +1,61 @@
+import { Canvas, Controls, Meta } from "@storybook/addon-docs/blocks";
+import * as Stories from "./EndgameCard.stories";
+
+<Meta of={Stories} />
+
+# Endgame card
+
+<Canvas of={Stories.Default} />
+<Canvas of={Stories.Learnt} />
+<Canvas of={Stories.Passed} />
+<Canvas of={Stories.OnAPhone} />
+
+## Purpose
+
+- **Use when:** One endgame in a list to pick from.
+- **Use instead:** Endgame type row for a group of them, Opening card for an opening.
+
+## Anatomy
+
+- The position on a board as wide as the card, then the name, the goal and how far the player is.
+
+## States
+
+- New, without a tag. Learnt, once its goal was reached with help. Passed, once it was reached in a test.
+
+## Behaviour
+
+- The whole card is one link.
+
+## Content
+
+- The name says what it is about, not how to do it. The goal is "Win" or "Hold the draw".
+
+## Accessibility
+
+- The link reads the name, the goal and the tag.
+
+## Tokens
+
+- **Colour & size:** `bg/inset`, `radius/lg`
+- **Text:** Title/M, Label/S
+
+## Do and don’t
+
+- **Do:** Turn the board to the player's side
+- **Don’t:** Give the method away
+
+## Code
+
+```tsx
+<EndgameCard
+  name="Build a bridge"
+  fen={fen}
+  side="white"
+  goal="Win"
+  status="passed"
+  href={href}
+/>
+```
+
+<Controls />

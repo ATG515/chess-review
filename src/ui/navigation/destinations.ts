@@ -1,9 +1,9 @@
 import { routes } from "@/config/routes";
 import type { IconName } from "../icon/Icon";
 
-export type Destination = "home" | "games" | "openings" | "play";
+export type Destination = "home" | "games" | "openings" | "endgames" | "play";
 
-/** The app's four places, in their fixed order. */
+/** The app's five places, in their fixed order. */
 export const DESTINATIONS: {
   id: Destination;
   label: string;
@@ -32,6 +32,13 @@ export const DESTINATIONS: {
     shortLabel: "Openings",
     icon: "book",
     href: routes.openings,
+  },
+  {
+    id: "endgames",
+    label: "Practice Endgames",
+    shortLabel: "Endgames",
+    icon: "crown",
+    href: routes.endgames,
   },
   {
     id: "play",
