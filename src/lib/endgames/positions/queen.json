@@ -1,0 +1,680 @@
+[
+  {
+    "id": "queen-central-pawn",
+    "name": "Against a centre pawn",
+    "fen": "8/1K6/8/8/8/8/3pk3/6Q1 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "queen",
+    "side": "white",
+    "passAt": "bare-king",
+    "movesToGoal": 17,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "expert",
+      "why": "The win takes about 17 moves, so the computer plays at about 2000."
+    },
+    "idea": {
+      "first": "Force the king in front,",
+      "second": "then step closer.",
+      "text": "The pawn is one step from queening. Checks force the king onto the pawn's own square, and that gives your king one free move."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 55",
+        "page": 3
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 16",
+        "page": 1
+      }
+    ],
+    "keySquares": ["d1"],
+    "steps": [
+      {
+        "text": "Come closer with checks",
+        "after": 1
+      },
+      {
+        "text": "Force the king to d1",
+        "after": 7
+      },
+      {
+        "text": "Use the free move for your king",
+        "after": 9
+      },
+      {
+        "text": "Repeat until your king is near",
+        "after": 17
+      },
+      {
+        "text": "Take the pawn",
+        "after": 33
+      }
+    ],
+    "line": [
+      "Qg4+",
+      "Ke1",
+      "Qe4+",
+      "Kf2",
+      "Qd3",
+      "Ke1",
+      "Qe3+",
+      "Kd1",
+      "Kc6",
+      "Kc2",
+      "Qe2",
+      "Kc1",
+      "Qc4+",
+      "Kb2",
+      "Qd3",
+      "Kc1",
+      "Qc3+",
+      "Kd1",
+      "Kd5",
+      "Ke2",
+      "Qc2",
+      "Ke1",
+      "Qe4+",
+      "Kf1",
+      "Qd3+",
+      "Ke1",
+      "Qe3+",
+      "Kd1",
+      "Kd4",
+      "Kc2",
+      "Qc3+",
+      "Kb1",
+      "Qxd2"
+    ],
+    "notes": [
+      {
+        "fen": "8/1K6/8/8/8/8/3pk3/6Q1 w - - 0 1",
+        "hint": "The pawn queens next move. How do you win time?",
+        "good": [
+          {
+            "san": "Qg4+",
+            "say": {
+              "first": "Check first,",
+              "second": "and come closer.",
+              "text": "Black has no time to queen. Each check brings your queen nearer to the pawn."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kc6",
+            "say": {
+              "first": "No check,",
+              "second": "and Black has a queen.",
+              "text": "The pawn gets to d1 and becomes a queen. Until the king stands in front of its pawn, you have to check or pin."
+            },
+            "punishedBy": ["d1=Q"]
+          }
+        ]
+      },
+      {
+        "fen": "8/1K6/8/8/8/3Q4/3p4/4k3 w - - 6 4",
+        "hint": "The king wants to get off the pawn's square. Make it go there.",
+        "good": [
+          {
+            "san": "Qe3+",
+            "say": {
+              "first": "The king has to go to d1,",
+              "second": "or lose the pawn.",
+              "text": "Black guards the pawn only from d1. There the king blocks it, and the pawn can't move."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qf3",
+            "say": {
+              "first": "Close, but no check,",
+              "second": "so the pawn queens.",
+              "text": "Black makes a queen on d1. The queen needs to give check here."
+            },
+            "punishedBy": ["d1=Q"]
+          }
+        ]
+      },
+      {
+        "fen": "8/1K6/8/8/8/4Q3/3p4/3k4 w - - 8 5",
+        "hint": "The black king blocks its own pawn. Who can use the move?",
+        "good": [
+          {
+            "san": "Kc6",
+            "say": {
+              "first": "A free move,",
+              "second": "for your king.",
+              "text": "Black can't queen while the king stands on d1. Use each of these moments to bring your king one step closer."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qxd2+",
+            "say": {
+              "first": "Too greedy,",
+              "second": "the queen is lost.",
+              "text": "The black king takes the queen, and nobody has anything left. It is a draw."
+            },
+            "punishedBy": ["Kxd2"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "queen-rook-pawn",
+    "name": "Against a rook's pawn",
+    "fen": "8/8/8/8/3K4/8/pk6/6Q1 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "queen",
+    "side": "white",
+    "passAt": "mate",
+    "movesToGoal": 8,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 8 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Your king is near,",
+      "second": "so let the pawn queen.",
+      "text": "Against a rook's pawn the usual method ends in stalemate. With your king this close, you can give mate instead."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Endings 56 and 59",
+        "page": 3
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 17",
+        "page": 1
+      }
+    ],
+    "keySquares": ["b3"],
+    "steps": [
+      {
+        "text": "Bring the king within reach",
+        "after": 1
+      },
+      {
+        "text": "Check the king out of the corner",
+        "after": 3
+      },
+      {
+        "text": "Win the new queen",
+        "after": 7
+      },
+      {
+        "text": "Give mate",
+        "after": 15
+      }
+    ],
+    "line": [
+      "Kc4",
+      "a1=Q",
+      "Qf2+",
+      "Kc1",
+      "Qe1+",
+      "Kc2",
+      "Qxa1",
+      "Kd2",
+      "Qe5",
+      "Kc1",
+      "Qe2",
+      "Kb1",
+      "Kc3",
+      "Ka1",
+      "Qb2#"
+    ],
+    "notes": [
+      {
+        "fen": "8/8/8/8/3K4/8/pk6/6Q1 w - - 0 1",
+        "hint": "Your king is two steps from b3. Can Black use the time?",
+        "good": [
+          {
+            "san": "Kc4",
+            "say": {
+              "first": "Let the pawn queen,",
+              "second": "you mate first.",
+              "text": "Black gets a queen in the corner, but the king beside her has no room. Your checks win the queen or give mate."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kc5",
+            "say": {
+              "first": "One step too far,",
+              "second": "and it's a draw.",
+              "text": "The pawn queens with nothing to fear. Your king has to come nearer to b3, not go away from it."
+            },
+            "punishedBy": ["a1=Q"]
+          },
+          {
+            "san": "Qe3",
+            "say": {
+              "first": "The pawn queens,",
+              "second": "and your king is too far.",
+              "text": "Black makes a queen and holds the draw. Bring your king first."
+            },
+            "punishedBy": ["a1=Q"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/8/8/2K5/8/1k6/q5Q1 w - - 0 2",
+        "hint": "Black has a new queen, but it's your move. Check from the right side.",
+        "good": [
+          {
+            "san": "Qf2+",
+            "say": {
+              "first": "The queen in the corner,",
+              "second": "can't help her king.",
+              "text": "Every square the king can go to runs into another check. The new queen is stuck behind it."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qxa1+",
+            "say": {
+              "first": "Taking too early,",
+              "second": "the king takes back.",
+              "text": "The black king stands next to a1 and takes your queen. Check first, so the king has to leave."
+            },
+            "punishedBy": ["Kxa1"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "queen-bishop-pawn",
+    "name": "Hold with a bishop's pawn",
+    "fen": "8/8/8/4K3/8/1Q6/2p5/1k6 b - - 0 1",
+    "goal": "draw",
+    "difficulty": 1,
+    "type": "queen",
+    "side": "black",
+    "holdFor": 10,
+    "movesToGoal": 3,
+    "onlyMoves": 3,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "You only have to hold on, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Into the corner,",
+      "second": "and leave the pawn.",
+      "text": "A queen down, you draw with one trick. If she takes the pawn on c2 while your king is in the corner, it's stalemate."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 57",
+        "page": 3
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 18",
+        "page": 1
+      }
+    ],
+    "keySquares": ["a1"],
+    "steps": [
+      {
+        "text": "Go to the corner, not in front",
+        "after": 1
+      },
+      {
+        "text": "Come back when she checks",
+        "after": 3
+      },
+      {
+        "text": "Go to the corner again",
+        "after": 5
+      }
+    ],
+    "line": ["Ka1", "Qc3+", "Kb1", "Qb3+", "Ka1", "Qxc2"],
+    "notes": [
+      {
+        "fen": "8/8/8/4K3/8/1Q6/2p5/1k6 b - - 0 1",
+        "hint": "The queen wants your king in front of its pawn. Is there a better square?",
+        "good": [
+          {
+            "san": "Ka1",
+            "say": {
+              "first": "Leave the pawn alone,",
+              "second": "it is a trap.",
+              "text": "If White takes on c2, you have no move left and it is stalemate. If not, your pawn queens."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kc1",
+            "say": {
+              "first": "In front of your pawn,",
+              "second": "just as White hoped.",
+              "text": "Now the pawn can't move, so White's king gets a free move to come closer. In the end it helps to give mate."
+            },
+            "punishedBy": ["Kd4"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/8/4K3/8/2Q5/2p5/k7 b - - 2 2",
+        "hint": "In check again. Which square keeps the pawn guarded?",
+        "good": [
+          {
+            "san": "Kb1",
+            "say": {
+              "first": "Back beside the pawn,",
+              "second": "nothing has changed.",
+              "text": "Your king guards the pawn and it threatens to queen. White has to check again."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Ka2",
+            "say": {
+              "first": "Away from the pawn,",
+              "second": "and it is gone.",
+              "text": "White takes the pawn on c2, and your king isn't in the corner, so there is no stalemate."
+            },
+            "punishedBy": ["Qxc2+"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "queen-against-rook",
+    "name": "Against a rook",
+    "fen": "1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 3,
+    "type": "queen",
+    "side": "white",
+    "passAt": "bare-king",
+    "movesToGoal": 8,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "expert",
+      "why": "One slip can spoil this, so the computer plays at about 2000."
+    },
+    "idea": {
+      "first": "Pass the move,",
+      "second": "then hunt the rook.",
+      "text": "If it were Black's turn, the rook would have to leave its king. Your queen walks a triangle to make that happen."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 10",
+        "page": 2
+      },
+      {
+        "source": "capablanca",
+        "at": "Example 40"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Walk the queen in a triangle",
+        "after": 1
+      },
+      {
+        "text": "Return with Black to move",
+        "after": 5
+      },
+      {
+        "text": "Check from far away",
+        "after": 7
+      },
+      {
+        "text": "Fork the king and the rook",
+        "after": 15
+      }
+    ],
+    "line": [
+      "Qe5+",
+      "Ka8",
+      "Qa1+",
+      "Kb8",
+      "Qa5",
+      "Rb1",
+      "Qe5+",
+      "Ka7",
+      "Qd4+",
+      "Kb8",
+      "Qh8+",
+      "Ka7",
+      "Qh7+",
+      "Kb8",
+      "Qxb1+"
+    ],
+    "notes": [
+      {
+        "fen": "1k6/1r6/2K5/Q7/8/8/8/8 w - - 0 1",
+        "hint": "You would like the same position with Black to move. Can the queen lose a move?",
+        "good": [
+          {
+            "san": "Qe5+",
+            "say": {
+              "first": "Start the triangle,",
+              "second": "with check.",
+              "text": "The queen goes to e5, a1 and back to a5. The position is the same, but now it is Black who has to move."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qb6",
+            "say": {
+              "first": "Too close,",
+              "second": "and it's a draw.",
+              "text": "Black swaps the rook for the queen, and only the two kings are left."
+            },
+            "punishedBy": ["Rxb6+"]
+          }
+        ]
+      },
+      {
+        "fen": "1k6/1r6/2K5/8/8/8/8/Q7 w - - 4 3",
+        "hint": "The queen has one more step to go.",
+        "good": [
+          {
+            "san": "Qa5",
+            "say": {
+              "first": "Back where you began,",
+              "second": "and Black has to move.",
+              "text": "The king can't move without losing the rook, so the rook has to leave. Away from its king, it is easy to win."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qa7+",
+            "say": {
+              "first": "Too close,",
+              "second": "the rook takes her.",
+              "text": "The rook on b7 takes the queen. Keep your distance and come back to a5."
+            },
+            "punishedBy": ["Rxa7"]
+          }
+        ]
+      },
+      {
+        "fen": "1k6/8/2K5/Q7/8/8/8/1r6 w - - 6 4",
+        "hint": "The rook stands alone on b1. Look for checks that also hit it later.",
+        "good": [
+          {
+            "san": "Qe5+",
+            "say": {
+              "first": "Long checks,",
+              "second": "closer to a double attack.",
+              "text": "Each check pushes the king to a worse square, until one of them attacks the king and the rook together."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qb5+",
+            "say": {
+              "first": "Next to the rook's file,",
+              "second": "and it takes you.",
+              "text": "The rook on b1 takes the queen on b5, and your king takes back. Only two kings are left."
+            },
+            "punishedBy": ["Rxb5"]
+          }
+        ]
+      },
+      {
+        "fen": "7Q/k7/2K5/8/8/8/8/1r6 w - - 12 7",
+        "hint": "Find the square from which the queen sees a7 and b1.",
+        "good": [
+          {
+            "san": "Qh7+",
+            "say": {
+              "first": "The king and the rook,",
+              "second": "at the same time.",
+              "text": "The queen checks along the seventh rank and looks down the diagonal at b1. Next she takes the rook."
+            }
+          }
+        ],
+        "mistakes": []
+      }
+    ]
+  },
+  {
+    "id": "queen-passed-pawn",
+    "name": "Queens and a passed pawn",
+    "fen": "3q2k1/5p1p/1P4p1/8/5Q2/6P1/5P1P/6K1 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "queen",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 8,
+    "onlyMoves": 1,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 8 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "One step matters,",
+      "second": "not a whole pawn.",
+      "text": "In queen endings the pawn nearest to queening decides. Push it, guard it with the queen, and hide your king from checks."
+    },
+    "sources": [
+      {
+        "source": "villa-patterns",
+        "at": "Patterns 90, 91 and 92",
+        "page": 4
+      }
+    ],
+    "keySquares": ["b8"],
+    "steps": [
+      {
+        "text": "Push the passed pawn",
+        "after": 1
+      },
+      {
+        "text": "Hide from the checks",
+        "after": 3
+      },
+      {
+        "text": "Block with the queen",
+        "after": 5
+      },
+      {
+        "text": "Win the last step",
+        "after": 11
+      },
+      {
+        "text": "Make a queen",
+        "after": 15
+      }
+    ],
+    "line": [
+      "b7",
+      "Qd1+",
+      "Kg2",
+      "Qd5+",
+      "Qf3",
+      "Qb5",
+      "Qe4",
+      "Kf8",
+      "Qf3",
+      "h6",
+      "Qa3+",
+      "Ke8",
+      "Qa8+",
+      "Kd7",
+      "b8=Q"
+    ],
+    "notes": [
+      {
+        "fen": "3q2k1/5p1p/1P4p1/8/5Q2/6P1/5P1P/6K1 w - - 0 1",
+        "hint": "How far is your pawn from queening, and what can Black do about it?",
+        "good": [
+          {
+            "san": "b7",
+            "say": {
+              "first": "One step to go,",
+              "second": "Black is tied down.",
+              "text": "From now on Black's queen has to guard b8 or keep giving checks. Your pawns in front of the king stop most of them."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "g4",
+            "say": {
+              "first": "No time for this,",
+              "second": "the pawn falls.",
+              "text": "Black takes the pawn on b6, and nothing is left to play for."
+            },
+            "punishedBy": ["Qxb6"]
+          }
+        ]
+      },
+      {
+        "fen": "6k1/1P3p1p/6p1/3q4/5Q2/6P1/5PKP/8 w - - 3 3",
+        "hint": "A check on the long diagonal. Can you answer it and keep your pawn?",
+        "good": [
+          {
+            "san": "Qf3",
+            "say": {
+              "first": "Block and guard,",
+              "second": "with one move.",
+              "text": "The queen stops the check and protects the pawn on b7. If the queens are swapped, the pawn queens."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "f3",
+            "say": {
+              "first": "The wrong piece blocks,",
+              "second": "the pawn is loose.",
+              "text": "Nothing guards the pawn on b7, and Black's queen takes it."
+            },
+            "punishedBy": ["Qxb7"]
+          }
+        ]
+      }
+    ]
+  }
+]

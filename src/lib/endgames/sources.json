@@ -1,0 +1,57 @@
+{
+  "villa-basic": {
+    "title": "100 Basic Endgames You Must Know",
+    "author": "Jesús de la Villa",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/9242.pdf"
+  },
+  "villa-100": {
+    "title": "100 Endgames You Must Know",
+    "author": "Jesús de la Villa",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/3012.pdf"
+  },
+  "villa-patterns": {
+    "title": "100 Endgame Patterns You Must Know",
+    "author": "Jesús de la Villa",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/9112.pdf"
+  },
+  "shankland-rook": {
+    "title": "Theoretical Rook Endgames",
+    "author": "Sam Shankland",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/8903.pdf"
+  },
+  "muller-minor": {
+    "title": "Understanding Minor Piece Endgames",
+    "author": "Karsten Müller and Yakov Konoval",
+    "authorTitle": "GM",
+    "kind": "book",
+    "url": "https://www.newinchess.com/media/wysiwyg/product_pdf/3733.pdf"
+  },
+  "capablanca": {
+    "title": "Chess Fundamentals",
+    "author": "José Raúl Capablanca",
+    "kind": "book",
+    "url": "https://www.gutenberg.org/ebooks/33870"
+  },
+  "gabuzyan-pawn": {
+    "title": "Theoretical Pawn Endgames",
+    "author": "Hovhannes Gabuzyan",
+    "authorTitle": "GM",
+    "kind": "article",
+    "url": "https://chessmood.com/blog/theoretical-king-and-pawn-endgames"
+  },
+  "gabuzyan-rook": {
+    "title": "Theoretical Rook Endgames",
+    "author": "Hovhannes Gabuzyan",
+    "authorTitle": "GM",
+    "kind": "article",
+    "url": "https://chessmood.com/blog/rook-endgames"
+  }
+}

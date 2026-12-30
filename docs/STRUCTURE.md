@@ -5,22 +5,23 @@ shared, and what each part is for.
 
 ## Folders
 
-| Folder                                                         | What is in it                                                                                            |
-| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `src/core`                                                     | The shared shapes: `GameRecord`, `GameAnalysis`, `GameStore`. No behaviour, no React.                    |
-| `src/lib/engine`                                               | Stockfish, the fixed analysis settings, move classification, `analyseGame()`                             |
-| `src/ui`                                                       | The design system: values, icons, motion, components, each with its rules                                |
-| `src/screens`                                                  | One folder per screen, put together from `src/ui`                                                        |
-| `src/pages`                                                    | Addresses only. Each page is a few lines that show a screen. `api/` holds server routes                  |
-| `src/lib/games`                                                | Downloading games from Chess.com and Lichess and turning them, and pasted ones, into `GameRecord`s       |
-| `src/lib/stats`                                                | The numbers on Home and Review games                                                                     |
-| `src/lib/progress`                                             | `GameStore` in the browser and in the account, sign-in, saved progress, deletion                         |
-| `supabase`                                                     | Database changes, as numbered SQL files, their tests and the nightly backup                              |
-| `src/lib/explain`                                              | Sentences about moves, and the AI's wording                                                              |
-| `src/lib/feedback`                                             | Sending feedback and its screenshots                                                                     |
-| `src/lib/play`                                                 | Playing the computer: levels, the game in progress, resigning, resuming                                  |
-| `src/lib/learn`                                                | 20 openings to learn: ideas with their sources, courses, lines, mistakes. See [OPENINGS.md](OPENINGS.md) |
-| `src/lib/chess.ts`, `src/lib/math.ts`, `src/types`, `src/data` | Small parts from Chesskit that the engine uses                                                           |
+| Folder                                                         | What is in it                                                                                                        |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `src/core`                                                     | The shared shapes: `GameRecord`, `GameAnalysis`, `GameStore`. No behaviour, no React.                                |
+| `src/lib/engine`                                               | Stockfish, the fixed analysis settings, move classification, `analyseGame()`                                         |
+| `src/ui`                                                       | The design system: values, icons, motion, components, each with its rules                                            |
+| `src/screens`                                                  | One folder per screen, put together from `src/ui`                                                                    |
+| `src/pages`                                                    | Addresses only. Each page is a few lines that show a screen. `api/` holds server routes                              |
+| `src/lib/games`                                                | Downloading games from Chess.com and Lichess and turning them, and pasted ones, into `GameRecord`s                   |
+| `src/lib/stats`                                                | The numbers on Home and Review games                                                                                 |
+| `src/lib/progress`                                             | `GameStore` in the browser and in the account, sign-in, saved progress, deletion                                     |
+| `supabase`                                                     | Database changes, as numbered SQL files, their tests and the nightly backup                                          |
+| `src/lib/explain`                                              | Sentences about moves, and the AI's wording                                                                          |
+| `src/lib/feedback`                                             | Sending feedback and its screenshots                                                                                 |
+| `src/lib/play`                                                 | Playing the computer: levels, the game in progress, resigning, resuming                                              |
+| `src/lib/learn`                                                | 20 openings to learn: ideas with their sources, courses, lines, mistakes. See [OPENINGS.md](OPENINGS.md)             |
+| `src/lib/endgames`                                             | 49 endgames to practise: ideas, model lines, mistakes and how strong the computer is. See [ENDGAMES.md](ENDGAMES.md) |
+| `src/lib/chess.ts`, `src/lib/math.ts`, `src/types`, `src/data` | Small parts from Chesskit that the engine uses                                                                       |
 
 Server routes belong to the part that needs them: `src/pages/api/explain` to
 `src/lib/explain`.
@@ -29,8 +30,8 @@ Server routes belong to the part that needs them: `src/pages/api/explain` to
 
 - Everything may use `src/core`. Only `src/screens` and `src/pages` may join
   parts together.
-- `games`, `progress`, `explain`, `feedback`, `play` and `learn` don't import from
-  each other, from `ui` or from `screens`. If two parts need the same thing, it goes in
+- `games`, `progress`, `explain`, `feedback`, `play`, `learn` and `endgames` don't
+  import from each other, from `ui` or from `screens`. If two parts need the same thing, it goes in
   `src/core`.
 - Each part has an `index.ts` that exports what screens may use. Nothing
   outside the part imports deeper than that.

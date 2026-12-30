@@ -1,0 +1,1696 @@
+[
+  {
+    "id": "pawn-square",
+    "name": "The square of the pawn",
+    "fen": "8/8/8/8/2k4P/8/8/K7 w - - 0 1",
+    "goal": "win",
+    "difficulty": 1,
+    "type": "pawn",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 4,
+    "onlyMoves": 3,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 4 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Draw a square,",
+      "second": "and see who gets there.",
+      "text": "Draw a square from the pawn to the last rank. If the other king can't step into it, the pawn wins the race alone."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 19",
+        "page": 2
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 1",
+        "page": 1
+      },
+      {
+        "source": "gabuzyan-pawn",
+        "at": "The square rule"
+      }
+    ],
+    "keySquares": ["h8", "d8", "d4"],
+    "steps": [
+      {
+        "text": "Push before the king gets into it",
+        "after": 1
+      },
+      {
+        "text": "Keep running",
+        "after": 3
+      },
+      {
+        "text": "Make a queen",
+        "after": 7
+      }
+    ],
+    "line": ["h5", "Kd5", "h6", "Ke6", "h7", "Kf7", "h8=Q"],
+    "notes": [
+      {
+        "fen": "8/8/8/8/2k4P/8/8/K7 w - - 0 1",
+        "hint": "Count the moves to h8 for your pawn and for the black king.",
+        "good": [
+          {
+            "san": "h5",
+            "say": {
+              "first": "Run now,",
+              "second": "the king is one step late.",
+              "text": "After this move the square runs from h5 to e8. The black king stands outside it and can't catch the pawn."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kb2",
+            "say": {
+              "first": "One wasted move,",
+              "second": "and the king is in time.",
+              "text": "The king steps to d5, into the square of the pawn. From there it reaches h8 as soon as the pawn does."
+            },
+            "punishedBy": ["Kd5"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/4k2P/8/8/8/8/K7 w - - 1 3",
+        "hint": "The king is close, but the pawn is closer.",
+        "good": [
+          {
+            "san": "h7",
+            "say": {
+              "first": "One step ahead,",
+              "second": "all the way.",
+              "text": "The king reaches g7 only after the pawn has become a queen. Your own king never had to move."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kb2",
+            "say": {
+              "first": "Not now,",
+              "second": "the pawn is caught.",
+              "text": "The black king comes to f7 and takes the pawn a move later. Each king move here costs the queen."
+            },
+            "punishedBy": ["Kf7"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "king-on-the-sixth",
+    "name": "King on the sixth rank",
+    "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 1,
+    "type": "pawn",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 5,
+    "onlyMoves": 2,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 5 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "King ahead of the pawn,",
+      "second": "and it always wins.",
+      "text": "With your king on the sixth rank in front of your pawn, you win whoever is to move. The rook's pawn is the only exception."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 24",
+        "page": 2
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 2",
+        "page": 1
+      }
+    ],
+    "keySquares": ["d7", "e7", "f7"],
+    "steps": [
+      {
+        "text": "Step to one side",
+        "after": 1
+      },
+      {
+        "text": "Bring the pawn up",
+        "after": 3
+      },
+      {
+        "text": "Guard the last square",
+        "after": 7
+      },
+      {
+        "text": "Make a queen",
+        "after": 9
+      }
+    ],
+    "line": ["Kd6", "Kd8", "e6", "Ke8", "e7", "Kf7", "Kd7", "Kg7", "e8=Q"],
+    "notes": [
+      {
+        "fen": "4k3/8/4K3/4P3/8/8/8/8 w - - 0 1",
+        "hint": "Your king blocks its own pawn. Step aside, but stay on the sixth rank.",
+        "good": [
+          {
+            "san": "Kd6",
+            "say": {
+              "first": "Step aside,",
+              "second": "stay on the sixth.",
+              "text": "The pawn can now move up, and your king still guards d7. Black can't hold the square in front of the pawn."
+            }
+          },
+          {
+            "san": "Kf6",
+            "say": {
+              "first": "Step aside,",
+              "second": "stay on the sixth.",
+              "text": "The pawn can now move up, and your king still guards f7. Either side works, because the pawn is in the middle."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kd5",
+            "say": {
+              "first": "Never step back,",
+              "second": "the king gets in front.",
+              "text": "The black king comes to d7 and stands in the pawn's way. From there it can hold the draw."
+            },
+            "punishedBy": ["Kd7"]
+          },
+          {
+            "san": "Kf5",
+            "say": {
+              "first": "Never step back,",
+              "second": "the king gets in front.",
+              "text": "The black king comes to f7 and stands in the pawn's way. From there it can hold the draw."
+            },
+            "punishedBy": ["Kf7"]
+          }
+        ]
+      },
+      {
+        "fen": "4k3/8/3KP3/8/8/8/8/8 w - - 1 3",
+        "hint": "The pawn can reach the seventh rank without giving check. That is a good sign.",
+        "good": [
+          {
+            "san": "e7",
+            "say": {
+              "first": "No check on the seventh,",
+              "second": "so the pawn gets through.",
+              "text": "The pawn arrives without check, and the black king has to leave e8. Your king then takes d7 and the pawn queens."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kc7",
+            "say": {
+              "first": "The pawn is left behind,",
+              "second": "and lost.",
+              "text": "Your king no longer guards the pawn on e6. The black king comes to e7 and takes it."
+            },
+            "punishedBy": ["Ke7"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "key-squares",
+    "name": "The key squares",
+    "fen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "pawn",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 14,
+    "onlyMoves": 2,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 14 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "The king goes first,",
+      "second": "the pawn comes later.",
+      "text": "A pawn on e2 has three key squares: d4, e4 and f4. Get your king to one of them and the pawn will queen."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Endings 24 and 25",
+        "page": 2
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 3",
+        "page": 1
+      },
+      {
+        "source": "capablanca",
+        "at": "Example 6"
+      },
+      {
+        "source": "gabuzyan-pawn",
+        "at": "Key squares"
+      }
+    ],
+    "keySquares": ["d4", "e4", "f4"],
+    "steps": [
+      {
+        "text": "Walk the king forward",
+        "after": 1
+      },
+      {
+        "text": "Reach the fourth rank",
+        "after": 5
+      },
+      {
+        "text": "Go round the black king",
+        "after": 9
+      },
+      {
+        "text": "Bring the pawn up",
+        "after": 15
+      },
+      {
+        "text": "Make a queen",
+        "after": 27
+      }
+    ],
+    "line": [
+      "Kd2",
+      "Kd7",
+      "Kd3",
+      "Kd6",
+      "Kd4",
+      "Ke6",
+      "Ke4",
+      "Kd6",
+      "Kf5",
+      "Ke7",
+      "Ke5",
+      "Kd7",
+      "Kf6",
+      "Kd6",
+      "e4",
+      "Kd7",
+      "e5",
+      "Ke8",
+      "Ke6",
+      "Kd8",
+      "Kf7",
+      "Kd7",
+      "e6+",
+      "Kd6",
+      "e7",
+      "Kd7",
+      "e8=Q+"
+    ],
+    "notes": [
+      {
+        "fen": "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1",
+        "hint": "The pawn can wait. Where does your king need to be?",
+        "good": [
+          {
+            "san": "Kd2",
+            "say": {
+              "first": "King first,",
+              "second": "out in front of the pawn.",
+              "text": "Your king is heading for d4, e4 or f4. Once it stands on one of them, Black can't stop the pawn."
+            }
+          },
+          {
+            "san": "Kf2",
+            "say": {
+              "first": "King first,",
+              "second": "out in front of the pawn.",
+              "text": "Your king is heading for d4, e4 or f4. The way round by f2 is just as quick."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "e4",
+            "say": {
+              "first": "Too early,",
+              "second": "the king is left behind.",
+              "text": "Now your king is behind the pawn. Black comes to e7, holds the squares in front of it, and draws."
+            },
+            "punishedBy": ["Ke7"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/4k3/8/3K4/8/4P3/8 w - - 6 4",
+        "hint": "The kings face each other with one square between them. Who has to give way?",
+        "good": [
+          {
+            "san": "Ke4",
+            "say": {
+              "first": "Take the opposition,",
+              "second": "and Black must give way.",
+              "text": "The kings stand opposite each other and it is Black's move. Whichever way that king steps, yours goes past on the other side."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "e4",
+            "say": {
+              "first": "This gives it away,",
+              "second": "the pawn blocks your king.",
+              "text": "Black steps to d6 and your king has nowhere good to go. You need that square for the king, not the pawn."
+            },
+            "punishedBy": ["Kd6"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/3k4/8/4K3/8/4P3/8 w - - 8 5",
+        "hint": "The black king went to one side. Go round on the other.",
+        "good": [
+          {
+            "san": "Kf5",
+            "say": {
+              "first": "Round the other side,",
+              "second": "towards the sixth rank.",
+              "text": "Black stepped to d6, so your king slips past on the f-file. It is heading for the sixth rank, ahead of its pawn."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Ke3",
+            "say": {
+              "first": "Backwards,",
+              "second": "and Black gets in front.",
+              "text": "The black king comes to e5, and yours can't get past it any more."
+            },
+            "punishedBy": ["Ke5"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diagonal-opposition",
+    "name": "The far opposition",
+    "fen": "8/1k6/8/8/8/8/3P4/3K4 w - - 0 1",
+    "goal": "win",
+    "difficulty": 3,
+    "type": "pawn",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 15,
+    "onlyMoves": 5,
+    "opponent": {
+      "level": "expert",
+      "why": "One slip can spoil this, so the computer plays at about 2000."
+    },
+    "idea": {
+      "first": "Far away,",
+      "second": "the kings already fight.",
+      "text": "The opposition works at a distance too, in a line or on a diagonal. Only one first move keeps the win here."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 26",
+        "page": 2
+      },
+      {
+        "source": "villa-patterns",
+        "at": "Pattern 12",
+        "page": 2
+      }
+    ],
+    "keySquares": ["c4", "d4", "e4"],
+    "steps": [
+      {
+        "text": "Find the only first move",
+        "after": 1
+      },
+      {
+        "text": "Meet the black king",
+        "after": 5
+      },
+      {
+        "text": "Take the opposition",
+        "after": 9
+      },
+      {
+        "text": "Go round to the sixth rank",
+        "after": 15
+      },
+      {
+        "text": "Bring the pawn home",
+        "after": 29
+      }
+    ],
+    "line": [
+      "Ke2",
+      "Kc6",
+      "Ke3",
+      "Kd5",
+      "Kd3",
+      "Ke6",
+      "Ke4",
+      "Kd6",
+      "Kd4",
+      "Kc6",
+      "Ke5",
+      "Kd7",
+      "Kd5",
+      "Kc7",
+      "Ke6",
+      "Kc6",
+      "d4",
+      "Kc7",
+      "d5",
+      "Kd8",
+      "Kd6",
+      "Ke8",
+      "Kc7",
+      "Ke7",
+      "d6+",
+      "Kf7",
+      "d7",
+      "Kg6",
+      "d8=Q"
+    ],
+    "notes": [
+      {
+        "fen": "8/1k6/8/8/8/8/3P4/3K4 w - - 0 1",
+        "hint": "Black comes to meet you. Choose the side where your king arrives first.",
+        "good": [
+          {
+            "san": "Ke2",
+            "say": {
+              "first": "The only move,",
+              "second": "away from the black king.",
+              "text": "The black king comes from the c-side, so yours goes round on the e-side. It reaches the fourth rank in time."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kc2",
+            "say": {
+              "first": "Straight at the king,",
+              "second": "and too late.",
+              "text": "Black comes to c6 and meets your king in time. It never gets to the fourth rank, and the game is a draw."
+            },
+            "punishedBy": ["Kc6"]
+          },
+          {
+            "san": "d4",
+            "say": {
+              "first": "The pawn runs ahead,",
+              "second": "and gets stuck.",
+              "text": "Black comes to c6 and then stands in front of the pawn. Your king is too far behind to push it away."
+            },
+            "punishedBy": ["Kc6"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/8/3k4/8/4K3/3P4/8 w - - 4 3",
+        "hint": "Black has reached d5. Stand right in front of it.",
+        "good": [
+          {
+            "san": "Kd3",
+            "say": {
+              "first": "Face to face,",
+              "second": "and Black has to move.",
+              "text": "One square between the kings and Black to move. The black king has to step aside and let yours through."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kf4",
+            "say": {
+              "first": "Past the king,",
+              "second": "but the pawn is alone.",
+              "text": "Black goes to d4 and then to d3, right next to your pawn. Your king is too far to help it."
+            },
+            "punishedBy": ["Kd4"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/3k4/8/4K3/8/3P4/8 w - - 8 5",
+        "hint": "The same trick again, one rank higher.",
+        "good": [
+          {
+            "san": "Kd4",
+            "say": {
+              "first": "The opposition again,",
+              "second": "one rank higher.",
+              "text": "The kings face each other and Black is to move. Your king gets to the fifth rank on one side or the other."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "d4",
+            "say": {
+              "first": "The pawn takes the square,",
+              "second": "your king needs it.",
+              "text": "The kings no longer face each other. Black comes in front of the pawn and holds the draw."
+            },
+            "punishedBy": ["Ke6"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bodycheck",
+    "name": "The bodycheck",
+    "fen": "8/p7/P7/8/4K3/8/4k3/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 3,
+    "type": "pawn",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 7,
+    "onlyMoves": 6,
+    "opponent": {
+      "level": "expert",
+      "why": "One slip can spoil this, so the computer plays at about 2000."
+    },
+    "idea": {
+      "first": "Go forward,",
+      "second": "and stand in the way.",
+      "text": "Your king takes a road that is no longer, but blocks the black king. That lost move is all you need."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 20",
+        "page": 2
+      },
+      {
+        "source": "villa-patterns",
+        "at": "Pattern 6",
+        "page": 2
+      }
+    ],
+    "keySquares": ["c7"],
+    "steps": [
+      {
+        "text": "Take the road that blocks Black",
+        "after": 1
+      },
+      {
+        "text": "Head for b7",
+        "after": 5
+      },
+      {
+        "text": "Take the pawn",
+        "after": 7
+      },
+      {
+        "text": "Leave the corner in time",
+        "after": 9
+      },
+      {
+        "text": "Make a queen",
+        "after": 13
+      }
+    ],
+    "line": [
+      "Kd5",
+      "Kd3",
+      "Kc6",
+      "Kd4",
+      "Kb7",
+      "Kc5",
+      "Kxa7",
+      "Kc6",
+      "Kb8",
+      "Kb6",
+      "a7",
+      "Kc6",
+      "a8=Q+"
+    ],
+    "notes": [
+      {
+        "fen": "8/p7/P7/8/4K3/8/4k3/8 w - - 0 1",
+        "hint": "Several roads to a7 are equally long. Which one gets in Black's way?",
+        "good": [
+          {
+            "san": "Kd5",
+            "say": {
+              "first": "The same distance,",
+              "second": "but in Black's way.",
+              "text": "Every road to a7 takes four moves. This one keeps the black king off the middle, so it reaches c7 one move too late."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kd4",
+            "say": {
+              "first": "Just as short,",
+              "second": "but not in Black's way.",
+              "text": "From here your king doesn't hold Black up. That king comes round through f3 and is in time to shut yours in on the a-file."
+            },
+            "punishedBy": ["Kf3"]
+          }
+        ]
+      },
+      {
+        "fen": "8/pK6/P7/2k5/8/8/8/8 w - - 6 4",
+        "hint": "Take the pawn now, and count how fast Black gets to c7.",
+        "good": [
+          {
+            "san": "Kxa7",
+            "say": {
+              "first": "Just in time,",
+              "second": "the way out is still open.",
+              "text": "Black can only reach c6. Your king still gets out through b8, and the pawn can run."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kb8",
+            "say": {
+              "first": "Don't stop now,",
+              "second": "the pawn goes first.",
+              "text": "Black comes to b6 and attacks your pawn. You had time to take on a7 at once."
+            },
+            "punishedBy": ["Kb6"]
+          }
+        ]
+      },
+      {
+        "fen": "8/K7/P1k5/8/8/8/8/8 w - - 1 5",
+        "hint": "Your king blocks the pawn. Which way out is safe?",
+        "good": [
+          {
+            "san": "Kb8",
+            "say": {
+              "first": "Out of the corner,",
+              "second": "and the pawn is free.",
+              "text": "Your king guards a7 and b7 from here. The pawn goes to a7 and then queens."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Ka8",
+            "say": {
+              "first": "Into the corner,",
+              "second": "and never out again.",
+              "text": "Black goes to c7. After the pawn moves to a7 your king is stuck in front of it, and the game is a draw."
+            },
+            "punishedBy": ["Kc7"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "blocked-pawns",
+    "name": "Blocked pawns",
+    "fen": "8/8/8/4p1K1/2k1P3/8/8/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "pawn",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 10,
+    "onlyMoves": 2,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 10 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Don't arrive first,",
+      "second": "arrive at the right moment.",
+      "text": "Whoever attacks the pawn first, with both kings beside it, has to give way. Come from behind and Black must move first."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Endings 34 and 35",
+        "page": 3
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 79",
+        "page": 3
+      },
+      {
+        "source": "gabuzyan-pawn",
+        "at": "Mined squares"
+      }
+    ],
+    "keySquares": ["f5", "d4"],
+    "steps": [
+      {
+        "text": "Attack from behind",
+        "after": 1
+      },
+      {
+        "text": "Step in when Black defends",
+        "after": 3
+      },
+      {
+        "text": "Take the pawn",
+        "after": 5
+      },
+      {
+        "text": "Bring your own pawn home",
+        "after": 19
+      }
+    ],
+    "line": [
+      "Kf6",
+      "Kd4",
+      "Kf5",
+      "Kc5",
+      "Kxe5",
+      "Kc6",
+      "Ke6",
+      "Kc7",
+      "Ke7",
+      "Kc6",
+      "e5",
+      "Kd5",
+      "e6",
+      "Kc6",
+      "Kf7",
+      "Kd6",
+      "e7",
+      "Kd7",
+      "e8=Q+"
+    ],
+    "notes": [
+      {
+        "fen": "8/8/8/4p1K1/2k1P3/8/8/8 w - - 0 1",
+        "hint": "The square f5 looks natural. What happens if you get there first?",
+        "good": [
+          {
+            "san": "Kf6",
+            "say": {
+              "first": "Keep one step back,",
+              "second": "and wait for Black.",
+              "text": "From f6 your king attacks the pawn on e5. When Black comes to d4 to guard it, you step to f5 at the right moment."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kf5",
+            "say": {
+              "first": "One move too soon,",
+              "second": "and you lose your pawn.",
+              "text": "Black comes to d4. Now it is your move, you have to leave the pawn on e4, and Black takes it."
+            },
+            "punishedBy": ["Kd4"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/5K2/4p3/3kP3/8/8/8 w - - 2 2",
+        "hint": "Black guards the pawn from d4. Now f5 is the right square.",
+        "good": [
+          {
+            "san": "Kf5",
+            "say": {
+              "first": "Now it is right,",
+              "second": "Black has to give way.",
+              "text": "Both kings stand beside the pawns and it is Black's move. That king has to leave e5, and you take the pawn."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Ke6",
+            "say": {
+              "first": "The wrong side,",
+              "second": "your own pawn falls.",
+              "text": "From e6 you don't guard e4. Black takes it first and keeps the pawn on e5."
+            },
+            "punishedBy": ["Kxe4"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "outside-passed-pawn",
+    "name": "The outside passed pawn",
+    "fen": "8/8/3k2p1/5p1p/P2K1P1P/6P1/8/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 1,
+    "type": "pawn",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 10,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 10 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Send the pawn away,",
+      "second": "and go the other way.",
+      "text": "The far pawn is bait. While the black king goes to stop it, yours takes the pawns on the other side."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 53",
+        "page": 3
+      },
+      {
+        "source": "villa-patterns",
+        "at": "Pattern 1",
+        "page": 2
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 90",
+        "page": 4
+      }
+    ],
+    "keySquares": ["g6", "h5", "f5"],
+    "steps": [
+      {
+        "text": "Push the far pawn",
+        "after": 1
+      },
+      {
+        "text": "Cross to the other side",
+        "after": 3
+      },
+      {
+        "text": "Take the pawns",
+        "after": 7
+      },
+      {
+        "text": "Queen one of yours",
+        "after": 19
+      }
+    ],
+    "line": [
+      "a5",
+      "Kc6",
+      "Ke5",
+      "Kb5",
+      "Kf6",
+      "Kxa5",
+      "Kxg6",
+      "Kb6",
+      "Kxh5",
+      "Kc6",
+      "Kg6",
+      "Kd7",
+      "h5",
+      "Ke8",
+      "h6",
+      "Kf8",
+      "h7",
+      "Ke7",
+      "h8=Q"
+    ],
+    "notes": [
+      {
+        "fen": "8/8/3k2p1/5p1p/P2K1P1P/6P1/8/8 w - - 0 1",
+        "hint": "One of your pawns is far from everything. Use it as bait.",
+        "good": [
+          {
+            "san": "a5",
+            "say": {
+              "first": "The bait,",
+              "second": "far from the real fight.",
+              "text": "Black's king has to go after this pawn or it queens. That leaves the pawns on the other side without a guard."
+            }
+          }
+        ],
+        "mistakes": []
+      },
+      {
+        "fen": "8/8/2k3p1/P4p1p/3K1P1P/6P1/8/8 w - - 1 2",
+        "hint": "The black king has gone to the left. What has it left behind?",
+        "good": [
+          {
+            "san": "Ke5",
+            "say": {
+              "first": "Give up the pawn,",
+              "second": "take three instead.",
+              "text": "You don't need the a-pawn any more. Your king goes to f6 and g6 while the black king is busy far away."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "g4",
+            "say": {
+              "first": "The wrong pawn move,",
+              "second": "and Black gets a queen.",
+              "text": "Black takes on g4 and has a passed pawn of its own. Leave your pawns where they are and send the king."
+            },
+            "punishedBy": ["hxg4"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "breakthrough",
+    "name": "The breakthrough",
+    "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "pawn",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 5,
+    "onlyMoves": 2,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 5 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Give up two pawns,",
+      "second": "to queen the third.",
+      "text": "Three pawns against three, and nobody seems to get past. Because yours are further up, a sacrifice opens the way."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 45",
+        "page": 3
+      },
+      {
+        "source": "villa-patterns",
+        "at": "Pattern 8",
+        "page": 2
+      }
+    ],
+    "steps": [
+      {
+        "text": "Offer the middle pawn",
+        "after": 1
+      },
+      {
+        "text": "Offer the next one",
+        "after": 3
+      },
+      {
+        "text": "Run with the last one",
+        "after": 7
+      },
+      {
+        "text": "Make a queen",
+        "after": 9
+      }
+    ],
+    "line": ["b6", "cxb6", "a6", "bxa6", "c6", "Kg7", "c7", "Kf6", "c8=Q"],
+    "notes": [
+      {
+        "fen": "7k/ppp5/8/PPP5/8/8/8/7K w - - 0 1",
+        "hint": "Both kings are far away. Which pawn opens a road for its neighbours?",
+        "good": [
+          {
+            "san": "b6",
+            "say": {
+              "first": "The middle pawn first,",
+              "second": "whatever takes it.",
+              "text": "Black has to take. If the c-pawn takes, you play a6. If the a-pawn takes, you play c6. One pawn always gets through."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "c6",
+            "say": {
+              "first": "The wrong pawn,",
+              "second": "and everything is locked.",
+              "text": "Black answers with the b-pawn to b6 and the way is shut."
+            },
+            "punishedBy": ["b6"]
+          },
+          {
+            "san": "a6",
+            "say": {
+              "first": "The wrong pawn,",
+              "second": "and everything is locked.",
+              "text": "Black answers with the b-pawn to b6 and the way is shut."
+            },
+            "punishedBy": ["b6"]
+          }
+        ]
+      },
+      {
+        "fen": "7k/pp6/1p6/P1P5/8/8/8/7K w - - 0 2",
+        "hint": "The c-pawn has gone from c7. Which pawn must you clear away from the c-file?",
+        "good": [
+          {
+            "san": "a6",
+            "say": {
+              "first": "One more gift,",
+              "second": "to pull the b-pawn away.",
+              "text": "The pawn on b7 guards c6. Once it takes on a6, nothing stops your c-pawn."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "cxb6",
+            "say": {
+              "first": "Taking back,",
+              "second": "and the chance is gone.",
+              "text": "Black takes on b6 as well and has a pawn that is just as fast. The sacrifice has to come at once."
+            },
+            "punishedBy": ["axb6"]
+          }
+        ]
+      },
+      {
+        "fen": "7k/1pp5/1p6/P1P5/8/8/8/7K w - - 0 2",
+        "hint": "The a-pawn took. Now look at the other side.",
+        "good": [
+          {
+            "san": "c6",
+            "say": {
+              "first": "The other side,",
+              "second": "the same idea.",
+              "text": "The pawn on b7 has to take, and then the a-file is open for your last pawn."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "cxb6",
+            "say": {
+              "first": "Taking back,",
+              "second": "and the chance is gone.",
+              "text": "Black takes on b6 as well, and your a-pawn never gets past b7."
+            },
+            "punishedBy": ["cxb6"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "triangulation",
+    "name": "Losing a move",
+    "fen": "2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 3,
+    "type": "pawn",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 7,
+    "onlyMoves": 1,
+    "opponent": {
+      "level": "expert",
+      "why": "One slip can spoil this, so the computer plays at about 2000."
+    },
+    "idea": {
+      "first": "Walk a triangle,",
+      "second": "and pass the move.",
+      "text": "This position is won if it is Black's turn. Your king takes three moves to come back, and the black king only has two."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 49",
+        "page": 3
+      },
+      {
+        "source": "villa-patterns",
+        "at": "Pattern 13",
+        "page": 2
+      }
+    ],
+    "keySquares": ["d5", "d4", "c4"],
+    "steps": [
+      {
+        "text": "Step back to d4",
+        "after": 1
+      },
+      {
+        "text": "Step sideways to c4",
+        "after": 3
+      },
+      {
+        "text": "Return with Black to move",
+        "after": 5
+      },
+      {
+        "text": "Win the last fight for c7",
+        "after": 9
+      },
+      {
+        "text": "Make a queen, not a stalemate",
+        "after": 13
+      }
+    ],
+    "line": [
+      "Kd4",
+      "Kd8",
+      "Kc4",
+      "Kc8",
+      "Kd5",
+      "Kd8",
+      "Kd6",
+      "Kc8",
+      "c7",
+      "Kb7",
+      "Kd7",
+      "Ka8",
+      "c8=Q+"
+    ],
+    "notes": [
+      {
+        "fen": "2k5/8/p1P5/P2K4/8/8/8/8 w - - 0 1",
+        "hint": "You would like it to be Black's move. How can your king waste one?",
+        "good": [
+          {
+            "san": "Kd4",
+            "say": {
+              "first": "Backwards on purpose,",
+              "second": "to lose one move.",
+              "text": "Your king goes to d4, c4 and back to d5. Black has only c8 and d8 to step between, and ends up on the wrong one."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "c7",
+            "say": {
+              "first": "The pawn runs too far,",
+              "second": "and is lost.",
+              "text": "The black king simply takes it. The pawn has to stay on c6 until your king can support it."
+            },
+            "punishedBy": ["Kxc7"]
+          }
+        ]
+      },
+      {
+        "fen": "3k4/8/p1P5/P7/3K4/8/8/8 w - - 2 2",
+        "hint": "Black is on d8. Step to a square that is also one move from d5.",
+        "good": [
+          {
+            "san": "Kc4",
+            "say": {
+              "first": "The second side,",
+              "second": "of the triangle.",
+              "text": "From c4 you can go back to d5 or to c5. Black has to come back to c8, and then it is that king's turn at the wrong time."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "c7+",
+            "say": {
+              "first": "A check too many,",
+              "second": "the pawn falls.",
+              "text": "The black king takes the pawn. Then only the a-pawns are left, and Black is in time to hold the corner."
+            },
+            "punishedBy": ["Kxc7"]
+          }
+        ]
+      },
+      {
+        "fen": "8/1kP5/p2K4/P7/8/8/8/8 w - - 1 6",
+        "hint": "The pawn needs one more step. Which square must your king control?",
+        "good": [
+          {
+            "san": "Kd7",
+            "say": {
+              "first": "Guard c8,",
+              "second": "and the pawn gets in.",
+              "text": "Your king protects the pawn and the square in front of it. The black king can't take either."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "c8=Q+",
+            "say": {
+              "first": "A queen that is lost,",
+              "second": "nothing guards her.",
+              "text": "The black king takes the queen on c8. Bring your king to d7 first."
+            },
+            "punishedBy": ["Kxc8"]
+          }
+        ]
+      },
+      {
+        "fen": "8/k1PK4/p7/P7/8/8/8/8 w - - 3 7",
+        "hint": "Look at the king on a7. Which squares would a queen leave it?",
+        "good": [
+          {
+            "san": "c8=R",
+            "say": {
+              "first": "A rook, not a queen,",
+              "second": "and it isn't stalemate.",
+              "text": "The rook leaves b7 to the black king, so the game goes on. A king and rook then win the last pawn and give mate."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "c8=Q",
+            "say": {
+              "first": "Stalemate,",
+              "second": "on the last move.",
+              "text": "The queen takes a8, b8 and b7, your pawn guards b6, and Black's own pawn stands on a6. Black can't move and it is a draw."
+            },
+            "punishedBy": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hold-opposition",
+    "name": "Hold against one pawn",
+    "fen": "8/3k4/8/3KP3/8/8/8/8 b - - 0 1",
+    "goal": "draw",
+    "difficulty": 1,
+    "type": "pawn",
+    "side": "black",
+    "holdFor": 10,
+    "movesToGoal": 4,
+    "onlyMoves": 4,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "You only have to hold on, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Stay in front,",
+      "second": "and step straight back.",
+      "text": "A pawn down, you can still draw. Keep your king in front of the pawn, and when you must go back, go straight back."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Endings 21 and 23",
+        "page": 2
+      },
+      {
+        "source": "capablanca",
+        "at": "Example 5"
+      },
+      {
+        "source": "gabuzyan-pawn",
+        "at": "Opposition"
+      }
+    ],
+    "keySquares": ["e8"],
+    "steps": [
+      {
+        "text": "Stand in front of the pawn",
+        "after": 1
+      },
+      {
+        "text": "Step straight back",
+        "after": 3
+      },
+      {
+        "text": "Face the white king",
+        "after": 5
+      },
+      {
+        "text": "End in stalemate",
+        "after": 7
+      }
+    ],
+    "line": ["Ke7", "e6", "Ke8", "Kd6", "Kd8", "e7+", "Ke8", "Ke6"],
+    "notes": [
+      {
+        "fen": "8/3k4/8/3KP3/8/8/8/8 b - - 0 1",
+        "hint": "The pawn stands on the e-file. Where does your king belong?",
+        "good": [
+          {
+            "san": "Ke7",
+            "say": {
+              "first": "In front of the pawn,",
+              "second": "where the king belongs.",
+              "text": "On e7 your king blocks the pawn and keeps the white king off the sixth rank."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kd8",
+            "say": {
+              "first": "Too far back,",
+              "second": "White gets the sixth rank.",
+              "text": "White's king goes to d6. Once it stands on the sixth rank ahead of the pawn, the pawn can't be stopped."
+            },
+            "punishedBy": ["Kd6"]
+          }
+        ]
+      },
+      {
+        "fen": "8/4k3/4P3/3K4/8/8/8/8 b - - 0 2",
+        "hint": "You have to step back. Which square lets you face the white king next?",
+        "good": [
+          {
+            "san": "Ke8",
+            "say": {
+              "first": "Straight back,",
+              "second": "the only square.",
+              "text": "Whether the white king goes to d6 or f6, you can now step right in front of it."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kd8",
+            "say": {
+              "first": "Back at an angle,",
+              "second": "and the pawn gets through.",
+              "text": "White comes to d6 and faces your king with you to move. The pawn goes to e7 and queens."
+            },
+            "punishedBy": ["Kd6"]
+          },
+          {
+            "san": "Kf8",
+            "say": {
+              "first": "Back at an angle,",
+              "second": "and the pawn gets through.",
+              "text": "White comes to d6 and then the pawn goes to e7 with your king on the wrong side."
+            },
+            "punishedBy": ["Kd6"]
+          }
+        ]
+      },
+      {
+        "fen": "4k3/8/3KP3/8/8/8/8/8 b - - 2 3",
+        "hint": "The white king is on d6. Stand opposite it.",
+        "good": [
+          {
+            "san": "Kd8",
+            "say": {
+              "first": "Face to face,",
+              "second": "and White is stuck.",
+              "text": "The pawn can only go to e7 with check. You go back in front of it, and White must give it up or stalemate you."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kf8",
+            "say": {
+              "first": "The wrong side,",
+              "second": "and White gets d7.",
+              "text": "White's king takes d7, guards e8, and the pawn walks in."
+            },
+            "punishedBy": ["Kd7"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hold-rook-pawn",
+    "name": "Hold the rook's pawn",
+    "fen": "8/8/4k3/8/6KP/8/8/8 b - - 0 1",
+    "goal": "draw",
+    "difficulty": 1,
+    "type": "pawn",
+    "side": "black",
+    "holdFor": 10,
+    "movesToGoal": 8,
+    "onlyMoves": 1,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "You only have to hold on, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Reach the corner,",
+      "second": "and nothing can move you.",
+      "text": "A pawn on the edge is the weakest of all. If your king gets in front of it, the game is a draw."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Endings 27 and 28",
+        "page": 2
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 4",
+        "page": 1
+      }
+    ],
+    "keySquares": ["h8"],
+    "steps": [
+      {
+        "text": "Hurry to the corner",
+        "after": 1
+      },
+      {
+        "text": "Stand in front of the pawn",
+        "after": 5
+      },
+      {
+        "text": "Move between h8, g8 and g7",
+        "after": 9
+      },
+      {
+        "text": "End in stalemate",
+        "after": 15
+      }
+    ],
+    "line": [
+      "Kf6",
+      "Kh5",
+      "Kg7",
+      "Kg5",
+      "Kh7",
+      "h5",
+      "Kg7",
+      "h6+",
+      "Kh7",
+      "Kh5",
+      "Kh8",
+      "Kg6",
+      "Kg8",
+      "h7+",
+      "Kh8",
+      "Kh6"
+    ],
+    "notes": [
+      {
+        "fen": "8/8/4k3/8/6KP/8/8/8 b - - 0 1",
+        "hint": "One corner matters. Go there by the shortest way.",
+        "good": [
+          {
+            "san": "Kf6",
+            "say": {
+              "first": "Towards the corner,",
+              "second": "before White shuts you out.",
+              "text": "From f6 your king reaches g7 next, whatever White does. In front of a rook's pawn, that is a certain draw."
+            }
+          },
+          {
+            "san": "Kf7",
+            "say": {
+              "first": "Towards the corner,",
+              "second": "before White shuts you out.",
+              "text": "From f7 your king reaches g7 or g8 next. In front of a rook's pawn, that is a certain draw."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Ke5",
+            "say": {
+              "first": "The middle doesn't matter,",
+              "second": "the corner does.",
+              "text": "White's king goes to g5 and keeps yours away from the corner. The pawn then walks to h8."
+            },
+            "punishedBy": ["Kg5"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/5k2/7K/7P/8/8/8 b - - 2 2",
+        "hint": "White's king wants g6. Get in front of the pawn first.",
+        "good": [
+          {
+            "san": "Kg7",
+            "say": {
+              "first": "In front of the pawn,",
+              "second": "and safe.",
+              "text": "White's king can't push yours out of the corner. All you have to do now is stay close to h8."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Ke6",
+            "say": {
+              "first": "One step away,",
+              "second": "and it is too late.",
+              "text": "White comes to g6 and holds g7. Your king never gets back in front of the pawn."
+            },
+            "punishedBy": ["Kg6"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reti",
+    "name": "Chase two pawns at once",
+    "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+    "goal": "draw",
+    "difficulty": 3,
+    "type": "pawn",
+    "side": "white",
+    "holdFor": 8,
+    "movesToGoal": 6,
+    "onlyMoves": 6,
+    "opponent": {
+      "level": "expert",
+      "why": "One slip can spoil this, so the computer plays at about 2000."
+    },
+    "idea": {
+      "first": "One road,",
+      "second": "two jobs.",
+      "text": "You can't catch the pawn, and you can't save your own. Walk down the diagonal and you threaten to do both."
+    },
+    "sources": [
+      {
+        "source": "villa-100",
+        "at": "Ending 82",
+        "page": 3
+      }
+    ],
+    "steps": [
+      {
+        "text": "Walk down the diagonal",
+        "after": 1
+      },
+      {
+        "text": "Keep both threats alive",
+        "after": 5
+      },
+      {
+        "text": "Reach your own pawn",
+        "after": 7
+      },
+      {
+        "text": "Queen together",
+        "after": 11
+      }
+    ],
+    "line": [
+      "Kg7",
+      "h4",
+      "Kf6",
+      "Kb6",
+      "Ke5",
+      "h3",
+      "Kd6",
+      "h2",
+      "c7",
+      "h1=Q",
+      "c8=Q"
+    ],
+    "notes": [
+      {
+        "fen": "7K/8/k1P5/7p/8/8/8/8 w - - 0 1",
+        "hint": "The black pawn is too far ahead for a straight chase. Look for a diagonal.",
+        "good": [
+          {
+            "san": "Kg7",
+            "say": {
+              "first": "On the diagonal,",
+              "second": "closer to both pawns.",
+              "text": "Each diagonal step brings your king nearer to the black pawn and to your own. Black can only answer one threat at a time."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kh7",
+            "say": {
+              "first": "Straight after it,",
+              "second": "and always a move behind.",
+              "text": "The black pawn runs away, and your own pawn gets no help. You need a road that does both."
+            },
+            "punishedBy": ["h4"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/1kP2K2/8/7p/8/8/8 w - - 2 3",
+        "hint": "Black went after your pawn. Two threats are open to you now.",
+        "good": [
+          {
+            "san": "Ke5",
+            "say": {
+              "first": "Two threats,",
+              "second": "Black can stop only one.",
+              "text": "If Black takes on c6, you go to f4 and catch the pawn. If the pawn runs, you go to d6 and save your own."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Ke7",
+            "say": {
+              "first": "Only one threat,",
+              "second": "and Black has time.",
+              "text": "You are too far from the h-pawn now. Black takes on c6 and wins the race."
+            },
+            "punishedBy": ["Kxc6"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/1kP5/4K3/8/7p/8/8 w - - 0 4",
+        "hint": "The h-pawn has run too far to catch. What about your own?",
+        "good": [
+          {
+            "san": "Kd6",
+            "say": {
+              "first": "The second job,",
+              "second": "help your own pawn.",
+              "text": "Your king guards c7 from here. Both sides get a queen, and the game is a draw."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kf4",
+            "say": {
+              "first": "Too late for this one,",
+              "second": "the pawn is gone.",
+              "text": "The h-pawn reaches h2 first, and your c-pawn is lost as well."
+            },
+            "punishedBy": ["h2"]
+          }
+        ]
+      }
+    ]
+  }
+]
