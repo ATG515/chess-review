@@ -6,19 +6,19 @@ import { useStage } from "./useStage";
 
 const WAYS = [
   {
-    title: ["Review your", "games"],
+    title: "Review your games",
     text: "See every mistake, and the better move.",
     picture: "games",
     alt: "A reviewed game. The queen move is marked as a blunder, and the text beside the board says: You left your rook unguarded.",
   },
   {
-    title: ["Learn", "openings"],
+    title: "Learn openings",
     text: "30 openings, one line at a time.",
     picture: "openings",
     alt: "The Italian Game. The text beside the board says: Black guards g5 instead of developing.",
   },
   {
-    title: ["Practise", "endgames"],
+    title: "Practise endgames",
     text: "77 endgames, from easy wins to hard draws.",
     picture: "endgames",
     alt: "A rook endgame. An arrow shows the best move, and the text says: The sixth rank is closed, the king has no shelter.",
@@ -68,8 +68,7 @@ export function ThreeWays({ heading }: { heading: ReactNode }) {
                         className="absolute inset-0 cursor-pointer rounded-card text-left focus-ring"
                       >
                         <span className="left-20 stage-title whitespace-nowrap desktop:left-28">
-                          {title[0]}{" "}
-                          <span className="stage-word">{title[1]}</span>
+                          {title}
                         </span>
                       </button>
                     </h3>

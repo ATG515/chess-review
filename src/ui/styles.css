@@ -1157,41 +1157,15 @@ html[data-touch]:has([data-site]) {
     flex-basis: 112px;
   }
 }
+/* The title stays where it is when its box opens. */
 @utility stage-title {
   position: absolute;
   top: 14px;
-  transition: top var(--motion-stage) var(--ease-standard);
   @variant tablet {
     top: 9px;
   }
   @variant desktop {
     top: 33px;
-    [data-open] & {
-      top: 26px;
-    }
-  }
-}
-/*
- * The title's last word stands beside the rest, and below it once open. It
- * goes around the corner, so it never crosses the words before it.
- */
-@utility stage-word {
-  position: absolute;
-  top: 0;
-  left: calc(100% + 0.22em);
-  transition:
-    left calc(var(--motion-stage) / 2) var(--ease-standard),
-    top calc(var(--motion-stage) / 2) var(--ease-standard)
-      calc(var(--motion-stage) / 3);
-  @variant desktop {
-    [data-open] & {
-      top: 100%;
-      left: 0;
-      transition:
-        top calc(var(--motion-stage) / 2) var(--ease-standard),
-        left calc(var(--motion-stage) / 2) var(--ease-standard)
-          calc(var(--motion-stage) / 3);
-    }
   }
 }
 @utility stage-text {
