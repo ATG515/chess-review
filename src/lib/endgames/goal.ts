@@ -1,11 +1,8 @@
 import type { Chess } from "chess.js";
-import { colorOf, piecesOf } from "./board";
+import { colorOf } from "./board";
 import type { EndgamePosition } from "./types";
 
 export type EndgameEnding =
-  /** Ways that count for a win. */
-  | "promotion"
-  | "bare-king"
   /** The player held on for long enough. */
   | "held"
   /** By the rules. */
@@ -42,34 +39,12 @@ export function endByRules(
 }
 
 /**
- * The goal, as far as the board shows it. It only counts if the position is
- * also still won, or still held, which takes the engine to say. Call it after a
- * move of the player.
+ * Whether the player has survived for long enough. It only counts if the
+ * position is also still held, which takes the engine to say. A win has no such
+ * end: it is played until checkmate.
  */
-export function reachedOnBoard(
-  chess: Chess,
-  {
-    side,
-    goal,
-    passAt,
-    holdFor = Infinity,
-  }: Pick<EndgamePosition, "side" | "goal" | "passAt" | "holdFor">,
-  /** The player's moves so far, in standard notation. */
-  own: string[]
-): EndgameEnding | undefined {
-  if (goal === "draw") return own.length >= holdFor ? "held" : undefined;
-  if (passAt === "bare-king") {
-    const theirs = piecesOf(chess, side === "white" ? "b" : "w");
-    return theirs.length === 1 ? "bare-king" : undefined;
-  }
-  if (passAt !== "promotion") return undefined;
-  if (!own.some((san) => san.includes("=Q"))) return undefined;
-  // Whatever the reply, a queen has to be left.
-  const queens = piecesOf(chess, colorOf(side)).filter(
-    ({ type }) => type === "q"
-  );
-  const canTakeOne = chess
-    .moves({ verbose: true })
-    .some(({ captured }) => captured === "q");
-  return queens.length > (canTakeOne ? 1 : 0) ? "promotion" : undefined;
-}
+export const hasHeldOn = (
+  { goal, holdFor = Infinity }: Pick<EndgamePosition, "goal" | "holdFor">,
+  /** The player's moves so far. */
+  own: number
+) => goal === "draw" && own >= holdFor;

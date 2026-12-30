@@ -253,28 +253,21 @@ function AfterTest({
   }
   const { name, positions } = type;
   const next = positions[positions.findIndex((one) => one.id === id) + 1];
-  return next ? (
-    <PanelCard title={`Next: ${next.name}`}>
-      <Button
-        label="Open it"
-        variant="primary"
-        trailingIcon="arrow-right"
-        href={routes.endgame(next.id)}
-      />
-      <Button label={`Back to ${name}`} href={routes.endgameType(type.id)} />
-    </PanelCard>
-  ) : (
+  return (
     <PanelCard
-      title={`That was the last of ${name}`}
-      text="Pick another type, or play this one again."
+      title={next ? `Next: ${next.name}` : `That was the last of ${name}`}
+      text={next ? undefined : "Pick another type, or play this one again."}
     >
       <Button
-        label="See every type"
+        label="Back"
         variant="primary"
-        trailingIcon="arrow-right"
-        href={routes.endgames}
+        href={routes.endgameType(type.id)}
       />
-      {again}
+      {next ? (
+        <Button label="Next puzzle" href={routes.endgame(next.id)} />
+      ) : (
+        again
+      )}
     </PanelCard>
   );
 }

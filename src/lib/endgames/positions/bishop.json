@@ -7,12 +7,11 @@
     "difficulty": 1,
     "type": "bishop",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 7,
+    "movesInLine": 7,
     "onlyMoves": 0,
     "opponent": {
       "level": "unbeatable",
-      "why": "The win takes about 7 moves, so the computer plays at full strength."
+      "why": "The method takes about 7 moves, so the computer plays at full strength."
     },
     "idea": {
       "first": "Check the colour,",
@@ -131,7 +130,7 @@
     "type": "bishop",
     "side": "black",
     "holdFor": 10,
-    "movesToGoal": 5,
+    "movesInLine": 5,
     "onlyMoves": 2,
     "opponent": {
       "level": "unbeatable",
@@ -242,8 +241,7 @@
     "difficulty": 3,
     "type": "bishop",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 12,
+    "movesInLine": 12,
     "onlyMoves": 1,
     "opponent": {
       "level": "expert",
@@ -395,12 +393,11 @@
     "difficulty": 3,
     "type": "bishop",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 30,
+    "movesInLine": 30,
     "onlyMoves": 2,
     "opponent": {
       "level": "expert",
-      "why": "The win takes about 30 moves, so the computer plays at about 2000."
+      "why": "The method takes about 30 moves, so the computer plays at about 2000."
     },
     "idea": {
       "first": "Same bishops,",
@@ -575,12 +572,11 @@
     "difficulty": 2,
     "type": "bishop",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 13,
+    "movesInLine": 13,
     "onlyMoves": 1,
     "opponent": {
       "level": "unbeatable",
-      "why": "The win takes about 13 moves, so the computer plays at full strength."
+      "why": "The method takes about 13 moves, so the computer plays at full strength."
     },
     "idea": {
       "first": "Keep them apart,",
@@ -724,12 +720,11 @@
     "difficulty": 2,
     "type": "bishop",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 4,
+    "movesInLine": 4,
     "onlyMoves": 1,
     "opponent": {
       "level": "unbeatable",
-      "why": "The win takes about 4 moves, so the computer plays at full strength."
+      "why": "The method takes about 4 moves, so the computer plays at full strength."
     },
     "idea": {
       "first": "Two jobs at once,",
@@ -841,8 +836,7 @@
     "difficulty": 3,
     "type": "bishop",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 9,
+    "movesInLine": 9,
     "onlyMoves": 2,
     "opponent": {
       "level": "expert",
@@ -1015,7 +1009,7 @@
     "type": "bishop",
     "side": "black",
     "holdFor": 15,
-    "movesToGoal": 8,
+    "movesInLine": 8,
     "onlyMoves": 1,
     "opponent": {
       "level": "expert",
@@ -1208,7 +1202,7 @@
     "type": "bishop",
     "side": "black",
     "holdFor": 12,
-    "movesToGoal": 8,
+    "movesInLine": 8,
     "onlyMoves": 5,
     "opponent": {
       "level": "expert",

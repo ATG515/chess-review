@@ -501,7 +501,7 @@ const TYPES: EndgameType[] = [
         name: "Two pawns beat a rook",
         fen: "8/8/3PP3/8/6k1/8/r7/6K1 w - - 0 1",
         goal: "win",
-        difficulty: 1,
+        difficulty: 3,
       },
       {
         id: "promote-to-a-knight",

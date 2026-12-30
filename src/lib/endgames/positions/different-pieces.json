@@ -4,15 +4,14 @@
     "name": "Two pawns beat a rook",
     "fen": "8/8/3PP3/8/6k1/8/r7/6K1 w - - 0 1",
     "goal": "win",
-    "difficulty": 1,
+    "difficulty": 3,
     "type": "different-pieces",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 3,
+    "movesInLine": 3,
     "onlyMoves": 1,
     "opponent": {
-      "level": "unbeatable",
-      "why": "The win takes about 3 moves, so the computer plays at full strength."
+      "level": "expert",
+      "why": "Queen against rook comes next, which is hard, so the computer plays at about 2000."
     },
     "idea": {
       "first": "Side by side,",
@@ -117,7 +116,7 @@
     "type": "different-pieces",
     "side": "black",
     "holdFor": 12,
-    "movesToGoal": 5,
+    "movesInLine": 5,
     "onlyMoves": 3,
     "opponent": {
       "level": "unbeatable",
@@ -259,8 +258,7 @@
     "difficulty": 3,
     "type": "different-pieces",
     "side": "white",
-    "passAt": "bare-king",
-    "movesToGoal": 8,
+    "movesInLine": 8,
     "onlyMoves": 5,
     "opponent": {
       "level": "expert",
@@ -462,12 +460,11 @@
     "difficulty": 2,
     "type": "different-pieces",
     "side": "white",
-    "passAt": "bare-king",
-    "movesToGoal": 5,
+    "movesInLine": 5,
     "onlyMoves": 0,
     "opponent": {
       "level": "unbeatable",
-      "why": "The win takes about 5 moves, so the computer plays at full strength."
+      "why": "The method takes about 5 moves, so the computer plays at full strength."
     },
     "idea": {
       "first": "Alone in the corner,",
@@ -567,8 +564,7 @@
     "difficulty": 2,
     "type": "different-pieces",
     "side": "white",
-    "passAt": "mate",
-    "movesToGoal": 4,
+    "movesInLine": 4,
     "onlyMoves": 0,
     "opponent": {
       "level": "unbeatable",
@@ -673,7 +669,7 @@
     "type": "different-pieces",
     "side": "black",
     "holdFor": 12,
-    "movesToGoal": 5,
+    "movesInLine": 5,
     "onlyMoves": 2,
     "opponent": {
       "level": "unbeatable",
@@ -841,7 +837,7 @@
     "type": "different-pieces",
     "side": "black",
     "holdFor": 12,
-    "movesToGoal": 7,
+    "movesInLine": 7,
     "onlyMoves": 1,
     "opponent": {
       "level": "unbeatable",
@@ -984,8 +980,7 @@
     "difficulty": 3,
     "type": "different-pieces",
     "side": "white",
-    "passAt": "mate",
-    "movesToGoal": 15,
+    "movesInLine": 15,
     "onlyMoves": 2,
     "opponent": {
       "level": "expert",
@@ -1193,12 +1188,11 @@
     "difficulty": 3,
     "type": "different-pieces",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 25,
+    "movesInLine": 25,
     "onlyMoves": 3,
     "opponent": {
       "level": "expert",
-      "why": "The win takes about 25 moves, so the computer plays at about 2000."
+      "why": "The method takes about 25 moves, so the computer plays at about 2000."
     },
     "idea": {
       "first": "The bishop sees,",
@@ -1354,12 +1348,11 @@
     "difficulty": 2,
     "type": "different-pieces",
     "side": "white",
-    "passAt": "bare-king",
-    "movesToGoal": 5,
+    "movesInLine": 5,
     "onlyMoves": 1,
     "opponent": {
       "level": "unbeatable",
-      "why": "The win takes about 5 moves, so the computer plays at full strength."
+      "why": "The method takes about 5 moves, so the computer plays at full strength."
     },
     "idea": {
       "first": "A knight on the edge,",
@@ -1551,12 +1544,11 @@
     "difficulty": 2,
     "type": "different-pieces",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 16,
+    "movesInLine": 16,
     "onlyMoves": 2,
     "opponent": {
       "level": "unbeatable",
-      "why": "The win takes about 16 moves, so the computer plays at full strength."
+      "why": "The method takes about 16 moves, so the computer plays at full strength."
     },
     "idea": {
       "first": "Swap the last pieces,",
@@ -1665,8 +1657,7 @@
     "difficulty": 2,
     "type": "different-pieces",
     "side": "white",
-    "passAt": "mate",
-    "movesToGoal": 18,
+    "movesInLine": 18,
     "onlyMoves": 0,
     "opponent": {
       "level": "expert",
@@ -1784,8 +1775,7 @@
     "difficulty": 3,
     "type": "different-pieces",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 14,
+    "movesInLine": 14,
     "onlyMoves": 5,
     "opponent": {
       "level": "expert",

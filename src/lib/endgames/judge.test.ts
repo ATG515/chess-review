@@ -2,10 +2,9 @@ import { Chess } from "chess.js";
 import { describe, expect, it } from "vitest";
 import { loadEndgames } from "./endgames";
 import { findFact, roomOf } from "./facts";
-import { endByRules, reachedOnBoard } from "./goal";
+import { endByRules, hasHeldOn } from "./goal";
 import { findMoveNote, givesGoalAway } from "./judge";
 import { ENDGAME_TYPES } from "./list";
-import type { EndgamePosition } from "./types";
 
 const all = async () =>
   (await Promise.all(ENDGAME_TYPES.map(({ id }) => loadEndgames(id)))).flat();
@@ -42,43 +41,26 @@ describe("judging a move", () => {
 });
 
 describe("reaching the goal", () => {
-  it("passes at the end of every winning line, and not before", async () => {
+  it("ends a winning line only with checkmate", async () => {
     for (const position of await all()) {
       if (position.goal === "draw") continue;
       const chess = new Chess(position.fen);
-      const own: string[] = [];
-      let passedAt: number | undefined;
-      position.line.forEach((san, index) => {
+      for (const san of position.line) {
+        expect([position.id, endByRules(chess, position)]).toEqual([
+          position.id,
+          undefined,
+        ]);
         chess.move(san);
-        const isOwn = index % 2 === 0;
-        if (isOwn) own.push(san);
-        const isPassed =
-          endByRules(chess, position)?.passed ||
-          (isOwn && !!reachedOnBoard(chess, position, own));
-        if (isPassed) passedAt ??= own.length;
-      });
-      expect([position.id, passedAt]).toEqual([
-        position.id,
-        position.movesToGoal,
-      ]);
+      }
+      const end = endByRules(chess, position);
+      if (end) expect(end).toEqual({ passed: true, how: "checkmate" });
     }
   });
 
-  const promotion: Pick<EndgamePosition, "side" | "goal" | "passAt"> = {
-    side: "white",
-    goal: "win",
-    passAt: "promotion",
-  };
-
-  it("doesn't count a queen that can be taken", () => {
-    const taken = new Chess("8/P1k5/8/8/8/8/8/K7 w - - 0 1");
-    const safe = new Chess("8/P7/2k5/8/8/8/8/K7 w - - 0 1");
-    taken.move("a8=Q");
-    safe.move("a8=Q+");
-    expect(reachedOnBoard(safe, promotion, ["a8=Q+"])).toBe("promotion");
-    const next = new Chess("8/Pk6/8/8/8/8/8/K7 w - - 0 1");
-    next.move("a8=Q+");
-    expect(reachedOnBoard(next, promotion, ["a8=Q+"])).toBeUndefined();
+  it("lets only a draw end by holding on", () => {
+    expect(hasHeldOn({ goal: "draw", holdFor: 15 }, 14)).toBe(false);
+    expect(hasHeldOn({ goal: "draw", holdFor: 15 }, 15)).toBe(true);
+    expect(hasHeldOn({ goal: "win" }, 90)).toBe(false);
   });
 
   it("knows who is mated, and that a draw doesn't win", () => {

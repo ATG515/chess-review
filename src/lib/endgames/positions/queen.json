@@ -7,12 +7,11 @@
     "difficulty": 2,
     "type": "queen",
     "side": "white",
-    "passAt": "bare-king",
-    "movesToGoal": 17,
+    "movesInLine": 17,
     "onlyMoves": 0,
     "opponent": {
       "level": "expert",
-      "why": "The win takes about 17 moves, so the computer plays at about 2000."
+      "why": "The method takes about 17 moves, so the computer plays at about 2000."
     },
     "idea": {
       "first": "Force the king in front,",
@@ -175,8 +174,7 @@
     "difficulty": 2,
     "type": "queen",
     "side": "white",
-    "passAt": "mate",
-    "movesToGoal": 8,
+    "movesInLine": 8,
     "onlyMoves": 0,
     "opponent": {
       "level": "unbeatable",
@@ -306,7 +304,7 @@
     "type": "queen",
     "side": "black",
     "holdFor": 10,
-    "movesToGoal": 3,
+    "movesInLine": 3,
     "onlyMoves": 3,
     "opponent": {
       "level": "unbeatable",
@@ -406,8 +404,7 @@
     "difficulty": 2,
     "type": "queen",
     "side": "white",
-    "passAt": "mate",
-    "movesToGoal": 3,
+    "movesInLine": 3,
     "onlyMoves": 0,
     "opponent": {
       "level": "unbeatable",
@@ -515,8 +512,7 @@
     "difficulty": 3,
     "type": "queen",
     "side": "white",
-    "passAt": "bare-king",
-    "movesToGoal": 8,
+    "movesInLine": 8,
     "onlyMoves": 0,
     "opponent": {
       "level": "expert",
@@ -674,12 +670,11 @@
     "difficulty": 2,
     "type": "queen",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 8,
+    "movesInLine": 8,
     "onlyMoves": 1,
     "opponent": {
       "level": "unbeatable",
-      "why": "The win takes about 8 moves, so the computer plays at full strength."
+      "why": "The method takes about 8 moves, so the computer plays at full strength."
     },
     "idea": {
       "first": "One step matters,",
@@ -795,7 +790,7 @@
     "type": "queen",
     "side": "black",
     "holdFor": 10,
-    "movesToGoal": 5,
+    "movesInLine": 5,
     "onlyMoves": 5,
     "opponent": {
       "level": "unbeatable",
@@ -939,7 +934,7 @@
     "type": "queen",
     "side": "black",
     "holdFor": 20,
-    "movesToGoal": 8,
+    "movesInLine": 8,
     "onlyMoves": 0,
     "opponent": {
       "level": "expert",
@@ -1138,12 +1133,11 @@
     "difficulty": 3,
     "type": "queen",
     "side": "white",
-    "passAt": "bare-king",
-    "movesToGoal": 20,
+    "movesInLine": 20,
     "onlyMoves": 0,
     "opponent": {
       "level": "expert",
-      "why": "The win takes about 20 moves, so the computer plays at about 2000."
+      "why": "The method takes about 20 moves, so the computer plays at about 2000."
     },
     "idea": {
       "first": "Keep them moving,",

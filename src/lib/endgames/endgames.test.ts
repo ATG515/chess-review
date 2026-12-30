@@ -85,28 +85,19 @@ describe.each(positions)("$id", (position) => {
     expect(position.id).toMatch(/^[a-z0-9-]{1,60}$/);
     expect(new Chess(fen).turn()).toBe(side[0]);
     const end = new Chess(boardsOf(position).at(-1)!);
-    expect(position.movesToGoal).toBe(Math.ceil(line.length / 2));
+    expect(position.movesInLine).toBe(Math.ceil(line.length / 2));
     if (goal === "draw") {
-      expect(position.passAt).toBeUndefined();
       expect(position.holdFor).toBeGreaterThan(0);
       expect(end.isCheckmate()).toBe(false);
       return;
     }
     expect(position.holdFor).toBeUndefined();
-    if (position.passAt === "mate") expect(end.isCheckmate()).toBe(true);
-    if (position.passAt === "promotion") expect(line.at(-1)).toContain("=");
-    if (position.passAt === "bare-king") {
-      const theirs = end
-        .board()
-        .flat()
-        .filter((piece) => piece && piece.color !== side[0]);
-      expect(theirs).toHaveLength(1);
-    }
+    expect(end.isCheckmate() || !end.isGameOver()).toBe(true);
   });
 
   it("is played against the right computer", () => {
     const long =
-      goal === "win" ? position.movesToGoal > 16 : position.holdFor! > 20;
+      goal === "win" ? position.movesInLine > 16 : position.holdFor! > 20;
     expect(opponent.level).toBe(
       long || position.difficulty === 3 ? "expert" : "unbeatable"
     );

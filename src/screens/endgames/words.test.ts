@@ -77,6 +77,22 @@ describe("the words of an endgame", () => {
     ).toMatch(/third time/);
   });
 
+  it("doesn't suggest a move that lets a board come up a third time", async () => {
+    const position = (await all()).find(({ id }) => id === "queen")!;
+    const fen = "7k/8/8/8/8/8/3Q4/4K3 w - - 0 1";
+    const lines = ["d2d3", "d2d4"].map(
+      (move) => reading(99, move, "h8h7").lines[0]
+    );
+    const help = (earlier: string[]) =>
+      findHelp({ ...position, notes: [] }, fen, { [fen]: { lines } }, earlier)
+        ?.move.san;
+    expect(help([])).toBe("Qd3");
+    // After Qd3, the king can go to g8, where it has been twice.
+    const twice = "6k1/8/8/8/8/3Q4/8/4K3 w - - 0 1";
+    expect(help([twice])).toBe("Qd3");
+    expect(help([twice, twice])).toBe("Qd4+");
+  });
+
   it("names stalemate", () => {
     const move = new Chess("7k/8/6K1/8/8/8/8/5Q2 w - - 0 1").move("Qf7");
     expect(describeMove(move, { kind: "mistake" }, "win", {}).text).toMatch(

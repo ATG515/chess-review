@@ -5,7 +5,7 @@ import {
   endByRules,
   type EndgameEnd,
   type EndgameEnding,
-  reachedOnBoard,
+  hasHeldOn,
 } from "./goal";
 import {
   chanceOf,
@@ -275,16 +275,11 @@ export class EndgameSession {
       // Quietly, for the end of the test.
       else this.readAhead();
 
-      const how = reachedOnBoard(
-        this.chess,
-        position,
-        moves.filter((_, index) => index % 2 === 0).map(({ san }) => san)
-      );
-      if (how) {
+      if (hasHeldOn(position, (moves.length + 1) / 2)) {
         const reading = await this.read(fen);
         if (signal.aborted) return;
         if (keepsGoal(position.goal, chanceOf(reading, position.side))) {
-          return this.finish({ passed: true, how });
+          return this.finish({ passed: true, how: "held" });
         }
       }
 
@@ -358,10 +353,6 @@ export class EndgameSession {
     this.tellChange();
     this.options.onEnd?.(end);
     if (isTest) void this.findSlip();
-    // For the Eval bar.
-    else if (end.how === "promotion" || end.how === "bare-king") {
-      this.readAhead();
-    }
   }
 
   /** Goes through a finished test, up to the first mistake. */
