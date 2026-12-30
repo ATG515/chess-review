@@ -5,8 +5,10 @@ import { COURSES, type CourseSummary } from "@/lib/learn";
 import { dueAt, type OpeningProgress } from "@/lib/progress";
 import {
   Button,
+  Dialog,
   FilterChips,
   Headline,
+  IconButton,
   MiniBoard,
   OpeningCard,
   SegmentedControl,
@@ -55,15 +57,41 @@ export function OpeningsScreen() {
   const known = useOpeningProgress();
   return (
     <div className="flex flex-col gap-28 pt-8">
-      {known ? (
-        <Choose known={known} />
-      ) : (
-        <Headline
-          first="Which opening will"
-          second="you learn?"
-          size="screen"
+      {known ? <Choose known={known} /> : <Top />}
+    </div>
+  );
+}
+
+/** The question, and who these openings are for. */
+function Top() {
+  const [isOpen, setOpen] = useState(false);
+  const label = "Who this is for";
+  const open = () => setOpen(true);
+  return (
+    <div className="flex items-start justify-between gap-16">
+      <Headline first="Which opening will" second="you learn?" size="screen" />
+      <span className="hidden shrink-0 tablet:block">
+        <Button
+          label={label}
+          variant="ghost"
+          leadingIcon="info"
+          onClick={open}
         />
-      )}
+      </span>
+      <span className="shrink-0 tablet:hidden">
+        <IconButton icon="info" label={label} onClick={open} />
+      </span>
+      <Dialog
+        open={isOpen}
+        onClose={() => setOpen(false)}
+        title={label}
+        body="Learn Openings is for beginner and intermediate players, not for professionals. It isn’t an in-depth openings database."
+      >
+        <p className="type-body-m text-secondary">
+          It’s here to help you reach a rating of 1600 to 2000. To go above
+          that, you’ll need deeper study than this.
+        </p>
+      </Dialog>
     </div>
   );
 }
@@ -92,7 +120,7 @@ function Choose({ known }: { known: OpeningProgress[] }) {
 
   return (
     <>
-      <Headline first="Which opening will" second="you learn?" size="screen" />
+      <Top />
       <div className="flex flex-col gap-16 desktop:flex-row-reverse desktop:items-start">
         {(going || due) && (
           <aside className="flex flex-col gap-16 desktop:w-panel-side desktop:shrink-0">
