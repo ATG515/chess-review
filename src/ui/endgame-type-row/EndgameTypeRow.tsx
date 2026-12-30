@@ -32,8 +32,6 @@ export function EndgameTypeRow({
     <Link
       href={href}
       aria-current={active ? "true" : undefined}
-      // The list beside it changes, and the page stays where it is.
-      scroll={false}
       className={cx(
         "flex items-center gap-12 rounded-lg p-12 focus-ring transition-colors motion-fast",
         active ? "wash desktop:bg-signal-subtle" : "wash"

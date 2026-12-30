@@ -108,30 +108,34 @@ function Choose({
       <div className="flex flex-col gap-16 desktop:flex-row desktop:items-start">
         <div
           className={cx(
-            "flex flex-col gap-16 desktop:w-panel-side desktop:shrink-0",
+            // It stays in view while the positions scroll.
+            "desktop:sticky desktop:top-8 desktop:w-panel-side desktop:shrink-0",
             picked && "max-desktop:hidden"
           )}
         >
-          {going && halfway && <CarryOn {...going} moves={halfway.moves} />}
-          <nav
-            aria-label="Types of endgame"
-            className="rounded-2xl bg-surface p-12 shadow-elevation-1"
-          >
-            <ul className="flex flex-col gap-4">
-              {ENDGAME_TYPES.map((type) => (
-                <li key={type.id}>
-                  <EndgameTypeRow
-                    name={type.name}
-                    pieces={PIECES[type.id]}
-                    total={type.positions.length}
-                    {...countOf(known, type)}
-                    active={type === shown}
-                    href={routes.endgameType(type.id)}
-                  />
-                </li>
-              ))}
-            </ul>
-          </nav>
+          {/* In a short window it scrolls by itself. The edge is for the shadows. */}
+          <div className="flex flex-col gap-16 desktop:-m-8 desktop:max-h-dvh desktop:overflow-y-auto desktop:p-8 desktop:scroll-quiet">
+            {going && halfway && <CarryOn {...going} moves={halfway.moves} />}
+            <nav
+              aria-label="Types of endgame"
+              className="shrink-0 rounded-2xl bg-surface p-12 shadow-elevation-1"
+            >
+              <ul className="flex flex-col gap-4">
+                {ENDGAME_TYPES.map((type) => (
+                  <li key={type.id}>
+                    <EndgameTypeRow
+                      name={type.name}
+                      pieces={PIECES[type.id]}
+                      total={type.positions.length}
+                      {...countOf(known, type)}
+                      active={type === shown}
+                      href={routes.endgameType(type.id)}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
         </div>
         <div className={cx("min-w-0 flex-1", !picked && "max-desktop:hidden")}>
           <Positions key={shown.id} type={shown} known={known} />
@@ -209,7 +213,7 @@ function CarryOn({
   moves,
 }: EndgameSummary & { moves: string[] }) {
   return (
-    <section className="flex flex-col gap-20 rounded-2xl bg-ink p-20 text-on-ink shadow-elevation-1 desktop:p-24">
+    <section className="flex shrink-0 flex-col gap-20 rounded-2xl bg-ink p-20 text-on-ink shadow-elevation-1 desktop:p-24">
       <div className="flex items-center gap-16">
         <span className="w-96 shrink-0">
           <MiniBoard fen={boardAfter(fen, moves)} orientation={sideOf(fen)} />
