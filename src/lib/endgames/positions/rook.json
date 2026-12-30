@@ -243,6 +243,56 @@
         ]
       },
       {
+        "fen": "8/1P2k3/1K6/8/3R4/8/8/1r6 w - - 9 5",
+        "hint": "The rook can block a check only if your king guards it. Is the king close enough yet?",
+        "good": [
+          {
+            "san": "Kc6",
+            "say": {
+              "first": "Bring your king closer",
+              "second": "to the rook.",
+              "text": "From c6 it can reach b5 next. There it guards the rook when the rook blocks the check on b4."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Rb4",
+            "say": {
+              "first": "The bridge went up",
+              "second": "one step too soon.",
+              "text": "Your king is too far away to guard the rook, so Black takes it."
+            },
+            "punishedBy": ["Rxb4+"]
+          }
+        ]
+      },
+      {
+        "fen": "8/1P2k3/2K5/8/3R4/8/8/2r5 w - - 11 6",
+        "hint": "Look for a square next to b4, so that your rook can block the next check there.",
+        "good": [
+          {
+            "san": "Kb5",
+            "say": {
+              "first": "Next to the bridge,",
+              "second": "ready for the last check.",
+              "text": "Your king now guards b4. When Black checks on the b-file, the rook steps in and the checks are over."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Rc4",
+            "say": {
+              "first": "The wrong place to block,",
+              "second": "nobody guards c4.",
+              "text": "Your king is two steps away from the rook, so Black simply takes it."
+            },
+            "punishedBy": ["Rxc4+"]
+          }
+        ]
+      },
+      {
         "fen": "8/1P2k3/8/1K6/3R4/8/8/1r6 w - - 12 7",
         "hint": "One more check to stop. Your rook has been waiting for this.",
         "good": [

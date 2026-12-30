@@ -43,7 +43,7 @@ is a judgement. The levels are those of `src/lib/play`, see
 
 ## Where the numbers come from
 
-- **Up to 7 pieces:** exact tables, from chessdb.cn. All 592 such moves in the
+- **Up to 7 pieces:** exact tables, from chessdb.cn. All 596 such moves in the
   data were right in December 2026.
 - **More than 7 pieces:** Stockfish 16, about a second a move. A move keeps a win
   when the score stays above 1.8 pawns. That covers the other 161 moves. They are
