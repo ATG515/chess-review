@@ -125,8 +125,9 @@ your own branch and say so in the commit message. Don't rename or remove one.
   stage's chart and 10 anywhere else, without the moves found before.
 - A page is typed `AppPage` (from `@/screens/frame`) and says which frame it
   wants: `Page.frame = { title: "Review games", active: "games" }`. Add
-  `board: true` when it has a board. The sidebar then starts closed.
-  Players can change its width, and the browser keeps it (`frame/sidebar.ts`). `Page.frame = false` fills the window.
+  `board: true` when it has a board. The margins are
+  then smaller. The sidebar is the same on every screen: players open, close and
+  resize it, and the browser keeps it (`frame/sidebar.ts`). `Page.frame = false` fills the window.
 
 ## Keeping it smooth
 

@@ -489,23 +489,17 @@
 }
 
 /*
- * The sidebar. "--sidebar-pages" and "--sidebar-boards" on the page hold the
- * width the player chose for each kind of screen: see SidebarEdge. What is in
- * it follows its width, so it looks right before any code has run.
+ * The sidebar. "--sidebar-width" on the page holds the width the player chose:
+ * see SidebarEdge. What is in it follows its width, so it looks right before
+ * any code has run.
  */
 @property --sidebar-shift {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
-@utility sidebar-on-pages {
-  --sidebar-width: var(--sidebar-pages, var(--spacing-sidebar-expanded));
-}
-@utility sidebar-on-boards {
-  --sidebar-width: var(--sidebar-boards, var(--spacing-sidebar-collapsed));
-}
 @utility sidebar-room {
-  width: var(--sidebar-width);
+  width: var(--sidebar-width, var(--spacing-sidebar-expanded));
 }
 @utility sidebar {
   container: sidebar / inline-size;

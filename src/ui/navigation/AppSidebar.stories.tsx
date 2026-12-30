@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/nextjs-vite";
+import type { CSSProperties } from "react";
 import { expect, fn, screen, userEvent, waitFor } from "storybook/test";
+import { SIDEBAR } from "../app-shell/sidebarWidth";
 import { AppSidebar } from "./AppSidebar";
 
 const meta = {
@@ -51,12 +53,15 @@ export const Default: Story = {
   },
 };
 
-/** On analysis and play, so the board gets the room. */
+/** Closed by the player, on every screen. */
 export const Collapsed: Story = {
   args: { collapsed: true, active: "play" },
   decorators: [
     (Story) => (
-      <div className="h-full sidebar-on-boards">
+      <div
+        className="h-full"
+        style={{ "--sidebar-width": `${SIDEBAR.closed}px` } as CSSProperties}
+      >
         <Story />
       </div>
     ),

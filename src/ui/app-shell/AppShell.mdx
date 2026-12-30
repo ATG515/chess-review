@@ -20,13 +20,13 @@ import * as Stories from "./AppShell.stories";
 
 ## States
 
-- The sidebar is open, or closed to its icons. It starts open at 240 px, and closed on screens with a board.
+- The sidebar is open, or closed to its icons. It starts open at 240 px.
 - Its edge: resting, a line in `bg/ink` on hover and while dragging, focus.
 
 ## Behaviour
 
 - Drag the sidebar’s edge to change its width, from 200 to 320 px. Pulled in further, it snaps shut to the icons, and pulled out it snaps open. A double click does either.
-- The width is the same everywhere. Screens with a board remember for themselves whether it is open.
+- It is the same on every screen. Only the player opens, closes or resizes it, never a change of screen.
 - The page follows the edge while dragging. On a snap the layout changes once and slides into place with `motion/panel`.
 - The sidebar stays in place while the page scrolls. The page has room at the end, so the tab bar never covers anything.
 

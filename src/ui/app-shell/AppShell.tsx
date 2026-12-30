@@ -14,7 +14,7 @@ export interface AppShellProps {
   /** Shown in the browser's tab, before the app's name. */
   title: string;
   active?: Destination;
-  /** The screen has a board, which gets the room: the sidebar starts closed. */
+  /** The screen has a board, which gets the room: the margins are smaller. */
   board?: boolean;
   /** Off on phones while a board has the screen. */
   tabBar?: boolean;
@@ -45,14 +45,8 @@ export function AppShell({
   children,
 }: AppShellProps) {
   const navigation = { active, account, accountItems, onFeedback };
-  const place = board ? "boards" : "pages";
   return (
-    <div
-      className={cx(
-        "min-h-dvh overflow-x-clip app-surface tablet:flex",
-        board ? "sidebar-on-boards" : "sidebar-on-pages"
-      )}
-    >
+    <div className="min-h-dvh overflow-x-clip app-surface tablet:flex">
       <Head>
         <title>{`${title} · ${APP.name}`}</title>
       </Head>
@@ -63,16 +57,8 @@ export function AppShell({
         Skip to content
       </a>
       <div className="sticky top-0 hidden h-dvh sidebar-room shrink-0 tablet:block">
-        <AppSidebar
-          {...navigation}
-          collapsed={!sidebar[place]}
-          notice={notice}
-        />
-        <SidebarEdge
-          sidebar={sidebar}
-          place={place}
-          onChange={onSidebarChange}
-        />
+        <AppSidebar {...navigation} collapsed={!sidebar.open} notice={notice} />
+        <SidebarEdge sidebar={sidebar} onChange={onSidebarChange} />
       </div>
       <main
         id="content"

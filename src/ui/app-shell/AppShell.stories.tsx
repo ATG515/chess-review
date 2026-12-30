@@ -21,7 +21,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-/** The sidebar starts closed, so the board gets the room. */
+/** The margins are smaller, so the board gets the room. */
 export const WithBoard: Story = { args: { board: true, active: "play" } };
 
 /** Drag the edge, or use the keyboard on it. Pulled in far enough, it snaps shut. */
