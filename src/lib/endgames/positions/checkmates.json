@@ -1,0 +1,705 @@
+[
+  {
+    "id": "two-rooks",
+    "name": "Two rooks",
+    "fen": "8/8/8/4k3/8/8/8/R3K2R w - - 0 1",
+    "goal": "win",
+    "difficulty": 1,
+    "type": "checkmates",
+    "side": "white",
+    "passAt": "mate",
+    "movesToGoal": 5,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 5 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Climb the board,",
+      "second": "one rank at a time.",
+      "text": "One rook guards a rank while the other checks on the next. The king has to step back each time, until there is no rank left."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 4",
+        "page": 2
+      }
+    ],
+    "steps": [
+      {
+        "text": "Check with one rook",
+        "after": 1
+      },
+      {
+        "text": "Check with the other, one rank on",
+        "after": 3
+      },
+      {
+        "text": "Slide away when the king comes near",
+        "after": 7
+      },
+      {
+        "text": "Give mate on the last rank",
+        "after": 9
+      }
+    ],
+    "line": ["Rh5+", "Kd6", "Ra6+", "Kc7", "Rh7+", "Kb8", "Rg6", "Kc8", "Rg8#"],
+    "notes": [
+      {
+        "fen": "8/8/3k4/7R/8/8/8/R3K3 w - - 2 2",
+        "hint": "One rook already guards the fifth rank. What can the other one take away?",
+        "good": [
+          {
+            "san": "Ra6+",
+            "say": {
+              "first": "Take the next rank,",
+              "second": "and push the king back.",
+              "text": "The rook on h5 guards the fifth rank and this one takes the sixth. The king can only step back to the seventh."
+            }
+          }
+        ],
+        "mistakes": []
+      },
+      {
+        "fen": "1k6/7R/R7/8/8/8/8/4K3 w - - 6 4",
+        "hint": "The king attacks a rook. Move it far away, but keep it on its rank.",
+        "good": [
+          {
+            "san": "Rg6",
+            "say": {
+              "first": "Keep your distance,",
+              "second": "stay on the same rank.",
+              "text": "The king was attacking the rook on a6. From g6 it still guards the sixth rank, and next it can give mate on g8."
+            }
+          }
+        ],
+        "mistakes": []
+      },
+      {
+        "fen": "2k5/7R/6R1/8/8/8/8/4K3 w - - 8 5",
+        "hint": "The king has one rank left. Which rook is free to check there?",
+        "good": [
+          {
+            "san": "Rg8#",
+            "say": {
+              "first": "The last rank,",
+              "second": "and the king has no way out.",
+              "text": "The rook on h7 guards the seventh rank, so the check on the eighth is mate."
+            }
+          }
+        ],
+        "mistakes": []
+      }
+    ]
+  },
+  {
+    "id": "queen",
+    "name": "Queen",
+    "fen": "8/8/8/4k3/8/8/8/3QK3 w - - 0 1",
+    "goal": "win",
+    "difficulty": 1,
+    "type": "checkmates",
+    "side": "white",
+    "passAt": "mate",
+    "movesToGoal": 7,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 7 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Shrink the box,",
+      "second": "then bring your king.",
+      "text": "The queen alone takes squares away from the king. She can't give mate alone, so your king walks up to help."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 5",
+        "page": 2
+      },
+      {
+        "source": "capablanca",
+        "at": "Example 4"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Shut the king in with the queen",
+        "after": 1
+      },
+      {
+        "text": "Walk your king closer",
+        "after": 3
+      },
+      {
+        "text": "Mate with king and queen together",
+        "after": 13
+      }
+    ],
+    "line": [
+      "Qd7",
+      "Kf6",
+      "Ke2",
+      "Ke5",
+      "Kf3",
+      "Kf6",
+      "Kf4",
+      "Kg6",
+      "Qe7",
+      "Kh6",
+      "Kf5",
+      "Kh5",
+      "Qh7#"
+    ],
+    "notes": [
+      {
+        "fen": "8/8/8/4k3/8/8/8/3QK3 w - - 0 1",
+        "hint": "Give the king a small box. Keep the queen out of its reach.",
+        "good": [
+          {
+            "san": "Qd7",
+            "say": {
+              "first": "A smaller box,",
+              "second": "without a single check.",
+              "text": "The queen takes the whole d-file and the seventh rank. The king can't leave the box, and your own king is free to walk up."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qd4+",
+            "say": {
+              "first": "Too close,",
+              "second": "the king takes the queen.",
+              "text": "Nothing protects the queen on d4, so the king simply takes her and the game is a draw."
+            },
+            "punishedBy": ["Kxd4"]
+          }
+        ]
+      },
+      {
+        "fen": "8/4Q3/8/5K1k/8/8/8/8 w - - 12 7",
+        "hint": "The king is on the edge and yours is close. Look for a check on the h-file.",
+        "good": [
+          {
+            "san": "Qh7#",
+            "say": {
+              "first": "The kings face each other,",
+              "second": "so this check is mate.",
+              "text": "Your king guards g4, g5 and g6, and the queen covers the h-file. The black king has no square left."
+            }
+          }
+        ],
+        "mistakes": []
+      },
+      {
+        "fen": "7k/4Q3/8/5K2/8/8/8/8 w - - 0 1",
+        "hint": "Leave the king one square to move to, and bring your own king closer.",
+        "good": [
+          {
+            "san": "Kg6",
+            "say": {
+              "first": "Leave it one square,",
+              "second": "then give mate.",
+              "text": "The king can still go to g8, so it isn't stalemate. Your king now protects the queen on g7, where she gives mate next."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Qf7",
+            "say": {
+              "first": "Stalemate,",
+              "second": "and the win is gone.",
+              "text": "The queen on f7 takes every square from the king in the corner without giving check. It is Black's move, there is none, and that is a draw."
+            },
+            "punishedBy": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rook",
+    "name": "Rook",
+    "fen": "8/8/8/3k4/8/8/8/4K2R w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "checkmates",
+    "side": "white",
+    "passAt": "mate",
+    "movesToGoal": 16,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 16 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Face the king,",
+      "second": "then check from the side.",
+      "text": "When the kings stand opposite each other, a rook check drives the enemy king back a line. Repeat it until the edge."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 6",
+        "page": 2
+      },
+      {
+        "source": "capablanca",
+        "at": "Examples 1 and 2"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Bring your king up",
+        "after": 1
+      },
+      {
+        "text": "Cut the king off with the rook",
+        "after": 9
+      },
+      {
+        "text": "Drive it to the edge",
+        "after": 19
+      },
+      {
+        "text": "Wait until the kings are opposite",
+        "after": 29
+      },
+      {
+        "text": "Mate on the edge",
+        "after": 31
+      }
+    ],
+    "line": [
+      "Kd2",
+      "Ke4",
+      "Rh4+",
+      "Kf5",
+      "Kd3",
+      "Kf6",
+      "Kd4",
+      "Kg5",
+      "Re4",
+      "Kf6",
+      "Re5",
+      "Kg6",
+      "Kd5",
+      "Kf7",
+      "Rf5+",
+      "Ke7",
+      "Rf1",
+      "Kd7",
+      "Rf7+",
+      "Ke8",
+      "Ke6",
+      "Kd8",
+      "Kd6",
+      "Kc8",
+      "Rh7",
+      "Kb8",
+      "Kc6",
+      "Ka8",
+      "Kb6",
+      "Kb8",
+      "Rh8#"
+    ],
+    "notes": [
+      {
+        "fen": "8/8/8/3k4/8/8/8/4K2R w - - 0 1",
+        "hint": "The rook can't do it alone. Which piece should come forward?",
+        "good": [
+          {
+            "san": "Kd2",
+            "say": {
+              "first": "King first,",
+              "second": "the rook needs help.",
+              "text": "A lone rook can't give mate. Your king has to come to the middle and take squares away before the checks work."
+            }
+          }
+        ],
+        "mistakes": []
+      },
+      {
+        "fen": "8/8/8/6k1/3K3R/8/8/8 w - - 8 5",
+        "hint": "The king attacks your rook. Find a square on the same rank that your king guards.",
+        "good": [
+          {
+            "san": "Re4",
+            "say": {
+              "first": "A wall on the e-file,",
+              "second": "guarded by your king.",
+              "text": "Your king protects the rook, and Black can't cross the e-file. The enemy king is now locked in on one side."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Rf4",
+            "say": {
+              "first": "Nobody guards f4,",
+              "second": "and the rook is lost.",
+              "text": "Your king is too far away to protect the rook on f4. The black king takes it, and a lone king can't win."
+            },
+            "punishedBy": ["Kxf4"]
+          }
+        ]
+      },
+      {
+        "fen": "k7/7R/2K5/8/8/8/8/8 w - - 28 15",
+        "hint": "The king is in the corner. Use your king, and leave it one square.",
+        "good": [
+          {
+            "san": "Kb6",
+            "say": {
+              "first": "Wait for it to step out,",
+              "second": "then give mate.",
+              "text": "The king has only b8 to go to. There it stands opposite yours, and a rook check on the eighth rank is mate."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Rb7",
+            "say": {
+              "first": "Stalemate,",
+              "second": "the king can't move.",
+              "text": "Your king guards the rook, and the king in the corner has no square and isn't in check. The game ends in a draw."
+            },
+            "punishedBy": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "two-bishops",
+    "name": "Two bishops",
+    "fen": "8/8/8/4k3/8/8/8/2B1KB2 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "checkmates",
+    "side": "white",
+    "passAt": "mate",
+    "movesToGoal": 16,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 16 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Two diagonals,",
+      "second": "side by side.",
+      "text": "Bishops next to each other build a wall the king can't cross. With your king's help the wall moves until the king is in a corner."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 7",
+        "page": 2
+      },
+      {
+        "source": "capablanca",
+        "at": "Example 3"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Bring your king to the middle",
+        "after": 3
+      },
+      {
+        "text": "Put the bishops side by side",
+        "after": 5
+      },
+      {
+        "text": "Push the king to the edge",
+        "after": 13
+      },
+      {
+        "text": "Drive it into a corner",
+        "after": 23
+      },
+      {
+        "text": "Mate with a bishop",
+        "after": 31
+      }
+    ],
+    "line": [
+      "Kf2",
+      "Kd5",
+      "Ke3",
+      "Ke5",
+      "Bb2+",
+      "Ke6",
+      "Ke4",
+      "Ke7",
+      "Ke5",
+      "Kd8",
+      "Bb5",
+      "Ke7",
+      "Ba3+",
+      "Kf7",
+      "Kf5",
+      "Kg7",
+      "Bb2+",
+      "Kh6",
+      "Be2",
+      "Kh7",
+      "Kf6",
+      "Kh8",
+      "Kf7+",
+      "Kh7",
+      "Bd4",
+      "Kh6",
+      "Be3+",
+      "Kh7",
+      "Bd3+",
+      "Kh8",
+      "Bd4#"
+    ],
+    "notes": [
+      {
+        "fen": "8/8/8/3k4/8/8/5K2/2B2B2 w - - 2 2",
+        "hint": "The mate needs three pieces. Which one is still far from the middle?",
+        "good": [
+          {
+            "san": "Ke3",
+            "say": {
+              "first": "The king joins in,",
+              "second": "and holds the middle.",
+              "text": "The bishops can take squares away, but only your king can push the enemy king back. The middle is where it does the most."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Bc4+",
+            "say": {
+              "first": "The bishop is loose,",
+              "second": "and the king takes it.",
+              "text": "Nothing guards c4. One bishop and a king can never give mate, so losing a bishop means a draw."
+            },
+            "punishedBy": ["Kxc4"]
+          }
+        ]
+      },
+      {
+        "fen": "8/4k3/8/8/4K3/8/1B6/5B2 w - - 8 5",
+        "hint": "The enemy king steps back. Follow it.",
+        "good": [
+          {
+            "san": "Ke5",
+            "say": {
+              "first": "Follow the king,",
+              "second": "and take the next rank.",
+              "text": "Your king faces the enemy king and the bishops guard the diagonals around it. Black is squeezed against the edge."
+            }
+          }
+        ],
+        "mistakes": []
+      },
+      {
+        "fen": "7k/5K2/8/8/8/3BB3/8/8 w - - 30 16",
+        "hint": "The king is in the corner. Which bishop can check it on the long diagonal?",
+        "good": [
+          {
+            "san": "Bd4#",
+            "say": {
+              "first": "The long diagonal,",
+              "second": "and the corner is closed.",
+              "text": "Your king guards g7 and g8, the other bishop guards h7, and this check on the long diagonal is mate."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Be4",
+            "say": {
+              "first": "No check, no move,",
+              "second": "stalemate.",
+              "text": "The king in the corner has no square left and isn't in check. Check on the long diagonal instead."
+            },
+            "punishedBy": []
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishop-and-knight",
+    "name": "Bishop and knight",
+    "fen": "5k2/5N2/5K2/8/4B3/8/8/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 3,
+    "type": "checkmates",
+    "side": "white",
+    "passAt": "mate",
+    "movesToGoal": 18,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "expert",
+      "why": "The win takes about 18 moves, so the computer plays at about 2000."
+    },
+    "idea": {
+      "first": "Only one corner works,",
+      "second": "so walk the king there.",
+      "text": "Mate is only possible in a corner of your bishop's colour. The king starts in the wrong one, and the knight leads it across."
+    },
+    "sources": [
+      {
+        "source": "capablanca",
+        "at": "Example 39"
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 93",
+        "page": 4
+      }
+    ],
+    "steps": [
+      {
+        "text": "Take the wrong corner away",
+        "after": 1
+      },
+      {
+        "text": "Bring the knight to e5, then d7",
+        "after": 7
+      },
+      {
+        "text": "Shut the king in with the bishop",
+        "after": 13
+      },
+      {
+        "text": "Bring the knight round to d5",
+        "after": 17
+      },
+      {
+        "text": "Close the a8 corner and mate",
+        "after": 35
+      }
+    ],
+    "line": [
+      "Bh7",
+      "Ke8",
+      "Ne5",
+      "Kd8",
+      "Ke6",
+      "Kc7",
+      "Nd7",
+      "Kb7",
+      "Bd3",
+      "Kc6",
+      "Ba6",
+      "Kc7",
+      "Bb5",
+      "Kd8",
+      "Nf6",
+      "Kc7",
+      "Nd5+",
+      "Kd8",
+      "Kd6",
+      "Kc8",
+      "Ke7",
+      "Kb7",
+      "Kd7",
+      "Kb8",
+      "Ba6",
+      "Ka7",
+      "Bc8",
+      "Kb8",
+      "Ne7",
+      "Ka7",
+      "Kc7",
+      "Ka8",
+      "Bb7+",
+      "Ka7",
+      "Nc6#"
+    ],
+    "notes": [
+      {
+        "fen": "5k2/5N2/5K2/8/4B3/8/8/8 w - - 0 1",
+        "hint": "The king wants to stay near h8. Which square must your bishop take from it?",
+        "good": [
+          {
+            "san": "Bh7",
+            "say": {
+              "first": "Close the wrong corner,",
+              "second": "so the king has to leave.",
+              "text": "The bishop takes g8 away, and the knight guards h8 and d8. The king has to step out towards the corner where mate is possible."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kg5",
+            "say": {
+              "first": "The knight is left alone,",
+              "second": "and it falls.",
+              "text": "Your king was guarding the knight on f7. Once the king leaves, Black takes the knight, and a bishop alone can't give mate."
+            },
+            "punishedBy": ["Kxf7"]
+          }
+        ]
+      },
+      {
+        "fen": "8/2k4B/4K3/4N3/8/8/8/8 w - - 6 4",
+        "hint": "The king runs for freedom on c7. Your knight can block its way.",
+        "good": [
+          {
+            "san": "Nd7",
+            "say": {
+              "first": "The knight bars the way,",
+              "second": "king and bishop help.",
+              "text": "From d7 the knight guards b6 and b8, and your king protects it. The black king can't get back to the middle."
+            }
+          }
+        ],
+        "mistakes": []
+      },
+      {
+        "fen": "8/2kN4/B3K3/8/8/8/8/8 w - - 12 7",
+        "hint": "The bishop can hold a whole diagonal and protect the knight at once.",
+        "good": [
+          {
+            "san": "Bb5",
+            "say": {
+              "first": "The net is closed,",
+              "second": "the king is on the edge.",
+              "text": "The bishop protects the knight and guards c6. The black king has to stay near the edge, on its way to the right corner."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Bb7",
+            "say": {
+              "first": "The bishop walks in,",
+              "second": "and gets taken.",
+              "text": "Nothing guards b7. With only a knight left you can't give mate, and the game is a draw."
+            },
+            "punishedBy": ["Kxb7"]
+          }
+        ]
+      },
+      {
+        "fen": "8/kBK1N3/8/8/8/8/8/8 w - - 34 18",
+        "hint": "The king can only sit on a7. Which knight move checks it?",
+        "good": [
+          {
+            "san": "Nc6#",
+            "say": {
+              "first": "Knight, bishop and king,",
+              "second": "each guards a part.",
+              "text": "The knight checks on a7 and covers b8. The bishop holds a8 and a6, and your king takes b6 away."
+            }
+          }
+        ],
+        "mistakes": []
+      }
+    ]
+  }
+]

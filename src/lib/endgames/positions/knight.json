@@ -1,0 +1,494 @@
+[
+  {
+    "id": "knight-from-behind",
+    "name": "Guard from behind",
+    "fen": "8/k7/P7/8/1N6/8/6K1/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 1,
+    "type": "knight",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 9,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 9 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Knight behind the pawn,",
+      "second": "and it can't be hit.",
+      "text": "From behind the pawn, the knight guards it and needs no help. Your king has all the time it wants to walk over."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 66",
+        "page": 4
+      }
+    ],
+    "keySquares": ["a6", "b4"],
+    "steps": [
+      {
+        "text": "Leave the knight where it is",
+        "after": 1
+      },
+      {
+        "text": "Bring the king over",
+        "after": 3
+      },
+      {
+        "text": "Push the black king out",
+        "after": 11
+      },
+      {
+        "text": "Make a queen",
+        "after": 17
+      }
+    ],
+    "line": [
+      "Kf3",
+      "Kb6",
+      "Ke4",
+      "Ka7",
+      "Kd5",
+      "Kb6",
+      "Kd6",
+      "Ka7",
+      "Kc7",
+      "Ka8",
+      "Kb6",
+      "Kb8",
+      "Nd5",
+      "Kc8",
+      "a7",
+      "Kd7",
+      "a8=Q"
+    ],
+    "notes": [
+      {
+        "fen": "8/k7/P7/8/1N6/8/6K1/8 w - - 0 1",
+        "hint": "The pawn is safe. Which piece has nothing to do yet?",
+        "good": [
+          {
+            "san": "Kf3",
+            "say": {
+              "first": "The king has time,",
+              "second": "the knight does the rest.",
+              "text": "Black can't take the pawn, because the knight guards it from b4. If the king attacks the knight, the pawn runs."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Nd5",
+            "say": {
+              "first": "The guard leaves,",
+              "second": "and the pawn falls.",
+              "text": "Black takes the pawn on a6. The knight was perfect where it stood."
+            },
+            "punishedBy": ["Kxa6"]
+          }
+        ]
+      },
+      {
+        "fen": "1k6/8/PK6/8/1N6/8/8/8 w - - 12 7",
+        "hint": "The black king is squeezed. Which knight move takes c7 as well?",
+        "good": [
+          {
+            "san": "Nd5",
+            "say": {
+              "first": "Now the knight can move,",
+              "second": "the king guards the pawn.",
+              "text": "Your king protects a6, and the knight takes c7 away. The pawn goes to a7 next."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "a7+",
+            "say": {
+              "first": "Too soon,",
+              "second": "the king hides in front.",
+              "text": "Black goes to a8 and can't be moved from the corner. Any try to take its squares is stalemate."
+            },
+            "punishedBy": ["Ka8"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "knight-deflection",
+    "name": "Give up the knight",
+    "fen": "8/PKn5/3k4/8/3N4/8/8/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 1,
+    "type": "knight",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 2,
+    "onlyMoves": 1,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 2 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "One guard is left,",
+      "second": "so chase it away.",
+      "text": "Black's knight holds the queening square, and nothing else does. You only need it to leave for one move."
+    },
+    "sources": [
+      {
+        "source": "villa-patterns",
+        "at": "Pattern 60",
+        "page": 4
+      },
+      {
+        "source": "muller-minor",
+        "at": "Chapter 2: Knight endgames",
+        "page": 4
+      }
+    ],
+    "keySquares": ["a8"],
+    "steps": [
+      {
+        "text": "Give a check that hits the knight",
+        "after": 1
+      },
+      {
+        "text": "Make a queen",
+        "after": 3
+      }
+    ],
+    "line": ["Nb5+", "Nxb5", "a8=Q"],
+    "notes": [
+      {
+        "fen": "8/PKn5/3k4/8/3N4/8/8/8 w - - 0 1",
+        "hint": "What if your knight attacks the king and the other knight at once?",
+        "good": [
+          {
+            "san": "Nb5+",
+            "say": {
+              "first": "Take my knight,",
+              "second": "and I queen.",
+              "text": "The check also attacks the knight on c7. If it takes, a8 is free. If the king moves, you take the knight."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "a8=Q",
+            "say": {
+              "first": "Not yet,",
+              "second": "the square is guarded.",
+              "text": "The knight takes your new queen, and with only a knight left you can't win."
+            },
+            "punishedBy": ["Nxa8"]
+          }
+        ]
+      },
+      {
+        "fen": "8/PK6/3k4/1n6/8/8/8/8 w - - 0 2",
+        "hint": "The guard has left.",
+        "good": [
+          {
+            "san": "a8=Q",
+            "say": {
+              "first": "The way is free,",
+              "second": "for the queen.",
+              "text": "The black knight went to b5 and no longer sees a8. A queen beats a knight easily."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Ka6",
+            "say": {
+              "first": "A move too many,",
+              "second": "the guard comes back.",
+              "text": "The knight returns to c7 with check and holds a8 again."
+            },
+            "punishedBy": ["Nc7+"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "knight-holds-pawn",
+    "name": "Knight against a pawn",
+    "fen": "8/KP6/8/8/1n6/8/8/6k1 b - - 0 1",
+    "goal": "draw",
+    "difficulty": 2,
+    "type": "knight",
+    "side": "black",
+    "holdFor": 10,
+    "movesToGoal": 7,
+    "onlyMoves": 5,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "You only have to hold on, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "One check,",
+      "second": "and you're in time.",
+      "text": "The pawn is about to queen and your king is far away. The knight holds it alone, thanks to its forks."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 79",
+        "page": 4
+      },
+      {
+        "source": "villa-100",
+        "at": "Endings 10 and 11",
+        "page": 1
+      }
+    ],
+    "keySquares": ["b8"],
+    "steps": [
+      {
+        "text": "Check to win a move",
+        "after": 1
+      },
+      {
+        "text": "Block the pawn on b8",
+        "after": 3
+      },
+      {
+        "text": "Check when the king attacks",
+        "after": 5
+      }
+    ],
+    "line": [
+      "Nc6+",
+      "Kb6",
+      "Nb8",
+      "Kc7",
+      "Na6+",
+      "Kb6",
+      "Nb8",
+      "Ka7",
+      "Nc6+",
+      "Ka8",
+      "Kf2",
+      "b8=Q",
+      "Nxb8"
+    ],
+    "notes": [
+      {
+        "fen": "8/KP6/8/8/1n6/8/8/6k1 b - - 0 1",
+        "hint": "The knight can't stop the pawn directly. Can it win a move?",
+        "good": [
+          {
+            "san": "Nc6+",
+            "say": {
+              "first": "With check,",
+              "second": "so b8 is covered.",
+              "text": "White has no time to queen. From c6 the knight guards b8, and then it can go there itself."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Nd5",
+            "say": {
+              "first": "No check,",
+              "second": "and the pawn queens.",
+              "text": "White gets a queen at once. The knight had one check that saves the game."
+            },
+            "punishedBy": ["b8=Q"]
+          }
+        ]
+      },
+      {
+        "fen": "8/1P6/1Kn5/8/8/8/8/6k1 b - - 2 2",
+        "hint": "White attacks your knight. Where is it safe and still useful?",
+        "good": [
+          {
+            "san": "Nb8",
+            "say": {
+              "first": "In front of the pawn,",
+              "second": "the king can't take.",
+              "text": "The knight blocks the pawn. If White's king comes to c7 or a7 to attack it, you check and come back."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Nd8",
+            "say": {
+              "first": "It attacks the pawn,",
+              "second": "but White queens.",
+              "text": "The pawn goes to b8 and becomes a queen before the knight can take it."
+            },
+            "punishedBy": ["b8=Q"]
+          }
+        ]
+      },
+      {
+        "fen": "1n6/1PK5/8/8/8/8/8/6k1 b - - 4 3",
+        "hint": "White's king attacks the knight from c7.",
+        "good": [
+          {
+            "san": "Na6+",
+            "say": {
+              "first": "Check again,",
+              "second": "and back to b8 later.",
+              "text": "The king has to move, and the knight returns to b8. White can't make progress."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kf2",
+            "say": {
+              "first": "The knight is hanging,",
+              "second": "and the pawn queens.",
+              "text": "White takes the knight on b8, and the pawn can't be stopped."
+            },
+            "punishedBy": ["Kxb8"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "knight-outside-pawn",
+    "name": "A far passed pawn",
+    "fen": "8/5p1p/4k1p1/3n4/P7/4K1P1/5P1P/2N5 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "knight",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 12,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 12 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Knights are slow,",
+      "second": "so far away hurts.",
+      "text": "Knight endings are played like pawn endings. A passed pawn far away keeps Black's king and knight busy."
+    },
+    "sources": [
+      {
+        "source": "villa-patterns",
+        "at": "Pattern 62",
+        "page": 4
+      },
+      {
+        "source": "muller-minor",
+        "at": "Chapter 2: Knight endgames",
+        "page": 4
+      }
+    ],
+    "steps": [
+      {
+        "text": "Bring the king to the middle",
+        "after": 1
+      },
+      {
+        "text": "Bring the knight into play",
+        "after": 3
+      },
+      {
+        "text": "Push the far pawn",
+        "after": 9
+      },
+      {
+        "text": "Win something on the other side",
+        "after": 19
+      },
+      {
+        "text": "Make a queen",
+        "after": 23
+      }
+    ],
+    "line": [
+      "Kd4",
+      "Kd6",
+      "Nd3",
+      "Ne7",
+      "Nb4",
+      "Nf5+",
+      "Kc4",
+      "Ng7",
+      "a5",
+      "Ne6",
+      "f4",
+      "h5",
+      "Nd3",
+      "Ng7",
+      "Ne5",
+      "f6",
+      "a6",
+      "Kc7",
+      "Nxg6",
+      "Kd6",
+      "a7",
+      "Ne6",
+      "a8=Q"
+    ],
+    "notes": [
+      {
+        "fen": "8/5p1p/4k1p1/3n4/P7/4K1P1/5P1P/2N5 w - - 0 1",
+        "hint": "You're in check. Which square helps you most?",
+        "good": [
+          {
+            "san": "Kd4",
+            "say": {
+              "first": "Into the middle,",
+              "second": "and next to the knight.",
+              "text": "Your king takes the best square on the board and attacks the knight. From here it can help either side."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Ke4",
+            "say": {
+              "first": "Into a fork,",
+              "second": "and the pawn is gone.",
+              "text": "The knight checks on c3 and takes your a-pawn. That pawn was your whole advantage."
+            },
+            "punishedBy": ["Nc3+"]
+          }
+        ]
+      },
+      {
+        "fen": "8/5pnp/3k2p1/8/PNK5/6P1/5P1P/8 w - - 8 5",
+        "hint": "Black is busy on the other side. Which pawn needs watching all the time?",
+        "good": [
+          {
+            "san": "a5",
+            "say": {
+              "first": "Push the far pawn,",
+              "second": "and stretch the defence.",
+              "text": "A knight needs several moves to cross the board. One black piece has to stay near the pawn from now on."
+            }
+          }
+        ],
+        "mistakes": []
+      },
+      {
+        "fen": "8/2k3n1/P4pp1/4N2p/2K2P2/6P1/7P/8 w - - 1 10",
+        "hint": "Black's king had to go to the a-pawn. What has it left alone?",
+        "good": [
+          {
+            "san": "Nxg6",
+            "say": {
+              "first": "The other side,",
+              "second": "is wide open.",
+              "text": "Black's pieces are tied to the a-pawn, so your knight takes on the other wing. The pawn queens anyway."
+            }
+          }
+        ],
+        "mistakes": []
+      }
+    ]
+  }
+]

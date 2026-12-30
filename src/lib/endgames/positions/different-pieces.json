@@ -1,0 +1,859 @@
+[
+  {
+    "id": "pawns-beat-rook",
+    "name": "Two pawns beat a rook",
+    "fen": "8/8/3PP3/8/6k1/8/r7/6K1 w - - 0 1",
+    "goal": "win",
+    "difficulty": 1,
+    "type": "different-pieces",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 3,
+    "onlyMoves": 1,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 3 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Side by side,",
+      "second": "on the sixth rank.",
+      "text": "Two connected pawns on the sixth rank are stronger than a rook, as long as the other king is far away."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 77",
+        "page": 4
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 30",
+        "page": 2
+      }
+    ],
+    "keySquares": ["d8", "e8"],
+    "steps": [
+      {
+        "text": "Push one pawn",
+        "after": 1
+      },
+      {
+        "text": "Push the other",
+        "after": 3
+      },
+      {
+        "text": "Make a queen",
+        "after": 5
+      }
+    ],
+    "line": ["d7", "Rd2", "e7", "Rxd7", "e8=Q"],
+    "notes": [
+      {
+        "fen": "8/8/3PP3/8/6k1/8/r7/6K1 w - - 0 1",
+        "hint": "The rook can stop one pawn. Which one do you push?",
+        "good": [
+          {
+            "san": "d7",
+            "say": {
+              "first": "Either pawn,",
+              "second": "but push.",
+              "text": "The rook has to go after this one, and then the other runs. It can't be in two places."
+            }
+          },
+          {
+            "san": "e7",
+            "say": {
+              "first": "Either pawn,",
+              "second": "but push.",
+              "text": "The rook has to go after this one, and then the other runs. It can't be in two places."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kf1",
+            "say": {
+              "first": "One quiet move,",
+              "second": "and the king is shut in.",
+              "text": "Black's king comes to f3 and threatens mate on the first rank. You had no time for a king move."
+            },
+            "punishedBy": ["Kf3"]
+          }
+        ]
+      },
+      {
+        "fen": "8/3P4/4P3/8/6k1/8/3r4/6K1 w - - 1 2",
+        "hint": "The rook attacks one pawn from behind. Leave it.",
+        "good": [
+          {
+            "san": "e7",
+            "say": {
+              "first": "Give one up,",
+              "second": "queen the other.",
+              "text": "If the rook takes on d7, the e-pawn queens. If it goes to the e-file, the d-pawn does."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "d8=Q",
+            "say": {
+              "first": "Too early,",
+              "second": "the rook just takes.",
+              "text": "The rook takes the queen and then comes back for the last pawn. Push the other pawn first."
+            },
+            "punishedBy": ["Rxd8"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rook-against-knight",
+    "name": "Rook against a lost knight",
+    "fen": "8/8/4k3/8/4K3/8/7R/n7 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "different-pieces",
+    "side": "white",
+    "passAt": "bare-king",
+    "movesToGoal": 5,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 5 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Alone in the corner,",
+      "second": "the knight is easy prey.",
+      "text": "Rook against knight is usually a draw. But a knight far from its king can be shut in and caught."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 17",
+        "page": 2
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 9",
+        "page": 1
+      }
+    ],
+    "keySquares": ["b3", "c2"],
+    "steps": [
+      {
+        "text": "Take the knight's squares",
+        "after": 1
+      },
+      {
+        "text": "Bring the king closer",
+        "after": 3
+      },
+      {
+        "text": "Attack the knight",
+        "after": 7
+      },
+      {
+        "text": "Take it",
+        "after": 9
+      }
+    ],
+    "line": ["Rb2", "Kd6", "Kd3", "Kc5", "Kc3", "Kd5", "Rb1", "Nc2", "Kxc2"],
+    "notes": [
+      {
+        "fen": "8/8/4k3/8/4K3/8/7R/n7 w - - 0 1",
+        "hint": "The knight has two ways out of the corner. Close them both.",
+        "good": [
+          {
+            "san": "Rb2",
+            "say": {
+              "first": "Shut the door,",
+              "second": "on both sides.",
+              "text": "The rook guards b3 and c2, the only squares the knight could use. Now your king comes to fetch it."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kd3",
+            "say": {
+              "first": "The king goes first,",
+              "second": "and the knight gets out.",
+              "text": "The knight jumps to b3 and finds its king again. Close the door before you walk over."
+            },
+            "punishedBy": ["Nb3"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/8/3k4/8/2K5/1R6/n7 w - - 6 4",
+        "hint": "The knight can't move without being taken. Attack it.",
+        "good": [
+          {
+            "san": "Rb1",
+            "say": {
+              "first": "Now attack it,",
+              "second": "nothing can save it.",
+              "text": "The knight has to move, and your king takes it on c2 or your rook on b3."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Rb3",
+            "say": {
+              "first": "The rook steps too close,",
+              "second": "and is taken.",
+              "text": "The knight takes the rook. You are left with nothing to win with."
+            },
+            "punishedBy": ["Nxb3"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rook-against-bishop",
+    "name": "Rook against a bishop",
+    "fen": "1k6/8/1K6/8/8/8/2R5/5b2 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "different-pieces",
+    "side": "white",
+    "passAt": "mate",
+    "movesToGoal": 4,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 4 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "The wrong corner,",
+      "second": "for Black's bishop.",
+      "text": "A bishop holds a rook if its king is in the right corner. Here the corner has the bishop's colour, and that is fatal."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 15",
+        "page": 2
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 6",
+        "page": 1
+      }
+    ],
+    "keySquares": ["f8"],
+    "steps": [
+      {
+        "text": "Attack the bishop and aim at f8",
+        "after": 1
+      },
+      {
+        "text": "Check on the last rank",
+        "after": 3
+      },
+      {
+        "text": "Wait with the rook",
+        "after": 5
+      },
+      {
+        "text": "Take the bishop with mate",
+        "after": 7
+      }
+    ],
+    "line": ["Rf2", "Bh3", "Rf8+", "Bc8", "Re8", "Ka8", "Rxc8#"],
+    "notes": [
+      {
+        "fen": "1k6/8/1K6/8/8/8/2R5/5b2 w - - 0 1",
+        "hint": "Find a move with two threats: one at the bishop, one at the king.",
+        "good": [
+          {
+            "san": "Rf2",
+            "say": {
+              "first": "Two threats,",
+              "second": "on the same file.",
+              "text": "The rook attacks the bishop and also threatens mate on f8. Black can hardly stop both."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Rc8+",
+            "say": {
+              "first": "The rook is unguarded,",
+              "second": "and gone.",
+              "text": "The black king takes the rook on c8. Without it you can't win."
+            },
+            "punishedBy": ["Kxc8"]
+          }
+        ]
+      },
+      {
+        "fen": "1kb2R2/8/1K6/8/8/8/8/8 w - - 4 3",
+        "hint": "The bishop is pinned to its king. Do you need to take it now?",
+        "good": [
+          {
+            "san": "Re8",
+            "say": {
+              "first": "Wait one move,",
+              "second": "the pin stays.",
+              "text": "The bishop can't move and the king has only a8. After that you take the bishop with mate."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Rxc8+",
+            "say": {
+              "first": "Taken too early,",
+              "second": "the king takes back.",
+              "text": "Only the two kings are left, and it's a draw. The bishop can't run away, so wait."
+            },
+            "punishedBy": ["Kxc8"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rook-bishop-corner",
+    "name": "Bishop against a rook",
+    "fen": "2k5/8/2K5/8/8/8/3R4/6b1 b - - 0 1",
+    "goal": "draw",
+    "difficulty": 1,
+    "type": "different-pieces",
+    "side": "black",
+    "holdFor": 12,
+    "movesToGoal": 7,
+    "onlyMoves": 1,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "You only have to hold on, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "The right corner,",
+      "second": "not your bishop's colour.",
+      "text": "Your bishop is dark, so go to a8, a light corner. When White checks, the bishop steps in, and taking it is stalemate."
+    },
+    "sources": [
+      {
+        "source": "villa-basic",
+        "at": "Ending 14",
+        "page": 2
+      },
+      {
+        "source": "villa-100",
+        "at": "Ending 7",
+        "page": 1
+      }
+    ],
+    "keySquares": ["a8"],
+    "steps": [
+      {
+        "text": "Go towards the light corner",
+        "after": 1
+      },
+      {
+        "text": "Keep the bishop far away",
+        "after": 3
+      },
+      {
+        "text": "Sit in the corner",
+        "after": 5
+      },
+      {
+        "text": "Block checks with the bishop",
+        "after": 7
+      }
+    ],
+    "line": [
+      "Kb8",
+      "Rd1",
+      "Bf2",
+      "Rb1+",
+      "Ka8",
+      "Kc7",
+      "Bg3+",
+      "Kc8",
+      "Bf2",
+      "Rb2",
+      "Be3",
+      "Rb3",
+      "Bf2"
+    ],
+    "notes": [
+      {
+        "fen": "2k5/8/2K5/8/8/8/3R4/6b1 b - - 0 1",
+        "hint": "White can soon attack the bishop and threaten mate at once. Which corner is safe?",
+        "good": [
+          {
+            "san": "Kb8",
+            "say": {
+              "first": "To the light corner,",
+              "second": "the bishop is dark.",
+              "text": "On a8 White can't take your last squares without giving stalemate. The bishop can block any check on the last rank."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Be3",
+            "say": {
+              "first": "The king has to move,",
+              "second": "not the bishop.",
+              "text": "White attacks the bishop and threatens mate at the same time."
+            },
+            "punishedBy": ["Re2"]
+          }
+        ]
+      },
+      {
+        "fen": "1k6/8/2K5/8/8/8/8/3R2b1 b - - 2 2",
+        "hint": "The rook attacks your bishop. Keep it far from White's king.",
+        "good": [
+          {
+            "san": "Bf2",
+            "say": {
+              "first": "Far away,",
+              "second": "but ready to help.",
+              "text": "The bishop stays on the long diagonal and can come back to a7 or b8 when White checks."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Bb6",
+            "say": {
+              "first": "Next to White's king,",
+              "second": "and it is taken.",
+              "text": "White takes the bishop. Keep it at a distance."
+            },
+            "punishedBy": ["Kxb6"]
+          }
+        ]
+      },
+      {
+        "fen": "1k6/8/2K5/8/8/8/5b2/1R6 b - - 4 3",
+        "hint": "A check on the b-file. Where do you want to be anyway?",
+        "good": [
+          {
+            "san": "Ka8",
+            "say": {
+              "first": "Into the corner,",
+              "second": "nothing can happen.",
+              "text": "If White checks along the last rank, your bishop steps in on b8. If White then waits, it is stalemate."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kc8",
+            "say": {
+              "first": "Back in danger,",
+              "second": "mate is near.",
+              "text": "White threatens mate on the last rank and attacks the bishop later. The corner was safe."
+            },
+            "punishedBy": ["Rf1"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "good-knight",
+    "name": "Knight beats a bad bishop",
+    "fen": "8/3b4/p2k2p1/1p1p1p1p/1P1P3P/P2K1PP1/4N3/8 w - - 0 1",
+    "goal": "win",
+    "difficulty": 3,
+    "type": "different-pieces",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 25,
+    "onlyMoves": 3,
+    "opponent": {
+      "level": "expert",
+      "why": "The win takes about 25 moves, so the computer plays at about 2000."
+    },
+    "idea": {
+      "first": "The bishop sees,",
+      "second": "only its own pawns.",
+      "text": "Black's pawns all stand on the bishop's colour, and it can't attack yours. The knight can reach every square."
+    },
+    "sources": [
+      {
+        "source": "villa-patterns",
+        "at": "Pattern 53",
+        "page": 3
+      },
+      {
+        "source": "capablanca",
+        "at": "The relative value of knight and bishop"
+      }
+    ],
+    "keySquares": ["e5", "f4"],
+    "steps": [
+      {
+        "text": "Bring king and knight forward",
+        "after": 1
+      },
+      {
+        "text": "Attack the pawn on d5",
+        "after": 3
+      },
+      {
+        "text": "Walk in with the king",
+        "after": 9
+      },
+      {
+        "text": "Make a passed pawn",
+        "after": 23
+      },
+      {
+        "text": "Make a queen",
+        "after": 49
+      }
+    ],
+    "line": [
+      "Ke3",
+      "Ke6",
+      "Nf4+",
+      "Kf7",
+      "Nxd5",
+      "Bc6",
+      "Nc7",
+      "Bb7",
+      "Kf4",
+      "Ke7",
+      "Ke5",
+      "Kd7",
+      "Ne6",
+      "Bxf3",
+      "Nf8+",
+      "Ke7",
+      "Nxg6+",
+      "Kd7",
+      "Nf4",
+      "Bd1",
+      "Ne6",
+      "Ke7",
+      "d5",
+      "Bg4",
+      "Nc7",
+      "Be2",
+      "Nxa6",
+      "Bd1",
+      "Nc7",
+      "Be2",
+      "Ne6",
+      "Kd7",
+      "a4",
+      "bxa4",
+      "Nc5+",
+      "Kc7",
+      "Nxa4",
+      "Bd1",
+      "d6+",
+      "Kc6",
+      "Nc5",
+      "Bg4",
+      "Ne6",
+      "Kb5",
+      "Nf4",
+      "Bf3",
+      "d7",
+      "Bc6",
+      "d8=Q"
+    ],
+    "notes": [
+      {
+        "fen": "8/3b4/p2k2p1/1p1p1p1p/1P1P3P/P2K1PP1/4N3/8 w - - 0 1",
+        "hint": "Black's pieces are tied to the pawns. Which of your pieces can still improve?",
+        "good": [
+          {
+            "san": "Ke3",
+            "say": {
+              "first": "Make room,",
+              "second": "for knight and king.",
+              "text": "Your king heads for f4 and e5, the dark squares the bishop can't guard. The knight goes to f4 next."
+            }
+          },
+          {
+            "san": "Nf4",
+            "say": {
+              "first": "Straight at the pawns,",
+              "second": "on d5 and g6.",
+              "text": "The knight attacks two pawns at once, and the bishop has to stay and guard them."
+            }
+          }
+        ],
+        "mistakes": []
+      },
+      {
+        "fen": "8/3b4/p3k1p1/1p1p1p1p/1P1P3P/P3KPP1/4N3/8 w - - 2 2",
+        "hint": "Two pawns can be attacked from one square.",
+        "good": [
+          {
+            "san": "Nf4+",
+            "say": {
+              "first": "A fork,",
+              "second": "on the pawns.",
+              "text": "The knight checks and looks at d5 and g6. Black can't guard everything."
+            }
+          }
+        ],
+        "mistakes": []
+      },
+      {
+        "fen": "8/1bN1k3/p5p1/1p3p1p/1P1P1K1P/P4PP1/8/8 w - - 5 6",
+        "hint": "Your knight has done its work. Where does the king belong?",
+        "good": [
+          {
+            "san": "Ke5",
+            "say": {
+              "first": "The dark squares are yours,",
+              "second": "the bishop can't see them.",
+              "text": "Your king walks right into the middle of Black's position, and the light-squared bishop can't stop it."
+            }
+          }
+        ],
+        "mistakes": []
+      }
+    ]
+  },
+  {
+    "id": "trade-into-pawns",
+    "name": "Trade into a won ending",
+    "fen": "8/5p1p/p1nk2p1/1p6/1P1K4/P5P1/5P1P/7B w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "different-pieces",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 16,
+    "onlyMoves": 2,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 16 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Swap the last pieces,",
+      "second": "if the pawns win.",
+      "text": "Before you trade the last pieces, look at the kings and pawns that will be left. Here your king gets in first."
+    },
+    "sources": [
+      {
+        "source": "villa-patterns",
+        "at": "Patterns 4 and 10",
+        "page": 2
+      },
+      {
+        "source": "gabuzyan-rook",
+        "at": "Pawn endgame prerequisites"
+      }
+    ],
+    "steps": [
+      {
+        "text": "Trade the last pieces",
+        "after": 1
+      },
+      {
+        "text": "Walk in with the king",
+        "after": 3
+      },
+      {
+        "text": "Fix the pawns on the right",
+        "after": 9
+      },
+      {
+        "text": "Take the pawns on the left",
+        "after": 17
+      },
+      {
+        "text": "Make a queen",
+        "after": 31
+      }
+    ],
+    "line": [
+      "Bxc6",
+      "Kxc6",
+      "Ke5",
+      "a5",
+      "h4",
+      "a4",
+      "g4",
+      "h6",
+      "g5",
+      "h5",
+      "f4",
+      "Kd7",
+      "Kd5",
+      "Ke7",
+      "Kc6",
+      "Ke6",
+      "Kxb5",
+      "f6",
+      "Kxa4",
+      "Kd5",
+      "b5",
+      "Ke6",
+      "b6",
+      "fxg5",
+      "fxg5",
+      "Kd6",
+      "Kb5",
+      "Ke7",
+      "b7",
+      "Ke6",
+      "b8=Q"
+    ],
+    "notes": [
+      {
+        "fen": "8/5p1p/p1nk2p1/1p6/1P1K4/P5P1/5P1P/7B w - - 0 1",
+        "hint": "You're in check from a guarded knight. Count the pawn ending before you answer.",
+        "good": [
+          {
+            "san": "Bxc6",
+            "say": {
+              "first": "The right trade,",
+              "second": "your king is faster.",
+              "text": "Black's king has to take back on c6 and is far from the other wing. Yours goes to e5 and can attack on either side."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Ke4",
+            "say": {
+              "first": "Dodging the trade,",
+              "second": "and the chance is gone.",
+              "text": "Black swaps a pair of pawns with a5 and the knight is fine again. The pawn ending was winning at once."
+            },
+            "punishedBy": ["a5"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rook-against-bishop-pawns",
+    "name": "Rook against bishop, pawns",
+    "fen": "6k1/5p1p/p5p1/1pb5/8/1P3PP1/P4K1P/3R4 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "different-pieces",
+    "side": "white",
+    "passAt": "mate",
+    "movesToGoal": 18,
+    "onlyMoves": 0,
+    "opponent": {
+      "level": "expert",
+      "why": "The win takes about 18 moves, so the computer plays at about 2000."
+    },
+    "idea": {
+      "first": "The rook needs targets,",
+      "second": "so look on both sides.",
+      "text": "With pawns on both sides the rook is much faster than the bishop. Find the pawns that nobody can guard."
+    },
+    "sources": [
+      {
+        "source": "villa-patterns",
+        "at": "Patterns 79 and 82",
+        "page": 4
+      }
+    ],
+    "steps": [
+      {
+        "text": "Step out of the bishop's check",
+        "after": 1
+      },
+      {
+        "text": "Bring the rook in",
+        "after": 3
+      },
+      {
+        "text": "Take the weak pawns",
+        "after": 7
+      },
+      {
+        "text": "Walk in with the king",
+        "after": 13
+      },
+      {
+        "text": "Give mate",
+        "after": 35
+      }
+    ],
+    "line": [
+      "Ke2",
+      "Kg7",
+      "Rc1",
+      "Bd6",
+      "Rc6",
+      "Bxg3",
+      "hxg3",
+      "a5",
+      "Ke3",
+      "f5",
+      "Kf4",
+      "h6",
+      "Ke5",
+      "f4",
+      "gxf4",
+      "g5",
+      "fxg5",
+      "hxg5",
+      "Kf5",
+      "Kf7",
+      "Rc7+",
+      "Kf8",
+      "Ke6",
+      "a4",
+      "b4",
+      "a3",
+      "Rd7",
+      "g4",
+      "fxg4",
+      "Kg8",
+      "Kf6",
+      "Kh8",
+      "Kg6",
+      "Kg8",
+      "Rd8#"
+    ],
+    "notes": [
+      {
+        "fen": "6k1/5p1p/p5p1/1pb5/8/1P3PP1/P4K1P/3R4 w - - 0 1",
+        "hint": "You're in check. Go towards the middle.",
+        "good": [
+          {
+            "san": "Ke2",
+            "say": {
+              "first": "Towards the middle,",
+              "second": "out of the check.",
+              "text": "From e2 the king can help on both sides. The bishop has nothing else to attack."
+            }
+          }
+        ],
+        "mistakes": []
+      },
+      {
+        "fen": "8/5pkp/p2b2p1/1p6/8/1P3PP1/P3K2P/2R5 w - - 4 3",
+        "hint": "Two targets, one rook move.",
+        "good": [
+          {
+            "san": "Rc6",
+            "say": {
+              "first": "Along the sixth rank,",
+              "second": "at bishop and pawn.",
+              "text": "The rook attacks the bishop on d6 and the pawn on a6 behind it. Black can't save everything."
+            }
+          }
+        ],
+        "mistakes": []
+      }
+    ]
+  }
+]
