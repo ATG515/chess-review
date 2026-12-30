@@ -100,6 +100,27 @@ describe("watchSavedGames", () => {
     expect(seen[0].games).toHaveLength(2);
   });
 
+  it("reads games again that were measured in a new way", async () => {
+    const store = createStore();
+    const id = store.save(1, { check: true });
+    let tell: (ids: GameId[]) => void = () => {};
+    const seen: SavedGames[] = [];
+    watchSavedGames(
+      store,
+      measure,
+      [ACCOUNT],
+      (saved) => seen.push(saved),
+      (listener) => {
+        tell = listener;
+        return () => {};
+      }
+    );
+    await vi.waitFor(() => expect(seen).toHaveLength(1));
+    tell([id]);
+    await vi.waitFor(() => expect(seen).toHaveLength(2));
+    expect(seen[1].measures).not.toBe(seen[0].measures);
+  });
+
   it("says nothing after it is stopped", async () => {
     const store = createStore();
     const { seen, stop } = watch(store);

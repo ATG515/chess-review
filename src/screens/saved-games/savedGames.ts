@@ -27,7 +27,9 @@ export const watchSavedGames = (
   store: Store,
   measure: typeof measureGames,
   accounts: ChessAccount[],
-  onChange: (saved: SavedGames) => void
+  onChange: (saved: SavedGames) => void,
+  /** Calls back with the games that `measure` has other answers for now. */
+  watchMeasures: Store["subscribe"] = () => () => {}
 ): (() => void) => {
   let games = new Map<GameId, GameRecord>();
   let measures = new Map<GameId, GameMeasures>();
@@ -88,15 +90,18 @@ export const watchSavedGames = (
     }
   };
 
-  const unsubscribe = store.subscribe((ids) => {
+  const readAgain = (ids: GameId[]) => {
     if (ids.length) ids.forEach((id) => changed.add(id));
     else needsEverything = true;
     void read();
-  });
+  };
+  const unsubscribe = store.subscribe(readAgain);
+  const stopMeasures = watchMeasures(readAgain);
   void read();
 
   return () => {
     isStopped = true;
     unsubscribe();
+    stopMeasures();
   };
 };

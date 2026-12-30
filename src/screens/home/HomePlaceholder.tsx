@@ -3,7 +3,7 @@ import { Skeleton } from "@/ui";
 
 /** Reading saved games is nearly always quicker than this. */
 const PATIENCE_MS = 300;
-/** Longer means that games are being measured, after an update of the app. */
+/** Longer means that games are being measured, which is only done once. */
 const EXPLAIN_MS = 3000;
 
 export function HomePlaceholder() {
@@ -35,8 +35,8 @@ export function HomePlaceholder() {
           </div>
           {isVerySlow && (
             <p className="type-body-m text-secondary">
-              Working out your statistics. After an update of the app this can
-              take a minute or more.
+              Working out your statistics. This can take a minute or more, and
+              they are kept for next time.
             </p>
           )}
         </div>
