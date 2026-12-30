@@ -65,20 +65,10 @@ export const GOAL_TAG: Record<Goal, string> = {
 };
 
 /** What is enough to pass. */
-export const goalText = ({
-  goal,
-  passAt,
-  holdFor,
-  side,
-}: EndgamePosition): string => {
+export const goalText = ({ goal, holdFor, side }: EndgamePosition): string => {
   const them = nameOf(otherSide(side));
   if (goal === "draw") {
     return `Hold on for ${holdFor} moves, or reach a draw sooner.`;
-  }
-  if (passAt === "promotion")
-    return `Make a new queen that ${them} can’t take.`;
-  if (passAt === "bare-king") {
-    return `Leave ${them} with only a king, and keep the win.`;
   }
   return `Checkmate ${them}’s king.`;
 };
@@ -284,9 +274,10 @@ const PIECE = {
 };
 
 /**
- * The engine's move. It doesn't know which boards came up before, so a move that
- * goes back to one of them, or lets the reply do so, gives way to another that
- * keeps the goal.
+ * The engine's move. It doesn't know which boards came up before, so another
+ * move that keeps the goal comes first if this one goes back to such a board, or
+ * expects a reply that does. Letting a board come up for the third time is worse,
+ * whatever the reply, because that makes it a draw.
  */
 const pickMove = (
   { goal, side }: EndgamePosition,
@@ -295,22 +286,37 @@ const pickMove = (
   earlier: string[]
 ): string | undefined => {
   if (!reading) return undefined;
-  const seen = new Set(earlier.map(boardKey));
+  const seen = new Map<string, number>();
+  for (const board of earlier) {
+    const key = boardKey(board);
+    seen.set(key, (seen.get(key) ?? 0) + 1);
+  }
+  const timesSeen = (board: string) => seen.get(boardKey(board)) ?? 0;
   const goesBack = ([move, reply]: string[]) => {
     const chess = new Chess(fen);
     chess.move(move);
-    if (seen.has(boardKey(chess.fen()))) return true;
-    if (!reply) return false;
-    chess.move(reply);
-    return seen.has(boardKey(chess.fen()));
+    if (timesSeen(chess.fen())) return true;
+    return chess
+      .moves({ verbose: true })
+      .some(({ lan, after }) => timesSeen(after) > (lan === reply ? 0 : 1));
   };
-  const fresh = reading.lines.find(
+  const draws = ([move]: string[]) => {
+    const chess = new Chess(fen);
+    chess.move(move);
+    return [
+      chess.fen(),
+      ...chess.moves({ verbose: true }).map(({ after }) => after),
+    ].some((board) => timesSeen(board) > 1);
+  };
+  const lines = reading.lines.filter(
     (line) =>
-      line.moves[0] &&
-      keepsGoal(goal, chanceOf({ lines: [line] }, side)) &&
-      !goesBack(line.moves)
+      line.moves[0] && keepsGoal(goal, chanceOf({ lines: [line] }, side))
   );
-  return (fresh ?? reading.lines[0])?.moves[0];
+  const line =
+    lines.find(({ moves }) => !goesBack(moves)) ??
+    lines.find(({ moves }) => !draws(moves)) ??
+    reading.lines[0];
+  return line?.moves[0];
 };
 
 /** The best move and a nudge towards it. Undefined until the engine knows. */
@@ -352,8 +358,6 @@ export const describeEnd = (
   const them = nameOf(otherSide(side));
   if (passed) {
     const text = {
-      promotion: `A new queen, and it’s safe. It took you ${count(moves)}.`,
-      "bare-king": `${them} has only a king left. It took you ${count(moves)}.`,
       held: `You held on for ${count(moves)}, and it’s still a draw.`,
       checkmate: `Checkmate, in ${count(moves)}.`,
       stalemate: "You reached stalemate, so it’s a draw.",

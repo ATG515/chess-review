@@ -7,8 +7,7 @@
     "difficulty": 1,
     "type": "checkmates",
     "side": "white",
-    "passAt": "mate",
-    "movesToGoal": 5,
+    "movesInLine": 5,
     "onlyMoves": 0,
     "opponent": {
       "level": "unbeatable",
@@ -101,8 +100,7 @@
     "difficulty": 1,
     "type": "checkmates",
     "side": "white",
-    "passAt": "mate",
-    "movesToGoal": 7,
+    "movesInLine": 7,
     "onlyMoves": 0,
     "opponent": {
       "level": "unbeatable",
@@ -229,8 +227,7 @@
     "difficulty": 2,
     "type": "checkmates",
     "side": "white",
-    "passAt": "mate",
-    "movesToGoal": 16,
+    "movesInLine": 16,
     "onlyMoves": 0,
     "opponent": {
       "level": "unbeatable",
@@ -383,8 +380,7 @@
     "difficulty": 2,
     "type": "checkmates",
     "side": "white",
-    "passAt": "mate",
-    "movesToGoal": 16,
+    "movesInLine": 16,
     "onlyMoves": 0,
     "opponent": {
       "level": "unbeatable",
@@ -537,8 +533,7 @@
     "difficulty": 3,
     "type": "checkmates",
     "side": "white",
-    "passAt": "mate",
-    "movesToGoal": 18,
+    "movesInLine": 18,
     "onlyMoves": 0,
     "opponent": {
       "level": "expert",
@@ -710,8 +705,7 @@
     "difficulty": 2,
     "type": "checkmates",
     "side": "white",
-    "passAt": "mate",
-    "movesToGoal": 4,
+    "movesInLine": 4,
     "onlyMoves": 2,
     "opponent": {
       "level": "unbeatable",
@@ -839,8 +833,7 @@
     "difficulty": 3,
     "type": "checkmates",
     "side": "white",
-    "passAt": "mate",
-    "movesToGoal": 7,
+    "movesInLine": 7,
     "onlyMoves": 3,
     "opponent": {
       "level": "expert",

@@ -84,20 +84,12 @@ export interface EndgamePosition extends EndgameSummary {
   type: EndgameTypeId;
   side: Side;
   /**
-   * What is enough to pass, for a win:
-   * - `mate`: checkmate.
-   * - `promotion`: a new queen that can't be taken, in a position still won.
-   * - `bare-king`: the other side has only its king left, and it is still won.
-   * Checkmate always passes.
-   */
-  passAt?: "mate" | "promotion" | "bare-king";
-  /**
    * For a draw: how many moves the player has to survive. A draw on the board
    * before that passes too.
    */
   holdFor?: number;
   /** The player's moves in `line`. Good play, but not proven to be shortest. */
-  movesToGoal: number;
+  movesInLine: number;
   /** How many of them are the only move that keeps the goal. */
   onlyMoves: number;
   /** The computer the player is tested against. An id from `src/lib/play`. */
@@ -112,7 +104,10 @@ export interface EndgamePosition extends EndgameSummary {
    * sides', are on the board.
    */
   steps: { text: string; after: number }[];
-  /** A good way to play it, both sides' moves. */
+  /**
+   * A good way to play it, both sides' moves. A win is played until checkmate,
+   * but the line can stop earlier, once only a simple mate is left.
+   */
   line: string[];
   notes: EndgameNote[];
 }

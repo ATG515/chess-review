@@ -270,7 +270,7 @@ function Learning({
           </div>
         </>
       ) : (
-        !waits && <Method steps={position.steps} />
+        !waits && <Method {...position} />
       )}
     </EndgameBoard>
   );
@@ -289,12 +289,21 @@ const lastMove = (
   );
 };
 
-function Method({ steps }: Pick<EndgamePosition, "steps">) {
+function Method({
+  steps,
+  goal,
+  line,
+}: Pick<EndgamePosition, "steps" | "goal" | "line">) {
+  const texts = steps.map(({ text }) => text);
+  // A line can stop before checkmate, but the game doesn't.
+  if (goal === "win" && !line.at(-1)?.endsWith("#")) {
+    texts.push("Give checkmate");
+  }
   return (
     <section className="flex shrink-0 flex-col gap-12 rounded-2xl bg-surface p-20 shadow-elevation-1 desktop:p-24">
       <h2 className="type-title-l text-primary">The method</h2>
       <ol className="flex flex-col gap-8">
-        {steps.map(({ text }, index) => (
+        {texts.map((text, index) => (
           <li key={text} className="flex gap-12 type-body-l">
             <span className="w-12 shrink-0 text-secondary">{index + 1}</span>
             <span className="text-primary">{text}</span>
@@ -341,12 +350,9 @@ function AfterLearning({
         href={routes.testEndgame(id)}
       />
       {next ? (
-        <Button label="Next position" href={routes.endgame(next.id)} />
+        <Button label="Next puzzle" href={routes.endgame(next.id)} />
       ) : (
-        <Button
-          label={`Back to ${type.name}`}
-          href={routes.endgameType(type.id)}
-        />
+        <Button label="Back" href={routes.endgameType(type.id)} />
       )}
     </PanelCard>
   );

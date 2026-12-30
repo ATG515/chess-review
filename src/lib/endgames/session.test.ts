@@ -12,9 +12,8 @@ const PAWN: EndgamePosition = {
   fen: "8/4k3/8/8/4K3/8/4P3/8 w - - 0 1",
   goal: "win",
   side: "white",
-  passAt: "promotion",
   difficulty: 1,
-  movesToGoal: 9,
+  movesInLine: 9,
   onlyMoves: 1,
   opponent: { level: "expert", why: "" },
   idea: { first: "", second: "", text: "" },
@@ -192,34 +191,32 @@ describe("learning", () => {
 });
 
 describe("the end", () => {
-  const nearly = { ...PAWN, fen: "8/4P1k1/8/8/8/8/8/K7 w - - 0 1", notes: [] };
-  const queened = "4Q3/6k1/8/8/8/8/8/K7";
-
-  it("is reached with a new queen that is safe", async () => {
-    const { session, onEnd, play } = setUp([], { position: nearly });
-    await play("e7e8q");
-    expect(session.getState()).toMatchObject({
-      phase: "over",
-      end: { passed: true, how: "promotion" },
+  it("comes with checkmate, not with a new queen", async () => {
+    const position = {
+      ...PAWN,
+      fen: "7k/4P3/6K1/8/8/8/8/8 w - - 0 1",
+      notes: [],
+    };
+    const mate = setUp([], { position });
+    await mate.play("e7e8q");
+    expect(mate.session.getState().end).toEqual({
+      passed: true,
+      how: "checkmate",
     });
-    expect(onEnd).toHaveBeenCalledOnce();
-  });
+    expect(mate.onEnd).toHaveBeenCalledOnce();
 
-  it("isn't reached when the win is gone", async () => {
-    const { session, play } = setUp(["g7f6"], {
-      position: nearly,
-      mode: "test",
-      chances: { [queened]: 50 },
+    const queen = setUp(["g7f6"], {
+      position: { ...position, fen: "8/4P1k1/8/8/8/8/8/K7 w - - 0 1" },
     });
-    await play("e7e8q");
-    expect(session.getState().phase).toBe("player");
+    await queen.play("e7e8q");
+    expect(queen.session.getState().phase).toBe("player");
+    expect(queen.onEnd).not.toHaveBeenCalled();
   });
 
   it("comes with the draw for someone who had to win", async () => {
     const position = {
       ...PAWN,
       fen: "7k/8/5K2/8/8/8/8/5Q2 w - - 0 1",
-      passAt: "mate" as const,
       notes: [],
     };
     const { session, play } = setUp([], { position, mode: "test" });
@@ -238,7 +235,6 @@ describe("the end", () => {
     const position = {
       ...PAWN,
       goal: "draw" as const,
-      passAt: undefined,
       holdFor: 2,
       notes: [],
     };

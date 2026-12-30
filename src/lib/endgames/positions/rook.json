@@ -7,12 +7,11 @@
     "difficulty": 1,
     "type": "rook",
     "side": "white",
-    "passAt": "bare-king",
-    "movesToGoal": 3,
+    "movesInLine": 3,
     "onlyMoves": 3,
     "opponent": {
       "level": "unbeatable",
-      "why": "The win takes about 3 moves, so the computer plays at full strength."
+      "why": "The method takes about 3 moves, so the computer plays at full strength."
     },
     "idea": {
       "first": "Leave the pawn,",
@@ -116,12 +115,11 @@
     "difficulty": 2,
     "type": "rook",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 9,
+    "movesInLine": 9,
     "onlyMoves": 1,
     "opponent": {
       "level": "unbeatable",
-      "why": "The win takes about 9 moves, so the computer plays at full strength."
+      "why": "The method takes about 9 moves, so the computer plays at full strength."
     },
     "idea": {
       "first": "Build a bridge,",
@@ -327,12 +325,11 @@
     "difficulty": 2,
     "type": "rook",
     "side": "white",
-    "passAt": "bare-king",
-    "movesToGoal": 5,
+    "movesInLine": 5,
     "onlyMoves": 1,
     "opponent": {
       "level": "unbeatable",
-      "why": "The win takes about 5 moves, so the computer plays at full strength."
+      "why": "The method takes about 5 moves, so the computer plays at full strength."
     },
     "idea": {
       "first": "Hold the fifth rank,",
@@ -432,12 +429,11 @@
     "difficulty": 1,
     "type": "rook",
     "side": "white",
-    "passAt": "bare-king",
-    "movesToGoal": 3,
+    "movesInLine": 3,
     "onlyMoves": 1,
     "opponent": {
       "level": "unbeatable",
-      "why": "The win takes about 3 moves, so the computer plays at full strength."
+      "why": "The method takes about 3 moves, so the computer plays at full strength."
     },
     "idea": {
       "first": "One check,",
@@ -545,12 +541,11 @@
     "difficulty": 2,
     "type": "rook",
     "side": "white",
-    "passAt": "bare-king",
-    "movesToGoal": 7,
+    "movesInLine": 7,
     "onlyMoves": 0,
     "opponent": {
       "level": "unbeatable",
-      "why": "The win takes about 7 moves, so the computer plays at full strength."
+      "why": "The method takes about 7 moves, so the computer plays at full strength."
     },
     "idea": {
       "first": "Your king stops them,",
@@ -697,7 +692,7 @@
     "type": "rook",
     "side": "black",
     "holdFor": 15,
-    "movesToGoal": 8,
+    "movesInLine": 8,
     "onlyMoves": 3,
     "opponent": {
       "level": "unbeatable",
@@ -881,7 +876,7 @@
     "type": "rook",
     "side": "black",
     "holdFor": 15,
-    "movesToGoal": 8,
+    "movesInLine": 8,
     "onlyMoves": 1,
     "opponent": {
       "level": "unbeatable",
@@ -1040,7 +1035,7 @@
     "type": "rook",
     "side": "black",
     "holdFor": 12,
-    "movesToGoal": 7,
+    "movesInLine": 7,
     "onlyMoves": 0,
     "opponent": {
       "level": "unbeatable",
@@ -1192,7 +1187,7 @@
     "type": "rook",
     "side": "black",
     "holdFor": 15,
-    "movesToGoal": 8,
+    "movesInLine": 8,
     "onlyMoves": 4,
     "opponent": {
       "level": "expert",
@@ -1380,7 +1375,7 @@
     "type": "rook",
     "side": "black",
     "holdFor": 15,
-    "movesToGoal": 7,
+    "movesInLine": 7,
     "onlyMoves": 5,
     "opponent": {
       "level": "expert",
@@ -1528,8 +1523,7 @@
     "difficulty": 3,
     "type": "rook",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 15,
+    "movesInLine": 15,
     "onlyMoves": 0,
     "opponent": {
       "level": "expert",
@@ -1703,8 +1697,7 @@
     "difficulty": 3,
     "type": "rook",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 8,
+    "movesInLine": 8,
     "onlyMoves": 4,
     "opponent": {
       "level": "expert",
@@ -1907,8 +1900,7 @@
     "difficulty": 3,
     "type": "rook",
     "side": "white",
-    "passAt": "mate",
-    "movesToGoal": 30,
+    "movesInLine": 30,
     "onlyMoves": 3,
     "opponent": {
       "level": "expert",
@@ -2070,12 +2062,11 @@
     "difficulty": 3,
     "type": "rook",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 23,
+    "movesInLine": 23,
     "onlyMoves": 5,
     "opponent": {
       "level": "expert",
-      "why": "The win takes about 23 moves, so the computer plays at about 2000."
+      "why": "The method takes about 23 moves, so the computer plays at about 2000."
     },
     "idea": {
       "first": "Give up pawns,",
@@ -2226,7 +2217,7 @@
     "type": "rook",
     "side": "black",
     "holdFor": 15,
-    "movesToGoal": 8,
+    "movesInLine": 8,
     "onlyMoves": 1,
     "opponent": {
       "level": "expert",
@@ -2385,7 +2376,7 @@
     "type": "rook",
     "side": "black",
     "holdFor": 20,
-    "movesToGoal": 5,
+    "movesInLine": 5,
     "onlyMoves": 5,
     "opponent": {
       "level": "expert",

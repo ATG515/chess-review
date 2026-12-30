@@ -7,12 +7,11 @@
     "difficulty": 1,
     "type": "knight",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 9,
+    "movesInLine": 9,
     "onlyMoves": 0,
     "opponent": {
       "level": "unbeatable",
-      "why": "The win takes about 9 moves, so the computer plays at full strength."
+      "why": "The method takes about 9 moves, so the computer plays at full strength."
     },
     "idea": {
       "first": "Knight behind the pawn,",
@@ -125,12 +124,11 @@
     "difficulty": 1,
     "type": "knight",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 2,
+    "movesInLine": 2,
     "onlyMoves": 1,
     "opponent": {
       "level": "unbeatable",
-      "why": "The win takes about 2 moves, so the computer plays at full strength."
+      "why": "The method takes about 2 moves, so the computer plays at full strength."
     },
     "idea": {
       "first": "One guard is left,",
@@ -223,7 +221,7 @@
     "type": "knight",
     "side": "black",
     "holdFor": 10,
-    "movesToGoal": 7,
+    "movesInLine": 7,
     "onlyMoves": 5,
     "opponent": {
       "level": "unbeatable",
@@ -362,12 +360,11 @@
     "difficulty": 2,
     "type": "knight",
     "side": "white",
-    "passAt": "promotion",
-    "movesToGoal": 12,
+    "movesInLine": 12,
     "onlyMoves": 0,
     "opponent": {
       "level": "unbeatable",
-      "why": "The win takes about 12 moves, so the computer plays at full strength."
+      "why": "The method takes about 12 moves, so the computer plays at full strength."
     },
     "idea": {
       "first": "Knights are slow,",
@@ -499,8 +496,7 @@
     "difficulty": 2,
     "type": "knight",
     "side": "white",
-    "passAt": "mate",
-    "movesToGoal": 3,
+    "movesInLine": 3,
     "onlyMoves": 3,
     "opponent": {
       "level": "unbeatable",
@@ -626,7 +622,7 @@
     "type": "knight",
     "side": "black",
     "holdFor": 15,
-    "movesToGoal": 6,
+    "movesInLine": 6,
     "onlyMoves": 4,
     "opponent": {
       "level": "expert",
