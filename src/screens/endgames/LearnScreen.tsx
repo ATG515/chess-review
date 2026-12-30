@@ -85,7 +85,9 @@ function Learning({
   const move = about ? moves[about - 1] : undefined;
   const isMistake = verdict?.kind === "mistake" && about === ply;
   const help =
-    isLatest && state.help ? findHelp(position, fen, readings) : undefined;
+    isLatest && state.help
+      ? findHelp(position, fen, readings, shown.fens)
+      : undefined;
   const isOver = !!end && isLatest;
   const waits = failed && isLatest;
 

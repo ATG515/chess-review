@@ -54,6 +54,29 @@ describe("the words of an endgame", () => {
     });
   });
 
+  it("shows another move when the best one goes round in circles", async () => {
+    const [position] = await loadEndgames("rook");
+    const fen = "8/8/8/4k3/8/8/8/K6R w - - 0 1";
+    const lines = ["h1h2", "a1b2"].map((move, index) => ({
+      moves: [move],
+      depth: 20,
+      whiteWinChance: 99 - index,
+      cp: 900,
+    }));
+    const repeated = new Chess(fen).move("Rh2").after;
+    const help = (earlier: string[]) =>
+      findHelp(position, fen, { [fen]: { lines } }, earlier)?.move.san;
+    expect(help([])).toBe("Rh2");
+    expect(help([repeated])).toBe("Kb2");
+  });
+
+  it("says that the third time makes a draw", () => {
+    const move = new Chess("8/8/8/4k3/8/8/8/K6R w - - 0 1").move("Rh2");
+    expect(
+      describeMove(move, { kind: "mistake", end: "repetition" }, "win", {}).text
+    ).toMatch(/third time/);
+  });
+
   it("names stalemate", () => {
     const move = new Chess("7k/8/6K1/8/8/8/8/5Q2 w - - 0 1").move("Qf7");
     expect(describeMove(move, { kind: "mistake" }, "win", {}).text).toMatch(

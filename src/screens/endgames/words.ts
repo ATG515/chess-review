@@ -1,8 +1,10 @@
 import { Chess, type Move } from "chess.js";
 import type { AnalysedPosition, MoveQuality, Side } from "@/core";
 import {
+  boardKey,
   chanceOf,
   type EndgameEnd,
+  type EndgameEnding,
   type EndgameMistake,
   type EndgamePosition,
   type EndgameState,
@@ -10,6 +12,7 @@ import {
   type EndgameWords,
   findFact,
   findNote,
+  keepsGoal,
   type Verdict,
 } from "@/lib/endgames";
 import { explainMove, type GameToExplain, type Reason } from "@/lib/explain";
@@ -199,7 +202,8 @@ const LOSING = 30;
 const describeMistake = (
   move: Move,
   goal: Goal,
-  readings: EndgameState["readings"]
+  readings: EndgameState["readings"],
+  end: EndgameEnding | undefined
 ): EndgameWords => {
   const side = move.color === "w" ? "white" : "black";
   const them = nameOf(otherSide(side));
@@ -212,6 +216,18 @@ const describeMistake = (
     return {
       ...lost,
       text: `That’s stalemate. ${them} isn’t in check and has no legal move, so it’s a draw.`,
+    };
+  }
+  if (end === "repetition") {
+    return {
+      ...lost,
+      text: "The same board came up for the third time, and that makes it a draw.",
+    };
+  }
+  if (end === "fifty-moves") {
+    return {
+      ...lost,
+      text: "Fifty moves went by without a capture or a pawn move, and that makes it a draw.",
     };
   }
   if (board.isDraw()) return { ...lost, text: "That makes it a draw." };
@@ -246,7 +262,9 @@ export const describeMove = (
     case "good":
       return verdict.note?.say ?? describeGood(move, goal, readings);
     case "mistake":
-      return verdict.note?.say ?? describeMistake(move, goal, readings);
+      return (
+        verdict.note?.say ?? describeMistake(move, goal, readings, verdict.end)
+      );
   }
 };
 
@@ -259,15 +277,38 @@ const PIECE = {
   k: "king",
 };
 
+/**
+ * The engine's move. It doesn't know which boards came up before, so a move that
+ * goes back to one of them gives way to another that keeps the goal.
+ */
+const pickMove = (
+  { goal, side }: EndgamePosition,
+  fen: string,
+  reading: AnalysedPosition | undefined,
+  earlier: string[]
+): string | undefined => {
+  if (!reading) return undefined;
+  const seen = new Set(earlier.map(boardKey));
+  const fresh = reading.lines.find(
+    (line) =>
+      line.moves[0] &&
+      keepsGoal(goal, chanceOf({ lines: [line] }, side)) &&
+      !seen.has(boardKey(new Chess(fen).move(line.moves[0]).after))
+  );
+  return (fresh ?? reading.lines[0])?.moves[0];
+};
+
 /** The best move and a nudge towards it. Undefined until the engine knows. */
 export const findHelp = (
   position: EndgamePosition,
   fen: string,
-  readings: EndgameState["readings"]
+  readings: EndgameState["readings"],
+  /** The boards that came up before this one. */
+  earlier: string[] = []
 ): { move: Move; hint: EndgameWords; best: EndgameWords } | undefined => {
   const note = findNote(position, fen);
   const good = note?.good[0];
-  const wanted = good?.san ?? readings[fen]?.lines[0]?.moves[0];
+  const wanted = good?.san ?? pickMove(position, fen, readings[fen], earlier);
   if (!wanted) return undefined;
   const move = new Chess(fen).move(wanted);
   return {

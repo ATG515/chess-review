@@ -1,7 +1,12 @@
 import { Chess, type Move } from "chess.js";
 import type { AnalysedPosition } from "@/core";
 import { boardKey } from "./board";
-import { endByRules, type EndgameEnd, reachedOnBoard } from "./goal";
+import {
+  endByRules,
+  type EndgameEnd,
+  type EndgameEnding,
+  reachedOnBoard,
+} from "./goal";
 import {
   chanceOf,
   findMoveNote,
@@ -16,7 +21,12 @@ export type Verdict =
   | { kind: "good"; note?: GoodMove }
   /** Still winning, but this board was here before. */
   | { kind: "detour" }
-  | { kind: "mistake"; note?: EndgameMistake };
+  | {
+      kind: "mistake";
+      note?: EndgameMistake;
+      /** The move ended the game, and not the way it should. */
+      end?: EndgameEnding;
+    };
 
 export type EndgamePhase =
   | "player"
@@ -257,7 +267,7 @@ export class EndgameSession {
       if (isLearning) {
         // For the Eval bar, even if a note already knows what to say.
         if (!end) this.readAhead();
-        const verdict = await this.judge(moves.length, !!end);
+        const verdict = await this.judge(moves.length, end?.how);
         if (signal.aborted) return;
         this.judged(moves.length, verdict);
         if (verdict.kind === "mistake") return this.set({ phase: "stopped" });
@@ -301,14 +311,14 @@ export class EndgameSession {
     this.readAhead();
   }
 
-  /** `isOver`: the move ended the game without reaching the goal. */
-  private async judge(ply: number, isOver = false): Promise<Verdict> {
+  /** `end`: the move ended the game without reaching the goal. */
+  private async judge(ply: number, end?: EndgameEnding): Promise<Verdict> {
     const { position } = this.options;
     const { moves } = this.state;
     const move = moves[ply - 1];
     const known = findMoveNote(position, move.before, move.san);
     if (known?.kind === "mistake") return known;
-    if (isOver) return { kind: "mistake" };
+    if (end) return { kind: "mistake", end };
     // A written note doesn't have to wait for the engine.
     const kind = known?.kind ?? (await this.weigh(move));
     if (kind === "mistake") return { kind };
@@ -363,8 +373,8 @@ export class EndgameSession {
         const endsHere =
           ply === moves.length &&
           !end?.passed &&
-          !!endByRules(this.chess, this.options.position);
-        const verdict = await this.judge(ply, endsHere);
+          endByRules(this.chess, this.options.position)?.how;
+        const verdict = await this.judge(ply, endsHere || undefined);
         if (signal.aborted) return;
         if (verdict.kind !== "mistake") continue;
         this.judged(ply, verdict);
