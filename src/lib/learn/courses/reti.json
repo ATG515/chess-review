@@ -1,0 +1,2285 @@
+{
+  "id": "reti",
+  "about": {
+    "first": "Hold back your centre,",
+    "second": "then attack Black’s.",
+    "text": "You let Black put a pawn on d5. Then you hit it from the side with the c-pawn and a bishop on g2.",
+    "why": [
+      {
+        "icon": "shield",
+        "title": "Your king is safe early",
+        "text": "The bishop on g2 protects him, and you castle by move five."
+      },
+      {
+        "icon": "repeat",
+        "title": "One setup for many replies",
+        "text": "Pawn to c4, bishop to g2 and castle. You see it again and again."
+      },
+      {
+        "icon": "target",
+        "title": "You choose the moment",
+        "text": "You decide when the centre opens."
+      }
+    ],
+    "marks": {
+      "arrows": [
+        {
+          "from": "c2",
+          "to": "c4",
+          "kind": "best"
+        }
+      ]
+    }
+  },
+  "start": "Nf3",
+  "lines": [
+    {
+      "san": "d5",
+      "why": "Takes the centre",
+      "short": "Takes the centre",
+      "say": {
+        "first": "Black takes",
+        "second": "the centre.",
+        "text": "You wanted something to attack."
+      },
+      "marks": {
+        "rings": [
+          {
+            "square": "d5",
+            "kind": "hint"
+          }
+        ]
+      },
+      "invite": {
+        "second": "attack it with c4.",
+        "text": "Four in ten players choose this. Your c-pawn hits the centre from the side."
+      },
+      "next": [
+        {
+          "san": "c4",
+          "why": "Attacks d5 from the side",
+          "short": "Attacks d5",
+          "say": {
+            "first": "Hit it",
+            "second": "from the side.",
+            "text": "Black has to protect, take or push."
+          },
+          "marks": {
+            "arrows": [
+              {
+                "from": "c4",
+                "to": "d5",
+                "kind": "best"
+              }
+            ]
+          },
+          "next": [
+            {
+              "san": "e6",
+              "why": "Protects d5",
+              "short": "Protects d5",
+              "say": {
+                "first": "Black protects",
+                "second": "the pawn.",
+                "text": "The c8 bishop is shut in now."
+              },
+              "next": [
+                {
+                  "san": "g3",
+                  "why": "Makes room for the bishop",
+                  "short": "Room for the bishop",
+                  "say": {
+                    "first": "Make room",
+                    "second": "for your bishop.",
+                    "text": "It will aim at d5 from g2."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "f1",
+                        "to": "g2",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Nf6",
+                      "why": "Develops and protects d5",
+                      "short": "Develops",
+                      "say": {
+                        "first": "Black develops.",
+                        "second": "Nothing attacks you.",
+                        "text": "You can finish your setup."
+                      },
+                      "next": [
+                        {
+                          "san": "Bg2",
+                          "why": "Takes the long diagonal",
+                          "say": {
+                            "first": "Your bishop",
+                            "second": "takes its place.",
+                            "text": "If you trade on d5, the line is open."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "g2",
+                                "to": "d5",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "Be7",
+                              "why": "Prepares to castle",
+                              "say": {
+                                "first": "Black gets ready",
+                                "second": "to castle.",
+                                "text": "You castle first."
+                              },
+                              "next": [
+                                {
+                                  "san": "O-O",
+                                  "why": "Castles",
+                                  "say": {
+                                    "first": "Castle.",
+                                    "second": "Your king is very safe.",
+                                    "text": "The bishop and three pawns stand around him."
+                                  },
+                                  "next": [
+                                    {
+                                      "san": "O-O",
+                                      "why": "Castles",
+                                      "say": {
+                                        "first": "Black castles too.",
+                                        "second": "Now the middlegame starts.",
+                                        "text": "You still have one bishop at home."
+                                      },
+                                      "next": [
+                                        {
+                                          "san": "b3",
+                                          "why": "Protects c4 and makes room",
+                                          "say": {
+                                            "first": "Make room",
+                                            "second": "for the other bishop.",
+                                            "text": "The pawn protects c4 as well."
+                                          },
+                                          "marks": {
+                                            "arrows": [
+                                              {
+                                                "from": "b3",
+                                                "to": "c4",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "c1",
+                                                "to": "b2",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          },
+                                          "next": [
+                                            {
+                                              "san": "c5",
+                                              "why": "Takes more of the centre",
+                                              "say": {
+                                                "first": "Black takes",
+                                                "second": "more space.",
+                                                "text": "The pawn wants to go to d4."
+                                              },
+                                              "marks": {
+                                                "arrows": [
+                                                  {
+                                                    "from": "d5",
+                                                    "to": "d4",
+                                                    "kind": "threat"
+                                                  }
+                                                ]
+                                              },
+                                              "next": [
+                                                {
+                                                  "san": "Bb2",
+                                                  "why": "Takes the other long diagonal",
+                                                  "say": {
+                                                    "first": "Both bishops",
+                                                    "second": "are out.",
+                                                    "text": "They look at e5 and d5."
+                                                  },
+                                                  "marks": {
+                                                    "arrows": [
+                                                      {
+                                                        "from": "b2",
+                                                        "to": "e5",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "g2",
+                                                        "to": "d5",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
+                                                  },
+                                                  "ahead": {
+                                                    "text": "Play e3 so that a black pawn can’t stay on d4. If it goes there, trade it and put a rook on e1. Otherwise trade on d5 and push d4 yourself. Your b1 knight goes to c3 or a3.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "e2",
+                                                        "to": "e3",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "c4",
+                                                        "to": "d5",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "d2",
+                                                        "to": "d4",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "dxc4",
+              "why": "Takes your pawn",
+              "short": "Takes the pawn",
+              "say": {
+                "first": "Black takes",
+                "second": "your pawn.",
+                "text": "You get it back easily."
+              },
+              "next": [
+                {
+                  "san": "e3",
+                  "why": "Attacks c4 with the bishop",
+                  "short": "Attacks c4",
+                  "say": {
+                    "first": "Open the way",
+                    "second": "for your bishop.",
+                    "text": "It looks at the pawn on c4."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "f1",
+                        "to": "c4",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Nf6",
+                      "why": "Develops",
+                      "short": "Develops",
+                      "say": {
+                        "first": "Black develops.",
+                        "second": "The pawn is yours again.",
+                        "text": "Holding on to it would only cost Black time."
+                      },
+                      "next": [
+                        {
+                          "san": "Bxc4",
+                          "why": "Wins the pawn back",
+                          "say": {
+                            "first": "Take it back.",
+                            "second": "Your bishop is out.",
+                            "text": "It looks at f7."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "c4",
+                                "to": "f7",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "e6",
+                              "why": "Closes the bishop’s line",
+                              "say": {
+                                "first": "Black closes",
+                                "second": "the diagonal.",
+                                "text": "The c8 bishop has to wait."
+                              },
+                              "next": [
+                                {
+                                  "san": "O-O",
+                                  "why": "Castles",
+                                  "say": {
+                                    "first": "Castle,",
+                                    "second": "and then take the centre.",
+                                    "text": "You have time for d4 now."
+                                  },
+                                  "marks": {
+                                    "arrows": [
+                                      {
+                                        "from": "d2",
+                                        "to": "d4",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  },
+                                  "ahead": {
+                                    "text": "Now take the centre with d4. Put your queen on e2 and a rook on d1, and prepare e4. A pawn on a4 stops Black from chasing your bishop with b5.",
+                                    "arrows": [
+                                      {
+                                        "from": "d2",
+                                        "to": "d4",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "d1",
+                                        "to": "e2",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "a2",
+                                        "to": "a4",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "d4",
+              "why": "Pushes past and takes space",
+              "short": "Takes space",
+              "say": {
+                "first": "Black pushes",
+                "second": "past you.",
+                "text": "The pawn takes space, but it needs help."
+              },
+              "marks": {
+                "rings": [
+                  {
+                    "square": "d4",
+                    "kind": "hint"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "g3",
+                  "why": "Prepares the bishop",
+                  "short": "Room for the bishop",
+                  "say": {
+                    "first": "Go around it.",
+                    "second": "Your bishop comes to g2.",
+                    "text": "It will look down an open diagonal."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "f1",
+                        "to": "g2",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Nc6",
+                      "why": "Supports d4",
+                      "short": "Supports d4",
+                      "say": {
+                        "first": "Black supports",
+                        "second": "the pawn.",
+                        "text": "It takes pieces to hold it."
+                      },
+                      "next": [
+                        {
+                          "san": "Bg2",
+                          "why": "Takes the open diagonal",
+                          "say": {
+                            "first": "A great line",
+                            "second": "for your bishop.",
+                            "text": "Nothing stands in its way."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "g2",
+                                "to": "c6",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "e5",
+                              "why": "Builds a big centre",
+                              "say": {
+                                "first": "Black builds",
+                                "second": "a big centre.",
+                                "text": "The other side of the board belongs to you."
+                              },
+                              "next": [
+                                {
+                                  "san": "d3",
+                                  "why": "Stops e4",
+                                  "say": {
+                                    "first": "Stop the pawns.",
+                                    "second": "They can’t move on.",
+                                    "text": "Now your c1 bishop has a way out too."
+                                  },
+                                  "marks": {
+                                    "arrows": [
+                                      {
+                                        "from": "d3",
+                                        "to": "e4",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  },
+                                  "next": [
+                                    {
+                                      "san": "Nf6",
+                                      "why": "Develops",
+                                      "say": {
+                                        "first": "Black develops.",
+                                        "second": "Get your king safe.",
+                                        "text": "Then you attack the chain."
+                                      },
+                                      "next": [
+                                        {
+                                          "san": "O-O",
+                                          "why": "Castles",
+                                          "say": {
+                                            "first": "Castle,",
+                                            "second": "then hit the chain.",
+                                            "text": "Your e-pawn and b-pawn will do the work."
+                                          },
+                                          "marks": {
+                                            "arrows": [
+                                              {
+                                                "from": "e2",
+                                                "to": "e3",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "b2",
+                                                "to": "b4",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          },
+                                          "ahead": {
+                                            "text": "Attack the pawn on d4 with e3 and trade it. You can also take space on the queenside with b4: often that pawn can’t be taken safely. If a bishop pins you from g4, ask it with h3.",
+                                            "arrows": [
+                                              {
+                                                "from": "e2",
+                                                "to": "e3",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "b2",
+                                                "to": "b4",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "h2",
+                                                "to": "h3",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "c6",
+              "why": "Protects d5",
+              "short": "Protects d5",
+              "say": {
+                "first": "Black protects d5",
+                "second": "and stays solid.",
+                "text": "The c8 bishop can still come out."
+              },
+              "next": [
+                {
+                  "san": "g3",
+                  "why": "Makes room for the bishop",
+                  "short": "Room for the bishop",
+                  "say": {
+                    "first": "Your usual",
+                    "second": "setup.",
+                    "text": "The bishop goes to g2."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "f1",
+                        "to": "g2",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Nf6",
+                      "why": "Develops",
+                      "short": "Develops",
+                      "say": {
+                        "first": "Black develops.",
+                        "second": "Go on with your plan.",
+                        "text": "You can protect c4 later if you need to."
+                      },
+                      "next": [
+                        {
+                          "san": "Bg2",
+                          "why": "Takes the long diagonal",
+                          "say": {
+                            "first": "Aim at d5.",
+                            "second": "The pawn there is firm.",
+                            "text": "You will need patience."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "g2",
+                                "to": "d5",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "Bf5",
+                              "why": "Brings the bishop out",
+                              "say": {
+                                "first": "The bishop",
+                                "second": "gets out in time.",
+                                "text": "It takes e4 under control."
+                              },
+                              "marks": {
+                                "arrows": [
+                                  {
+                                    "from": "f5",
+                                    "to": "e4",
+                                    "kind": "threat"
+                                  }
+                                ]
+                              },
+                              "next": [
+                                {
+                                  "san": "O-O",
+                                  "why": "Castles",
+                                  "say": {
+                                    "first": "Castle first.",
+                                    "second": "Then look at the bishop.",
+                                    "text": "Your king is safe."
+                                  },
+                                  "next": [
+                                    {
+                                      "san": "e6",
+                                      "why": "Makes d5 solid",
+                                      "say": {
+                                        "first": "Black completes",
+                                        "second": "the wall.",
+                                        "text": "Now is a good moment to trade."
+                                      },
+                                      "next": [
+                                        {
+                                          "san": "cxd5",
+                                          "why": "Fixes the centre",
+                                          "say": {
+                                            "first": "Trade",
+                                            "second": "on d5.",
+                                            "text": "You open the c-file for a rook."
+                                          },
+                                          "next": [
+                                            {
+                                              "san": "exd5",
+                                              "why": "Takes back",
+                                              "say": {
+                                                "first": "Black takes back",
+                                                "second": "and opens a line.",
+                                                "text": "The pawn on d5 is still your target."
+                                              },
+                                              "next": [
+                                                {
+                                                  "san": "d3",
+                                                  "why": "Guards e4",
+                                                  "say": {
+                                                    "first": "Take e4 away",
+                                                    "second": "from Black.",
+                                                    "text": "The f5 bishop has less to do."
+                                                  },
+                                                  "marks": {
+                                                    "arrows": [
+                                                      {
+                                                        "from": "d3",
+                                                        "to": "e4",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
+                                                  },
+                                                  "ahead": {
+                                                    "text": "Your knight goes to d4 and attacks the bishop on f5. With the other knight on c3 you can then push e4 and take the centre. Your rook uses the open c-file.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "f3",
+                                                        "to": "d4",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "b1",
+                                                        "to": "c3",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "e2",
+                                                        "to": "e4",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "Nf6",
+              "why": "Protects d5 with the knight",
+              "short": "Protects d5",
+              "say": {
+                "first": "Black protects",
+                "second": "with a knight.",
+                "text": "A pawn would hold better."
+              },
+              "next": [
+                {
+                  "san": "g3",
+                  "why": "Makes room for the bishop",
+                  "short": "Room for the bishop",
+                  "say": {
+                    "first": "Your usual",
+                    "second": "setup.",
+                    "text": "Black can take now, and you have a check ready."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "f1",
+                        "to": "g2",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "dxc4",
+                      "why": "Takes your pawn",
+                      "short": "Takes the pawn",
+                      "say": {
+                        "first": "Black takes",
+                        "second": "the pawn.",
+                        "text": "You know how to win it back."
+                      },
+                      "marks": {
+                        "arrows": [
+                          {
+                            "from": "d1",
+                            "to": "a4",
+                            "kind": "best"
+                          }
+                        ]
+                      },
+                      "next": [
+                        {
+                          "san": "Qa4+",
+                          "why": "Wins the pawn back with check",
+                          "say": {
+                            "first": "Check,",
+                            "second": "and eye the pawn.",
+                            "text": "Your queen attacks the king and c4."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "a4",
+                                "to": "c4",
+                                "kind": "best"
+                              },
+                              {
+                                "from": "a4",
+                                "to": "e8",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "Nbd7",
+                              "why": "Blocks the check",
+                              "say": {
+                                "first": "Black blocks",
+                                "second": "with the knight.",
+                                "text": "You can take on c4 now or next."
+                              },
+                              "next": [
+                                {
+                                  "san": "Bg2",
+                                  "why": "Develops first",
+                                  "say": {
+                                    "first": "Develop first.",
+                                    "second": "The pawn can’t run.",
+                                    "text": "Your bishop takes the open diagonal."
+                                  },
+                                  "marks": {
+                                    "arrows": [
+                                      {
+                                        "from": "g2",
+                                        "to": "b7",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "a4",
+                                        "to": "c4",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  },
+                                  "ahead": {
+                                    "text": "Take back on c4 with your queen next. When Black chases her with b5, step to b3 or c2. Castle and push d4, so you have a pawn in the centre too.",
+                                    "arrows": [
+                                      {
+                                        "from": "a4",
+                                        "to": "c4",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "e1",
+                                        "to": "g1",
+                                        "kind": "best"
+                                      },
+                                      {
+                                        "from": "d2",
+                                        "to": "d4",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "san": "Nc6",
+      "why": "Develops and prepares e5",
+      "short": "Prepares e5",
+      "say": {
+        "first": "Black wants",
+        "second": "to play e5.",
+        "text": "You keep your own plan."
+      },
+      "marks": {
+        "arrows": [
+          {
+            "from": "e7",
+            "to": "e5",
+            "kind": "threat"
+          }
+        ]
+      },
+      "invite": {
+        "second": "play c4.",
+        "text": "One in eight players choose this. You let Black have e5 and fight for d5."
+      },
+      "next": [
+        {
+          "san": "c4",
+          "why": "Fights for d5",
+          "short": "Fights for d5",
+          "say": {
+            "first": "Take d5 away.",
+            "second": "That is your square.",
+            "text": "Black gets e5, and you get d5."
+          },
+          "marks": {
+            "arrows": [
+              {
+                "from": "c4",
+                "to": "d5",
+                "kind": "best"
+              }
+            ]
+          },
+          "next": [
+            {
+              "san": "e5",
+              "why": "Takes the centre",
+              "short": "Takes the centre",
+              "say": {
+                "first": "Black takes",
+                "second": "the centre.",
+                "text": "The pawn attacks nothing yet."
+              },
+              "marks": {
+                "arrows": [
+                  {
+                    "from": "e5",
+                    "to": "e4",
+                    "kind": "threat"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "Nc3",
+                  "why": "Watches d5 and e4",
+                  "short": "Watches d5",
+                  "say": {
+                    "first": "Develop,",
+                    "second": "and look at d5.",
+                    "text": "This knight and the c-pawn work together."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "c3",
+                        "to": "d5",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Nf6",
+                      "why": "Fights for d5",
+                      "short": "Watches d5",
+                      "say": {
+                        "first": "Black looks",
+                        "second": "at d5 too.",
+                        "text": "Your next piece will tip the balance."
+                      },
+                      "next": [
+                        {
+                          "san": "g3",
+                          "why": "Makes room for the bishop",
+                          "say": {
+                            "first": "Your bishop",
+                            "second": "joins in from g2.",
+                            "text": "It will aim at d5 as well."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "f1",
+                                "to": "g2",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "d5",
+                              "why": "Opens the centre",
+                              "say": {
+                                "first": "Black opens",
+                                "second": "the centre.",
+                                "text": "You trade happily."
+                              },
+                              "next": [
+                                {
+                                  "san": "cxd5",
+                                  "why": "Trades a side pawn",
+                                  "say": {
+                                    "first": "Trade a side pawn",
+                                    "second": "for a centre pawn.",
+                                    "text": "You have two centre pawns, and Black has one."
+                                  },
+                                  "next": [
+                                    {
+                                      "san": "Nxd5",
+                                      "why": "Takes back",
+                                      "say": {
+                                        "first": "The knight",
+                                        "second": "takes back.",
+                                        "text": "Your bishop will look right at it."
+                                      },
+                                      "next": [
+                                        {
+                                          "san": "Bg2",
+                                          "why": "Attacks the knight on d5",
+                                          "say": {
+                                            "first": "Aim",
+                                            "second": "at the knight.",
+                                            "text": "Your bishop also looks at b7 behind it."
+                                          },
+                                          "marks": {
+                                            "arrows": [
+                                              {
+                                                "from": "g2",
+                                                "to": "d5",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          },
+                                          "ahead": {
+                                            "text": "Castle and play d3. Your bishop goes to e3 or d2, and a rook comes to the open c-file. Look for a chance to put a knight on e4 and then c5. Your extra centre pawn helps you later.",
+                                            "arrows": [
+                                              {
+                                                "from": "e1",
+                                                "to": "g1",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "d2",
+                                                "to": "d3",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "a1",
+                                                "to": "c1",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "san": "Nf6",
+      "why": "Develops and waits",
+      "short": "Waits",
+      "say": {
+        "first": "Black copies you",
+        "second": "and waits.",
+        "text": "There is no pawn to attack yet."
+      },
+      "invite": {
+        "second": "take space with c4.",
+        "text": "One in eleven club players choose this, and four in ten strong players do."
+      },
+      "next": [
+        {
+          "san": "c4",
+          "why": "Takes space",
+          "short": "Takes space",
+          "say": {
+            "first": "Take space",
+            "second": "on the c-file.",
+            "text": "You also watch d5."
+          },
+          "marks": {
+            "arrows": [
+              {
+                "from": "c4",
+                "to": "d5",
+                "kind": "best"
+              }
+            ]
+          },
+          "next": [
+            {
+              "san": "g6",
+              "why": "Prepares a bishop on g7",
+              "short": "Bishop to g7",
+              "say": {
+                "first": "Black builds",
+                "second": "the same bishop.",
+                "text": "It will look at b2."
+              },
+              "marks": {
+                "arrows": [
+                  {
+                    "from": "f8",
+                    "to": "g7",
+                    "kind": "threat"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "g3",
+                  "why": "Makes room for the bishop",
+                  "short": "Room for the bishop",
+                  "say": {
+                    "first": "Do the same.",
+                    "second": "Your bishop goes to g2.",
+                    "text": "You stay a move ahead."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "f1",
+                        "to": "g2",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Bg7",
+                      "why": "Develops",
+                      "short": "Develops",
+                      "say": {
+                        "first": "The bishop",
+                        "second": "takes its line.",
+                        "text": "It is a strong piece for Black."
+                      },
+                      "next": [
+                        {
+                          "san": "Bg2",
+                          "why": "Takes the long diagonal",
+                          "say": {
+                            "first": "Yours is",
+                            "second": "just as good.",
+                            "text": "It looks at b7."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "g2",
+                                "to": "b7",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "O-O",
+                              "why": "Castles",
+                              "say": {
+                                "first": "Black castles.",
+                                "second": "You do too.",
+                                "text": "The kings are safe on both sides."
+                              },
+                              "next": [
+                                {
+                                  "san": "O-O",
+                                  "why": "Castles",
+                                  "say": {
+                                    "first": "Castle.",
+                                    "second": "Then comes the real game.",
+                                    "text": "You will play on the queenside."
+                                  },
+                                  "next": [
+                                    {
+                                      "san": "d6",
+                                      "why": "Prepares e5",
+                                      "say": {
+                                        "first": "Black prepares",
+                                        "second": "e5.",
+                                        "text": "That is the usual plan."
+                                      },
+                                      "marks": {
+                                        "arrows": [
+                                          {
+                                            "from": "e7",
+                                            "to": "e5",
+                                            "kind": "threat"
+                                          }
+                                        ]
+                                      },
+                                      "next": [
+                                        {
+                                          "san": "Nc3",
+                                          "why": "Develops and watches d5",
+                                          "say": {
+                                            "first": "Develop,",
+                                            "second": "and watch d5.",
+                                            "text": "A black pawn on e5 will leave that square weak."
+                                          },
+                                          "marks": {
+                                            "arrows": [
+                                              {
+                                                "from": "c3",
+                                                "to": "d5",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          },
+                                          "next": [
+                                            {
+                                              "san": "e5",
+                                              "why": "Takes the centre",
+                                              "say": {
+                                                "first": "Black takes",
+                                                "second": "the centre.",
+                                                "text": "The square d5 is yours."
+                                              },
+                                              "marks": {
+                                                "rings": [
+                                                  {
+                                                    "square": "d5",
+                                                    "kind": "hint"
+                                                  }
+                                                ]
+                                              },
+                                              "next": [
+                                                {
+                                                  "san": "d3",
+                                                  "why": "Stops e4",
+                                                  "say": {
+                                                    "first": "Stop e4.",
+                                                    "second": "The centre is quiet.",
+                                                    "text": "Now you can use the other side."
+                                                  },
+                                                  "marks": {
+                                                    "arrows": [
+                                                      {
+                                                        "from": "d3",
+                                                        "to": "e4",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
+                                                  },
+                                                  "ahead": {
+                                                    "text": "Play on the queenside. Bring your rook to b1 and push the b-pawn to b4 and b5. If a black pawn on a5 stops you, prepare it with a3. A knight on d5 stands well too.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "a1",
+                                                        "to": "b1",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "a2",
+                                                        "to": "a3",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "b2",
+                                                        "to": "b4",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "san": "e6",
+              "why": "Prepares d5 or b6",
+              "short": "Prepares d5",
+              "say": {
+                "first": "Black stays",
+                "second": "flexible.",
+                "text": "You keep building."
+              },
+              "next": [
+                {
+                  "san": "g3",
+                  "why": "Makes room for the bishop",
+                  "short": "Room for the bishop",
+                  "say": {
+                    "first": "Your usual",
+                    "second": "setup.",
+                    "text": "The bishop goes to g2."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "f1",
+                        "to": "g2",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "b6",
+                      "why": "Prepares a bishop on b7",
+                      "short": "Bishop to b7",
+                      "say": {
+                        "first": "Black wants",
+                        "second": "the same diagonal.",
+                        "text": "Both bishops will look at each other."
+                      },
+                      "marks": {
+                        "arrows": [
+                          {
+                            "from": "c8",
+                            "to": "b7",
+                            "kind": "threat"
+                          }
+                        ]
+                      },
+                      "next": [
+                        {
+                          "san": "Bg2",
+                          "why": "Takes the diagonal first",
+                          "say": {
+                            "first": "You are",
+                            "second": "there first.",
+                            "text": "Your bishop looks at a8."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "g2",
+                                "to": "a8",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "Bb7",
+                              "why": "Faces your bishop",
+                              "say": {
+                                "first": "The bishops",
+                                "second": "face each other.",
+                                "text": "The knight on f3 stands between them."
+                              },
+                              "marks": {
+                                "arrows": [
+                                  {
+                                    "from": "b7",
+                                    "to": "f3",
+                                    "kind": "threat"
+                                  }
+                                ]
+                              },
+                              "next": [
+                                {
+                                  "san": "O-O",
+                                  "why": "Castles",
+                                  "say": {
+                                    "first": "Castle.",
+                                    "second": "Now the knight is free to go.",
+                                    "text": "Your king protects the bishop."
+                                  },
+                                  "next": [
+                                    {
+                                      "san": "Be7",
+                                      "why": "Prepares to castle",
+                                      "say": {
+                                        "first": "Black gets ready",
+                                        "second": "to castle.",
+                                        "text": "You can take more space now."
+                                      },
+                                      "next": [
+                                        {
+                                          "san": "Nc3",
+                                          "why": "Develops and watches d5",
+                                          "say": {
+                                            "first": "Develop,",
+                                            "second": "and watch d5 and e4.",
+                                            "text": "You are ready for d4."
+                                          },
+                                          "marks": {
+                                            "arrows": [
+                                              {
+                                                "from": "d2",
+                                                "to": "d4",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          },
+                                          "ahead": {
+                                            "text": "Take the centre with d4 now. If a knight jumps to e4, bring your bishop to d2 or trade it. If Black pushes d5, trade there and use the open lines for your rooks.",
+                                            "arrows": [
+                                              {
+                                                "from": "d2",
+                                                "to": "d4",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "c1",
+                                                "to": "d2",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "c4",
+                                                "to": "d5",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "san": "d6",
+      "why": "Prepares e5",
+      "short": "Prepares e5",
+      "say": {
+        "first": "Black prepares",
+        "second": "e5.",
+        "text": "You keep to your setup."
+      },
+      "marks": {
+        "arrows": [
+          {
+            "from": "e7",
+            "to": "e5",
+            "kind": "threat"
+          }
+        ]
+      },
+      "invite": {
+        "second": "play c4.",
+        "text": "One in fourteen players choose this. You take space on the queenside first."
+      },
+      "next": [
+        {
+          "san": "c4",
+          "why": "Takes space and watches d5",
+          "short": "Takes space",
+          "say": {
+            "first": "Take space",
+            "second": "on your side.",
+            "text": "The c-pawn watches d5."
+          },
+          "marks": {
+            "arrows": [
+              {
+                "from": "c4",
+                "to": "d5",
+                "kind": "best"
+              }
+            ]
+          },
+          "next": [
+            {
+              "san": "e5",
+              "why": "Takes the centre",
+              "short": "Takes the centre",
+              "say": {
+                "first": "Black takes",
+                "second": "the centre.",
+                "text": "The square d5 is left behind."
+              },
+              "marks": {
+                "rings": [
+                  {
+                    "square": "d5",
+                    "kind": "hint"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "Nc3",
+                  "why": "Watches d5",
+                  "short": "Watches d5",
+                  "say": {
+                    "first": "Develop",
+                    "second": "and look at d5.",
+                    "text": "Black can hardly push a pawn there."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "c3",
+                        "to": "d5",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Nf6",
+                      "why": "Develops",
+                      "short": "Develops",
+                      "say": {
+                        "first": "Black develops.",
+                        "second": "Go on building.",
+                        "text": "Nothing attacks you."
+                      },
+                      "next": [
+                        {
+                          "san": "g3",
+                          "why": "Makes room for the bishop",
+                          "say": {
+                            "first": "Your bishop",
+                            "second": "joins from g2.",
+                            "text": "It will look at d5 too."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "f1",
+                                "to": "g2",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "Be7",
+                              "why": "Prepares to castle",
+                              "say": {
+                                "first": "A modest square",
+                                "second": "for the bishop.",
+                                "text": "The pawn on d6 stands in its way."
+                              },
+                              "next": [
+                                {
+                                  "san": "Bg2",
+                                  "why": "Takes the long diagonal",
+                                  "say": {
+                                    "first": "Three pieces",
+                                    "second": "look at d5.",
+                                    "text": "The bishop, the knight and the c-pawn."
+                                  },
+                                  "marks": {
+                                    "arrows": [
+                                      {
+                                        "from": "g2",
+                                        "to": "d5",
+                                        "kind": "best"
+                                      }
+                                    ]
+                                  },
+                                  "next": [
+                                    {
+                                      "san": "O-O",
+                                      "why": "Castles",
+                                      "say": {
+                                        "first": "Black castles.",
+                                        "second": "You do too.",
+                                        "text": "The position is calm."
+                                      },
+                                      "next": [
+                                        {
+                                          "san": "O-O",
+                                          "why": "Castles",
+                                          "say": {
+                                            "first": "Castle.",
+                                            "second": "You have a clear plan.",
+                                            "text": "You can open the centre or play on the queenside."
+                                          },
+                                          "marks": {
+                                            "arrows": [
+                                              {
+                                                "from": "d2",
+                                                "to": "d4",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "b2",
+                                                "to": "b4",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          },
+                                          "ahead": {
+                                            "text": "Push d4 to open the centre, or keep it closed with d3 and play on the queenside with a rook on b1 and the b-pawn. A knight on d5 is strong. A pawn on b3 lets the last bishop out to b2.",
+                                            "arrows": [
+                                              {
+                                                "from": "d2",
+                                                "to": "d4",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "c3",
+                                                "to": "d5",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "b2",
+                                                "to": "b3",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "san": "e6",
+      "why": "Prepares d5",
+      "short": "Prepares d5",
+      "say": {
+        "first": "Black prepares",
+        "second": "d5.",
+        "text": "You can play c4 before it comes."
+      },
+      "marks": {
+        "arrows": [
+          {
+            "from": "d7",
+            "to": "d5",
+            "kind": "threat"
+          }
+        ]
+      },
+      "invite": {
+        "second": "play c4 anyway.",
+        "text": "One in eleven players choose this. Your usual moves fit here."
+      },
+      "next": [
+        {
+          "san": "c4",
+          "why": "Fights for d5",
+          "short": "Fights for d5",
+          "say": {
+            "first": "Your c-pawn",
+            "second": "is ready.",
+            "text": "It attacks d5 as soon as a pawn lands there."
+          },
+          "marks": {
+            "arrows": [
+              {
+                "from": "c4",
+                "to": "d5",
+                "kind": "best"
+              }
+            ]
+          },
+          "next": [
+            {
+              "san": "d5",
+              "why": "Takes the centre",
+              "short": "Takes the centre",
+              "say": {
+                "first": "Black takes",
+                "second": "the centre.",
+                "text": "You have your target."
+              },
+              "marks": {
+                "rings": [
+                  {
+                    "square": "d5",
+                    "kind": "hint"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "g3",
+                  "why": "Makes room for the bishop",
+                  "short": "Room for the bishop",
+                  "say": {
+                    "first": "Your bishop",
+                    "second": "goes to g2.",
+                    "text": "It will aim at d5."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "f1",
+                        "to": "g2",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "c5",
+                      "why": "Takes more of the centre",
+                      "short": "Takes more space",
+                      "say": {
+                        "first": "Black takes",
+                        "second": "even more.",
+                        "text": "The centre looks big, but it can be opened."
+                      },
+                      "marks": {
+                        "arrows": [
+                          {
+                            "from": "d5",
+                            "to": "d4",
+                            "kind": "threat"
+                          }
+                        ]
+                      },
+                      "next": [
+                        {
+                          "san": "Bg2",
+                          "why": "Takes the diagonal",
+                          "say": {
+                            "first": "Aim at d5.",
+                            "second": "The bishop does its job.",
+                            "text": "You castle next."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "g2",
+                                "to": "d5",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "Nc6",
+                              "why": "Supports the centre",
+                              "say": {
+                                "first": "Black develops",
+                                "second": "behind the pawns.",
+                                "text": "It supports d4."
+                              },
+                              "marks": {
+                                "arrows": [
+                                  {
+                                    "from": "c6",
+                                    "to": "d4",
+                                    "kind": "threat"
+                                  }
+                                ]
+                              },
+                              "next": [
+                                {
+                                  "san": "O-O",
+                                  "why": "Castles",
+                                  "say": {
+                                    "first": "Castle,",
+                                    "second": "before opening anything.",
+                                    "text": "Your king is safe now."
+                                  },
+                                  "next": [
+                                    {
+                                      "san": "Nf6",
+                                      "why": "Develops",
+                                      "say": {
+                                        "first": "The last knight",
+                                        "second": "comes out.",
+                                        "text": "Now you can open the centre."
+                                      },
+                                      "next": [
+                                        {
+                                          "san": "cxd5",
+                                          "why": "Opens the diagonal",
+                                          "say": {
+                                            "first": "Trade",
+                                            "second": "on d5.",
+                                            "text": "It opens your bishop’s line."
+                                          },
+                                          "next": [
+                                            {
+                                              "san": "exd5",
+                                              "why": "Takes back",
+                                              "say": {
+                                                "first": "Black takes back",
+                                                "second": "with the pawn.",
+                                                "text": "You will attack this pawn."
+                                              },
+                                              "next": [
+                                                {
+                                                  "san": "d4",
+                                                  "why": "Fixes the target",
+                                                  "say": {
+                                                    "first": "Now push d4.",
+                                                    "second": "The d5 pawn is stuck.",
+                                                    "text": "If Black trades on d4 or you take on c5, d5 stands alone."
+                                                  },
+                                                  "marks": {
+                                                    "arrows": [
+                                                      {
+                                                        "from": "d4",
+                                                        "to": "c5",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "g2",
+                                                        "to": "d5",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
+                                                  },
+                                                  "ahead": {
+                                                    "text": "The pawn on d5 is your target. Bring a knight to c3 to attack it, and play b3 and Bb2. Take on c5 when it helps, because then d5 stands alone. A bishop on g5 removes a defender.",
+                                                    "arrows": [
+                                                      {
+                                                        "from": "b1",
+                                                        "to": "c3",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "d4",
+                                                        "to": "c5",
+                                                        "kind": "best"
+                                                      },
+                                                      {
+                                                        "from": "c1",
+                                                        "to": "g5",
+                                                        "kind": "best"
+                                                      }
+                                                    ]
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "san": "c5",
+      "why": "Takes space on the queenside",
+      "short": "Takes space",
+      "say": {
+        "first": "Black takes",
+        "second": "space on the side.",
+        "text": "This often becomes a symmetrical game."
+      },
+      "invite": {
+        "second": "play your usual c4.",
+        "text": "One in sixteen players choose this. You copy the move and get ahead in development."
+      },
+      "next": [
+        {
+          "san": "c4",
+          "why": "Copies and fights for d5",
+          "short": "Fights for d5",
+          "say": {
+            "first": "Take",
+            "second": "your share.",
+            "text": "You also watch d5."
+          },
+          "marks": {
+            "arrows": [
+              {
+                "from": "c4",
+                "to": "d5",
+                "kind": "best"
+              }
+            ]
+          },
+          "next": [
+            {
+              "san": "Nc6",
+              "why": "Develops",
+              "short": "Develops",
+              "say": {
+                "first": "Black develops",
+                "second": "and looks at d4.",
+                "text": "Your knight protects that square."
+              },
+              "marks": {
+                "arrows": [
+                  {
+                    "from": "c6",
+                    "to": "d4",
+                    "kind": "threat"
+                  }
+                ]
+              },
+              "next": [
+                {
+                  "san": "Nc3",
+                  "why": "Develops and watches d5",
+                  "short": "Watches d5",
+                  "say": {
+                    "first": "Develop,",
+                    "second": "and watch d5.",
+                    "text": "Both sides have the same setup."
+                  },
+                  "marks": {
+                    "arrows": [
+                      {
+                        "from": "c3",
+                        "to": "d5",
+                        "kind": "best"
+                      }
+                    ]
+                  },
+                  "next": [
+                    {
+                      "san": "Nf6",
+                      "why": "Copies you",
+                      "short": "Copies you",
+                      "say": {
+                        "first": "Black copies",
+                        "second": "you again.",
+                        "text": "You go first."
+                      },
+                      "next": [
+                        {
+                          "san": "g3",
+                          "why": "Makes room for the bishop",
+                          "say": {
+                            "first": "Your bishop",
+                            "second": "goes to g2.",
+                            "text": "It will look at d5 and beyond."
+                          },
+                          "marks": {
+                            "arrows": [
+                              {
+                                "from": "f1",
+                                "to": "g2",
+                                "kind": "best"
+                              }
+                            ]
+                          },
+                          "next": [
+                            {
+                              "san": "d5",
+                              "why": "Opens the centre",
+                              "say": {
+                                "first": "Black opens",
+                                "second": "the centre.",
+                                "text": "That gives your bishop a job."
+                              },
+                              "next": [
+                                {
+                                  "san": "cxd5",
+                                  "why": "Trades",
+                                  "say": {
+                                    "first": "Trade",
+                                    "second": "the c-pawn.",
+                                    "text": "You get two centre pawns against one."
+                                  },
+                                  "next": [
+                                    {
+                                      "san": "Nxd5",
+                                      "why": "Takes back",
+                                      "say": {
+                                        "first": "The knight",
+                                        "second": "takes back.",
+                                        "text": "It stands on your bishop’s line."
+                                      },
+                                      "next": [
+                                        {
+                                          "san": "Bg2",
+                                          "why": "Attacks the knight on d5",
+                                          "say": {
+                                            "first": "Aim at it.",
+                                            "second": "The long line is open.",
+                                            "text": "Your bishop also looks at c6 and b7."
+                                          },
+                                          "marks": {
+                                            "arrows": [
+                                              {
+                                                "from": "g2",
+                                                "to": "d5",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          },
+                                          "ahead": {
+                                            "text": "Castle and play d3. Your f3 knight can go to d2 and c4 to open the line for the bishop. If Black trades on c3, take back with the b-pawn and use the open b-file with your rook.",
+                                            "arrows": [
+                                              {
+                                                "from": "e1",
+                                                "to": "g1",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "d2",
+                                                "to": "d3",
+                                                "kind": "best"
+                                              },
+                                              {
+                                                "from": "f3",
+                                                "to": "d2",
+                                                "kind": "best"
+                                              }
+                                            ]
+                                          }
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "mainLine": {
+    "first": "Hit d5 with the c-pawn,",
+    "second": "then the long diagonal.",
+    "text": "You attack the centre from the side, put a bishop on g2 and castle. The second bishop follows on b2.",
+    "upTo": 11
+  },
+  "pawns": {
+    "first": "Pawns on the side,",
+    "second": "bishops behind them.",
+    "text": "Your pawns on c4, g3 and b3 leave the long lines open for your bishops. Your centre pawns wait.",
+    "moves": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2",
+    "sources": [
+      {
+        "source": "demuth-reti",
+        "page": 6
+      },
+      {
+        "source": "chessable-reti"
+      }
+    ],
+    "items": [
+      {
+        "mark": "c4",
+        "title": "Your lever",
+        "text": "It attacks d5, and Black has to decide what to do.",
+        "marks": {
+          "arrows": [
+            {
+              "from": "c4",
+              "to": "d5",
+              "kind": "best"
+            }
+          ]
+        }
+      },
+      {
+        "mark": "g3, b3",
+        "title": "Room for two bishops",
+        "text": "Both bishops get a long diagonal.",
+        "marks": {
+          "arrows": [
+            {
+              "from": "g2",
+              "to": "d5",
+              "kind": "best"
+            },
+            {
+              "from": "b2",
+              "to": "e5",
+              "kind": "best"
+            }
+          ]
+        }
+      },
+      {
+        "mark": "d4",
+        "title": "A push for later",
+        "text": "When Black’s centre is fixed, this breaks it up.",
+        "marks": {
+          "arrows": [
+            {
+              "from": "d2",
+              "to": "d4",
+              "kind": "best"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "keys": {
+    "first": "Two squares and two pieces",
+    "second": "that matter most.",
+    "text": "Your bishops do the work from far away.",
+    "items": [
+      {
+        "mark": "d5",
+        "title": "The square you press",
+        "text": "The c-pawn and the g2 bishop aim here.",
+        "moves": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2",
+        "marks": {
+          "arrows": [
+            {
+              "from": "c4",
+              "to": "d5",
+              "kind": "best"
+            },
+            {
+              "from": "g2",
+              "to": "d5",
+              "kind": "best"
+            }
+          ]
+        }
+      },
+      {
+        "mark": "e5",
+        "title": "The square you control",
+        "text": "Your knight and the b2 bishop watch it.",
+        "moves": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2",
+        "marks": {
+          "arrows": [
+            {
+              "from": "f3",
+              "to": "e5",
+              "kind": "best"
+            },
+            {
+              "from": "b2",
+              "to": "e5",
+              "kind": "best"
+            }
+          ]
+        }
+      },
+      {
+        "mark": {
+          "piece": "bishop",
+          "side": "white"
+        },
+        "title": "The bishop on g2",
+        "text": "It looks down the longest line on the board.",
+        "moves": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2",
+        "marks": {
+          "arrows": [
+            {
+              "from": "g2",
+              "to": "d5",
+              "kind": "best"
+            }
+          ]
+        }
+      },
+      {
+        "mark": {
+          "piece": "knight",
+          "side": "white"
+        },
+        "title": "The knight on f3",
+        "text": "When it moves, it opens the line for the g2 bishop.",
+        "moves": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2",
+        "marks": {
+          "arrows": [
+            {
+              "from": "f3",
+              "to": "e5",
+              "kind": "best"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "plans": {
+    "mine": {
+      "first": "Finish both bishops,",
+      "second": "then open the centre.",
+      "text": "You castled early, so you can open lines when it suits you.",
+      "items": [
+        {
+          "title": "Pawn to e3",
+          "text": "It stops a black pawn on d4 from staying there.",
+          "moves": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2",
+          "marks": {
+            "arrows": [
+              {
+                "from": "e2",
+                "to": "e3",
+                "kind": "best"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Trade on d5",
+          "text": "It opens the diagonal for the bishop on g2.",
+          "moves": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2",
+          "marks": {
+            "arrows": [
+              {
+                "from": "c4",
+                "to": "d5",
+                "kind": "best"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Push d4",
+          "text": "It hits c5 and gives your rooks open files.",
+          "moves": "Nf3 d5 c4 e6 g3 Nf6 Bg2 Be7 O-O O-O b3 c5 Bb2",
+          "marks": {
+            "arrows": [
+              {
+                "from": "d2",
+                "to": "d4",
+                "kind": "best"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "theirs": {
+      "first": "Black takes space,",
+      "second": "or takes your pawn.",
+      "text": "You have an answer to both.",
+      "items": [
+        {
+          "title": "Pawn to d4",
+          "text": "It takes space. Go around it with g3 and d3.",
+          "moves": "Nf3 d5 c4",
+          "marks": {
+            "arrows": [
+              {
+                "from": "d5",
+                "to": "d4",
+                "kind": "threat"
+              },
+              {
+                "from": "g2",
+                "to": "g3",
+                "kind": "best"
+              }
+            ]
+          }
+        },
+        {
+          "title": "Takes on c4",
+          "text": "You win it back with e3, or with a queen check on a4.",
+          "moves": "Nf3 d5 c4",
+          "marks": {
+            "arrows": [
+              {
+                "from": "d5",
+                "to": "c4",
+                "kind": "threat"
+              },
+              {
+                "from": "e2",
+                "to": "e3",
+                "kind": "best"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

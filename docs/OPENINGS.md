@@ -1,7 +1,9 @@
 # The openings data
 
-`src/lib/learn` holds what the app knows about 20 openings: 10 for White and 10
-for Black. They are the ones played most by players rated 1200 to 1600.
+`src/lib/learn` holds what the app knows about 30 openings: 15 for White and 15
+for Black. Most are the ones played most by players rated 1200 to 1600. A few,
+such as the Nimzo-Indian and the Réti, are rarer there but common among
+masters.
 
 | Part           | What is in it                                                                                                       | Made by                    |
 | -------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------- |
@@ -27,7 +29,8 @@ those can be learnt in the app.
   after `start`. Adding a branch is fine. The words may change freely.
 - **The player's moves in a course** are checked with the engine: none gives away
   more than about 0.4 pawns, except 4.h4 in the King's Gambit, whose text says
-  that Black is a little better.
+  that Black is a little better. A few are up to 0.7 behind the engine's choice
+  because they are the opening's own plan, and leave the player level or better.
 - **The ideas at the end of a branch** (`ahead`) apply the lesson's sourced plans
   to the position on the board. The moves they name were looked up with the
   engine, against the other side's three best replies.

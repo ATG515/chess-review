@@ -1,0 +1,194 @@
+{
+  "id": "four-knights",
+  "name": "Four Knights Game",
+  "side": "white",
+  "goal": {
+    "text": "Develop your pieces to natural squares, keep the position healthy, and use your extra move.",
+    "sources": [
+      {
+        "source": "obodchuk-four-knights",
+        "page": 3
+      },
+      {
+        "source": "chessable-four-knights"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "d5",
+      "text": "Your knight on c3 looks at this square. A jump there often hits several pieces.",
+      "sources": [
+        {
+          "source": "chessable-four-knights"
+        }
+      ]
+    },
+    {
+      "square": "d4",
+      "text": "The push that opens the centre when your king is safe.",
+      "sources": [
+        {
+          "source": "chessable-four-knights"
+        }
+      ]
+    },
+    {
+      "square": "f6",
+      "text": "A pin on this knight is hard for Black to shake off.",
+      "sources": [
+        {
+          "source": "serper-four-knights"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["Bb5", "Nf3", "Nc3", "e4", "d3", "O-O", "Bg5", "Re1"],
+    "sources": [
+      {
+        "source": "serper-four-knights"
+      },
+      {
+        "source": "chessable-four-knights"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "Takes the centre and opens paths for two pieces."
+      },
+      {
+        "san": "e5",
+        "why": "Black takes an equal share."
+      },
+      {
+        "san": "Nf3",
+        "why": "Develops and attacks e5."
+      },
+      {
+        "san": "Nc6",
+        "why": "Black protects e5."
+      },
+      {
+        "san": "Nc3",
+        "why": "The second knight comes out and protects e4."
+      },
+      {
+        "san": "Nf6",
+        "why": "All four knights are out."
+      },
+      {
+        "san": "Bb5",
+        "why": "The bishop puts pressure on the knight that protects e5."
+      },
+      {
+        "san": "Bb4",
+        "why": "Black copies you."
+      },
+      {
+        "san": "O-O",
+        "why": "The king is safe."
+      },
+      {
+        "san": "O-O",
+        "why": "Black castles too."
+      },
+      {
+        "san": "d3",
+        "why": "Protects e4 and opens a path for the last bishop."
+      },
+      {
+        "san": "d6",
+        "why": "Black does the same."
+      },
+      {
+        "san": "Bg5",
+        "why": "Pins the knight on f6. Now the position is no longer equal by copying."
+      },
+      {
+        "san": "Bxc3",
+        "why": "Black trades a bishop for a knight."
+      },
+      {
+        "san": "bxc3",
+        "why": "Takes back and gives you a pawn that supports d4."
+      },
+      {
+        "san": "Qe7",
+        "why": "The queen protects the knight and makes room."
+      },
+      {
+        "san": "Re1",
+        "why": "The rook supports e4."
+      },
+      {
+        "san": "Nd8",
+        "why": "The knight travels to e6 to chase your bishop."
+      },
+      {
+        "san": "d4",
+        "why": "Takes the centre."
+      }
+    ],
+    "sources": [
+      {
+        "source": "chessable-four-knights"
+      },
+      {
+        "source": "serper-four-knights"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Finish developing first. Then push d4 with the c-pawn behind it.",
+      "sources": [
+        {
+          "source": "chessable-four-knights"
+        }
+      ]
+    },
+    {
+      "text": "Keep the pin on f6. If Black does nothing, a knight on h4 and the f-pawn can start an attack.",
+      "sources": [
+        {
+          "source": "serper-four-knights"
+        }
+      ]
+    },
+    {
+      "text": "You often get two bishops against bishop and knight. Open the position slowly.",
+      "sources": [
+        {
+          "source": "obodchuk-four-knights",
+          "page": 3
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "Black jumps to d4 at once and looks for quick activity.",
+      "sources": [
+        {
+          "source": "obodchuk-four-knights",
+          "page": 7
+        },
+        {
+          "source": "serper-four-knights"
+        }
+      ]
+    },
+    {
+      "text": "Black brings a knight from d8 to e6 to chase the bishop on g5.",
+      "sources": [
+        {
+          "source": "chessable-four-knights"
+        }
+      ]
+    }
+  ]
+}

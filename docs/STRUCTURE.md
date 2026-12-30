@@ -19,7 +19,7 @@ shared, and what each part is for.
 | `src/lib/explain`                                              | Sentences about moves, and the AI's wording                                                              |
 | `src/lib/feedback`                                             | Sending feedback and its screenshots                                                                     |
 | `src/lib/play`                                                 | Playing the computer: levels, the game in progress, resigning, resuming                                  |
-| `src/lib/learn`                                                | 20 openings to learn: ideas with their sources, courses, lines, mistakes. See [OPENINGS.md](OPENINGS.md) |
+| `src/lib/learn`                                                | 30 openings to learn: ideas with their sources, courses, lines, mistakes. See [OPENINGS.md](OPENINGS.md) |
 | `src/lib/chess.ts`, `src/lib/math.ts`, `src/types`, `src/data` | Small parts from Chesskit that the engine uses                                                           |
 
 Server routes belong to the part that needs them: `src/pages/api/explain` to

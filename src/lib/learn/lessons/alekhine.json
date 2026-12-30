@@ -1,0 +1,190 @@
+{
+  "id": "alekhine",
+  "name": "Alekhine Defence",
+  "side": "black",
+  "goal": {
+    "text": "Tempt the white pawns forward, then attack them.",
+    "sources": [
+      {
+        "source": "chessbase-alekhine"
+      },
+      {
+        "source": "chessable-alekhine"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "e5",
+      "text": "White's far pawn. The pawn on d6 attacks it.",
+      "sources": [
+        {
+          "source": "chessbase-alekhine"
+        },
+        {
+          "source": "chessable-alekhine"
+        }
+      ]
+    },
+    {
+      "square": "d4",
+      "text": "The base of White's centre. A bishop on g4 takes away its helper on f3.",
+      "sources": [
+        {
+          "source": "chessable-alekhine"
+        }
+      ]
+    },
+    {
+      "square": "d5",
+      "text": "Your knight stands here first. White has to spend pawn moves to chase it.",
+      "sources": [
+        {
+          "source": "panchanathan-alekhine"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["Nb6", "d6", "Bg4", "e6", "Be7", "O-O", "Nc6"],
+    "sources": [
+      {
+        "source": "chessable-alekhine"
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "Takes the centre."
+      },
+      {
+        "san": "Nf6",
+        "why": "You attack e4 with a knight."
+      },
+      {
+        "san": "e5",
+        "why": "White pushes past and attacks your knight."
+      },
+      {
+        "san": "Nd5",
+        "why": "The knight goes to the middle."
+      },
+      {
+        "san": "d4",
+        "why": "White takes more space."
+      },
+      {
+        "san": "d6",
+        "why": "You attack the front pawn."
+      },
+      {
+        "san": "Nf3",
+        "why": "White protects e5."
+      },
+      {
+        "san": "Bg4",
+        "why": "Pins the knight that protects the centre."
+      },
+      {
+        "san": "Be2",
+        "why": "White breaks the pin."
+      },
+      {
+        "san": "e6",
+        "why": "Supports your knight and opens a path for a bishop."
+      },
+      {
+        "san": "O-O",
+        "why": "White castles."
+      },
+      {
+        "san": "Be7",
+        "why": "Gets ready to castle."
+      },
+      {
+        "san": "c4",
+        "why": "White chases your knight."
+      },
+      {
+        "san": "Nb6",
+        "why": "The knight steps back and looks at c4."
+      },
+      {
+        "san": "h3",
+        "why": "White asks your bishop to decide."
+      },
+      {
+        "san": "Bh5",
+        "why": "The bishop keeps the pin."
+      },
+      {
+        "san": "Nc3",
+        "why": "White protects and develops."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe. Now you can attack the centre."
+      }
+    ],
+    "sources": [
+      {
+        "source": "chessbase-alekhine"
+      },
+      {
+        "source": "chessable-alekhine"
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Attack e5 with the d-pawn, and trade when it helps you.",
+      "sources": [
+        {
+          "source": "chessbase-alekhine"
+        },
+        {
+          "source": "chessable-alekhine"
+        }
+      ]
+    },
+    {
+      "text": "Take the knight on f3 when it weakens White's hold on e5 and d4.",
+      "sources": [
+        {
+          "source": "chessable-alekhine"
+        }
+      ]
+    },
+    {
+      "text": "Every white pawn move leaves something behind. Look for the pawns that nobody protects.",
+      "sources": [
+        {
+          "source": "panchanathan-alekhine"
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "White builds a big centre with four pawns.",
+      "sources": [
+        {
+          "source": "chessbase-alekhine"
+        },
+        {
+          "source": "chessable-alekhine"
+        }
+      ]
+    },
+    {
+      "text": "White chases your knight with c4 and c5.",
+      "sources": [
+        {
+          "source": "chessable-alekhine"
+        }
+      ]
+    }
+  ]
+}

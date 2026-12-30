@@ -1,0 +1,201 @@
+{
+  "id": "philidor",
+  "name": "Philidor Defence",
+  "side": "black",
+  "goal": {
+    "text": "Protect e5 with the d-pawn, stay solid, and get active once your pieces are out.",
+    "sources": [
+      {
+        "source": "williams-lion",
+        "page": 11
+      },
+      {
+        "source": "silman-philidor"
+      }
+    ]
+  },
+  "keySquares": [
+    {
+      "square": "e5",
+      "text": "Your strong point. The d-pawn and a knight on d7 hold it.",
+      "sources": [
+        {
+          "source": "williams-lion",
+          "page": 11
+        },
+        {
+          "source": "silman-philidor"
+        }
+      ]
+    },
+    {
+      "square": "b5",
+      "text": "Your pawns on c6 and b5 take space on the queenside.",
+      "sources": [
+        {
+          "source": "williams-lion",
+          "page": 8
+        },
+        {
+          "source": "silman-philidor"
+        }
+      ]
+    },
+    {
+      "square": "f7",
+      "text": "White looks at this square early. Castle in time.",
+      "sources": [
+        {
+          "source": "williams-lion",
+          "page": 7
+        },
+        {
+          "source": "chessable-philidor"
+        }
+      ]
+    }
+  ],
+  "setup": {
+    "pieces": ["d6", "e5", "Nf6", "Nd7", "Be7", "O-O", "c6", "Qc7"],
+    "sources": [
+      {
+        "source": "silman-philidor"
+      },
+      {
+        "source": "williams-lion",
+        "page": 8
+      }
+    ]
+  },
+  "mainLine": {
+    "moves": [
+      {
+        "san": "e4",
+        "why": "Takes the centre."
+      },
+      {
+        "san": "e5",
+        "why": "You take an equal share."
+      },
+      {
+        "san": "Nf3",
+        "why": "White attacks e5."
+      },
+      {
+        "san": "d6",
+        "why": "You protect e5 with a pawn."
+      },
+      {
+        "san": "d4",
+        "why": "White takes more of the centre."
+      },
+      {
+        "san": "Nf6",
+        "why": "You develop and attack e4."
+      },
+      {
+        "san": "Nc3",
+        "why": "White protects e4."
+      },
+      {
+        "san": "Nbd7",
+        "why": "Supports e5 and keeps the pawn there."
+      },
+      {
+        "san": "Bc4",
+        "why": "The bishop aims at f7."
+      },
+      {
+        "san": "Be7",
+        "why": "Gets ready to castle, which protects f7."
+      },
+      {
+        "san": "O-O",
+        "why": "White castles."
+      },
+      {
+        "san": "O-O",
+        "why": "Your king is safe."
+      },
+      {
+        "san": "Re1",
+        "why": "White supports e4."
+      },
+      {
+        "san": "c6",
+        "why": "Prepares b5 and makes room for the queen."
+      },
+      {
+        "san": "a4",
+        "why": "White stops b5."
+      },
+      {
+        "san": "Qc7",
+        "why": "The queen protects e5."
+      }
+    ],
+    "sources": [
+      {
+        "source": "silman-philidor"
+      },
+      {
+        "source": "williams-lion",
+        "page": 8
+      }
+    ]
+  },
+  "plan": [
+    {
+      "text": "Hold e5 with a knight on d7 and the queen on c7.",
+      "sources": [
+        {
+          "source": "silman-philidor"
+        },
+        {
+          "source": "williams-lion",
+          "page": 8
+        }
+      ]
+    },
+    {
+      "text": "Push b5 when White lets you.",
+      "sources": [
+        {
+          "source": "williams-lion",
+          "page": 8
+        },
+        {
+          "source": "silman-philidor"
+        }
+      ]
+    },
+    {
+      "text": "You can also trade on d4 and use the e-file for your rook.",
+      "sources": [
+        {
+          "source": "kasparov-s-philidor",
+          "page": 4
+        }
+      ]
+    }
+  ],
+  "opponentPlan": [
+    {
+      "text": "White plays a4 to stop b5, and puts a rook on e1.",
+      "sources": [
+        {
+          "source": "silman-philidor"
+        }
+      ]
+    },
+    {
+      "text": "White attacks f7 early with a bishop on c4 and a knight on g5.",
+      "sources": [
+        {
+          "source": "williams-lion",
+          "page": 7
+        }
+      ]
+    }
+  ]
+}
