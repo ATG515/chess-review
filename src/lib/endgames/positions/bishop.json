@@ -717,6 +717,489 @@
     ]
   },
   {
+    "id": "overload-the-king",
+    "name": "Too much for one king",
+    "fen": "8/3k4/2bP4/2K2P2/8/8/8/2B5 w - - 0 1",
+    "goal": "win",
+    "difficulty": 2,
+    "type": "bishop",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 4,
+    "onlyMoves": 1,
+    "opponent": {
+      "level": "unbeatable",
+      "why": "The win takes about 4 moves, so the computer plays at full strength."
+    },
+    "idea": {
+      "first": "Two jobs at once,",
+      "second": "and only one king.",
+      "text": "Black's king guards the bishop and stops the d-pawn. Push the other pawn, and it can't do everything."
+    },
+    "sources": [
+      {
+        "source": "villa-100",
+        "at": "Ending 44",
+        "page": 2
+      }
+    ],
+    "keySquares": ["c6", "d6", "f6"],
+    "steps": [
+      {
+        "text": "Push the f-pawn",
+        "after": 1
+      },
+      {
+        "text": "Take the bishop",
+        "after": 3
+      },
+      {
+        "text": "Run with the d-pawn",
+        "after": 5
+      },
+      {
+        "text": "Make a queen",
+        "after": 7
+      }
+    ],
+    "line": ["f6", "Ke6", "Kxc6", "Kxf6", "d7", "Kf5", "d8=Q"],
+    "notes": [
+      {
+        "fen": "8/3k4/2bP4/2K2P2/8/8/8/2B5 w - - 0 1",
+        "hint": "Black's king holds the bishop on c6 and the pawn on d6. Give it a third job.",
+        "good": [
+          {
+            "san": "f6",
+            "say": {
+              "first": "A third job,",
+              "second": "and it's too much.",
+              "text": "If the king goes to stop the f-pawn, you take the bishop on c6."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kd4",
+            "say": {
+              "first": "The king lets go,",
+              "second": "and the pawn falls.",
+              "text": "Your king guarded the d-pawn. Black takes it, and one pawn isn't enough against a bishop."
+            },
+            "punishedBy": ["Kxd6"]
+          },
+          {
+            "san": "Kb6",
+            "say": {
+              "first": "Going after the bishop,",
+              "second": "but losing a pawn.",
+              "text": "Black's king takes on d6, and the bishop gets away."
+            },
+            "punishedBy": ["Kxd6"]
+          }
+        ]
+      },
+      {
+        "fen": "8/8/2bPkP2/2K5/8/8/8/2B5 w - - 1 2",
+        "hint": "The king has left the bishop.",
+        "good": [
+          {
+            "san": "Kxc6",
+            "say": {
+              "first": "Take the bishop,",
+              "second": "the d-pawn is still there.",
+              "text": "Black takes the f-pawn, but nobody can stop the other one."
+            }
+          },
+          {
+            "san": "f7",
+            "say": {
+              "first": "This wins as well,",
+              "second": "the king has to choose.",
+              "text": "Whatever Black's king takes, something else is lost."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "d7",
+            "say": {
+              "first": "One pawn too far,",
+              "second": "the bishop takes it.",
+              "text": "Black's bishop takes on d7, and the last pawn is easy to stop."
+            },
+            "punishedBy": ["Bxd7"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "two-pawns-two-bishops",
+    "name": "Pawns on both sides",
+    "fen": "8/4k3/2P5/3KP3/8/6b1/8/5B2 w - - 0 1",
+    "goal": "win",
+    "difficulty": 3,
+    "type": "bishop",
+    "side": "white",
+    "passAt": "promotion",
+    "movesToGoal": 9,
+    "onlyMoves": 2,
+    "opponent": {
+      "level": "expert",
+      "why": "One slip can spoil this, so the computer plays at about 2000."
+    },
+    "idea": {
+      "first": "Opposite bishops,",
+      "second": "but one pawn too many.",
+      "text": "Bishops on different colours often draw. Here Black's bishop has to give itself up, and your c-pawn still queens."
+    },
+    "sources": [
+      {
+        "source": "villa-100",
+        "at": "Ending 44",
+        "page": 2
+      }
+    ],
+    "keySquares": ["d7", "d6"],
+    "steps": [
+      {
+        "text": "Guard c8 or d7 with the bishop",
+        "after": 1
+      },
+      {
+        "text": "Support the c-pawn",
+        "after": 3
+      },
+      {
+        "text": "Take the bishop",
+        "after": 5
+      },
+      {
+        "text": "Bring the king back",
+        "after": 7
+      },
+      {
+        "text": "Make a queen",
+        "after": 17
+      }
+    ],
+    "line": [
+      "Bb5",
+      "Kd8",
+      "Kd6",
+      "Bxe5+",
+      "Kxe5",
+      "Kc7",
+      "Kd5",
+      "Kb6",
+      "Bd3",
+      "Kc7",
+      "Kc5",
+      "Kd8",
+      "Kd6",
+      "Ke8",
+      "c7",
+      "Kf8",
+      "c8=Q+"
+    ],
+    "notes": [
+      {
+        "fen": "8/4k3/2P5/3KP3/8/6b1/8/5B2 w - - 0 1",
+        "hint": "Black's king wants to stand in front of the c-pawn. Which squares must your bishop guard?",
+        "good": [
+          {
+            "san": "Bb5",
+            "say": {
+              "first": "Guard d7,",
+              "second": "the c-pawn is safe.",
+              "text": "Your bishop keeps the black king off d7 and protects the c-pawn. Your own king is free to go to d6."
+            }
+          },
+          {
+            "san": "Bh3",
+            "say": {
+              "first": "From the other side,",
+              "second": "d7 is guarded too.",
+              "text": "Black's king can't go to d7, and the c-pawn will move on."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "c7",
+            "say": {
+              "first": "The pawn is too far,",
+              "second": "and gets stopped.",
+              "text": "Black's king goes to d7 and stands next to it. You can't get the pawn through."
+            },
+            "punishedBy": ["Kd7"]
+          },
+          {
+            "san": "e6",
+            "say": {
+              "first": "The pawns are stuck,",
+              "second": "and Black sits still.",
+              "text": "Black's king goes to d8 and nothing moves any more. The bishop holds the squares in front."
+            },
+            "punishedBy": ["Kd8"]
+          }
+        ]
+      },
+      {
+        "fen": "3k4/8/2P5/1B1KP3/8/6b1/8/8 w - - 2 2",
+        "hint": "Your e-pawn is attacked. Is that a problem?",
+        "good": [
+          {
+            "san": "Kd6",
+            "say": {
+              "first": "Let it go,",
+              "second": "the c-pawn decides.",
+              "text": "Black can take on e5 with check, but then you take the bishop. The c-pawn is still there."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Ke6",
+            "say": {
+              "first": "The king goes too far,",
+              "second": "away from the c-pawn.",
+              "text": "Black's king steps to c7 and blocks the pawn for good."
+            },
+            "punishedBy": ["Kc7"]
+          },
+          {
+            "san": "e6",
+            "say": {
+              "first": "The wrong pawn,",
+              "second": "and all is blocked.",
+              "text": "Black's king stands in front of the e-pawn, and the bishop stops the other one."
+            },
+            "punishedBy": ["Ke7"]
+          }
+        ]
+      },
+      {
+        "fen": "3k4/8/2PK4/1B2b3/8/8/8/8 w - - 0 3",
+        "hint": "Black gave the bishop with check.",
+        "good": [
+          {
+            "san": "Kxe5",
+            "say": {
+              "first": "Take it,",
+              "second": "one pawn is enough.",
+              "text": "Black's king stands in front of the pawn, but your bishop and king push it away."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kc5",
+            "say": {
+              "first": "The king walks past,",
+              "second": "and Black has a bishop.",
+              "text": "Black's bishop stays on the board and stops the pawn."
+            },
+            "punishedBy": ["Bc7"]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "short-diagonal-hold",
+    "name": "Hold the last square",
+    "fen": "2B5/8/8/3KP1k1/8/8/8/5b2 b - - 0 1",
+    "goal": "draw",
+    "difficulty": 3,
+    "type": "bishop",
+    "side": "black",
+    "holdFor": 15,
+    "movesToGoal": 8,
+    "onlyMoves": 1,
+    "opponent": {
+      "level": "expert",
+      "why": "One slip can spoil this, so the computer plays at about 2000."
+    },
+    "idea": {
+      "first": "One square to guard,",
+      "second": "and three to wait on.",
+      "text": "White's pawn has to pass e8. Your bishop watches it from the line e8 to h5, and White's bishop can't push it off."
+    },
+    "sources": [
+      {
+        "source": "villa-100",
+        "at": "Ending 35",
+        "page": 2
+      }
+    ],
+    "keySquares": ["e8", "f7", "g6", "h5"],
+    "steps": [
+      {
+        "text": "Bring the bishop to a long line",
+        "after": 1
+      },
+      {
+        "text": "King next to the pawn",
+        "after": 3
+      },
+      {
+        "text": "Stop the pawn from f7",
+        "after": 7
+      },
+      {
+        "text": "Wait along the line",
+        "after": 9
+      }
+    ],
+    "line": [
+      "Be2",
+      "e6",
+      "Kf6",
+      "Kd6",
+      "Bc4",
+      "e7",
+      "Bf7",
+      "Bd7",
+      "Bh5",
+      "Ba4",
+      "Bg6",
+      "Bd1",
+      "Bf7",
+      "Bc2",
+      "Bh5"
+    ],
+    "notes": [
+      {
+        "fen": "2B5/8/8/3KP1k1/8/8/8/5b2 b - - 0 1",
+        "hint": "Both bishops use the light squares. Which moves keep yours safe?",
+        "good": [
+          {
+            "san": "Be2",
+            "say": {
+              "first": "A free line,",
+              "second": "towards h5.",
+              "text": "Your bishop can get to h5 or c4. Your king comes to f6 and stays next to the pawn."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Bh3",
+            "say": {
+              "first": "It offers a trade,",
+              "second": "and the pawn wins.",
+              "text": "White takes your bishop, and the pawn can't be stopped."
+            },
+            "punishedBy": ["Bxh3"]
+          },
+          {
+            "san": "Bc4+",
+            "say": {
+              "first": "A check,",
+              "second": "and the bishop is gone.",
+              "text": "White's king takes the bishop on c4."
+            },
+            "punishedBy": ["Kxc4"]
+          }
+        ]
+      },
+      {
+        "fen": "2B5/4P3/3K1k2/8/2b5/8/8/8 b - - 0 4",
+        "hint": "The pawn is one step from queening. Only one move stops it.",
+        "good": [
+          {
+            "san": "Bf7",
+            "say": {
+              "first": "Guard e8,",
+              "second": "from close by.",
+              "text": "If the pawn queens, you take it. White has to try to push your bishop away."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Kf7",
+            "say": {
+              "first": "The king comes near,",
+              "second": "and is in the way.",
+              "text": "Your king took the square your bishop needed. White's bishop covers e8 and the pawn queens."
+            },
+            "punishedBy": ["Bd7"]
+          },
+          {
+            "san": "Be6",
+            "say": {
+              "first": "Right in front,",
+              "second": "and the bishop takes.",
+              "text": "White's bishop takes yours, and the pawn queens."
+            },
+            "punishedBy": ["Bxe6"]
+          }
+        ]
+      },
+      {
+        "fen": "8/3BPb2/3K1k2/8/8/8/8/8 b - - 2 5",
+        "hint": "White's bishop covers e8 now. Wait, but stay on the line.",
+        "good": [
+          {
+            "san": "Bh5",
+            "say": {
+              "first": "Wait on the line,",
+              "second": "White can't block it.",
+              "text": "Your bishop has f7, g6 and h5 to move on. Your king keeps White's king away from f7."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Be6",
+            "say": {
+              "first": "Off the line,",
+              "second": "and the pawn queens.",
+              "text": "White takes the bishop, and nothing guards e8."
+            },
+            "punishedBy": ["Bxe6"]
+          },
+          {
+            "san": "Be8",
+            "say": {
+              "first": "In front of the pawn,",
+              "second": "but it can be taken.",
+              "text": "White's bishop takes on e8."
+            },
+            "punishedBy": ["Bxe8"]
+          }
+        ]
+      },
+      {
+        "fen": "8/4P3/3K1kb1/8/8/8/8/3B4 b - - 6 7",
+        "hint": "White's bishop looks at h5. Which other squares are left on the line?",
+        "good": [
+          {
+            "san": "Bf7",
+            "say": {
+              "first": "Another waiting move,",
+              "second": "still guarding e8.",
+              "text": "From f7 to h5 your bishop always has a safe square."
+            }
+          }
+        ],
+        "mistakes": [
+          {
+            "san": "Bh5",
+            "say": {
+              "first": "Into the bishop,",
+              "second": "and it's taken.",
+              "text": "White's bishop on d1 takes it, and the pawn queens."
+            },
+            "punishedBy": ["Bxh5"]
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "opposite-bishops-hold",
     "name": "Hold two pawns",
     "fen": "1b6/3k4/8/3PPK2/8/8/8/5B2 b - - 0 1",
