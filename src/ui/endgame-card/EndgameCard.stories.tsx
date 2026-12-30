@@ -10,6 +10,7 @@ const meta = {
     fen: "1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1",
     side: "white",
     goal: "Win",
+    difficulty: "easy",
     href: "/endgames/lucena",
   },
   decorators: [
@@ -27,8 +28,17 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvas }) => {
     await expect(
-      canvas.getByRole("link", { name: "Build a bridge Win" })
+      canvas.getByRole("link", { name: "Build a bridge Win Easy" })
     ).toHaveAttribute("href", "/endgames/lucena");
+  },
+};
+
+/** The one to practise now. */
+export const Next: Story = {
+  args: { difficulty: "difficult", cue: "Next" },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText("Difficult")).toBeVisible();
+    await expect(canvas.getByText("Next")).toBeVisible();
   },
 };
 
@@ -41,9 +51,9 @@ export const Passed: Story = {
   },
 };
 
-/** Two beside each other on a phone. The tag goes under the goal. */
+/** Two beside each other on a phone. The tags go under each other. */
 export const OnAPhone: Story = {
-  args: { goal: "Hold the draw", status: "passed" },
+  args: { goal: "Hold the draw", difficulty: "intermediate", status: "passed" },
   decorators: [
     (Story) => (
       <div style={{ width: 150 }}>

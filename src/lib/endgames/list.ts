@@ -1,7 +1,6 @@
 import type { EndgameType } from "./types";
 
-/** Every endgame to practise. A test compares it with the files. */
-export const ENDGAME_TYPES: EndgameType[] = [
+const TYPES: EndgameType[] = [
   {
     id: "checkmates",
     name: "Basic checkmates",
@@ -591,3 +590,12 @@ export const ENDGAME_TYPES: EndgameType[] = [
     ],
   },
 ];
+
+/**
+ * Every endgame to practise, each type from easy to difficult. Endgames that are
+ * equally hard keep the order above. A test compares it with the files.
+ */
+export const ENDGAME_TYPES: EndgameType[] = TYPES.map((type) => ({
+  ...type,
+  positions: [...type.positions].sort((a, b) => a.difficulty - b.difficulty),
+}));

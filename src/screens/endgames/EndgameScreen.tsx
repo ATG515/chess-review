@@ -7,6 +7,7 @@ import {
   BoardLayout,
   Button,
   type ButtonProps,
+  EndgameDifficultyTag,
   ExplanationCard,
   Icon,
   type IconName,
@@ -16,6 +17,7 @@ import { OpponentCard } from "./OpponentCard";
 import { statusOf, testStorage, useHalfwayTest } from "./useEndgames";
 import {
   boardAfter,
+  DIFFICULTY,
   GOAL_TAG,
   goalText,
   invite,
@@ -33,7 +35,7 @@ export const EndgameScreen = () => (
 /** What to reach, and the two ways to go at it. */
 function Endgame({ position, type, known }: EndgamePageProps) {
   const router = useRouter();
-  const { id, name, fen, goal, side, opponent } = position;
+  const { id, name, fen, goal, difficulty, side, opponent } = position;
   const saved = useHalfwayTest(id);
   const [halfway, setHalfway] = useState(saved);
   const status = statusOf(known, id);
@@ -65,6 +67,7 @@ function Endgame({ position, type, known }: EndgamePageProps) {
           subtitle={type.name}
           backLabel={`Back to ${type.name}`}
           onBack={() => void router.push(routes.endgameType(type.id))}
+          actions={<EndgameDifficultyTag difficulty={DIFFICULTY[difficulty]} />}
         />
       }
       board={
@@ -75,7 +78,7 @@ function Endgame({ position, type, known }: EndgamePageProps) {
         />
       }
       panel={
-        <div className="flex flex-col gap-16">
+        <div className="flex flex-col gap-16 desktop:h-full">
           {/* The cards start where the board does. */}
           <div className="mb-12 hidden h-44 desktop:block" />
           <ExplanationCard
@@ -84,38 +87,41 @@ function Endgame({ position, type, known }: EndgamePageProps) {
             {...invite(position)}
             text={goalText(position)}
           />
-          <Way
-            icon="learn"
-            title="Learn"
-            text="Every move is explained, good or bad. You can take moves back and ask for hints."
-            done={isLearnt ? "Learnt" : undefined}
-            buttons={[learn]}
-          />
-          <Way
-            icon="target"
-            title="Test"
-            text={
-              halfway
-                ? `You left this test on move ${ownMoveNumber(halfway.moves.length + 1)}.`
-                : "No help and no moves back. Reach the goal to pass."
-            }
-            done={status === "passed" ? "Passed" : undefined}
-            buttons={[
-              test,
-              ...(halfway
-                ? [
-                    {
-                      label: "Start again",
-                      variant: "ghost" as const,
-                      onClick: () => {
-                        testStorage.save(id, []);
-                        setHalfway(undefined);
+          {/* Beside each other, and down to the end of the board. */}
+          <div className="grid gap-16 tablet:grid-cols-2 desktop:flex-1">
+            <Way
+              icon="learn"
+              title="Learn"
+              text="Every move is explained, good or bad. You can take moves back and ask for hints."
+              done={isLearnt ? "Learnt" : undefined}
+              buttons={[learn]}
+            />
+            <Way
+              icon="target"
+              title="Test"
+              text={
+                halfway
+                  ? `You left this test on move ${ownMoveNumber(halfway.moves.length + 1)}.`
+                  : "No help and no moves back. Reach the goal to pass."
+              }
+              done={status === "passed" ? "Passed" : undefined}
+              buttons={[
+                test,
+                ...(halfway
+                  ? [
+                      {
+                        label: "Start again",
+                        variant: "secondary" as const,
+                        onClick: () => {
+                          testStorage.save(id, []);
+                          setHalfway(undefined);
+                        },
                       },
-                    },
-                  ]
-                : []),
-            ]}
-          />
+                    ]
+                  : []),
+              ]}
+            />
+          </div>
           <OpponentCard opponent={opponent} />
         </div>
       }
@@ -137,8 +143,8 @@ function Way({
   buttons: ButtonProps[];
 }) {
   return (
-    <section className="flex shrink-0 flex-col items-start gap-16 rounded-2xl bg-surface p-20 shadow-elevation-1 desktop:p-24">
-      <div className="flex w-full flex-col gap-4">
+    <section className="flex flex-col justify-between gap-16 rounded-2xl bg-surface p-20 shadow-elevation-1 desktop:p-24">
+      <div className="flex flex-col gap-4">
         <div className="flex items-center gap-8">
           <Icon name={icon} />
           <h2 className="type-title-l text-primary">{title}</h2>
@@ -154,9 +160,9 @@ function Way({
         </div>
         <p className="type-body-l text-secondary">{text}</p>
       </div>
-      <div className="flex flex-wrap gap-8">
+      <div className="flex flex-col gap-8">
         {buttons.map((button) => (
-          <Button key={button.label} {...button} />
+          <Button key={button.label} {...button} fullWidth />
         ))}
       </div>
     </section>

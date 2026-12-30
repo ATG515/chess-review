@@ -16,6 +16,7 @@ import {
   type Verdict,
 } from "@/lib/endgames";
 import { explainMove, type GameToExplain, type Reason } from "@/lib/explain";
+import type { EndgameDifficulty } from "@/ui";
 
 type Goal = EndgameSummary["goal"];
 
@@ -52,6 +53,11 @@ export const GOAL: Record<Goal, string> = {
   win: "Win",
   draw: "Hold the draw",
 };
+
+export const DIFFICULTY: Record<
+  EndgameSummary["difficulty"],
+  EndgameDifficulty
+> = { 1: "easy", 2: "intermediate", 3: "difficult" };
 
 export const GOAL_TAG: Record<Goal, string> = {
   win: "Goal: win",

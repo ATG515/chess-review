@@ -26,7 +26,7 @@ import {
   testStorage,
   useEndgameProgress,
 } from "./useEndgames";
-import { boardAfter, GOAL, sideOf } from "./words";
+import { boardAfter, DIFFICULTY, GOAL, sideOf } from "./words";
 
 const white = (type: PieceProps["type"]): PieceProps => ({
   color: "white",
@@ -168,6 +168,9 @@ function Positions({
 }) {
   const [filter, setFilter] = useState<"all" | EndgameSummary["goal"]>("all");
   const hasBoth = new Set(positions.map(({ goal }) => goal)).size > 1;
+  // They go from easy to difficult, so it is the first one still to pass.
+  const next = positions.find(({ id }) => statusOf(known, id) !== "passed");
+  const isNew = positions.every(({ id }) => !statusOf(known, id));
   return (
     <section className="flex flex-col gap-20 rounded-2xl bg-surface p-12 shadow-elevation-1 tablet:p-16 desktop:p-28">
       <div className="flex flex-col gap-16 max-desktop:p-4">
@@ -189,13 +192,17 @@ function Positions({
       <ul className="endgame-cards">
         {positions
           .filter(({ goal }) => filter === "all" || goal === filter)
-          .map(({ id, name, fen, goal }) => (
+          .map(({ id, name, fen, goal, difficulty }) => (
             <li key={id} className="grid">
               <EndgameCard
                 name={name}
                 fen={fen}
                 side={sideOf(fen)}
                 goal={GOAL[goal]}
+                difficulty={DIFFICULTY[difficulty]}
+                cue={
+                  id === next?.id ? (isNew ? "Start here" : "Next") : undefined
+                }
                 status={statusOf(known, id)}
                 href={routes.endgame(id)}
               />
