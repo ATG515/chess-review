@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Icon } from "../icon/Icon";
 import { cx } from "../lib/cx";
+import { FillBar } from "../lib/FillBar";
 import { Piece, type PieceProps } from "../piece/Piece";
 
 export interface EndgameTypeRowProps {
@@ -28,7 +29,6 @@ export function EndgameTypeRow({
   href,
 }: EndgameTypeRowProps) {
   const isStarted = learnt + passed > 0;
-  const share = (count: number) => `${(count / total) * 100}%`;
   return (
     <Link
       href={href}
@@ -56,21 +56,19 @@ export function EndgameTypeRow({
         </span>
         {isStarted && (
           <span aria-hidden className="block pt-4">
-            <span
+            <FillBar
               className={cx(
-                "relative block h-6 overflow-hidden rounded-round bg-border-default",
+                "h-6 bg-border-default",
                 active && "desktop:bg-surface"
               )}
-            >
-              <span
-                className="absolute inset-y-0 left-0 rounded-round bg-signal opacity-50"
-                style={{ width: share(passed + learnt) }}
-              />
-              <span
-                className="absolute inset-y-0 left-0 rounded-round bg-signal"
-                style={{ width: share(passed) }}
-              />
-            </span>
+              fills={[
+                {
+                  share: (passed + learnt) / total,
+                  className: "bg-signal opacity-50",
+                },
+                { share: passed / total, className: "bg-signal" },
+              ]}
+            />
           </span>
         )}
       </span>

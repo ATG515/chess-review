@@ -17,7 +17,7 @@ import * as Stories from "./ReadingCard.stories";
 
 ## Anatomy
 
-- Black card, title, big number, what it counts, and one bar per game.
+- Black card, title, big number, what it counts, and one smooth bar.
 - For a long wait: how long it takes, and one button to something else.
 - For a wait that won’t come back: a tag at the top right, with a sentence below.
 
@@ -27,8 +27,7 @@ import * as Stories from "./ReadingCard.stories";
 
 ## Behaviour
 
-- A bar lights up when its game is done, with `motion/panel`. The number changes at once.
-- Never more than 40 bars. With more games, a bar stands for several.
+- The bar grows with every game, with `motion/panel`. The number changes at once.
 
 ## Content
 
@@ -42,13 +41,13 @@ import * as Stories from "./ReadingCard.stories";
 
 ## Tokens
 
-- **Colour & size:** `bg/ink`, `bg/signal`, `border/on-ink`, `text/accent`, `text/on-ink`, `text/on-ink-muted`, `radius/xs`, `radius/2xl`
+- **Colour & size:** `bg/ink`, `bg/signal`, `border/on-ink`, `text/accent`, `text/on-ink`, `text/on-ink-muted`, `radius/2xl`
 - **Text:** Overline, Body/M, Numeral/L, Heading/H3
 
 ## Do and don’t
 
 - **Do:** Show real progress
-- **Don’t:** Move the bars when nothing happened
+- **Don’t:** Move the bar when nothing happened
 
 ## Code
 

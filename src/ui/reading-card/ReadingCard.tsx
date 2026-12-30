@@ -1,4 +1,4 @@
-import { cx } from "../lib/cx";
+import { FillBar } from "../lib/FillBar";
 import { Tag } from "../tag/Tag";
 import { InkAction, type InkActionProps } from "../lib/InkAction";
 
@@ -17,10 +17,7 @@ export interface ReadingCardProps {
   badge?: { label: string; note?: string };
 }
 
-/** More would be too thin to see on a phone. */
-const MOST_BARS = 40;
-
-/** Long work, one bar per game. Each bar lights up when its game is done. */
+/** Long work, game by game. The bar fills up as the games are done. */
 export function ReadingCard({
   title,
   done,
@@ -30,8 +27,6 @@ export function ReadingCard({
   action,
   badge,
 }: ReadingCardProps) {
-  const bars = Math.min(total || MOST_BARS, MOST_BARS);
-  const lit = total ? Math.floor((bars * done) / total) : 0;
   return (
     <section className="flex h-full flex-col justify-between gap-20 rounded-2xl bg-ink p-20 text-on-ink desktop:p-32">
       <div className="grid items-center justify-between gap-12">
@@ -61,21 +56,11 @@ export function ReadingCard({
         aria-valuemax={total}
         aria-valuenow={total ? done : undefined}
         aria-valuetext={`${done} ${caption}`}
-        className="flex h-32 gap-2 desktop:h-40 desktop:gap-6"
       >
-        {Array.from({ length: bars }, (_, index) => (
-          <span
-            key={index}
-            className="flex-1 overflow-hidden rounded-xs bg-border-on-ink"
-          >
-            <span
-              className={cx(
-                "block size-full bg-signal transition-opacity motion-panel",
-                index >= lit && "opacity-0"
-              )}
-            />
-          </span>
-        ))}
+        <FillBar
+          className="h-12 bg-border-on-ink"
+          fills={[{ share: total ? done / total : 0, className: "bg-signal" }]}
+        />
       </div>
       {(wait || action) && (
         <div className="flex flex-col gap-20 desktop:flex-row desktop:items-end desktop:justify-between">

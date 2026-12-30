@@ -231,12 +231,7 @@ function Reading({
           {step === 0 && <Results side={side} club={lines.games.club} />}
         </div>
         <div className="flex flex-col gap-20">
-          <StepBar
-            label="Reading"
-            steps={Array.from({ length: STEPS }, (_, index) =>
-              index < step ? "done" : index === step ? "current" : "waiting"
-            )}
-          />
+          <StepBar label="Reading" step={step + 1} total={STEPS} />
           <div className="flex items-center gap-8">
             <Button
               label={isLast ? "Learn it on the board" : "Next"}

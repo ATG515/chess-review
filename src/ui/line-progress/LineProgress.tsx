@@ -1,3 +1,5 @@
+import { FillBar } from "../lib/FillBar";
+
 export interface LineState {
   /** How many the line has. The other two count some of these. */
   branches: number;
@@ -50,7 +52,7 @@ const KINDS: {
 
 const kindOf = (line: LineState) => KINDS.findIndex(({ fits }) => fits(line));
 
-/** As wide as the share of the branches. The learnt part covers the seen one. */
+/** The dot beside a count. The learnt part covers the seen one. */
 function Fill({ branches, seen, learnt }: LineState) {
   const widthOf = (count: number) => ({
     width: `${Math.min(100, (100 * count) / branches)}%`,
@@ -58,25 +60,26 @@ function Fill({ branches, seen, learnt }: LineState) {
   return (
     <>
       <span
-        className="absolute inset-y-0 left-0 bg-signal transition-all motion-panel"
+        className="absolute inset-y-0 left-0 bg-signal"
         style={widthOf(seen)}
       />
       <span
-        className="absolute inset-y-0 left-0 bg-status-success transition-all motion-panel"
+        className="absolute inset-y-0 left-0 bg-status-success"
         style={widthOf(learnt)}
       />
     </>
   );
 }
 
-/** How far the player is with the lines of an opening, one part per line. */
+/** The average over the lines, so a line counts the same however long it is. */
+const shareOf = (lines: LineState[], part: (line: LineState) => number) =>
+  lines.reduce(
+    (sum, line) => sum + Math.min(1, part(line) / line.branches),
+    0
+  ) / (lines.length || 1);
+
+/** How far the player is with the lines of an opening. */
 export function LineProgress({ lines, detailed = false }: LineProgressProps) {
-  const sorted = [...lines].sort(
-    (a, b) =>
-      kindOf(a) - kindOf(b) ||
-      b.learnt / b.branches - a.learnt / a.branches ||
-      b.seen / b.branches - a.seen / a.branches
-  );
   const counts = KINDS.map(({ name, dot }, kind) => ({
     name,
     dot,
@@ -89,16 +92,21 @@ export function LineProgress({ lines, detailed = false }: LineProgressProps) {
         aria-label={`Lines: ${counts
           .map(({ name, count }) => `${count} ${name}`)
           .join(", ")}`}
-        className="flex w-full gap-8"
       >
-        {sorted.map((line, index) => (
-          <span
-            key={index}
-            className="relative h-6 flex-1 overflow-hidden rounded-round bg-border-default"
-          >
-            <Fill {...line} />
-          </span>
-        ))}
+        <FillBar
+          fills={[
+            {
+              share: shareOf(lines, ({ seen, learnt }) =>
+                Math.max(seen, learnt)
+              ),
+              className: "bg-signal",
+            },
+            {
+              share: shareOf(lines, ({ learnt }) => learnt),
+              className: "bg-status-success",
+            },
+          ]}
+        />
       </span>
       {detailed && (
         <span className="flex flex-wrap gap-x-16 gap-y-4 type-label-s text-secondary">

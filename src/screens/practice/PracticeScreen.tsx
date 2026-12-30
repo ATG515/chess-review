@@ -75,7 +75,7 @@ function Practising({
 }) {
   useFrame({ title: "Practise", board: true, tabBar: false });
   const router = useRouter();
-  const { move, index, attempt, attempts, tryMove } = practice;
+  const { move, index, attempt, tryMove } = practice;
   const board = describeBoard(move, attempt);
 
   return (
@@ -146,16 +146,7 @@ function Practising({
                   {index + 1} of {moves.length}
                 </p>
               </div>
-              <StepBar
-                label={name}
-                steps={attempts.map(({ phase }, i) =>
-                  phase === "found" || phase === "shown"
-                    ? "done"
-                    : i === index
-                      ? "current"
-                      : "waiting"
-                )}
-              />
+              <StepBar label={name} step={index + 1} total={moves.length} />
             </div>
             <Task practice={practice} />
           </div>
