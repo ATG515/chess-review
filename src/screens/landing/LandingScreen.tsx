@@ -193,20 +193,19 @@ function AppWindow({
 }
 
 function Features() {
-  const window = "px-site-window-side pt-site-window-top";
   return (
     <section
       aria-label={`What ${APP.name} does`}
       className="px-16 pt-site-section-top"
     >
       <div className={cx(COLUMN, "flex flex-col gap-8")}>
-        <Reveal className={cx(BLOCK, window)}>
+        <Reveal className={cx(BLOCK, "px-site-window-side pt-site-window-top")}>
           <AppWindow
-            name="review"
+            name="home"
             width={864}
-            height={488}
+            height={576}
             phone={{ width: 290, height: 520 }}
-            alt="A reviewed game. The board marks a queen move as a blunder, and an arrow shows the rook it left unguarded."
+            alt="Home. It says: You get winning positions, now keep them. Below are the last 20 games, the ratings, and where games are won and lost."
           />
         </Reveal>
         <Reveal className="grid gap-8 tablet:grid-cols-3">
@@ -231,15 +230,6 @@ function Features() {
           >
             <Dots />
           </Feature>
-        </Reveal>
-        <Reveal className={cx(BLOCK, window)}>
-          <AppWindow
-            name="home"
-            width={864}
-            height={576}
-            phone={{ width: 290, height: 520 }}
-            alt="Home. It says: You get winning positions, now keep them. Below are the last 20 games, the ratings, and where games are won and lost."
-          />
         </Reveal>
       </div>
     </section>
@@ -345,8 +335,11 @@ function Dots() {
 
 const STEPS = [
   { title: "Enter your username", text: "From Chess.com or Lichess." },
-  { title: "We check every move", text: "Stockfish runs in your browser." },
-  { title: "Practise three moves", text: "The ones that cost you most." },
+  { title: "See your mistakes", text: "We explain every move." },
+  {
+    title: "Practise to improve",
+    text: "Your own mistakes, openings and endgames.",
+  },
 ];
 
 function Steps() {
@@ -357,6 +350,7 @@ function Steps() {
           first="Start with"
           second="your username."
           text="No password. We only read your public games."
+          accent
         />
       </Reveal>
       <Reveal className={cx(COLUMN, "grid gap-8 tablet:grid-cols-3")}>
@@ -399,7 +393,7 @@ function Free() {
   return (
     <Section>
       <Reveal>
-        <Heading first="Free for" second="every player." />
+        <Heading first="Free for" second="every player." accent />
       </Reveal>
       <Reveal
         className={cx(
