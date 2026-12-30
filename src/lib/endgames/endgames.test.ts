@@ -47,16 +47,21 @@ const loaded = await Promise.all(
 
 it.each(loaded)("says the same as the list: $type.id", (entry) => {
   const { type, positions } = entry;
+  const byId = (a: { id: string }, b: { id: string }) =>
+    a.id.localeCompare(b.id);
   expect(
-    positions.map(({ id, name, fen, goal, difficulty }) => ({
+    [...positions].sort(byId).map(({ id, name, fen, goal, difficulty }) => ({
       id,
       name,
       fen,
       goal,
       difficulty,
     }))
-  ).toEqual(type.positions);
+  ).toEqual([...type.positions].sort(byId));
   expect(positions.every((position) => position.type === type.id)).toBe(true);
+  // The easy ones come first.
+  const levels = type.positions.map(({ difficulty }) => difficulty);
+  expect(levels).toEqual([...levels].sort());
 });
 
 const positions = loaded.flatMap((entry) => entry.positions);

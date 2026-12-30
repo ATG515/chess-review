@@ -1,7 +1,7 @@
 import sources from "./sources.json";
 import type { EndgamePosition, EndgameSource, EndgameTypeId } from "./types";
 
-/** Every position of one type, in the order of the list. */
+/** Every position of one type, in the order of its file. */
 export async function loadEndgames(
   type: EndgameTypeId
 ): Promise<EndgamePosition[]> {

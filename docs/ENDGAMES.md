@@ -12,6 +12,10 @@ computer.
 
 Load a type with `loadEndgames(type)`. The list itself is `ENDGAME_TYPES`.
 
+`difficulty` is 1, 2 or 3, shown as Easy, Intermediate and Difficult. Each type is
+listed from easy to difficult, and equally hard ones keep their order in `list.ts`.
+The first one that isn't passed yet is marked as the next to practise.
+
 ## Rules
 
 - **An `id` never changes.** Players' progress is saved by it.

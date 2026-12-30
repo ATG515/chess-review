@@ -42,11 +42,11 @@ export interface EndgameSummary {
   /** The player is always the side to move. */
   fen: string;
   goal: "win" | "draw";
-  /** 1 is the easiest. */
+  /** 1 is easy, 2 intermediate and 3 difficult. */
   difficulty: 1 | 2 | 3;
 }
 
-/** One entry of the first list, with the positions under it, in learning order. */
+/** One entry of the first list, with the positions under it, easiest first. */
 export interface EndgameType {
   id: EndgameTypeId;
   name: string; // at most 24 characters
