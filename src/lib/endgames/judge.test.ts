@@ -20,9 +20,12 @@ describe("judging a move", () => {
     expect(givesGoalAway("win", 96, 52)).toBe(true);
     // It costs a lot, and still wins.
     expect(givesGoalAway("win", 100, 82)).toBe(false);
+    // Rook and bishop against rook: won, though the engine isn't sure.
+    expect(givesGoalAway("win", 95, 63)).toBe(false);
     // The win was already gone.
     expect(givesGoalAway("win", 53, 50)).toBe(false);
     expect(givesGoalAway("draw", 50, 12)).toBe(true);
+    expect(givesGoalAway("draw", 48, 38)).toBe(true);
     expect(givesGoalAway("draw", 60, 43)).toBe(false);
   });
 

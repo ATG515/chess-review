@@ -34,15 +34,18 @@ Load a type with `loadEndgames(type)`. The list itself is `ENDGAME_TYPES`.
 | Case                                                                    | What the player sees                     |
 | ----------------------------------------------------------------------- | ---------------------------------------- |
 | The board and the move have a note                                      | The note                                 |
-| A win was there. The move costs 10 points or more and leaves under 70   | A mistake                                |
-| A draw was there. The move costs 10 points or more and leaves under 38  | A mistake                                |
+| A win was there. The move costs 10 points or more and leaves under 62   | A mistake                                |
+| A draw was there. The move costs 10 points or more and leaves under 40  | A mistake                                |
 | The goal is still there, but this board came up before (only for a win) | Still winning, with a nudge to go on     |
 | Anything else                                                           | A good move, with a fact about it if any |
 
-The points are the player's chance of winning, 0 to 100, from the engine. On 845
-moves with known results, no move was judged wrongly. Drawn boards were between
-42 and 62, lost ones under 18. How much a winning move costs doesn't say whether
-it is slow, so the app doesn't call it that.
+The points are the player's chance of winning, 0 to 100, from the engine. The
+limits were tried on 1,489 moves with exact results, 644 of them in the 28
+positions added last. No good move was called a mistake. One mistake was missed,
+a king move in "Promote to a knight". A win kept scored 63 or more, and one given
+away 57 or less. The gap is narrow in rook and bishop against rook, so try new
+positions of that kind before adding them. How much a winning move costs doesn't
+say whether it is slow, so the app doesn't call it that.
 
 `facts.ts` holds what can be proven from the board alone, such as the opposition
 or a smaller box. In Learn the computer always plays its best. The level below is
