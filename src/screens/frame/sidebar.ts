@@ -7,14 +7,17 @@ const KEY = "sidebar";
  * Runs in the page's head, before anything is drawn, so the sidebar never
  * opens at one width and jumps to another.
  */
-export const startSidebar = `(function(){try{var s=JSON.parse(localStorage.getItem("${KEY}"));if(s)["pages","boards"].forEach(function(p){document.documentElement.style.setProperty("--sidebar-"+p,(s[p]?s.width:${SIDEBAR.closed})+"px")})}catch(_){}})()`;
+export const startSidebar = `(function(){try{var s=JSON.parse(localStorage.getItem("${KEY}"));if(s){var o="open"in s?s.open:s.pages;document.documentElement.style.setProperty("--sidebar-width",(o?s.width:${SIDEBAR.closed})+"px")}}catch(_){}})()`;
 
-/** What was kept, or the usual sidebar when it makes no sense. */
+/**
+ * What was kept, or the usual sidebar when it makes no sense. `pages` is from
+ * when screens with a board had a sidebar of their own.
+ */
 export function readSidebar(saved: string | null): SidebarState {
   try {
-    const { width, pages, boards } = JSON.parse(saved ?? "");
+    const { width, pages, open = pages } = JSON.parse(saved ?? "");
     if (width >= SIDEBAR.min && width <= SIDEBAR.max) {
-      return { width, pages: !!pages, boards: !!boards };
+      return { width, open: !!open };
     }
   } catch {
     // Nothing kept yet, or not readable.

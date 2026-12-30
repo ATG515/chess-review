@@ -18,7 +18,7 @@ export interface PageFrame {
   title: string;
   /** The place in the navigation this screen belongs to. */
   active?: Destination;
-  /** It has a board, which gets the room. */
+  /** It has a board, which gets the room: smaller margins. */
   board?: boolean;
   /** Set to false to leave the tab bar out on phones. */
   tabBar?: boolean;

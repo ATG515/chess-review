@@ -7,35 +7,33 @@ import { motionTime, standardEase } from "../lib/motionTime";
 import {
   setSidebarWidth,
   SIDEBAR,
-  type SidebarPlace,
   type SidebarState,
   snapWidth,
 } from "./sidebarWidth";
 
 export interface SidebarEdgeProps {
   sidebar: SidebarState;
-  place: SidebarPlace;
   onChange: (sidebar: SidebarState) => void;
 }
 
 const STEP = 16;
 
 /** The sidebar's right edge. Drag it, or use the arrow keys, Home, End and Enter. */
-export function SidebarEdge({ sidebar, place, onChange }: SidebarEdgeProps) {
+export function SidebarEdge({ sidebar, onChange }: SidebarEdgeProps) {
   const edge = useRef<HTMLDivElement>(null);
   const moving = useRef<Animation[]>([]);
-  const width = sidebar[place] ? sidebar.width : SIDEBAR.closed;
+  const width = sidebar.open ? sidebar.width : SIDEBAR.closed;
 
   /** The layout changes once. What moves after that is only for the eye. */
   const goTo = (to: number, isSmooth: boolean) => {
     const nav = edge.current?.previousElementSibling;
     const main = edge.current?.parentElement?.nextElementSibling;
     if (!edge.current || !nav || !main) return;
-    if (!isSmooth) return setSidebarWidth(place, to);
+    if (!isSmooth) return setSidebarWidth(to);
 
     const from = nav.getBoundingClientRect().width;
     for (const animation of moving.current) animation.cancel();
-    setSidebarWidth(place, to);
+    setSidebarWidth(to);
     const shift = `${from - to}px`;
     const options = { duration: motionTime("panel"), easing: standardEase() };
     const slide = [
@@ -57,7 +55,7 @@ export function SidebarEdge({ sidebar, place, onChange }: SidebarEdgeProps) {
     onChange({
       ...sidebar,
       width: isOpen ? to : sidebar.width,
-      [place]: isOpen,
+      open: isOpen,
     });
   };
 
@@ -66,7 +64,7 @@ export function SidebarEdge({ sidebar, place, onChange }: SidebarEdgeProps) {
     goTo(to, true);
     keep(to);
   };
-  const toggle = () => change(sidebar[place] ? SIDEBAR.closed : sidebar.width);
+  const toggle = () => change(sidebar.open ? SIDEBAR.closed : sidebar.width);
 
   const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
     if (event.button !== 0 || !event.isPrimary) return;
@@ -94,7 +92,7 @@ export function SidebarEdge({ sidebar, place, onChange }: SidebarEdgeProps) {
   };
 
   const onKeyDown = (event: ReactKeyboardEvent) => {
-    const isOpen = sidebar[place];
+    const isOpen = sidebar.open;
     const to = {
       ArrowLeft: width - STEP < SIDEBAR.min ? SIDEBAR.closed : width - STEP,
       ArrowRight: isOpen ? Math.min(width + STEP, SIDEBAR.max) : SIDEBAR.min,
@@ -116,7 +114,7 @@ export function SidebarEdge({ sidebar, place, onChange }: SidebarEdgeProps) {
       aria-valuenow={width}
       aria-valuemin={SIDEBAR.closed}
       aria-valuemax={SIDEBAR.max}
-      aria-valuetext={sidebar[place] ? `${width} pixels` : "Closed"}
+      aria-valuetext={sidebar.open ? `${width} pixels` : "Closed"}
       tabIndex={0}
       onPointerDown={onPointerDown}
       // A press with the mouse doesn't take the focus, so the arrow keys stay
