@@ -1054,8 +1054,177 @@ html:has([data-site]) {
   background-color: #0e0f0c;
 }
 
+/*
+ * The three features. The stage holds still on the screen while the page
+ * scrolls past three stops, and each stop shows the next feature. The stops
+ * also catch a swipe. Without JavaScript, with reduced motion or in a very low
+ * window nothing is held, and the list works by pressing it.
+ */
+@utility stage-track {
+  position: relative;
+  --stage-step: min(40svh, 320px);
+  --stage-height: min(100svh, 860px);
+  --stage-top: calc((100svh - var(--stage-height)) / 2);
+  @variant desktop {
+    --stage-step: 85svh;
+  }
+}
+@utility stage {
+  @media (prefers-reduced-motion: no-preference) and (min-height: 520px) {
+    [data-js] & {
+      position: sticky;
+      top: var(--stage-top);
+      height: var(--stage-height);
+      padding-block: 1rem;
+    }
+  }
+}
+@utility stage-room {
+  display: none;
+  @media (prefers-reduced-motion: no-preference) and (min-height: 520px) {
+    [data-js] & {
+      display: block;
+      height: calc(var(--stage-step) * 2);
+    }
+  }
+}
+@utility stage-stop {
+  display: none;
+  position: absolute;
+  height: 1px;
+  bottom: calc(
+    var(--stage-top) + var(--stage-height) + var(--stage-step) *
+      (2 - var(--order))
+  );
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  @media (prefers-reduced-motion: no-preference) and (min-height: 520px) {
+    [data-js] & {
+      display: block;
+    }
+  }
+}
+/* Only for fingers: it would hold back the smooth scroll of a mouse wheel. */
+html[data-touch]:has([data-site]) {
+  scroll-snap-type: y proximity;
+}
+/* As tall as drawn, or lower to fit a small laptop with its heading. */
+@utility stage-block {
+  height: 660px;
+  [data-js] & {
+    @media (prefers-reduced-motion: no-preference) and (min-height: 520px) {
+      height: 100%;
+    }
+  }
+  @variant desktop {
+    height: clamp(420px, 100svh - 204px, 521px);
+    [data-js] & {
+      @media (prefers-reduced-motion: no-preference) and (min-height: 520px) {
+        height: clamp(420px, 100svh - 204px, 521px);
+      }
+    }
+  }
+}
+@utility stage-gap {
+  @variant desktop {
+    gap: clamp(24px, 100svh - 717px, 56px);
+  }
+}
+/* The open box is 150 high on a phone, and takes what is left beside a picture. */
+@utility stage-list {
+  height: 294px;
+  @variant desktop {
+    height: auto;
+  }
+}
+/* Low enough on a phone that the board and the words both show. */
+@utility stage-window {
+  aspect-ratio: 1.2;
+  @variant desktop {
+    aspect-ratio: auto;
+  }
+}
+/* One box of the list. The open one takes the room the others leave. */
+@utility stage-box {
+  flex: 0 0 64px;
+  transition-property: flex-grow, background-color, color;
+  transition-duration: var(--motion-stage);
+  transition-timing-function: var(--ease-standard);
+  &[data-open] {
+    flex-grow: 1;
+  }
+  @variant desktop {
+    flex-basis: 112px;
+  }
+}
+@utility stage-title {
+  position: absolute;
+  top: 14px;
+  transition: top var(--motion-stage) var(--ease-standard);
+  @variant tablet {
+    top: 9px;
+  }
+  @variant desktop {
+    top: 33px;
+    [data-open] & {
+      top: 26px;
+    }
+  }
+}
+/*
+ * The title's last word stands beside the rest, and below it once open. It
+ * goes around the corner, so it never crosses the words before it.
+ */
+@utility stage-word {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 0.22em);
+  transition:
+    left calc(var(--motion-stage) / 2) var(--ease-standard),
+    top calc(var(--motion-stage) / 2) var(--ease-standard)
+      calc(var(--motion-stage) / 3);
+  @variant desktop {
+    [data-open] & {
+      top: 100%;
+      left: 0;
+      transition:
+        top calc(var(--motion-stage) / 2) var(--ease-standard),
+        left calc(var(--motion-stage) / 2) var(--ease-standard)
+          calc(var(--motion-stage) / 3);
+    }
+  }
+}
+@utility stage-text {
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--motion-fast) var(--ease-standard),
+    visibility var(--motion-fast);
+  [data-open] & {
+    opacity: 1;
+    visibility: visible;
+    transition-duration: var(--motion-panel);
+    transition-delay: calc(var(--motion-stage) / 2);
+  }
+}
+/* The three pictures stand under each other, and one is seen at a time. */
+@utility stage-pictures {
+  transform: translateY(calc((100% + 0.5rem) * -1 * var(--order)));
+  transition: transform var(--motion-stage) var(--ease-standard);
+}
+@utility stage-glow {
+  position: absolute;
+  left: 0;
+  top: 14%;
+  width: 88%;
+  height: 82%;
+  border-radius: 50%;
+  filter: blur(55px);
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
+    --motion-stage: 0ms;
     --motion-fast: 0ms;
     --motion-piece: 0ms;
     --motion-mark: 0ms;
