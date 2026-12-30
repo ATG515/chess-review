@@ -1,6 +1,6 @@
 import { Fragment } from "react";
 import type { MoveQuality } from "@/core";
-import { Button } from "../button/Button";
+import { Button, type ButtonProps } from "../button/Button";
 import { ClassificationBadge } from "../classification-badge/ClassificationBadge";
 import { cx } from "../lib/cx";
 
@@ -11,6 +11,7 @@ export interface BoardAction {
   onSelect: () => void;
   /** For the lesser of two, or something the player has done before. */
   quiet?: boolean;
+  icon?: ButtonProps["leadingIcon"];
 }
 
 export interface BoardActionsProps {
@@ -40,9 +41,10 @@ export function BoardActions({
         {note && (
           <span className={wide ? undefined : "control-roomy"}>{words}</span>
         )}
-        {actions.map(({ label, short, onSelect, quiet }) => {
+        {actions.map(({ label, short, onSelect, quiet, icon }) => {
           const button = {
             variant: quiet ? "secondary" : "primary",
+            leadingIcon: icon,
             fullWidth: wide,
             onClick: onSelect,
           } as const;

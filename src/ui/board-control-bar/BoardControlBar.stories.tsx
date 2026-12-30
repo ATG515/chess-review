@@ -103,6 +103,31 @@ export const FeedbackInLittleRoom: Story = {
     }
   },
 };
+/** On a phone of 360 px. */
+export const Narrow: Story = {
+  args: {
+    narrow: true,
+    actions: [
+      {
+        label: "Take the move back",
+        short: "Take it back",
+        onSelect: fn(),
+      },
+    ],
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ width: 328 }}>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas }) => {
+    const bar = canvas.getByRole("toolbar");
+    await expect(bar.scrollWidth).toBeLessThanOrEqual(bar.clientWidth);
+    await expect(canvas.queryByRole("button", { name: /Turn/ })).toBeNull();
+  },
+};
 export const Start: Story = {
   args: {
     position: "Start",

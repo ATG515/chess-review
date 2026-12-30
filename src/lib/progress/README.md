@@ -31,6 +31,7 @@ progress.subscribe((ids) => reload(ids)); // An empty list means reload all.
 | Practice                            | `recordPractice(attempt)`, `savePractice(result)`, `listPractice()`                                                                                                                                                     |
 | "Wrong label?"                      | `saveLabelCorrection(correction)`, `removeLabelCorrection(move)`, `listLabelCorrections(gameId)`                                                                                                                        |
 | Learn Openings                      | `startOpening(id)`, `finishReading(id)`, `saveReachedBranch(id, moves)`, `saveSeenBranch(id, moves)`, `savePractisedBranch(id, moves, clean)`, `dueAt(opening, moves)`, `listOpenings()`, `subscribeOpenings(onChange)` |
+| Practice Endgames                   | `startEndgame(id)`, `saveLearntEndgame(id)`, `saveTestedEndgame(id, passed)`, `listEndgames()`, `subscribeEndgames(onChange)`                                                                                           |
 | An unfinished game, or a preference | `saveSetting(name, value)`, `getSetting(name)`, up to 2,700 characters                                                                                                                                                  |
 
 In React, `useSyncExternalStore(progress.watchState, progress.getState,
@@ -64,6 +65,9 @@ progress is repeated.
   its end is seen, and saved as `learnt`. One passed in practice is learnt, and
   saved as `passed`. The first name is older than the difference. The moves start after
   the opening's own, so those must not change once players have used them.
+- Practice Endgames is kept the same way, as `endgame <position id> <part>`, so
+  the ids in `src/lib/endgames` must not change. A test that isn't over stays in
+  the browser and isn't part of the progress.
 - `saveNote()` is a setting that stays in this browser.
 - Two devices changing the same practice result or setting: the latest wins.
 

@@ -19,6 +19,8 @@ export interface BoardControlBarProps extends Pick<
   onLast: () => void;
   onCopy?: () => void;
   onFlip: () => void;
+  /** For a phone: only the steps and the buttons, with their short labels. */
+  narrow?: boolean;
 }
 
 export function BoardControlBar({
@@ -33,11 +35,14 @@ export function BoardControlBar({
   onFlip,
   actions,
   note,
+  narrow = false,
 }: BoardControlBarProps) {
   // Two buttons, or a button and a note, need more room. The least used
   // controls then give way sooner.
   const isFull = actions && (actions.length > 1 || note !== undefined);
-  const extra = cx("control-extra", isFull && "control-extra-soon");
+  const extra = narrow
+    ? "hidden"
+    : cx("control-extra", isFull && "control-extra-soon");
   return (
     <div
       role="toolbar"
@@ -86,7 +91,10 @@ export function BoardControlBar({
         />
       </span>
       <span
-        className={cx("h-24 w-1 bg-border-default", isFull && "control-roomy")}
+        className={cx(
+          "h-24 w-1 bg-border-default",
+          narrow ? "hidden" : isFull && "control-roomy"
+        )}
       />
       {onCopy && (
         <span className={extra}>
@@ -98,7 +106,9 @@ export function BoardControlBar({
           />
         </span>
       )}
-      <span className={isFull ? "control-roomy" : undefined}>
+      <span
+        className={narrow ? "hidden" : isFull ? "control-roomy" : undefined}
+      >
         <IconButton
           icon="flip"
           label="Turn the board"
@@ -107,7 +117,17 @@ export function BoardControlBar({
         />
       </span>
       <span className="ml-auto" />
-      <BoardActions actions={actions} note={note} />
+      <BoardActions
+        actions={
+          narrow
+            ? actions?.map(({ label, short = label, ...action }) => ({
+                ...action,
+                label: short,
+              }))
+            : actions
+        }
+        note={note}
+      />
     </div>
   );
 }

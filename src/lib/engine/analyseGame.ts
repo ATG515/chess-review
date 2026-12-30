@@ -10,7 +10,7 @@ import { MoveClassification } from "@/types/enums";
 import type { GameEval, PositionEval } from "@/types/eval";
 import { getLevels } from "./helpers/findChance";
 import { getLineWinPercentage } from "./helpers/winPercentage";
-import type { AnalysisPreset } from "./presets";
+import { ANALYSIS_PRESETS, type AnalysisPreset } from "./presets";
 import type { UciEngine } from "./uciEngine";
 
 /** Our names for the kinds of move that Chesskit's code works out. */
@@ -39,18 +39,22 @@ export function replay(game: Pick<GameRecord, "moves" | "startFen">) {
   return { fens, uciMoves };
 }
 
+const toAnalysedPosition = ({
+  lines,
+}: Pick<PositionEval, "lines">): AnalysedPosition => ({
+  lines: lines.map((line) => ({
+    moves: line.pv,
+    depth: line.depth,
+    whiteWinChance: getLineWinPercentage(line),
+    ...(line.mate !== undefined ? { mate: line.mate } : { cp: line.cp }),
+  })),
+});
+
 export function toGameAnalysis(
   game: Pick<GameRecord, "id" | "startFen">,
   result: GameEval
 ): GameAnalysis {
-  const positions = result.positions.map((position): AnalysedPosition => ({
-    lines: position.lines.map((line) => ({
-      moves: line.pv,
-      depth: line.depth,
-      whiteWinChance: getLineWinPercentage(line),
-      ...(line.mate !== undefined ? { mate: line.mate } : { cp: line.cp }),
-    })),
-  }));
+  const positions = result.positions.map(toAnalysedPosition);
   const blackStarts = game.startFen?.split(" ")[1] === "b";
 
   const moves = result.positions.slice(1).map((position, i): AnalysedMove => {
@@ -135,3 +139,12 @@ export async function analyseMove(
   const [before, after] = positions;
   return { before, after, quality: moves[0].quality };
 }
+
+/** Reads one board that isn't over, with the effort of the full settings. */
+export const analyseBoard = async (
+  engine: UciEngine,
+  fen: string
+): Promise<AnalysedPosition> =>
+  toAnalysedPosition(
+    await engine.evaluatePosition(fen, ANALYSIS_PRESETS.standard)
+  );

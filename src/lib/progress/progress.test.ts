@@ -218,6 +218,45 @@ it("keeps the labels a player corrected, on every device", async () => {
   expect(await laptop.progress.listLabelCorrections("chesscom:1")).toEqual([]);
 });
 
+describe("practising endgames", () => {
+  it("remembers what was started, learnt and passed", async () => {
+    const { progress } = await createDevice();
+    expect(await progress.listEndgames()).toEqual([]);
+    const onChange = vi.fn();
+    progress.subscribeEndgames(onChange);
+
+    await progress.startEndgame("lucena");
+    expect(await progress.listEndgames()).toEqual([
+      {
+        endgame: "lucena",
+        startedAt: expect.any(String),
+        lastAt: expect.any(String),
+      },
+    ]);
+    await progress.saveLearntEndgame("lucena");
+    await progress.saveTestedEndgame("lucena", true);
+    const [passed] = await progress.listEndgames();
+    expect(passed.learntAt).toBeDefined();
+    expect(passed.passedAt).toBeDefined();
+    expect(onChange).toHaveBeenCalled();
+  });
+
+  it("stays passed after a later failure, and lists the latest first", async () => {
+    const { progress } = await createDevice();
+    const wait = () => new Promise((resolve) => setTimeout(resolve, 5));
+    await progress.saveTestedEndgame("lucena", true);
+    const [before] = await progress.listEndgames();
+    await wait();
+    await progress.startEndgame("philidor");
+    await wait();
+    await progress.saveTestedEndgame("lucena", false);
+    const [lucena, philidor] = await progress.listEndgames();
+    expect(philidor).not.toHaveProperty("testedAt");
+    expect(lucena.passedAt).toBe(before.passedAt);
+    expect(lucena.testedAt! > before.testedAt!).toBe(true);
+  });
+});
+
 describe("learning openings", () => {
   it("remembers what was read, seen and left halfway", async () => {
     const { progress } = await createDevice();
