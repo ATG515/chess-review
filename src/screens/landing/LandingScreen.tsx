@@ -7,6 +7,7 @@ import { cx } from "../cx";
 import { DitherPicture } from "./DitherPicture";
 import { Reveal } from "./Reveal";
 import { inOrder, Sweep } from "./Sweep";
+import { ThreeWays } from "./ThreeWays";
 
 const BLOCK = "overflow-hidden rounded-block bg-raised";
 const COLUMN = "mx-auto w-full max-w-site";
@@ -26,6 +27,11 @@ export function LandingScreen() {
           <DitherPicture src="/landing/pawns.webp" focus={0.533} first />
         </div>
         <Features />
+        <ThreeWays
+          heading={
+            <Heading first="Three ways" second="to get better." accent />
+          }
+        />
         <Steps />
         <Free />
         <Questions />
@@ -99,6 +105,7 @@ function Heading({
   second,
   text,
   large = false,
+  accent = large,
   align = "center",
   startAt = 0,
 }: {
@@ -106,8 +113,10 @@ function Heading({
   first: string;
   second: string;
   text?: string;
-  /** For the first and last line of the page, with lime in the italic. */
+  /** For the first and last line of the page. */
   large?: boolean;
+  /** Lime in the italic. */
+  accent?: boolean;
   align?: "center" | "start";
   startAt?: number;
 }) {
@@ -130,9 +139,10 @@ function Heading({
         </Sweep>
         <Sweep
           order={startAt + 1}
-          className={
-            large ? "type-accent-xl text-accent" : "type-accent-l text-primary"
-          }
+          className={cx(
+            large ? "type-accent-xl" : "type-accent-l",
+            accent ? "text-accent" : "text-primary"
+          )}
         >
           {second}
         </Sweep>

@@ -83,12 +83,14 @@
   --l-site-panel-padding: 4rem;
   --l-site-tile: 17.3125rem;
   --l-radius-block: 40px;
+  --l-radius-card: 28px;
   --l-radius-window: 20px;
   --motion-fast: 120ms;
   --motion-piece: 160ms;
   --motion-mark: 120ms;
   --motion-panel: 240ms;
   --motion-count: 600ms;
+  --motion-stage: 640ms;
   --motion-reveal: 900ms;
   --motion-moment: 1000ms;
 }
@@ -113,6 +115,7 @@
     --l-site-panel-padding: 1.5rem;
     --l-site-tile: 11.5rem;
     --l-radius-block: 28px;
+    --l-radius-card: 20px;
     --l-radius-window: 16px;
   }
 }
@@ -524,6 +527,7 @@
   --spacing-site-art: 12.125rem;
   --spacing-site-icon: 4.5rem;
   --spacing-site-pocket: 21.25rem;
+  --spacing-site-list: 24.5rem;
   --spacing-site-words: 15.625rem;
   --spacing-site-band-phone: 22.5rem;
   --spacing-page-margin: var(--l-page-margin);
@@ -544,6 +548,7 @@
   --spacing-site-panel-padding: var(--l-site-panel-padding);
   --spacing-site-tile: var(--l-site-tile);
   --radius-block: var(--l-radius-block);
+  --radius-card: var(--l-radius-card);
   --radius-window: var(--l-radius-window);
   --radius-none: 0px;
   --radius-xs: 2px;
@@ -936,6 +941,11 @@
 
 @utility motion-count {
   transition-duration: var(--motion-count);
+  transition-timing-function: var(--ease-standard);
+}
+
+@utility motion-stage {
+  transition-duration: var(--motion-stage);
   transition-timing-function: var(--ease-standard);
 }
 
