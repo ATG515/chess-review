@@ -15,20 +15,20 @@ import * as Stories from "./LineProgress.stories";
 
 ## Anatomy
 
-- A bar with one part per line: learnt ones first, then seen, then new.
+- One smooth bar over all the lines: the learnt share, then the seen share, then what is new.
 - With `detailed`, how many there are of each.
 
 ## States
 
 - **Learnt:** Dark green, the colour of the tick on the map. Every branch of the line is passed in practice.
-- **Partly learnt:** Dark green for the share of the branches that are, then lime for the ones only seen.
+- **Partly learnt:** Dark green for the share of its branches that are.
 - **Seen:** Lime. Every branch is gone through on the board, but not passed yet.
 - **Partly seen:** Lime for the share of the branches that are: a third for one of three.
 - **New:** Grey.
 
 ## Behaviour
 
-- For looking at only. A part fills up from the left.
+- For looking at only. It fills up from the left. Every line counts the same, whatever its number of branches.
 
 ## Content
 

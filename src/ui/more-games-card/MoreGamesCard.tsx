@@ -35,11 +35,7 @@ export function MoreGamesCard({
         <p className="type-body-m text-secondary">{count}</p>
       </div>
       <div className="flex flex-col gap-4">
-        <ProgressBar
-          value={toShare(done)}
-          label={count}
-          marks={steps.map(toShare)}
-        />
+        <ProgressBar value={toShare(done)} label={count} />
         {/* The bar has the count in words. */}
         <div aria-hidden className="relative h-20 type-label-s">
           {steps.map((games) => (

@@ -6,7 +6,8 @@ const meta = {
   component: StepBar,
   args: {
     label: "Moves to practise",
-    steps: ["current", "waiting", "waiting"],
+    step: 1,
+    total: 3,
   },
   decorators: [
     (Story) => (
@@ -20,15 +21,5 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Start: Story = {};
-export const OneDone: Story = {
-  args: { steps: ["done", "current", "waiting"] },
-};
-/** Bars get thinner, so that a big set still fits a phone. */
-export const ManySteps: Story = {
-  args: {
-    steps: Array.from({ length: 17 }, (_, index) =>
-      index < 5 ? "done" : index === 5 ? "current" : "waiting"
-    ),
-  },
-};
-export const AllDone: Story = { args: { steps: ["done", "done", "done"] } };
+export const Halfway: Story = { args: { step: 6, total: 17 } };
+export const LastStep: Story = { args: { step: 3 } };

@@ -6,29 +6,27 @@ import * as Stories from "./StepBar.stories";
 # Step bar
 
 <Canvas of={Stories.Start} />
-<Canvas of={Stories.OneDone} />
-<Canvas of={Stories.AllDone} />
-<Canvas of={Stories.ManySteps} />
+<Canvas of={Stories.Halfway} />
+<Canvas of={Stories.LastStep} />
 
 ## Purpose
 
 - **Use when:** Progress through a set, such as moves to practise.
-- **Use instead:** Line progress for the lines of an opening. Progress bar when the steps can’t be told apart.
+- **Use instead:** Line progress for the lines of an opening. Progress bar for work that the app does.
 
 ## Anatomy
 
-- One bar for each step, equally wide. The bars get thinner and closer as the set grows.
+- One smooth bar. It is filled up to and with the step the player is at.
 - With more than five steps, show the number beside it: “2 of 17”.
 
 ## States
 
-- **Current:** Black.
-- **Done:** Lime.
-- **Waiting:** Grey.
+- **Reached:** Lime.
+- **Still to come:** Grey.
 
 ## Behaviour
 
-- The colour fades in when a step changes.
+- It fills up from the left when the step changes.
 
 ## Content
 
@@ -40,7 +38,7 @@ import * as Stories from "./StepBar.stories";
 
 ## Tokens
 
-- **Colour & size:** `bg/signal`, `bg/ink`, `border/default`
+- **Colour & size:** `bg/signal`, `border/default`
 
 ## Do and don’t
 
@@ -50,7 +48,7 @@ import * as Stories from "./StepBar.stories";
 ## Code
 
 ```tsx
-<StepBar label="Moves to practise" steps={["done", "current", "waiting"]} />
+<StepBar label="Moves to practise" step={2} total={3} />
 ```
 
 <Controls />
