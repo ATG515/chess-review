@@ -25,6 +25,7 @@ export const progress = new Progress({
   takeSignInError,
 });
 
+export type { EndgameProgress } from "./endgames";
 export { dueAt } from "./openings";
 export type { OpeningProgress, PractisedBranch } from "./openings";
 export type { Progress } from "./progress";

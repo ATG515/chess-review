@@ -8,6 +8,7 @@ import type {
 import { ANALYSIS_VERSIONS, AnalysisPreset } from "@/lib/engine/presets";
 import type { AccountService } from "./account";
 import { LocalProgress } from "./local";
+import { ENDGAME_ITEMS, endgameItemId, readEndgames } from "./endgames";
 import {
   afterPractice,
   furthest,
@@ -58,6 +59,7 @@ export class Progress implements GameStore {
   private readonly gameListeners = new Set<(ids: GameId[]) => void>();
 
   private readonly openingListeners = new Set<() => void>();
+  private readonly endgameListeners = new Set<() => void>();
 
   private local?: Promise<LocalProgress>;
   private accounts?: Promise<AccountService>;
@@ -294,6 +296,9 @@ export class Progress implements GameStore {
             if (items.some(({ id }) => id.startsWith(OPENING_ITEMS))) {
               this.tellOpenings();
             }
+            if (items.some(({ id }) => id.startsWith(ENDGAME_ITEMS))) {
+              this.tellEndgames();
+            }
           },
         });
       }, signal);
@@ -495,7 +500,9 @@ export class Progress implements GameStore {
   private tellGames(ids: GameId[]) {
     this.gameListeners.forEach((listener) => listener(ids));
     // Everything may have changed, such as after signing in or out.
-    if (ids.length === 0) this.tellOpenings();
+    if (ids.length > 0) return;
+    this.tellOpenings();
+    this.tellEndgames();
   }
 
   // Linked chess accounts, practice and settings ------------------------------
@@ -649,9 +656,55 @@ export class Progress implements GameStore {
   }
 
   private async saveOnce(id: string) {
+    await this.keepFirst(id);
+    this.tellOpenings();
+  }
+
+  /** When something was first done. */
+  private async keepFirst(id: string) {
     const at = new Date().toISOString();
     await this.changeItem("setting", id, (current) => current ?? { at });
-    this.tellOpenings();
+  }
+
+  // Practice Endgames ---------------------------------------------------------
+
+  /** The endgames the player has started, the latest first. */
+  async listEndgames() {
+    const local = await this.openLocal();
+    return readEndgames(await local.items("setting", ENDGAME_ITEMS));
+  }
+
+  /** Like `subscribeOpenings`, for `listEndgames()`. */
+  subscribeEndgames(onChange: () => void) {
+    this.endgameListeners.add(onChange);
+    return () => {
+      this.endgameListeners.delete(onChange);
+    };
+  }
+
+  private tellEndgames() {
+    this.endgameListeners.forEach((listener) => listener());
+  }
+
+  /** The player opened it to learn it or to be tested. */
+  async startEndgame(endgame: string) {
+    await this.keepFirst(endgameItemId(endgame, "started"));
+    this.tellEndgames();
+  }
+
+  /** The player reached the goal in Learn. */
+  async saveLearntEndgame(endgame: string) {
+    await this.keepFirst(endgameItemId(endgame, "learnt"));
+    this.tellEndgames();
+  }
+
+  /** The player finished a test. Once passed, it stays passed. */
+  async saveTestedEndgame(endgame: string, passed: boolean) {
+    await this.writeItem("setting", endgameItemId(endgame, "tested"), {
+      at: new Date().toISOString(),
+    });
+    if (passed) await this.keepFirst(endgameItemId(endgame, "passed"));
+    this.tellEndgames();
   }
 
   /** A small value kept under a name of your choice. Follows the player. */
