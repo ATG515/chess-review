@@ -28,6 +28,7 @@ export function EndgameTypeRow({
   href,
 }: EndgameTypeRowProps) {
   const isStarted = learnt + passed > 0;
+  const share = (count: number) => `${(count / total) * 100}%`;
   return (
     <Link
       href={href}
@@ -54,26 +55,22 @@ export function EndgameTypeRow({
             : `${total} ${total === 1 ? "position" : "positions"}`}
         </span>
         {isStarted && (
-          <span aria-hidden className="flex gap-4 pt-4">
-            {Array.from({ length: total }, (_, index) => (
+          <span aria-hidden className="block pt-4">
+            <span
+              className={cx(
+                "relative block h-6 overflow-hidden rounded-round bg-border-default",
+                active && "desktop:bg-surface"
+              )}
+            >
               <span
-                key={index}
-                className={cx(
-                  "relative h-6 flex-1 overflow-hidden rounded-round",
-                  "bg-border-default",
-                  active && "desktop:bg-surface"
-                )}
-              >
-                {index < passed + learnt && (
-                  <span
-                    className={cx(
-                      "absolute inset-0 bg-signal",
-                      index >= passed && "opacity-50"
-                    )}
-                  />
-                )}
-              </span>
-            ))}
+                className="absolute inset-y-0 left-0 rounded-round bg-signal opacity-50"
+                style={{ width: share(passed + learnt) }}
+              />
+              <span
+                className="absolute inset-y-0 left-0 rounded-round bg-signal"
+                style={{ width: share(passed) }}
+              />
+            </span>
           </span>
         )}
       </span>
