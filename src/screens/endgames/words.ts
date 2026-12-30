@@ -279,7 +279,8 @@ const PIECE = {
 
 /**
  * The engine's move. It doesn't know which boards came up before, so a move that
- * goes back to one of them gives way to another that keeps the goal.
+ * goes back to one of them, or lets the reply do so, gives way to another that
+ * keeps the goal.
  */
 const pickMove = (
   { goal, side }: EndgamePosition,
@@ -289,11 +290,19 @@ const pickMove = (
 ): string | undefined => {
   if (!reading) return undefined;
   const seen = new Set(earlier.map(boardKey));
+  const goesBack = ([move, reply]: string[]) => {
+    const chess = new Chess(fen);
+    chess.move(move);
+    if (seen.has(boardKey(chess.fen()))) return true;
+    if (!reply) return false;
+    chess.move(reply);
+    return seen.has(boardKey(chess.fen()));
+  };
   const fresh = reading.lines.find(
     (line) =>
       line.moves[0] &&
       keepsGoal(goal, chanceOf({ lines: [line] }, side)) &&
-      !seen.has(boardKey(new Chess(fen).move(line.moves[0]).after))
+      !goesBack(line.moves)
   );
   return (fresh ?? reading.lines[0])?.moves[0];
 };

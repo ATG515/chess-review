@@ -3,14 +3,14 @@ import { boardKey } from "./board";
 import type { EndgameMistake, EndgamePosition, GoodMove } from "./types";
 
 /**
- * When a move gives the goal away. Tried on 845 moves with known results, it
- * was right on all of them. See docs/ENDGAMES.md.
+ * When a move gives the goal away. The limits come from about 1,500 moves with
+ * known results. See docs/ENDGAMES.md.
  */
 const COSTS = 10;
-/** Below this chance of winning, a win isn't one any more. */
-const STILL_WON = 70;
-/** In drawn positions the engine gave the player 42 to 62, in lost ones up to 18. */
-const STILL_HELD = 38;
+/** Drawn positions scored up to 62 for the player, won ones 63 or more. */
+const STILL_WON = 62;
+/** Lost positions scored up to 38, drawn ones 42 or more. */
+const STILL_HELD = 40;
 
 /** The player's chance of winning, 0 to 100. */
 export const chanceOf = ({ lines }: AnalysedPosition, side: Side): number => {
